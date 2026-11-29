@@ -9221,5 +9221,62 @@
     "relevance": "Addresses the practical case where the origin of incoming data is unknown, relevant to keeping a human-origin distribution in a loop that cannot trust provenance.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "dohmatob-model-collapse-demystified-regression",
+    "author": "Elvis Dohmatob, Yunzhen Feng, Julia Kempe",
+    "work": "Model Collapse Demystified: The Case of Regression",
+    "year": 2024,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2402.07712",
+    "doi": "10.52202/079017-1490",
+    "arxiv": "2402.07712",
+    "tags": [
+      "maschine/ki",
+      "fehler",
+      "computation"
+    ],
+    "summary": "Analyses recursive training on a model's own generated data in high-dimensional regression and derives analytic formulae for how performance degrades across regimes. Open access on arXiv.",
+    "relevance": "Gives the closed-loop collapse the atelier practises a quantitative, analytic form instead of only an empirical one.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "fu-theoretical-perspective-prevent-model-collapse-stl",
+    "author": "Shi Fu, Yingjie Wang, Yuzhu Chen, Xinmei Tian, Dacheng Tao",
+    "work": "A Theoretical Perspective: How to Prevent Model Collapse in Self-consuming Training Loops",
+    "year": 2025,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2502.18865",
+    "doi": "10.48550/arxiv.2502.18865",
+    "arxiv": "2502.18865",
+    "tags": [
+      "maschine/ki",
+      "fehler",
+      "computation"
+    ],
+    "summary": "Introduces the notion of recursive stability to explain why some self-consuming training loops degrade or collapse while others do not. Open access on arXiv.",
+    "relevance": "Offers a theoretical criterion for when a self-feeding loop stays stable, a counterpart to the atlas's empirical collapse papers.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "ismayilzada-creativity-in-ai-progresses-challenges",
+    "author": "Mete Ismayilzada, Debjit Paul, Antoine Bosselut, Lonneke van der Plas",
+    "work": "Creativity in AI: Progresses and Challenges",
+    "year": 2024,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2410.17218",
+    "doi": "10.48550/arxiv.2410.17218",
+    "arxiv": "2410.17218",
+    "tags": [
+      "maschine/ki",
+      "ästhetik",
+      "computation"
+    ],
+    "summary": "Survey of work on the creative capabilities of AI systems, covering creative problem-solving, linguistic and artistic creativity, and open challenges. Open access on arXiv.",
+    "relevance": "Maps the research field on machine creativity that the atelier's practice operates inside and can be read against.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
