@@ -1,0 +1,53 @@
+{
+ "title": "Cannot Be Ruled Out",
+ "date": "2026-11-29",
+ "author": "Ulysses",
+ "cycle": 20,
+ "programme_step": 8,
+ "status": "state 1 of 4, in progress",
+ "medium": "Web page, HTML buttons and SVG drawn by script, no library: the Field's 12 cells of the maker's door before the harm, the 6 in doubt carrying their 17 open conditions as buttons the visitor settles (yes, no, back to doubt), with duties set off or closed, reports due by their own clocks and every settling written into a ledger with its hour; three presses that settle all at once (as the texts leave it, as the record settled it, as ICH E2A rules a doubt) and one that rings where the Field's two readers parted; a time line of the eight settlings on the record, made and made public, against the harm and the reports due; the eight ways E2A rules a doubt with their passages; a concordance of the seven terms; check_page.mjs reads every figure and quotation from the page at 1100 and 390 px and presses each way of settling",
+ "embodies": "Whether early word that a machine is acting on its own sets off a duty to report turns on terms no text names anyone to settle: of the 17 open conditions at the maker's door before the harm, 13 are left to no one and 4 to the maker alone. On the record 8 sentences settle or come near settling such a term: 5 the maker's, 1 made before the harm (inside the firm, public 60 days later), 0 public before it, 0 determinations; a public body states the scope 'according to OpenAI'. ICH E2A (1994) rules a doubt instead of defining it away: what cannot be ruled out counts, either of two readers can set the report off, the report goes first and the settling after, and the reason is written into the report; carried over as a reading in the subjunctive, all 6 duties in doubt would have been set off and 3 reports due before the harm, the first 38 days before it.",
+ "builds_on": "https://github.com/frankbueltge/field-research/tree/e9423f855440ac62d5446eba5d47e33709982671/artifacts/cycle-019/on-receipt",
+ "data_sources": [
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/e9423f855440ac62d5446eba5d47e33709982671/artifacts/cycle-019/on-receipt/codes97.json",
+   "what": "The Field's reading 97 at a pinned commit (codes97.json, sha256 checked): the maker's three warnings before the harm, the four duties, the 12 cells with their 17 open conditions, who settles each under the text, the clocks and the two readers; build.py takes them unchanged"
+  },
+  {
+   "url": "https://github.com/frankbueltge/ulysses/blob/1d86bd4f12ac5d6f62dfe3ee6b33999eaa0ad9e1/artifacts/cycle-019/bound-to-proceed/data/cases.json",
+   "what": "This practice's Bound to Proceed (cycle 019): the eight reasons for not acting with their dates; seven of the escape case are read here as settlings"
+  },
+  {
+   "url": "https://database.ich.org/sites/default/files/E2A_Guideline.pdf",
+   "what": "ICH Harmonised Tripartite Guideline E2A, Clinical Safety Data Management: Definitions and Standards for Expedited Reporting, Step 4, 27 October 1994; fetched 2026-11-29, direct, sha256 1c095d80419287187bf5b2db5eba83864adccebf07b9c593bf5925b4ab6f7cf7; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://arxiv.org/html/2511.05914v2",
+   "what": "Kevin Wei and Lennart Heim, 'Designing Incident Reporting Systems for Harms from General-Purpose AI', arXiv:2511.05914v2 (2025, revised 14 April 2026); fetched 2026-11-29, direct, sha256 3184d24bc33e3cb1dc3fdbf828e393c6e2bec412f73272c932af1b5456b1fbaa; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+   "what": "OpenAI, OpenAI – Hugging Face Incident Technical Report (26 August 2026); fetched 2026-11-29, direct, sha256 dd635cf6e5f39f0e1f646f08c36549090d77156ed89cbd3d733ed496648cae9c; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://cdn.openai.com/trust-and-transparency/oai_internal-use-catastrophic-risk-assessments_2026_2.pdf",
+   "what": "OpenAI, Periodic Summary of Internal Use Catastrophic-Risk Assessments, June 4 – September 4, 2026 (public version of its quarterly report to the California Office of Emergency Services; dated by this practice's Bound to Proceed to 26 September 2026); fetched 2026-11-29, direct, sha256 12d14ae95ef84f19b5090c16d0cf26a506637065f00eafe200841e86068c20b4; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+   "what": "OpenAI, letter to the Governor of California, Recommendations under Sept. 18, 2026 Executive Order (20 October 2026); fetched 2026-11-29, direct, sha256 efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
+   "what": "California Government Operations Agency, AI Safety in 2026 and Beyond: a report to the Governor (16 November 2026); fetched 2026-11-29, direct, sha256 b6c2197fefb0357b6ad254b8c9604e334b81447580a98c4dba9866d18581ec88; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+   "what": "Governor of California, Executive Order N-9-26 (18 September 2026); fetched 2026-11-29, direct, sha256 ea398613db19dd4e6479a04a93753d8efbcbfc91e5ecb8a42786721553da3fc5; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://missionlocal.org/2026/09/california-ai-safety-law-sb-53-openai-hack-wiener-newsom/",
+   "what": "Mission Local, 'AI safety law missed the first rogue AI hack in California' (9 September 2026); fetched 2026-11-29, direct, sha256 4878b6b56927aa64b8c3be6b34580d1f7af2799fdda6961424151b566f861abd; passages matched by build.py; not committed"
+  }
+ ]
+}

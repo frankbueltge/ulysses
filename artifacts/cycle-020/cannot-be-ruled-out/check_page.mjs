@@ -1,0 +1,118 @@
+// Cannot Be Ruled Out — reads every asserted figure and quotation from the rendered page, presses each way of
+// settling, and compares what a visitor sees with data/doubt.json. Run: node check_page.mjs
+// (needs a headless browser library; the one used here is found at /opt/node-tools/node_modules or on NODE_PATH)
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+let chromium;
+try { ({ chromium } = createRequire("/opt/node-tools/node_modules/")("playwright")); }
+catch { ({ chromium } = createRequire(import.meta.url)("playwright")); }
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const D = JSON.parse(readFileSync(path.join(here, "data/doubt.json"), "utf8"));
+let checks = 0, fails = 0;
+function ok(cond, what) { checks++; if (!cond) { fails++; console.log("FAIL", what); } }
+function norm(s) {
+  return String(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/[\u00ad\u200b]/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function day(iso) { const p = iso.split("-"); return (+p[2]) + " " + MON[+p[1] - 1]; }
+function at(o, p) { return p.split(".").reduce((x, k) => (x == null ? undefined : x[k]), o); }
+function shown(v) { return /^\d{4}-\d\d-\d\d$/.test(String(v)) ? day(v) : String(v); }
+function excerpt(full, part) { const a = norm(full), b = norm(part); return b.length >= 20 && a.includes(b); }
+
+// doubt.js carries exactly doubt.json
+const js = readFileSync(path.join(here, "data/doubt.js"), "utf8");
+ok(JSON.stringify(JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1))) === JSON.stringify(D), "doubt.js equals doubt.json");
+ok(D.counts.passages_found === D.counts.passages, "every passage found in its source");
+
+const browser = await chromium.launch();
+for (const width of [1100, 390]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto("file://" + path.join(here, "index.html"));
+  await page.waitForTimeout(400);
+  ok(errors.length === 0, `${width}: no script errors (${errors.join(" | ")})`);
+
+  // every figure stated in prose
+  const ks = await page.$$eval("[data-k]", (ns) => ns.map((n) => [n.getAttribute("data-k"), n.textContent]));
+  const inSource = (readFileSync(path.join(here, "index.html"), "utf8").match(/data-k="/g) || []).length;
+  ok(ks.length === inSource && ks.length > 30, `${width}: every figure of the source rendered (${ks.length} of ${inSource})`);
+  for (const [k, t] of ks) ok(t === shown(at(D, k)), `${width}: data-k ${k} shows ${t}, data ${at(D, k)}`);
+
+  // every quotation is a contiguous excerpt of a passage found in its source
+  const qs = await page.$$eval("q[data-q]", (ns) => ns.map((n) => [n.getAttribute("data-q"), n.textContent]));
+  for (const [id, t] of qs) ok(D.passages[id] && (excerpt(D.passages[id].text, t) || norm(D.passages[id].text) === norm(t)), `${width}: quotation ${id}: ${t.slice(0, 50)}`);
+  const want = new Set(["m-snow", "l-serious", "go-scope", "m-notexamine", "wh-clear", "wh-vague", "wh-dodge", "wh-initial", "wh-unclear", "eo-update", "go-threshold", "fine-precis", "fine-unfinished", "e2a-judgement"]);
+  for (const id of want) ok(qs.some(([q]) => q === id), `${width}: quotation ${id} on the page`);
+  // the quotation of the AI Act's research exclusion is the Field's passage of EU4
+  const fq = await page.$eval('q[data-fq="euact"]', (n) => n.textContent);
+  ok(D.duties.EU4.passages.some((p) => p.src === "euact" && excerpt(p.quote, fq)), `${width}: the research exclusion is the Field's passage of EU4`);
+  // the words' passages are the Field's
+  const wq = await page.$$eval("q[data-wq]", (ns) => ns.map((n) => [n.getAttribute("data-wq"), n.textContent]));
+  ok(wq.length === 3, `${width}: three words`);
+  for (const [w, t] of wq) ok(norm(t) === norm(D.words[w].quote), `${width}: word ${w} quoted as the Field quotes it`);
+
+  // the rules: eight cards, every passage on them found
+  const rules = await page.$$eval("#rules > li", (ns) => ns.length);
+  ok(rules === D.counts.e2a_rules, `${width}: ${rules} rule cards`);
+  // the concordance: the conditions per term and who settles them under the texts
+  const tn = await page.$$eval("[data-tn]", (ns) => ns.map((n) => [n.getAttribute("data-tn"), n.textContent]));
+  for (const [t, txt] of tn) {
+    const cs = D.conditions.filter((c) => c.term === t);
+    const ns = cs.filter((c) => c.who === "not said").length;
+    ok((ns ? txt.includes(ns + " × no one named") : true) && (cs.length - ns ? txt.includes((cs.length - ns) + " × the maker alone") : true), `${width}: concordance ${t}: ${txt}`);
+  }
+
+  // each way of settling, pressed
+  for (const mode of ["e2a", "record", "doubt"]) {
+    await page.click(`button[data-mode="${mode}"]`);
+    await page.waitForTimeout(80);
+    const P = D.presets[mode];
+    const stats = await page.$$eval("[data-stat]", (ns) => ns.map((n) => [n.getAttribute("data-stat"), n.textContent]));
+    ok(stats.length === 12, `${width} ${mode}: twelve cells`);
+    for (const [id, t] of stats) ok(t === { met: "set off", "in doubt": "in doubt", "not met": "not set off" }[P.cells[id]], `${width} ${mode}: cell ${id} shows ${t}, data ${P.cells[id]}`);
+    const vs = Object.fromEntries(await page.$$eval("#say [data-v]", (ns) => ns.map((n) => [n.getAttribute("data-v"), n.textContent])));
+    if (vs.met !== undefined) ok(vs.met === String(P.met), `${width} ${mode}: says ${vs.met} set off`);
+    if (vs.in_doubt !== undefined) ok(vs.in_doubt === String(P.in_doubt), `${width} ${mode}: says ${vs.in_doubt} in doubt`);
+    if (vs.due_before_harm !== undefined) ok(vs.due_before_harm === String(P.due_before_harm), `${width} ${mode}: says ${vs.due_before_harm} due before the harm`);
+    if (vs.first_due !== undefined) ok(vs.first_due === day(P.first_due), `${width} ${mode}: says first due ${vs.first_due}`);
+    if (mode === "record") {
+      ok(vs.settled === String(D.counts.record_conditions_settled), `${width} record: ${vs.settled} conditions closed`);
+      ok(vs.first_closing === day(D.counts.record_first_closing_public), `${width} record: first closing ${vs.first_closing}`);
+    }
+    const ticks = await page.$$eval("#time line.due", (ns) => ns.length);
+    ok(ticks === P.met, `${width} ${mode}: ${ticks} report ticks on the time line, ${P.met} set off`);
+  }
+  // a condition settled by hand is written into the ledger, with its hour
+  const before = await page.$eval("#ledger-n", (n) => n.textContent);
+  await page.click('[data-cond="W1-COP3-1"]');
+  const after = await page.$eval("#ledger-n", (n) => n.textContent);
+  ok(+after === +before + 1, `${width}: the ledger counts a settling`);
+  const line = await page.$eval("#ledger li", (n) => n.textContent);
+  ok(/^\d\d:\d\d:\d\d settled yes/.test(line) && line.includes("No text names anyone to settle it."), `${width}: ledger line ${line.slice(0, 60)}`);
+  await page.click('[data-cond="W1-COP3-1"]'); await page.click('[data-cond="W1-COP3-1"]');
+  // the Field's two readers
+  await page.click("#readers");
+  const parted = await page.$$eval(".cell.parted", (ns) => ns.map((n) => n.getAttribute("data-cell")).sort());
+  ok(JSON.stringify(parted) === JSON.stringify(D.readers.differed.slice().sort()), `${width}: parted cells ${parted}`);
+  // the time line holds one row per settling, each opening on its passage
+  const rows = await page.$$eval("#time [data-set]", (ns) => ns.map((n) => n.getAttribute("data-set")));
+  ok(rows.length === D.settlings.length, `${width}: ${rows.length} settlings on the time line`);
+  for (const s of D.settlings) {
+    await page.click(`#time [data-set="${s.id}"]`, { force: true });
+    const q = await page.$eval("#det q", (n) => [n.getAttribute("data-q"), n.textContent]);
+    ok(q[0] === s.passage && norm(q[1]) === norm(D.passages[s.passage].text), `${width}: settling ${s.id} opens on its passage`);
+  }
+  // no horizontal page scroll; wide figures scroll inside their frame
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  ok(sw <= width, `${width}: page width ${sw}`);
+  await page.close();
+}
+await browser.close();
+console.log(`${checks - fails} of ${checks} checks passed`);
+process.exit(fails ? 1 : 0);
