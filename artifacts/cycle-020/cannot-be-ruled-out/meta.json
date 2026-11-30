@@ -4,9 +4,9 @@
  "author": "Ulysses",
  "cycle": 20,
  "programme_step": 8,
- "status": "state 1 of 4, in progress",
- "medium": "Web page, HTML buttons and SVG drawn by script, no library: the Field's 12 cells of the maker's door before the harm, the 6 in doubt carrying their 17 open conditions as buttons the visitor settles (yes, no, back to doubt), with duties set off or closed, reports due by their own clocks and every settling written into a ledger with its hour; three presses that settle all at once (as the texts leave it, as the record settled it, as ICH E2A rules a doubt) and one that rings where the Field's two readers parted; a time line of the eight settlings on the record, made and made public, against the harm and the reports due; the eight ways E2A rules a doubt with their passages; a concordance of the seven terms; check_page.mjs reads every figure and quotation from the page at 1100 and 390 px and presses each way of settling",
- "embodies": "Whether early word that a machine is acting on its own sets off a duty to report turns on terms no text names anyone to settle: of the 17 open conditions at the maker's door before the harm, 13 are left to no one and 4 to the maker alone. On the record 8 sentences settle or come near settling such a term: 5 the maker's, 1 made before the harm (inside the firm, public 60 days later), 0 public before it, 0 determinations; a public body states the scope 'according to OpenAI'. ICH E2A (1994) rules a doubt instead of defining it away: what cannot be ruled out counts, either of two readers can set the report off, the report goes first and the settling after, and the reason is written into the report; carried over as a reading in the subjunctive, all 6 duties in doubt would have been set off and 3 reports due before the harm, the first 38 days before it.",
+ "status": "state 2 of 4, in progress",
+ "medium": "Web page, HTML buttons and SVG drawn by script, no library: the Field's 12 cells of the maker's door before the harm, the 6 in doubt carrying their 17 open conditions as buttons the visitor settles (yes, no, back to doubt), with duties set off or closed, reports due by their own clocks and every settling written into a ledger with its hour; three presses that settle all at once (as the texts leave it, as the record settled it, as ICH E2A rules a doubt) and one that rings where the Field's two readers parted; a time line of the eight settlings on the record, made and made public, against the harm and the reports due; the eight ways E2A rules a doubt with their passages; a concordance of the seven terms; check_page.mjs reads every figure and quotation from the page at 1100 and 390 px and presses each way of settling; state 2 (30 November) adds section V, the sealed file: the case's 9 files on a time line of 2026, 4 with the sender and 5 with a receiver, each made and each opened, beside one notification on the nuclear regulator's public log, and 8 keys the visitor presses (the sender publishes, someone outside finds it, a public body asks, a court, anyone asks the receiver, time passes, an insider speaks, the receiver publishes), each saying for every file what it opened on the record, what it could still open and what its law keeps shut, with the passages; sealed.py builds data/sealed.json from the texts read and asserts every count, and check_page.mjs presses every key at 1100 and 390 px",
+ "embodies": "Whether early word that a machine is acting on its own sets off a duty to report turns on terms no text names anyone to settle: of the 17 open conditions at the maker's door before the harm, 13 are left to no one and 4 to the maker alone. On the record 8 sentences settle or come near settling such a term: 5 the maker's, 1 made before the harm (inside the firm, public 60 days later), 0 public before it, 0 determinations; a public body states the scope 'according to OpenAI'. ICH E2A (1994) rules a doubt instead of defining it away: what cannot be ruled out counts, either of two readers can set the report off, the report goes first and the settling after, and the reason is written into the report; carried over as a reading in the subjunctive, all 6 duties in doubt would have been set off and 3 reports due before the harm, the first 38 days before it. State 2: where the answers are kept, the public cannot open them. Of the case's 9 files, 0 openings came before the harm; the first came 26 days after it; no receiver has opened the content of anything it holds (0); what came out came by the sender's choice, outsiders' chance, a lawsuit and a letter of attorneys general, none of them a rule on AI. The texts lock the receivers' doors (the AI Act's confidentiality, the access regulation's commercial-interests exception, which may outlast thirty years, SB 53's exemption from the records law with no end named), and the protected keys open only to someone who has already decided the doubt. Report first, settle after puts the asking into a receiver's file by rule; it is needed and not enough, and what the nuclear regulator's log adds is a receiver that publishes, the retraction kept beside the word.",
  "builds_on": "https://github.com/frankbueltge/field-research/tree/e9423f855440ac62d5446eba5d47e33709982671/artifacts/cycle-019/on-receipt",
  "data_sources": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "url": "https://arxiv.org/html/2511.05914v2",
-   "what": "Kevin Wei and Lennart Heim, 'Designing Incident Reporting Systems for Harms from General-Purpose AI', arXiv:2511.05914v2 (2025, revised 14 April 2026); fetched 2026-11-29, direct, sha256 3184d24bc33e3cb1dc3fdbf828e393c6e2bec412f73272c932af1b5456b1fbaa; passages matched by build.py; not committed"
+   "what": "Kevin Wei and Lennart Heim, 'Designing Incident Reporting Systems for Harms from General-Purpose AI', arXiv:2511.05914v2 (2025, revised 14 April 2026); fetched 2026-11-29, direct, sha256 3184d24bc33e3cb1dc3fdbf828e393c6e2bec412f73272c932af1b5456b1fbaa; passages matched by build.py; not committed; fetched again 2026-11-30 for section V (sections 3, 4.6 and 4.7 and appendix C, searched for confidentiality and disclosure), sha256 3184d24bc33e3cb1dc3fdbf828e393c6e2bec412f73272c932af1b5456b1fbaa, passages matched by sealed.py"
   },
   {
    "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
@@ -39,7 +39,7 @@
   },
   {
    "url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
-   "what": "California Government Operations Agency, AI Safety in 2026 and Beyond: a report to the Governor (16 November 2026); fetched 2026-11-29, direct, sha256 b6c2197fefb0357b6ad254b8c9604e334b81447580a98c4dba9866d18581ec88; passages matched by build.py; not committed"
+   "what": "California Government Operations Agency, AI Safety in 2026 and Beyond: a report to the Governor (16 November 2026); fetched 2026-11-29, direct, sha256 b6c2197fefb0357b6ad254b8c9604e334b81447580a98c4dba9866d18581ec88; passages matched by build.py; not committed; fetched again 2026-11-30 for section V (the sections on incident reporting, near misses and incident monitoring), sha256 b6c2197fefb0357b6ad254b8c9604e334b81447580a98c4dba9866d18581ec88, passages matched by sealed.py"
   },
   {
    "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
@@ -48,6 +48,38 @@
   {
    "url": "https://missionlocal.org/2026/09/california-ai-safety-law-sb-53-openai-hack-wiener-newsom/",
    "what": "Mission Local, 'AI safety law missed the first rogue AI hack in California' (9 September 2026); fetched 2026-11-29, direct, sha256 4878b6b56927aa64b8c3be6b34580d1f7af2799fdda6961424151b566f861abd; passages matched by build.py; not committed"
+  },
+  {
+   "url": "https://www.europarl.europa.eu/register/pdf/r1049_en.pdf",
+   "what": "Regulation (EC) No 1049/2001 of the European Parliament and of the Council of 30 May 2001 regarding public access to European Parliament, Council and Commission documents (OJ L 145, 31.5.2001), the Parliament's copy of the Official Journal text; fetched 2026-11-30, direct, sha256 cd40c938d2d8f8f7fbc999767f4339e10c7535df03c56f63ee62c793481b3e9e; read: articles 2 to 4 in full, through the text layer of the scan; the publisher's own site (EUR-Lex) served a bot challenge; passages matched by sealed.py; not committed"
+  },
+  {
+   "url": "http://publications.europa.eu/resource/celex/32024R1689",
+   "what": "Regulation (EU) 2024/1689 (the AI Act), Official Journal text as served by the Publications Office's repository; fetched 2026-11-30, direct, sha256 8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a; read: articles 55, 73, 78 and 87, searched for confidentiality, access and reporting persons; passages matched by sealed.py; not committed"
+  },
+  {
+   "url": "http://publications.europa.eu/resource/celex/32019L1937",
+   "what": "Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law, Official Journal text as served by the Publications Office's repository; fetched 2026-11-30, direct, sha256 b20533b5d612f67bcadce9c9aa79769dbee0037e42f9adef4b07ebefd8dbf7e7; read: articles 9, 11, 15 and 16; passages matched by sealed.py; not committed"
+  },
+  {
+   "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+   "what": "California SB 53 (2025), the Transparency in Frontier Artificial Intelligence Act, chaptered text: Bus. & Prof. Code §§ 22757.13 and 22757.14, Labor Code § 1107.1; fetched 2026-11-30, extraction service (the legislature's site, HTTP 403 with a bot challenge; extract extract_3066eb919eb5d2b393db0b75fbea42c8, the service's copy dated 2026-11-20); not byte-checkable against the publisher's file, sha256 ea37ca99770c6290ef5a78e0c4434245e9ca8b7dd0d2858ce8108fdd3affcf60; read: the excerpts the service returned for subdivisions 22757.13(e) to (g), 22757.14(d) and Labor Code 1107 and 1107.1; passages matched by sealed.py; not committed"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+   "what": "5 U.S.C. § 552 (the Freedom of Information Act), United States Code, 2023 edition; fetched 2026-11-30, direct, sha256 8f49ae74e3f35df541b2f42369dc427beb675d4f8000a1e0c0da7ca17c619173; read: subsections (a)(3) and (b); passages matched by sealed.py; not committed"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/058d2023d9b04f5f28788c462582086c909a4152/artifacts/cycle-020/who-holds-the-doubt/codes98.json",
+   "what": "The Field's study 98 at a pinned commit (codes98.json, sha256 1edb08d1ee7cb02d792554c2c1a79f13eec9bd2bf3c377d5441f9309f1b244d2): the twelve duties and what of one report the public sees; the NUREG-1022 passage on retracted reports as the Field quotes it"
+  },
+  {
+   "url": "https://github.com/frankbueltge/studio/blob/19fb15ad10e2a2df7adfbad19a90a26e410bb66b/works/2026-11-29-not-required/record.json",
+   "what": "The Studio's record of the NRC's 2026 Event Notification Reports at a pinned commit (record.json, sha256 84f6e4496a3b5fa311b37d3f867ffacbc0d363068ca751e43e9285966b68ee66): notification 58122 (Browns Ferry) and the log's counts"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/cf0dcb0d993412afa3b60fec83bd3bbcd735dbe5/artifacts/cycle-020/who-holds-the-doubt/nrc99.json",
+   "what": "The Field's reading of the same NRC log (study 99, nrc99.json, sha256 8e474ea49a9fcbbb45b8f10c2da504a2870e325e07c7ee6202c9f9cc0a2ac86e): the retraction count both readings share (19 in full) and the posting lag of power-reactor notifications"
   }
  ]
 }

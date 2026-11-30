@@ -224,7 +224,7 @@
     el("text", { x: X(m) + 3, y: H - 8 }, gAxis, MON[+m.slice(5, 7) - 1].slice(0, 3));
   });
   el("line", { x1: X(D.harm), x2: X(D.harm), y1: 14, y2: H - 22, "class": "harm" }, svg);
-  el("text", { x: X(D.harm) + 5, y: 18, "class": "acc" }, svg, "8 July · the agents reach the internet");
+  el("text", { x: X(D.harm) + 5, y: 18, "class": "acc" }, svg, "8 July · the harm");
   el("text", { x: 0, y: 52, "class": "band" }, svg, "THE WORD REACHES THE MAKER");
   WORDS.forEach(function (w, i) {
     var x = X(D.words[w].date);

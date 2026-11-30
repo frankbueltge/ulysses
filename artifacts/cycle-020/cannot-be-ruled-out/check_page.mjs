@@ -27,6 +27,24 @@ function excerpt(full, part) { const a = norm(full), b = norm(part); return b.le
 const js = readFileSync(path.join(here, "data/doubt.js"), "utf8");
 ok(JSON.stringify(JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1))) === JSON.stringify(D), "doubt.js equals doubt.json");
 ok(D.counts.passages_found === D.counts.passages, "every passage found in its source");
+// state 2: sealed.js carries exactly sealed.json
+const SD = JSON.parse(readFileSync(path.join(here, "data/sealed.json"), "utf8"));
+const sjs = readFileSync(path.join(here, "data/sealed.js"), "utf8");
+ok(JSON.stringify(JSON.parse(sjs.slice(sjs.indexOf("{"), sjs.lastIndexOf("}") + 1))) === JSON.stringify(SD), "sealed.js equals sealed.json");
+// the chip a row shows under a key, computed here from the data, independently of the page's script
+const DOOR = { sender: "by its sender", outsiders: "by outsiders", "public body": "by a public body", court: "by a court filing", receiver: "by its receiver" };
+function chipOf(key, f) {
+  if (key === "now") {
+    if (!f.openings.length) return "nothing open";
+    const o = f.openings.filter((x) => x.what !== "existence")[0] || f.openings[0];
+    return (o.what === "existence" ? "existence only" : o.what) + " · " + day(o.date) + " · " + DOOR[o.door];
+  }
+  const e = SD.keys.find((k) => k.id === key).effects[f.id];
+  if (e.state === "opened") return "opened · " + day(e.date) + " · " + e.what;
+  if (e.state === "could") return "could · " + e.when;
+  if (e.state === "shut") return "shut · " + (e.when === "never" ? "no end named" : e.when);
+  return "—";
+}
 
 const browser = await chromium.launch();
 for (const width of [1100, 390]) {
@@ -108,6 +126,49 @@ for (const width of [1100, 390]) {
     const q = await page.$eval("#det q", (n) => [n.getAttribute("data-q"), n.textContent]);
     ok(q[0] === s.passage && norm(q[1]) === norm(D.passages[s.passage].text), `${width}: settling ${s.id} opens on its passage`);
   }
+  // ---- state 2, section V: the sealed file
+  const ss = await page.$$eval("[data-s]", (ns) => ns.map((n) => [n.getAttribute("data-s"), n.textContent]));
+  const sIn = (readFileSync(path.join(here, "index.html"), "utf8").match(/data-s="/g) || []).length;
+  ok(ss.length === sIn && ss.length >= 25, `${width}: every figure of section V rendered (${ss.length} of ${sIn})`);
+  for (const [k, t] of ss) ok(t === shown(at(SD, k)), `${width}: data-s ${k} shows ${t}, data ${at(SD, k)}`);
+  const sq = await page.$$eval("q[data-sq]", (ns) => ns.map((n) => [n.getAttribute("data-sq"), n.textContent]));
+  for (const [id, t] of sq) ok(SD.passages[id] && (excerpt(SD.passages[id].text, t) || norm(SD.passages[id].text) === norm(t)), `${width}: section V quotation ${id}: ${t.slice(0, 50)}`);
+  for (const id of ["a-78-1", "r-4-2", "r-4-7a", "r-4-7c", "a-78-2", "sb-f", "sb-g1", "lab-a1", "a-87", "wb-11-2d", "go-near", "go-corresp", "go-fraction", "wh-post", "field:nureg-2.8"])
+    ok(sq.some(([q]) => q === id), `${width}: section V quotes ${id}`);
+  const frows = await page.$$eval("#file [data-file]", (ns) => ns.map((n) => n.getAttribute("data-file")));
+  ok(frows.length === SD.files.length + 1, `${width}: ${frows.length} rows in the file`);
+  // each opening on record is drawn on its row at its date, by its door
+  for (const f of SD.files) {
+    const marks = await page.$$eval(`#file [data-file="${f.id}"] [data-open]`, (ns) => ns.map((n) => n.getAttribute("data-open")).sort());
+    ok(JSON.stringify(marks) === JSON.stringify(f.openings.map((o) => o.date + "|" + o.door).sort()), `${width}: openings of ${f.id} drawn`);
+  }
+  for (const key of ["now"].concat(SD.keys.map((k) => k.id))) {
+    await page.click(`#keys button[data-key="${key}"]`);
+    await page.waitForTimeout(40);
+    for (const f of SD.files) {
+      const t = await page.$eval(`#file [data-chip="${f.id}"]`, (n) => n.textContent);
+      ok(t === chipOf(key, f), `${width} ${key}: ${f.id} says "${t}", data "${chipOf(key, f)}"`);
+    }
+    const lst = await page.$$eval("#flist .lchip", (ns) => ns.map((n) => n.textContent));
+    ok(JSON.stringify(lst) === JSON.stringify(SD.files.map((f) => chipOf(key, f))), `${width} ${key}: the list beside the figure says the same`);
+    if (key !== "now") {
+      const k = SD.keys.find((x) => x.id === key);
+      const v = Object.fromEntries(await page.$$eval("#keysay [data-v]", (ns) => ns.map((n) => [n.getAttribute("data-v"), n.textContent])));
+      for (const st of ["opened", "could", "shut"]) ok(v[st] === String(SD.files.filter((f) => k.effects[f.id].state === st).length), `${width} ${key}: says ${v[st]} ${st}`);
+      // the key's own passages, and each file's under it, open with their text
+      for (const f of SD.files.filter((f) => k.effects[f.id].passages.length)) {
+        await page.click(`#file [data-file="${f.id}"]`, { force: true });
+        const qs2 = await page.$$eval("#fdet q[data-sq]", (ns) => ns.map((n) => [n.getAttribute("data-sq"), n.textContent]));
+        for (const pid of k.effects[f.id].passages) ok(qs2.some(([q, t]) => q === pid && norm(t) === norm(SD.passages[pid].text)), `${width} ${key}: ${f.id} quotes ${pid}`);
+      }
+    }
+  }
+  // the contrast row opens on the regulator's guidance as the Field quotes it
+  await page.click('#file [data-file="N1"]', { force: true });
+  const nq = await page.$eval("#fdet q[data-sq]", (n) => [n.getAttribute("data-sq"), n.textContent]);
+  ok(nq[0] === "field:nureg-2.8" && norm(nq[1]) === norm(SD.passages["field:nureg-2.8"].text), `${width}: the regulator's row quotes NUREG-1022`);
+  await page.click('#keys button[data-key="now"]');
+
   // no horizontal page scroll; wide figures scroll inside their frame
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   ok(sw <= width, `${width}: page width ${sw}`);
