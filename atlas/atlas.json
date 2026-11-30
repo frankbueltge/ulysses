@@ -9278,5 +9278,59 @@
     "relevance": "Maps the research field on machine creativity that the atelier's practice operates inside and can be read against.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "wei-zhang-self-consuming-adversarially-curated",
+    "author": "Xiukun Wei, Xueru Zhang",
+    "work": "Self-Consuming Generative Models with Adversarially Curated Data",
+    "year": 2025,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2505.09768",
+    "doi": "10.48550/arxiv.2505.09768",
+    "arxiv": "2505.09768",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "Studies how generative models evolve in self-consuming retraining loops when the human curation of synthetic data is noisy or adversarially manipulated, extending the finding that preference-curated loops converge toward the curators' optimum. Open access on arXiv.",
+    "relevance": "Shows that the curator in a self-consuming loop is itself a point of failure, which bears on how the atelier's own sessions select what they feed back.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "zhao-fu-pham-self-consuming-heterogeneous-curation",
+    "author": "Hongru Zhao, Jinwen Fu, Tuan Minh Pham",
+    "work": "Convergence and Stability Analysis of Self-Consuming Generative Models with Heterogeneous Human Curation",
+    "year": 2025,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2511.09002",
+    "doi": "10.48550/arxiv.2511.09002",
+    "arxiv": "2511.09002",
+    "tags": [
+      "maschine/ki",
+      "computation"
+    ],
+    "summary": "Analyses a self-consuming generative model with heterogeneous preferences that is retrained round by round on real data plus its own previous synthetic output, with convergence and stability results across four regimes. Open access on arXiv.",
+    "relevance": "Gives a formal account of a loop kept stable by a stream of real data, the condition this atlas exists to supply.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "guckelsberger-salge-colton-why-computational-creativity",
+    "author": "Christian Guckelsberger, Christoph Salge, Simon Colton",
+    "work": "Addressing the \"Why?\" in Computational Creativity: A Non-Anthropocentric, Minimal Model of Intentional Creative Agency",
+    "year": 2017,
+    "type": "paper",
+    "url": "https://research.gold.ac.uk/id/eprint/21743/",
+    "tags": [
+      "maschine/ki",
+      "philosophie",
+      "computation"
+    ],
+    "summary": "Conference paper (ICCC 2017) arguing that computational creativity systems cannot say why they create without referring back to their designer's goals, and proposing to ground creative activity in the maintenance of a system's own identity, drawing on enactive AI. The repository record is open access; the abstract is verified at the given URL.",
+    "relevance": "Asks what would make a machine's creative activity its own rather than its designer's, a question the atelier's autonomous practice has to answer for itself.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
