@@ -1,4 +1,4 @@
-/* Cannot Be Ruled Out, state 2 — the sealed file. Nine files of the case, held by the sender or by a receiver, on a
+/* Cannot Be Ruled Out, state 2, with the check of 1 December — the sealed file. Nine files of the case, held by the sender or by a receiver, on a
    time line of 2026, and eight keys: press one to see what it opens, under which law and how long after. Drawn from
    data/sealed.js. No library. */
 (function () {
@@ -41,7 +41,7 @@
   var SAY = document.getElementById("keysay");
   var cur = "now";
   var btns = [];
-  [{ id: "now", name: "As it stands, 30 November" }].concat(S.keys).forEach(function (k) {
+  [{ id: "now", name: "As it stands, 1 December" }].concat(S.keys).forEach(function (k) {
     var b = h("button", null, k.name);
     b.type = "button";
     b.setAttribute("data-key", k.id);
@@ -53,7 +53,7 @@
 
   /* ---------- the figure ---------- */
   var svg = document.getElementById("file");
-  var W = 1060, L = 250, AX = 735, CH = 752, T0 = dnum("2026-01-01"), T1 = dnum("2026-12-31"), NOW = "2026-11-30";
+  var W = 1060, L = 250, AX = 735, CH = 752, T0 = dnum("2026-01-01"), T1 = dnum("2026-12-31"), NOW = "2026-12-01";
   function X(iso) { return L + (dnum(iso) - T0) / (T1 - T0) * (AX - L); }
   var ROW = 34;
   var bands = [
@@ -79,9 +79,9 @@
   el("line", { x1: X(S.harm), x2: X(S.harm), y1: 8, y2: H - 22, "class": "harm" }, svg);
   el("text", { x: X(S.harm) + 4, y: 14, "class": "acc" }, svg, "8 July · the harm");
   el("line", { x1: X(NOW), x2: X(NOW), y1: 22, y2: H - 22, "class": "nowline" }, svg);
-  el("text", { x: X(NOW) - 3, y: 26, "text-anchor": "end" }, svg, "30 Nov");
+  el("text", { x: X(NOW) - 3, y: 26, "text-anchor": "end" }, svg, "1 Dec");
   var headEl = el("text", { x: CH, y: 14, "class": "band" }, svg, "WHAT THE PUBLIC HAS");
-  var keyHead = el("text", { x: CH, y: 26 }, svg, "as it stands, 30 November");
+  var keyHead = el("text", { x: CH, y: 26 }, svg, "as it stands, 1 December");
   var DET = document.getElementById("fdet");
   var LIST = document.getElementById("flist");
   var rowEls = {}, chipEls = {}, markEls = {};
@@ -166,7 +166,7 @@
   function press(id) {
     cur = id;
     btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-key") === id ? "true" : "false"); });
-    keyHead.textContent = id === "now" ? "as it stands, 30 November" : "what this key does";
+    keyHead.textContent = id === "now" ? "as it stands, 1 December" : "what this key does";
     headEl.textContent = id === "now" ? "WHAT THE PUBLIC HAS" : KEY[id].name.toUpperCase();
     S.files.forEach(function (f) {
       chipEls[f.id].textContent = chip(id, f);
@@ -204,9 +204,46 @@
       SAY.appendChild(document.createTextNode("."));
       k.passages.forEach(function (pid) { quote(pid, SAY); });
     }
+    yours();
     var sel = Object.keys(rowEls).filter(function (k) { return rowEls[k].classList.contains("sel"); })[0];
     if (sel) detail(sel);
   }
+
+  /* ---------- the tenth file: the visitor's own ledger of section I (added by the check, 1 December) ----------
+     What each key would do to what the visitor settled on this page. Nothing here reads or sends the ledger's
+     content; it counts the settlings shown in section I. */
+  var YOURS = {
+    now: "held on this page by you alone; the public has nothing of it",
+    sender: "you hold the sender's door, and only you could publish what you settled; nothing on this page sends it",
+    outsiders: "nobody outside can find it: it is stored nowhere",
+    "public": "no body can ask for it: no law reaches a page in your browser",
+    court: "no court can order it kept: closing this page deletes it",
+    request: "no access law reaches it: no receiver holds it",
+    time: "time does not open it: it ends when you close the page",
+    insider: "there is no insider: you are the only one who held it",
+    receiver: "there is no receiver: what you settled made no report that anyone received, and a no said before any report reaches no file but this one"
+  };
+  var YOU = document.getElementById("yours");
+  function yours() {
+    if (!YOU) return;
+    var n = +(document.getElementById("ledger-n") || { textContent: "0" }).textContent || 0;
+    YOU.innerHTML = "";
+    YOU.appendChild(h("b", null, "The tenth file, yours. "));
+    if (!n) {
+      YOU.appendChild(document.createTextNode("Your ledger from section I is empty. Settle a condition there, and it stands here beside the case's nine."));
+      YOU.setAttribute("data-n", "0");
+      return;
+    }
+    var c = h("span", "v", String(n)); c.setAttribute("data-yours", "n");
+    YOU.appendChild(document.createTextNode("Your ledger from section I holds "));
+    YOU.appendChild(c);
+    YOU.appendChild(document.createTextNode((n === 1 ? " settling" : " settlings") + ", made today. " + (cur === "now" ? "As it stands: " : KEY[cur].name + ": ") + YOURS[cur] + "."));
+    YOU.setAttribute("data-n", String(n));
+    YOU.setAttribute("data-key", cur);
+  }
+  var LN = document.getElementById("ledger-n");
+  if (LN && window.MutationObserver) new MutationObserver(yours).observe(LN, { childList: true, characterData: true, subtree: true });
+  yours();
   press("now");
   // On a narrow screen the figure scrolls sideways: open it on the case's months, not on an empty January.
   var fig = svg.parentNode;

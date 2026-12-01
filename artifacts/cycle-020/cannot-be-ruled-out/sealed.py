@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Cannot Be Ruled Out, state 2 (2026-11-30): the sealed file.
+"""Cannot Be Ruled Out, state 2 (2026-11-30), as corrected by the check (state 3, 2026-12-01): the sealed file.
 
 Where the word of this case and the reports about it are kept, who can open them, under which law, and how long after.
 Reads sealed_sources.json (the texts read today, the passages quoted, the nine files and the eight keys as this work
 codes them), data/doubt.json (state 1: the three words and the eight settlings), this practice's Bound to Proceed
 (cycle 019, data/cases.json: passages found there word for word), the Field's study 98 (codes98.json), the Studio's
-record of the NRC's 2026 log (record.json) and the Field's reading of the same log (study 99, nrc99.json), all at
-pinned commits with their hashes checked; where the two readings of the log disagree, both are kept. Writes data/sealed.json
-and data/sealed.js and asserts every count the page states.
+record of the NRC's 2026 log (record.json) and the Field's readings of the same log (study 99, nrc99.json; check 100,
+nrc100.json), all at pinned commits with their hashes checked. On 30 November the two readings disagreed on one partial
+retraction each; on 1 December, after each corrected the other, both read 21 retractions, 19 in full and 2 in part, and
+the check reads the corrected files. Writes data/sealed.json and data/sealed.js and asserts every count the page states.
+California's law is read from the legislature's own bulk file (texts of kind "lobset"), no longer through an extraction
+service.
 
 Run:  python3 sealed.py --src <folder with today's fetched copies>
 The copies are not committed; their addresses and SHA-256 stand in sealed_sources.json.
@@ -21,9 +24,20 @@ HARM = "2026-07-08"
 FIELD = ("https://raw.githubusercontent.com/frankbueltge/field-research/058d2023d9b04f5f28788c462582086c909a4152/"
          "artifacts/cycle-020/who-holds-the-doubt/codes98.json",
          "1edb08d1ee7cb02d792554c2c1a79f13eec9bd2bf3c377d5441f9309f1b244d2")
-STUDIO = ("https://raw.githubusercontent.com/frankbueltge/studio/19fb15ad10e2a2df7adfbad19a90a26e410bb66b/"
+# the Studio's record as corrected on 30 November (21 retractions, two in part); state 2 read it at 19fb15a (20, one in part)
+STUDIO = ("https://raw.githubusercontent.com/frankbueltge/studio/db6de2bb3e1fb672a400c63bc625b9bf6044f8e1/"
           "works/2026-11-29-not-required/record.json",
-          "84f6e4496a3b5fa311b37d3f867ffacbc0d363068ca751e43e9285966b68ee66")
+          "315a1b7960910b2f000daaf08032ce1b2c3d8baedb614ce308e20b9b94c2dfed")
+# the Field's check 100 of the same retractions (1 December), read in the updates' own text
+FIELD100 = ("https://raw.githubusercontent.com/frankbueltge/field-research/5293b27b676296ed417e8e72bbcd9a700fc76e7e/"
+            "artifacts/cycle-020/who-holds-the-doubt/nrc100.json",
+            "be581da07cf1a72a8d0089dc5f2d5522bd87b4d1d9b998c7d4e9119aaf443d6d")
+# the Field's blind recode of the twelve duties (check 100): does the one visible "no" survive it?
+FIELD100C = ("https://raw.githubusercontent.com/frankbueltge/field-research/5293b27b676296ed417e8e72bbcd9a700fc76e7e/"
+             "artifacts/cycle-020/who-holds-the-doubt/codes100.json", None)
+# Two settlings recoded by the check of 1 December: the Governor's order of 18 September directed the state's agency
+# (its paragraph 3), not the maker; the maker's letter of 20 October answers it unasked ("welcomes the opportunity").
+RECODE = {"s-initially": "nobody: the order asked the state's agency", "s-lserious": "nobody: the order asked the state's agency"}
 FIELD99 = ("https://raw.githubusercontent.com/frankbueltge/field-research/cf0dcb0d993412afa3b60fec83bd3bbcd735dbe5/"
            "artifacts/cycle-020/who-holds-the-doubt/nrc99.json",
            "8e474ea49a9fcbbb45b8f10c2da504a2870e325e07c7ee6202c9f9cc0a2ac86e")
@@ -51,7 +65,8 @@ def pinned(url, sha):
         raw = urllib.request.urlopen(url, timeout=60).read()
     except Exception as e:  # recorded, never guessed
         sys.exit(f"could not fetch {url}: {e}")
-    assert hashlib.sha256(raw).hexdigest() == sha, f"{url} changed at its pinned commit"
+    if sha:
+        assert hashlib.sha256(raw).hexdigest() == sha, f"{url} changed at its pinned commit"
     return json.loads(raw)
 
 
@@ -66,6 +81,14 @@ def main():
     # ---- today's texts: hash, normalise, find every passage word for word
     texts = {}
     for t in S["texts"]:
+        if t["kind"] == "lobset":  # the legislature's own section texts, each hashed
+            parts = []
+            for f, sh in zip(t["files"], t["sha256s"]):
+                raw = open(os.path.join(a.src, f), "rb").read()
+                assert hashlib.sha256(raw).hexdigest() == sh, f"{f}: hash changed"
+                parts.append(html_text(raw.decode("utf-8")))
+            texts[t["id"]] = [norm(" ".join(parts))]
+            continue
         p = os.path.join(a.src, t["file"])
         raw = open(p, "rb").read()
         h = hashlib.sha256(raw).hexdigest()
@@ -169,29 +192,47 @@ def main():
     studio = {"url": STUDIO[0], "sha256": STUDIO[1], "notifications": len(ev), "retracted": len(ret),
               "retracted_in_part": sum(1 for e in ret if e["ret"]["partial"]),
               "retracted_by_nrc": sum(1 for e in ret if "NRC" in e["ret"]["by"] or "Commission" in e["ret"]["by"])}
-    assert studio["notifications"] == 440 and studio["retracted"] == 20 and studio["retracted_in_part"] == 1
-    # ---- the Field's reading of the same log (study 99), which contradicts the Studio's count: reconcile, do not choose
+    assert studio["notifications"] == 440 and studio["retracted"] == 21 and studio["retracted_in_part"] == 2
+    # ---- the Field's readings of the same log: study 99 (its posting lags and the one notification) and check 100,
+    # which read every retraction again in the updates' own text after the Studio's correction
     F99 = pinned(*FIELD99)
+    F100 = pinned(*FIELD100)
     s_full = {e["n"] for e in ret if not e["ret"]["partial"]}
     s_part = {e["n"] for e in ret if e["ret"]["partial"]}
-    f_full = {r["n"] for r in F99["rows"] if r["retracted"] == "full"}
-    f_part = {r["n"] for r in F99["rows"] if r["retracted"] == "partial"}
+    f_full = {r["n"] for r in F100["rows"] if r["by_marker"] and not r["by_marker"]["partial"]}
+    f_part = ({r["n"] for r in F100["rows"] if r["by_marker"] and r["by_marker"]["partial"]}
+              | {int(n) for n, v in F100["read"].items() if v["what"] == "report" and v["partial"]})
     assert len(F99["rows"]) == len(ev) and {r["n"] for r in F99["rows"]} == {e["n"] for e in ev}
+    assert F100["events_read"] == len(ev) and F100["retractions_total"] == 21 and F100["partial_total"] == 2
     assert s_full == f_full and len(s_full) == 19, (len(s_full), len(f_full))
-    assert s_part.isdisjoint(f_part) and len(s_part) == len(f_part) == 1
+    assert s_part == f_part == {58148, 58211}, (s_part, f_part)
     f1 = [r for r in F99["rows"] if r["n"] == S["contrast"]["event"]][0]
     assert (f1["nd"], f1["first_posted"], f1["ret_date"], f1["ret_posted"]) == (c["notified"], c["posted"], c["retracted"], c["retraction_posted"])
     pr = F99["measures"]["posting_lag_by_kind"]["Power Reactor"]
-    nrc = {"url": FIELD99[0], "sha256": FIELD99[1], "events": len(F99["rows"]),
-           "retracted_full_both": len(s_full), "partial_studio_only": sorted(s_part), "partial_field_only": sorted(f_part),
-           "power_reactor_notifications": pr["n"], "power_reactor_posting_lag_median_days": pr["median"]}
-    assert nrc["power_reactor_posting_lag_median_days"] == 1
+    # recounted from the Studio's record, independently of the Field's measure: notifications made in 2026, a daily
+    # report's date taken as the day the public could read it (the Field's limit), pages of 2 January to 25 November
+    prs = [e for e in ev if e["kind"] == "Power Reactor" and e["nd"].startswith("2026")]
+    lags = sorted(days(e["nd"], e["seen_2026"]) for e in prs)
+    alls = sorted(days(e["nd"], e["seen_2026"]) for e in ev if e["nd"])
+    med = lambda xs: (xs[len(xs) // 2] + xs[(len(xs) - 1) // 2]) / 2
+    nrc = {"url": FIELD100[0], "sha256": FIELD100[1], "lags_url": FIELD99[0], "lags_sha256": FIELD99[1], "events": len(F99["rows"]),
+           "retracted_both": len(s_full | s_part), "retracted_full_both": len(s_full), "partial_both": sorted(s_part),
+           "power_reactor_notifications": pr["n"], "power_reactor_posting_lag_median_days": pr["median"],
+           "power_reactor_within_3_days": sum(1 for x in lags if x <= 3), "all_kinds_posting_lag_median_days": med(alls),
+           "first_page": F99["measures"]["first_page"], "last_page": F99["measures"]["last_page"]}
+    assert len(prs) == pr["n"] == 97 and med(lags) == pr["median"] == 1 and nrc["power_reactor_within_3_days"] == 92
+    assert nrc["all_kinds_posting_lag_median_days"] == F99["measures"]["posting_lag"]["median"] == 7
+    # the one visible "no" (study 98), read again after the Field's blind recode (check 100)
+    F100C = pinned(*FIELD100C)
+    field["asked_visible_after_blind"] = sum(1 for r in F100C["rows"].values() if r["asked_visible"] == "yes")
+    field["asked_visible_not_said_after_blind"] = sum(1 for r in F100C["rows"].values() if r["asked_visible"] == "not said")
+    assert field["asked_visible_after_blind"] == 1 and F100C["rows"]["NUC-US"]["asked_visible"] == "yes"
 
     # ---- counts
     first = {f["id"]: min(f["openings"], key=lambda o: o["date"]) if f["openings"] else None for f in files}
     content = ("content", "a public version")
     opens = [o for f in files for o in f["openings"]]
-    S8 = D["settlings"]
+    S8 = [dict(x, asked=RECODE.get(x["id"], x["asked"])) for x in D["settlings"]]
     counts = {
         "files": len(files),
         "files_sender": sum(1 for f in files if f["band"] == "sender"),
@@ -215,17 +256,27 @@ def main():
         "keys_opened_any": sum(1 for k in S["keys"] if any(e["state"] == "opened" for e in k["effects"].values())),
         "shut_never": sum(1 for f in files if any(k["effects"][f["id"]]["state"] == "shut" for k in S["keys"])),
         "settlings": len(S8),
-        "settlings_asked_by_public_body": sum(1 for x in S8 if x["asked"] in ("a hearing", "a law's report", "an executive order")),
+        "settlings_asked_by_public_body": sum(1 for x in S8 if x["asked"] in ("a hearing", "an executive order")),
+        "settlings_required_by_law": sum(1 for x in S8 if x["asked"] == "a law's report"),
         "settlings_asked_by_press": sum(1 for x in S8 if x["asked"] == "the press"),
-        "settlings_unasked": sum(1 for x in S8 if x["asked"] == "nobody"),
+        "settlings_unasked": sum(1 for x in S8 if x["asked"].startswith("nobody")),
+        "settlings_unasked_by_maker": sum(1 for x in S8 if x["asked"].startswith("nobody") and x["by"] == "maker"),
         "field_duties": field["duties"],
         "field_asked_visible": field["asked_visible"],
+        "field_asked_visible_after_blind": field["asked_visible_after_blind"],
+        "field_asked_visible_not_said": field["asked_visible_not_said_after_blind"],
         "studio_notifications": studio["notifications"],
         "studio_retracted": studio["retracted"],
         "studio_retracted_in_part": studio["retracted_in_part"],
+        "nrc_retracted_both": nrc["retracted_both"],
         "nrc_retracted_full_both": nrc["retracted_full_both"],
+        "nrc_retracted_in_part_both": len(nrc["partial_both"]),
         "nrc_power_reactor": nrc["power_reactor_notifications"],
         "nrc_power_reactor_lag": nrc["power_reactor_posting_lag_median_days"],
+        "nrc_power_reactor_within_3": nrc["power_reactor_within_3_days"],
+        "nrc_all_kinds_lag": int(nrc["all_kinds_posting_lag_median_days"]),
+        "nrc_first_page": nrc["first_page"][:4] + "-" + nrc["first_page"][4:6] + "-" + nrc["first_page"][6:],
+        "nrc_last_page": nrc["last_page"][:4] + "-" + nrc["last_page"][4:6] + "-" + nrc["last_page"][6:],
         "n1_notified": c["notified"],
         "n1_posted": c["posted"],
         "n1_retracted": c["retracted"],
@@ -239,26 +290,31 @@ def main():
     assert counts["first_by_sender"] + counts["first_by_outsiders"] + counts["existence_only"] + counts["never_opened"] == counts["files"]
     assert counts["first_opening"] == "2026-08-03" and counts["first_opening_days_after_harm"] == 26
     assert counts["first_warning_open"] == "2026-08-26" and counts["first_warning_open_days_after_harm"] == 49
-    assert counts["receiver_files_content_open"] == counts["receiver_files_content_by_sender"] == 1
-    assert counts["receiver_files_summary_open"] == 1 and counts["sender_key_could"] == 3
+    # the check (1 December) read the foundation's filing as it publishes it: a public version, like the maker's
+    assert counts["receiver_files_content_open"] == counts["receiver_files_content_by_sender"] == 2
+    assert counts["receiver_files_summary_open"] == 0 and counts["sender_key_could"] == 3
     ex = sorted(f["openings"][0]["door"] for f in files if f["openings"] and all(o["what"] == "existence" for o in f["openings"]))
     assert ex == ["public body", "receiver"], ex
     assert "would have remained operable" in c["why"] and "INOPERABLE" in c["head"]
-    assert counts["settlings_asked_by_public_body"] == 6 and counts["settlings_asked_by_press"] == 1 and counts["settlings_unasked"] == 1
+    assert counts["settlings_asked_by_public_body"] == 2 and counts["settlings_required_by_law"] == 2
+    assert counts["settlings_asked_by_press"] == 1 and counts["settlings_unasked"] == 3 and counts["settlings_unasked_by_maker"] == 3
+    assert sum(counts[k] for k in ("settlings_asked_by_public_body", "settlings_required_by_law", "settlings_asked_by_press", "settlings_unasked")) == counts["settlings"]
     assert counts["field_asked_visible"] == 1 and field["asked_visible_ids"] == ["NUC-US"]
 
     out = {
-        "what": "Cannot Be Ruled Out, state 2 (2026-11-30): the sealed file. The nine files of the case, held by the sender or by a receiver, what of each the public can read and since when, and eight keys: who holds each, what it opens, under which law and how long after.",
+        "what": "Cannot Be Ruled Out, state 2 (2026-11-30) as corrected by the check (2026-12-01): the sealed file. The nine files of the case, held by the sender or by a receiver, what of each the public can read and since when, and eight keys: who holds each, what it opens, under which law and how long after.",
         "harm": HARM,
         "files": files,
         "contrast": c,
         "keys": S["keys"],
-        "settlings_asked": [{"id": x["id"], "asked": x["asked"], "public": x["public"], "who": x["who"]} for x in S8],
+        "settlings_asked": [{"id": x["id"], "asked": x["asked"], "public": x["public"], "who": x["who"], "by": x["by"]} for x in S8],
+        "check_corrections": S.get("check_corrections", []),
         "field": field,
         "studio": studio,
         "nrc_two_readings": nrc,
         "passages": P,
         "texts": [{k: t.get(k) for k in ("id", "cite", "url", "fetched", "how", "sha256", "read")} for t in S["texts"]],
+        "superseded_texts": S.get("superseded_texts", []),
         "counts": counts,
     }
     js = json.dumps(out, indent=1, ensure_ascii=False)

@@ -1,11 +1,11 @@
 {
- "what": "Cannot Be Ruled Out, state 2 (2026-11-30): the sealed file. The texts read today, the passages this work quotes from them, the nine files of the case, and the eight keys, coded by this work. Read by sealed.py.",
+ "what": "Cannot Be Ruled Out, section V, the sealed file: the texts read, the passages this work quotes from them, the nine files of the case, and the eight keys, coded by this work. Read by sealed.py. State 2 read the texts on 2026-11-30; the check (state 3, 2026-12-01) fetched them again, read California's law from the legislature's own file in place of an extraction service, and corrected the codings listed under check_corrections.",
  "texts": [
   {
    "id": "r1049",
    "kind": "pdf",
    "file": "r1049.pdf",
-   "fetched": "2026-11-30",
+   "fetched": "2026-12-01",
    "how": "direct",
    "sha256": "cd40c938d2d8f8f7fbc999767f4339e10c7535df03c56f63ee62c793481b3e9e",
    "url": "https://www.europarl.europa.eu/register/pdf/r1049_en.pdf",
@@ -16,8 +16,8 @@
    "id": "aiact",
    "kind": "html",
    "file": "aiact.html",
-   "fetched": "2026-11-30",
-   "how": "direct",
+   "fetched": "2026-12-01",
+   "how": "direct, asking the repository for XHTML in English (a plain request now returns RDF metadata); the same bytes as on 30 November",
    "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
    "url": "http://publications.europa.eu/resource/celex/32024R1689",
    "cite": "Regulation (EU) 2024/1689 (the AI Act), Official Journal text as served by the Publications Office's repository",
@@ -27,8 +27,8 @@
    "id": "wb",
    "kind": "html",
    "file": "wb.html",
-   "fetched": "2026-11-30",
-   "how": "direct",
+   "fetched": "2026-12-01",
+   "how": "direct, asking the repository for XHTML in English (a plain request now returns RDF metadata); the same bytes as on 30 November",
    "sha256": "b20533b5d612f67bcadce9c9aa79769dbee0037e42f9adef4b07ebefd8dbf7e7",
    "url": "http://publications.europa.eu/resource/celex/32019L1937",
    "cite": "Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law, Official Journal text as served by the Publications Office's repository",
@@ -36,31 +36,42 @@
   },
   {
    "id": "sb53",
-   "kind": "extract",
-   "file": "sb53_extract.txt",
-   "fetched": "2026-11-30",
-   "how": "extraction service (the legislature's site, HTTP 403 with a bot challenge; extract extract_3066eb919eb5d2b393db0b75fbea42c8, the service's copy dated 2026-11-20); not byte-checkable against the publisher's file",
-   "sha256": "ea37ca99770c6290ef5a78e0c4434245e9ca8b7dd0d2858ce8108fdd3affcf60",
-   "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
-   "cite": "California SB 53 (2025), the Transparency in Frontier Artificial Intelligence Act, chaptered text: Bus. & Prof. Code §§ 22757.13 and 22757.14, Labor Code § 1107.1",
-   "read": "the excerpts the service returned for subdivisions 22757.13(e) to (g), 22757.14(d) and Labor Code 1107 and 1107.1"
+   "kind": "lobset",
+   "files": [
+    "sb53_6794.lob",
+    "sb53_6795.lob",
+    "sb53_113361.lob",
+    "sb53_113362.lob"
+   ],
+   "sha256s": [
+    "3c7042221918c90449393ba776bc47b8871fd6c7ba230daeaa1d4cc966b423d5",
+    "71c225cac03d789dca01d01d265f231dca2b276e6fef05fbc0fbaedc9eb20427",
+    "a8dfc0bb1c826c8da253e1d31865aa792b2f1e20adaa0e698fd1715de41edbfb",
+    "efa6d89c15d4a5f59b06555ba4abfb1ca33bc245d24a1b4d9b6b089a5c5447d6"
+   ],
+   "fetched": "2026-12-01",
+   "how": "direct, from the legislature's own bulk file (downloads.leginfo.legislature.ca.gov, pubinfo_2025.zip, last modified 30 November 2026), read by HTTP range requests: the section texts LAW_SECTION_TBL_6794, 6795, 113361 and 113362, the law as codified; byte-checkable. The bill page refused the direct fetch again (HTTP 403).",
+   "sha256": "60542943db74fc24d274b69892dcb479bdcad1aee86113008c79f1ffad6d2c2d",
+   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip",
+   "cite": "California SB 53 (2025, Stats. 2025, ch. 138), as codified: Bus. & Prof. Code \u00a7\u00a7 22757.13 and 22757.14, Labor Code \u00a7\u00a7 1107 and 1107.1, the legislature's own text of the sections",
+   "read": "the four sections in full"
   },
   {
    "id": "foia",
    "kind": "html",
    "file": "foia.htm",
-   "fetched": "2026-11-30",
+   "fetched": "2026-12-01",
    "how": "direct",
    "sha256": "8f49ae74e3f35df541b2f42369dc427beb675d4f8000a1e0c0da7ca17c619173",
    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
-   "cite": "5 U.S.C. § 552 (the Freedom of Information Act), United States Code, 2023 edition",
+   "cite": "5 U.S.C. \u00a7 552 (the Freedom of Information Act), United States Code, 2023 edition",
    "read": "subsections (a)(3) and (b)"
   },
   {
    "id": "go",
    "kind": "pdf",
    "file": "go.pdf",
-   "fetched": "2026-11-30",
+   "fetched": "2026-12-01",
    "how": "direct",
    "sha256": "b6c2197fefb0357b6ad254b8c9604e334b81447580a98c4dba9866d18581ec88",
    "url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
@@ -71,12 +82,23 @@
    "id": "wh",
    "kind": "html",
    "file": "wh.html",
-   "fetched": "2026-11-30",
+   "fetched": "2026-12-01",
    "how": "direct",
    "sha256": "3184d24bc33e3cb1dc3fdbf828e393c6e2bec412f73272c932af1b5456b1fbaa",
    "url": "https://arxiv.org/html/2511.05914v2",
    "cite": "Kevin Wei and Lennart Heim, Designing Incident Reporting Systems for Harms from General-Purpose AI, arXiv:2511.05914v2 (2025, revised 14 April 2026)",
    "read": "sections 3, 4.6 and 4.7 and appendix C, searched for confidentiality and disclosure"
+  },
+  {
+   "id": "rsai",
+   "kind": "pdf",
+   "file": "rsai.pdf",
+   "fetched": "2026-12-01",
+   "how": "direct",
+   "sha256": "59d08765f62faec6017302b7d24c5f99bd857cb971a9dc08c2f0a2e56c27cc7e",
+   "url": "https://realsafetyai.org/documents/RSAIF_CalOES_Attachment_OpenAI_July2026.pdf",
+   "cite": "Real Safety AI Foundation, Critical Safety Incident Report, Attachment: Timeline and Sources (13 September 2026), the attachment of its filing with California's Office of Emergency Services, as the foundation publishes it",
+   "read": "in full; the same bytes Bound to Proceed read on 26 November. The filing's page, which sets out the form as filed, serves a plain request only its title and was read through an extraction service (extract_59d2216b19baccb997a6bd431c71ee7b), not byte-checkable"
   }
  ],
  "passages": [
@@ -90,7 +112,7 @@
    "id": "r-4-2",
    "src": "r1049",
    "where": "Reg. 1049/2001, Art. 4(2)",
-   "text": "The institutions shall refuse access to a document where disclosure would undermine the protection of: — commercial interests of a natural or legal person, including intellectual property,"
+   "text": "The institutions shall refuse access to a document where disclosure would undermine the protection of: \u2014 commercial interests of a natural or legal person, including intellectual property,"
   },
   {
    "id": "r-4-2b",
@@ -167,49 +189,49 @@
   {
    "id": "sb-f",
    "src": "sb53",
-   "where": "Bus. & Prof. Code § 22757.13(f)",
+   "where": "Bus. & Prof. Code \u00a7 22757.13(f)",
    "text": "A report of a critical safety incident submitted to the Office of Emergency Services pursuant to this section, a report of assessments of catastrophic risk from internal use pursuant to Section 22757.12, and a covered employee report made pursuant to Chapter 5.1 (commencing with Section 1107) of Part 3 of Division 2 of the Labor Code are exempt from the California Public Records Act"
   },
   {
    "id": "sb-e1",
    "src": "sb53",
-   "where": "Bus. & Prof. Code § 22757.13(e)(1)",
+   "where": "Bus. & Prof. Code \u00a7 22757.13(e)(1)",
    "text": "may transmit reports of critical safety incidents and reports from covered employees made pursuant to Chapter 5.1 (commencing with Section 1107) of Part 3 of Division 2 of the Labor Code to the Legislature, the Governor, the federal government, or appropriate state agencies."
   },
   {
    "id": "sb-g1",
    "src": "sb53",
-   "where": "Bus. & Prof. Code § 22757.13(g)(1)",
+   "where": "Bus. & Prof. Code \u00a7 22757.13(g)(1)",
    "text": "Beginning January 1, 2027, and annually thereafter, the Office of Emergency Services shall produce a report with anonymized and aggregated information about critical safety incidents that have been reviewed by the Office of Emergency Services since the preceding report."
   },
   {
    "id": "sb-14d",
    "src": "sb53",
-   "where": "Bus. & Prof. Code § 22757.14(d)(1)",
+   "where": "Bus. & Prof. Code \u00a7 22757.14(d)(1)",
    "text": "Beginning January 1, 2027, and annually thereafter, the Attorney General shall produce a report with anonymized and aggregated information about reports from covered employees"
   },
   {
    "id": "lab-a",
    "src": "sb53",
-   "where": "Labor Code § 1107.1(a)",
+   "where": "Labor Code \u00a7 1107.1(a)",
    "text": "information to the Attorney General, a federal authority, a person with authority over the covered employee, or another covered employee who has authority to investigate, discover, or correct the reported issue, if the covered employee has reasonable cause to believe that the information discloses either of the following:"
   },
   {
    "id": "lab-a1",
    "src": "sb53",
-   "where": "Labor Code § 1107.1(a)(1)",
+   "where": "Labor Code \u00a7 1107.1(a)(1)",
    "text": "activities pose a specific and substantial danger to the public health or safety resulting from a catastrophic risk."
   },
   {
    "id": "foia-a3",
    "src": "foia",
-   "where": "5 U.S.C. § 552(a)(3)(A)",
+   "where": "5 U.S.C. \u00a7 552(a)(3)(A)",
    "text": "shall make the records promptly available to any person."
   },
   {
    "id": "foia-7",
    "src": "foia",
-   "where": "5 U.S.C. § 552(b)(7)(A)",
+   "where": "5 U.S.C. \u00a7 552(b)(7)(A)",
    "text": "records or information compiled for law enforcement purposes, but only to the extent that the production of such law enforcement records or information (A) could reasonably be expected to interfere with enforcement proceedings,"
   },
   {
@@ -265,6 +287,24 @@
    "src": "wh",
    "where": "Wei and Heim, section 4.5",
    "text": "Product manufacturers, for example, have obtained broad protective orders or confidential settlements in court to avoid public disclosure of defects and product safety issues"
+  },
+  {
+   "id": "lab-a2",
+   "src": "sb53",
+   "where": "Labor Code \u00a7 1107.1(a)(2)",
+   "text": "The frontier developer has violated Chapter 25.1 (commencing with Section 22757.10) of Division 8 of the Business and Professions Code."
+  },
+  {
+   "id": "wb-15-1b2",
+   "src": "wb",
+   "where": "Directive 2019/1937, Art. 15(1)(b)(ii)",
+   "text": "in the case of external reporting, there is a risk of retaliation or there is a low prospect of the breach being effectively addressed"
+  },
+  {
+   "id": "rsai-attach",
+   "src": "rsai",
+   "where": "the attachment as filed, 'Purpose'",
+   "text": "This attachment accompanies a critical safety incident report submitted through the Cal OES Transparency in Frontier AI Act portal."
   }
  ],
  "files": [
@@ -408,7 +448,7 @@
    "made": "2026-09-26",
    "bound": "by",
    "holder": "California's Office of Emergency Services",
-   "seal": "SB 53, § 22757.13(f): exempt from the Public Records Act",
+   "seal": "SB 53, \u00a7 22757.13(f): exempt from the Public Records Act",
    "openings": [
     {
      "date": "2026-09-26",
@@ -429,15 +469,16 @@
    "made": "2026-09-13",
    "bound": "on",
    "holder": "California's Office of Emergency Services",
-   "seal": "SB 53, § 22757.13(f): exempt from the Public Records Act",
+   "seal": "SB 53, \u00a7 22757.13(f): exempt from the Public Records Act",
    "openings": [
     {
      "date": "2026-09-13",
      "door": "sender",
-     "what": "its summary",
-     "by": "the foundation, on its own page: the filing's number and the page's summary of it; the body renders by script and was not read here",
+     "what": "a public version",
+     "by": "the foundation, on its own page: the filing's number, the form as filed and its attachment",
      "passages": [
-      "bp:rsai-number"
+      "bp:rsai-number",
+      "rsai-attach"
      ]
     }
    ]
@@ -719,7 +760,7 @@
     "F5": {
      "state": "could",
      "when": "on request",
-     "says": "a right to ask, refused where it would undermine the maker's commercial interests unless an overriding public interest; the maker is consulted first; the Act binds the Commission to confidentiality",
+     "says": "a right to ask, refused where it would undermine the maker's commercial interests unless an overriding public interest; the maker is consulted unless it is clear whether the document may go out; the Act binds the Commission to confidentiality",
      "passages": [
       "r-4-2",
       "r-4-2b",
@@ -826,67 +867,75 @@
    "id": "insider",
    "name": "An insider speaks",
    "holds": "an employee of the maker",
-   "rule": "The insider's protection is cut to the same lock as the duty: it holds only for one who already believes the open terms are met.",
+   "rule": "The insider's protection is cut to the same lock as the duty: it holds for one who already believes the open terms are met, or the law broken, and toward officials and the firm, not the public.",
    "passages": [],
    "effects": {
     "F1": {
      "state": "could",
      "when": "to an official",
-     "says": "in California, protected only toward the Attorney General, a federal authority or someone at the firm with authority, and only on a belief of a danger from a catastrophic risk; that report is itself sealed, and the public gets a yearly count from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public only after a report met no appropriate action within three months, or in imminent danger",
+     "says": "in California, protected toward the Attorney General, a federal authority or someone at the firm with authority to act on it, not toward the public, on a belief either of a danger from a catastrophic risk or that the maker broke the law's own duties, among them the duty to report, which turns on the same open terms; that report is itself sealed, and the public gets a yearly anonymized aggregate from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public after a report met no appropriate action within three months (six where justified), or in imminent danger, or where an outside report risks retaliation or has little prospect of being addressed",
      "passages": [
       "lab-a",
       "lab-a1",
+      "lab-a2",
       "sb-f",
       "sb-14d",
       "a-87",
       "wb-15-1a",
       "wb-11-2d",
-      "wb-15-1b"
+      "wb-15-1b",
+      "wb-15-1b2"
      ]
     },
     "F2": {
      "state": "could",
      "when": "to an official",
-     "says": "in California, protected only toward the Attorney General, a federal authority or someone at the firm with authority, and only on a belief of a danger from a catastrophic risk; that report is itself sealed, and the public gets a yearly count from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public only after a report met no appropriate action within three months, or in imminent danger",
+     "says": "in California, protected toward the Attorney General, a federal authority or someone at the firm with authority to act on it, not toward the public, on a belief either of a danger from a catastrophic risk or that the maker broke the law's own duties, among them the duty to report, which turns on the same open terms; that report is itself sealed, and the public gets a yearly anonymized aggregate from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public after a report met no appropriate action within three months (six where justified), or in imminent danger, or where an outside report risks retaliation or has little prospect of being addressed",
      "passages": [
       "lab-a",
       "lab-a1",
+      "lab-a2",
       "sb-f",
       "sb-14d",
       "a-87",
       "wb-15-1a",
       "wb-11-2d",
-      "wb-15-1b"
+      "wb-15-1b",
+      "wb-15-1b2"
      ]
     },
     "F3": {
      "state": "could",
      "when": "to an official",
-     "says": "in California, protected only toward the Attorney General, a federal authority or someone at the firm with authority, and only on a belief of a danger from a catastrophic risk; that report is itself sealed, and the public gets a yearly count from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public only after a report met no appropriate action within three months, or in imminent danger",
+     "says": "in California, protected toward the Attorney General, a federal authority or someone at the firm with authority to act on it, not toward the public, on a belief either of a danger from a catastrophic risk or that the maker broke the law's own duties, among them the duty to report, which turns on the same open terms; that report is itself sealed, and the public gets a yearly anonymized aggregate from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public after a report met no appropriate action within three months (six where justified), or in imminent danger, or where an outside report risks retaliation or has little prospect of being addressed",
      "passages": [
       "lab-a",
       "lab-a1",
+      "lab-a2",
       "sb-f",
       "sb-14d",
       "a-87",
       "wb-15-1a",
       "wb-11-2d",
-      "wb-15-1b"
+      "wb-15-1b",
+      "wb-15-1b2"
      ]
     },
     "F4": {
      "state": "could",
      "when": "to an official",
-     "says": "in California, protected only toward the Attorney General, a federal authority or someone at the firm with authority, and only on a belief of a danger from a catastrophic risk; that report is itself sealed, and the public gets a yearly count from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public only after a report met no appropriate action within three months, or in imminent danger",
+     "says": "in California, protected toward the Attorney General, a federal authority or someone at the firm with authority to act on it, not toward the public, on a belief either of a danger from a catastrophic risk or that the maker broke the law's own duties, among them the duty to report, which turns on the same open terms; that report is itself sealed, and the public gets a yearly anonymized aggregate from 2027. In the EU, protected only for an infringement of the Act, which is what is in doubt; in public after a report met no appropriate action within three months (six where justified), or in imminent danger, or where an outside report risks retaliation or has little prospect of being addressed",
      "passages": [
       "lab-a",
       "lab-a1",
+      "lab-a2",
       "sb-f",
       "sb-14d",
       "a-87",
       "wb-15-1a",
       "wb-11-2d",
-      "wb-15-1b"
+      "wb-15-1b",
+      "wb-15-1b2"
      ]
     },
     "F5": {
@@ -967,6 +1016,50 @@
      "says": "nothing read obliges the office to publish it"
     }
    }
+  }
+ ],
+ "superseded_texts": [
+  {
+   "id": "sb53",
+   "kind": "extract",
+   "file": "sb53_extract.txt",
+   "fetched": "2026-11-30",
+   "how": "extraction service (the legislature's site, HTTP 403 with a bot challenge; extract extract_3066eb919eb5d2b393db0b75fbea42c8, the service's copy dated 2026-11-20); not byte-checkable against the publisher's file",
+   "sha256": "ea37ca99770c6290ef5a78e0c4434245e9ca8b7dd0d2858ce8108fdd3affcf60",
+   "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+   "cite": "California SB 53 (2025), the Transparency in Frontier Artificial Intelligence Act, chaptered text: Bus. & Prof. Code \u00a7\u00a7 22757.13 and 22757.14, Labor Code \u00a7 1107.1",
+   "read": "the excerpts the service returned for subdivisions 22757.13(e) to (g), 22757.14(d) and Labor Code 1107 and 1107.1",
+   "superseded": "2026-12-01: replaced by the legislature's own file, which the check could fetch; every passage read from the extract was found again in it"
+  }
+ ],
+ "check_corrections": [
+  {
+   "date": "2026-12-01",
+   "where": "key insider, F1 to F4",
+   "was": "only on a belief of a danger from a catastrophic risk; in public only after a report met no appropriate action within three months, or in imminent danger",
+   "now": "either ground of Labor Code 1107.1(a), and the third ground of Art. 15(1)(b)(ii) and the six months of Art. 11(2)(d)",
+   "why": "the passages the key quoted already said 'either of the following'; the second ground and the third were left out"
+  },
+  {
+   "date": "2026-12-01",
+   "where": "key request, F5",
+   "was": "the maker is consulted first",
+   "now": "consulted unless it is clear whether the document may go out",
+   "why": "Art. 4(4), as quoted on the same row"
+  },
+  {
+   "date": "2026-12-01",
+   "where": "settlings s-initially and s-lserious",
+   "was": "asked by an executive order",
+   "now": "unasked: the order of 18 September directed the state's agency, not the maker; the maker's letter says it welcomes the opportunity to advance the order's goals",
+   "why": "the order's paragraph 3 and the letter, read again (sealed.py RECODE)"
+  },
+  {
+   "date": "2026-12-01",
+   "where": "file F7, its opening of 13 September",
+   "was": "its summary (the body renders by script and was not read here)",
+   "now": "a public version, by its sender: the attachment as filed, read directly, and the form as filed, read through an extraction service",
+   "why": "the check read what state 2 had not"
   }
  ]
 }

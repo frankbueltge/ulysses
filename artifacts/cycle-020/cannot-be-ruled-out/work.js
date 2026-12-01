@@ -263,11 +263,16 @@
     }
     el("circle", { cx: xp, cy: y, r: 4.5, "class": "pub " + (s.by === "maker" ? "by-maker" : "by-public") }, g);
     el("text", { x: xp + (xp > W - 90 ? -8 : 8), y: y + 3.5, "text-anchor": xp > W - 90 ? "end" : "start" }, g, day(s.public));
+    // the check of 1 December recoded who drew two settlings out; the rebuilt section V data carries it
+    function asked(x) {
+      var r = window.SEALED && window.SEALED.settlings_asked.filter(function (y) { return y.id === x.id; })[0];
+      return r ? r.asked : x.asked;
+    }
     function open() {
       Object.keys(rowEls).forEach(function (k) { rowEls[k].classList.toggle("sel", k === s.id); });
       var q = D.passages[s.passage];
       DET.innerHTML = "";
-      DET.appendChild(h("div", "meta", s.kind.toUpperCase() + " · " + (s.by === "maker" ? "THE MAKER" : "A PUBLIC BODY") + " · ASKED BY " + s.asked.toUpperCase() + " · PUBLIC " + day(s.public).toUpperCase() + (s.made ? " · MADE " + day(s.made).toUpperCase() : "")));
+      DET.appendChild(h("div", "meta", s.kind.toUpperCase() + " · " + (s.by === "maker" ? "THE MAKER" : "A PUBLIC BODY") + " · ASKED BY " + asked(s).toUpperCase() + " · PUBLIC " + day(s.public).toUpperCase() + (s.made ? " · MADE " + day(s.made).toUpperCase() : "")));
       var qq = h("q", null, q.text); qq.setAttribute("data-q", q.id); DET.appendChild(qq);
       DET.appendChild(h("p", "who", "Who: " + s.who + ". Where: " + s.where_public + "."));
       DET.appendChild(h("p", null, s.note));

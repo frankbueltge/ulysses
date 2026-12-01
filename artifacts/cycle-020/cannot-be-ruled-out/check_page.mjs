@@ -46,6 +46,14 @@ function chipOf(key, f) {
   return "—";
 }
 
+// state 3: check.js carries exactly check.json
+const C = JSON.parse(readFileSync(path.join(here, "data/check.json"), "utf8"));
+const cjs = readFileSync(path.join(here, "data/check.js"), "utf8");
+ok(JSON.stringify(JSON.parse(cjs.slice(cjs.indexOf("{"), cjs.lastIndexOf("}") + 1))) === JSON.stringify(C), "check.js equals check.json");
+ok(Object.values(C.passages).every((p) => p.found === "exact"), "every passage the check rests on was found word for word");
+ok(C.passages_I_IV.found === C.passages_I_IV.n && C.passages_I_IV.missing.length === 0, "sections I to IV: every passage found again");
+const RECODED = Object.fromEntries(SD.settlings_asked.map((x) => [x.id, x.asked]));
+
 const browser = await chromium.launch();
 for (const width of [1100, 390]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -167,6 +175,50 @@ for (const width of [1100, 390]) {
   await page.click('#file [data-file="N1"]', { force: true });
   const nq = await page.$eval("#fdet q[data-sq]", (n) => [n.getAttribute("data-sq"), n.textContent]);
   ok(nq[0] === "field:nureg-2.8" && norm(nq[1]) === norm(SD.passages["field:nureg-2.8"].text), `${width}: the regulator's row quotes NUREG-1022`);
+  await page.click('#keys button[data-key="now"]');
+
+  // ---- state 3: the check
+  const st = await page.$eval("#state", (n) => n.textContent);
+  ok(st.includes("STATE 3 OF 4") && st.includes("CHECK"), `${width}: the state label says ${st}`);
+  const lede = await page.$eval(".lede", (n) => n.textContent);
+  ok(lede.includes("by its own account") && lede.includes("alleges a fourth"), `${width}: the opening says three by the maker's account, four alleged`);
+  const cs = await page.$$eval("[data-c]", (ns) => ns.map((n) => [n.getAttribute("data-c"), n.textContent]));
+  ok(cs.length === 6, `${width}: ${cs.length} figures of the check in prose`);
+  for (const [k, t] of cs) ok(t === shown(at(C, k)), `${width}: data-c ${k} shows ${t}, data ${at(C, k)}`);
+  const items = await page.$$eval("#checklist > li", (ns) => ns.map((n) => [n.getAttribute("data-check"), n.getAttribute("data-verdict"), n.querySelector(".tag").textContent]));
+  ok(items.length === C.items.length, `${width}: ${items.length} verdicts shown of ${C.items.length}`);
+  for (const [id, v, tag] of items) ok(C.items.find((x) => x.id === id).verdict === v && tag === v, `${width}: verdict ${id} ${v}`);
+  const weak = await page.$$eval("#checklist .tag.weakest", (ns) => ns.length);
+  ok(weak === 1, `${width}: one claim marked the weakest`);
+  const q3 = await page.$$eval("#checklist q[data-q3]", (ns) => ns.map((n) => [n.getAttribute("data-q3"), n.textContent]));
+  for (const [id, t] of q3) ok(C.passages[id] && norm(C.passages[id].text) === norm(t), `${width}: check passage ${id}`);
+  const sq3 = await page.$$eval("#checklist q[data-sq]", (ns) => ns.map((n) => [n.getAttribute("data-sq"), n.textContent]));
+  const segs = C.items.flatMap((x) => x.finding.filter((g) => typeof g !== "string")).length;
+  ok(q3.length + sq3.length === segs && segs >= 12, `${width}: ${q3.length + sq3.length} passages in the check, of ${segs}`);
+  for (const [id, t] of sq3) ok(SD.passages[id] && norm(SD.passages[id].text) === norm(t), `${width}: check quotes section V passage ${id}`);
+  const s3 = await page.$$eval("#srcs3 > li", (ns) => ns.length);
+  ok(s3 === Object.keys(C.sources).length, `${width}: ${s3} sources the check read again listed`);
+  // the two settlings the check recoded show the recoding in section II's panel
+  for (const sid of ["s-initially", "s-lserious"]) {
+    await page.click(`#time [data-set="${sid}"]`, { force: true });
+    const meta = await page.$eval("#det .meta", (n) => n.textContent);
+    ok(meta.includes("ASKED BY " + RECODED[sid].toUpperCase()) && RECODED[sid].startsWith("nobody"), `${width}: ${sid} shows ${meta.slice(0, 80)}`);
+  }
+  // the tenth file: empty until the visitor settles; then each key says what it does to it
+  await page.click('#keys button[data-key="now"]');
+  let yn = await page.$eval("#yours", (n) => [n.getAttribute("data-n"), n.textContent]);
+  const led = +(await page.$eval("#ledger-n", (n) => n.textContent));
+  ok(led > 0 || (yn[0] === "0" && yn[1].includes("is empty")), `${width}: the tenth file is empty before any settling (${yn[1].slice(0, 50)})`);
+  await page.click('[data-cond="W2-CA4-1"]');
+  await page.waitForTimeout(60);
+  const led2 = +(await page.$eval("#ledger-n", (n) => n.textContent));
+  yn = await page.$eval("#yours", (n) => [n.getAttribute("data-n"), n.textContent]);
+  ok(yn[0] === String(led2) && led2 > 0 && yn[1].includes("held on this page by you alone"), `${width}: the tenth file counts ${yn[0]} settlings`);
+  for (const k of SD.keys) {
+    await page.click(`#keys button[data-key="${k.id}"]`);
+    const y = await page.$eval("#yours", (n) => [n.getAttribute("data-key"), n.textContent]);
+    ok(y[0] === k.id && y[1].includes(k.name + ":"), `${width}: the tenth file under ${k.id}: ${y[1].slice(40, 110)}`);
+  }
   await page.click('#keys button[data-key="now"]');
 
   // no horizontal page scroll; wide figures scroll inside their frame
