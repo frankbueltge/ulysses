@@ -53,6 +53,15 @@ ok(JSON.stringify(JSON.parse(cjs.slice(cjs.indexOf("{"), cjs.lastIndexOf("}") + 
 ok(Object.values(C.passages).every((p) => p.found === "exact"), "every passage the check rests on was found word for word");
 ok(C.passages_I_IV.found === C.passages_I_IV.n && C.passages_I_IV.missing.length === 0, "sections I to IV: every passage found again");
 const RECODED = Object.fromEntries(SD.settlings_asked.map((x) => [x.id, x.asked]));
+// state 4: present.js carries exactly present.json, and every passage of section VI was found word for word
+const PR = JSON.parse(readFileSync(path.join(here, "data/present.json"), "utf8"));
+const pjs = readFileSync(path.join(here, "data/present.js"), "utf8");
+ok(JSON.stringify(JSON.parse(pjs.slice(pjs.indexOf("{"), pjs.lastIndexOf("}") + 1))) === JSON.stringify(PR), "present.js equals present.json");
+ok(PR.counts.passages_found === PR.counts.passages && Object.values(PR.passages).every((p) => p.found.startsWith("word for word")), "section VI: every passage found");
+const lagsSorted = PR.log.map((r) => r.lag).sort((a, b) => a - b);
+ok(PR.lag === (lagsSorted[1] + lagsSorted[2]) / 2, "the lag laid over the case is the median of the four");
+for (const c of PR.case) { const due = Date.parse(c.due), pos = Date.parse(c.posted); ok((pos - due) / 864e5 === PR.lag, `${c.cell}: posted ${PR.lag} days after due`); }
+for (const x of PR.p21) ok((Date.parse(x.due) - Date.parse(x.date)) / 864e5 === 60 && (Date.parse(x.posted) - Date.parse(x.due)) / 864e5 === PR.lag, `${x.word}: 60 days, then the lag`);
 
 const browser = await chromium.launch();
 for (const width of [1100, 390]) {
@@ -179,7 +188,7 @@ for (const width of [1100, 390]) {
 
   // ---- state 3: the check
   const st = await page.$eval("#state", (n) => n.textContent);
-  ok(st.includes("STATE 3 OF 4") && st.includes("CHECK"), `${width}: the state label says ${st}`);
+  ok(st.includes("STATE 4 OF 4") && st.includes("PRESENTED"), `${width}: the state label says ${st}`);
   const lede = await page.$eval(".lede", (n) => n.textContent);
   ok(lede.includes("by its own account") && lede.includes("alleges a fourth"), `${width}: the opening says three by the maker's account, four alleged`);
   const cs = await page.$$eval("[data-c]", (ns) => ns.map((n) => [n.getAttribute("data-c"), n.textContent]));
@@ -220,6 +229,75 @@ for (const width of [1100, 390]) {
     ok(y[0] === k.id && y[1].includes(k.name + ":"), `${width}: the tenth file under ${k.id}: ${y[1].slice(40, 110)}`);
   }
   await page.click('#keys button[data-key="now"]');
+
+  // ---- state 4, section VI: a doubt with a day
+  const ps = await page.$$eval("[data-p]", (ns) => ns.map((n) => [n.getAttribute("data-p"), n.textContent]));
+  const pIn = (readFileSync(path.join(here, "index.html"), "utf8").match(/data-p="/g) || []).length;
+  ok(ps.length === pIn && ps.length >= 25, `${width}: every figure of section VI rendered (${ps.length} of ${pIn})`);
+  for (const [k, t] of ps) ok(t === shown(at(PR, k)), `${width}: data-p ${k} shows ${t}, data ${at(PR, k)}`);
+  const pq = await page.$$eval("q[data-pq]", (ns) => ns.map((n) => [n.getAttribute("data-pq"), n.textContent]));
+  for (const [id, t] of pq) ok(PR.passages[id] && (excerpt(PR.passages[id].text, t) || norm(PR.passages[id].text) === norm(t)), `${width}: section VI quotation ${id}: ${t.slice(0, 50)}`);
+  for (const id of ["rule-60", "rule-interim", "rule-state", "rule-discovery", "n58330-status", "n58330-end", "n58118-open"])
+    ok(pq.some(([q]) => q === id), `${width}: section VI quotes ${id}`);
+  const lrows = await page.$$eval("#pub [data-log]", (ns) => ns.map((n) => n.getAttribute("data-log")));
+  ok(JSON.stringify(lrows) === JSON.stringify(PR.log.map((r) => String(r.n)).concat([String(PR.edge.n)])), `${width}: the log's rows ${lrows}`);
+  for (const r of PR.log) {
+    const marks = await page.$$eval(`#pub [data-log="${r.n}"] [data-mark]`, (ns) => ns.map((n) => n.getAttribute("data-mark")).sort());
+    const want = ["posted|" + r.posted, (r.end === "answered" ? "answered|" : "closed|") + r.end_posted].concat(r.named ? ["named|" + r.named] : []).sort();
+    ok(JSON.stringify(marks) === JSON.stringify(want), `${width}: marks of EN ${r.n} ${marks}`);
+    const end = await page.$eval(`#pub [data-lend="${r.n}"]`, (n) => n.textContent);
+    ok(end === (r.end === "answered" ? "answered · " + r.open_in_public + " d" : "closed, no result"), `${width}: EN ${r.n} ends "${end}"`);
+    await page.click(`#pub [data-log="${r.n}"]`, { force: true });
+    const dq = await page.$$eval("#pdet q[data-pq]", (ns) => ns.map((n) => [n.getAttribute("data-pq"), n.textContent]));
+    for (const pid of new Set(Object.values(r.passages))) ok(dq.some(([q, t]) => q === pid && norm(t) === norm(PR.passages[pid].text)), `${width}: EN ${r.n} opens on ${pid}`);
+  }
+  await page.click(`#pub [data-log="${PR.edge.n}"]`, { force: true });
+  ok((await page.$eval("#pdet q[data-pq]", (n) => n.getAttribute("data-pq"))) === PR.edge.passages.open, `${width}: the edge opens on its passage`);
+  for (const mode of ["doubt", "record", "e2a"]) {
+    await page.click(`button[data-mode="${mode}"]`);
+    await page.waitForTimeout(60);
+    const met = D.cells.filter((c) => D.presets[mode].cells[c.id] === "met").map((c) => c.id);
+    const owed = PR.case.filter((c) => met.includes(c.cell)).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
+    for (const door of ["ai", "log", "p21"]) {
+      await page.click(`#doors button[data-door="${door}"]`);
+      await page.waitForTimeout(40);
+      const crows = await page.$$eval("#pub [data-case]", (ns) => ns.map((n) => n.getAttribute("data-case")));
+      const v = Object.fromEntries(await page.$$eval("#doorsay [data-v]", (ns) => ns.map((n) => [n.getAttribute("data-v"), n.textContent])));
+      if (door === "p21") {
+        ok(JSON.stringify(crows) === JSON.stringify(["W1", "W2", "W3"]), `${width} ${mode} p21: the three words`);
+        ok(v.first_public === day(PR.counts.p21_first_public) && v.after_harm === String(PR.counts.p21_first_public_days_after_harm)
+          && v.before_harm === String(PR.counts.p21_public_before_harm) && v.longest === String(PR.counts.p21_longest_clock), `${width} ${mode} p21: says ${JSON.stringify(v)}`);
+        for (const x of PR.p21) ok((await page.$eval(`#pub [data-cend="${x.word}"]`, (n) => n.textContent)) === "posted " + day(x.posted), `${width} ${mode} p21: ${x.word}`);
+        await page.click('#pub [data-case="W1"]', { force: true });
+        ok(norm(await page.$eval("#pdet q[data-wq6]", (n) => n.textContent)) === norm(D.words.W1.quote), `${width} ${mode} p21: the first word quoted as the Field quotes it`);
+        continue;
+      }
+      ok(JSON.stringify(crows) === JSON.stringify(owed.map((c) => c.cell)), `${width} ${mode} ${door}: rows ${crows}, owed ${owed.map((c) => c.cell)}`);
+      ok(v.n === String(owed.length), `${width} ${mode} ${door}: says ${v.n} owed`);
+      if (!owed.length) { ok((await page.$$eval("#pub [data-none]", (ns) => ns.length)) === 1, `${width} ${mode} ${door}: says nothing is owed`); continue; }
+      if (door === "ai") {
+        ok(v.public === "0" && v.first_due === day(owed[0].due), `${width} ${mode} ai: ${JSON.stringify(v)}`);
+        for (const c of owed) ok((await page.$eval(`#pub [data-cend="${c.cell}"]`, (n) => n.textContent)) === "shut · no end named", `${width} ${mode} ai: ${c.cell} shut`);
+        await page.click(`#pub [data-case="${owed[0].cell}"]`, { force: true });
+        const lq = await page.$$eval("#pdet q[data-sq]", (ns) => ns.map((n) => [n.getAttribute("data-sq"), n.textContent]));
+        for (const pid of PR.doors.ai.locks[owed[0].duty]) ok(lq.some(([q, t]) => q === pid && norm(t) === norm(SD.passages[pid].text)), `${width} ${mode} ai: the lock ${pid} quoted`);
+      } else {
+        ok(v.first_public === day(owed[0].posted) && v.before_harm === String(owed.filter((c) => c.posted < PR.harm).length), `${width} ${mode} log: ${JSON.stringify(v)}`);
+        for (const c of owed) ok((await page.$eval(`#pub [data-cend="${c.cell}"]`, (n) => n.textContent)) === "posted " + day(c.posted), `${width} ${mode} log: ${c.cell}`);
+        if (mode === "e2a") ok(v.first_public === day(PR.counts.e2a_first_public) && v.before_harm === String(PR.counts.e2a_public_before_harm), `${width}: medicines' rule under the log's door says what the prose says`);
+      }
+    }
+  }
+  // a duty set off by hand in section I appears in section VI
+  await page.click('button[data-mode="doubt"]');
+  await page.click('#doors button[data-door="log"]');
+  const w1 = D.cells.find((c) => c.id === "W1-COP3").conditions;
+  for (const id of w1) await page.click(`[data-cond="${id}"]`);
+  await page.waitForTimeout(60);
+  const handRows = await page.$$eval("#pub [data-case]", (ns) => ns.map((n) => n.getAttribute("data-case")));
+  ok(JSON.stringify(handRows) === JSON.stringify(["W1-COP3"]), `${width}: settled by hand, section VI owes ${handRows}`);
+  await page.click('button[data-mode="doubt"]');
+  await page.click('#doors button[data-door="ai"]');
 
   // no horizontal page scroll; wide figures scroll inside their frame
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);

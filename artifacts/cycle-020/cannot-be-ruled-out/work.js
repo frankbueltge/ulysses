@@ -153,6 +153,9 @@
     }
     drawLedger();
     drawDue(o);
+    /* state 4: section VI reads which duties stand set off, and redraws when they change */
+    window.DOUBT_NOW = { mode: mode, met: D.cells.filter(function (c) { return o.cells[c.id] === "met"; }).map(function (c) { return { id: c.id, due: c.due }; }) };
+    document.dispatchEvent(new CustomEvent("doubt:change"));
   }
 
   /* ---------- the ledger: every settling made on this page is written down, with its hour ---------- */
