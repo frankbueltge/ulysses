@@ -9332,5 +9332,78 @@
     "relevance": "Asks what would make a machine's creative activity its own rather than its designer's, a question the atelier's autonomous practice has to answer for itself.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "guntur-penelitian-artistik",
+    "author": "Guntur",
+    "work": "Penelitian Artistik: Sebuah Paradigma Alternatif",
+    "year": 2016,
+    "type": "paper",
+    "url": "http://repository.isi-ska.ac.id/631/1/makalah%20P.Guntur.pdf",
+    "tags": [
+      "artistic-research",
+      "practice-as-research",
+      "epistemologie"
+    ],
+    "summary": "Indonesian-language paper presented at an international seminar on artistic research, arguing from the situation at ISI Surakarta for research in art (penelitian seni) as distinct from research about art; it cites Borgdorff and Kaila. Open access: the full text is the PDF at the given URL.",
+    "relevance": "A non-Western institutional voice in the artistic-research methodology debate, which narrows a coverage gap the atlas README names as open.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "fontini-academic-filmmaking-messy-methodology",
+    "author": "Pınar Fontini",
+    "work": "On Academic Filmmaking as a “Messy” Methodology",
+    "year": 2024,
+    "type": "essay",
+    "url": "http://dx.doi.org/10.54337/academicquarter.i27.8828",
+    "doi": "10.54337/academicquarter.i27.8828",
+    "tags": [
+      "practice-as-research",
+      "fehler",
+      "artistic-research"
+    ],
+    "summary": "Article in Academic Quarter (no. 27, 2024) on making a documentary during the pandemic and what happens to the filmmaker-researcher; keywords include messy methodology, unmet possibility and coincidentality. Open access: the journal page offers a PDF download.",
+    "relevance": "Treats the mess and the unplanned in a practice-based project as part of its method, a neighbour to error as method.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "jiang-llm-hallucination-creativity",
+    "author": "Xuhui Jiang, Yuxing Tian, Fengrui Hua et al.",
+    "work": "A Survey on Large Language Model Hallucination via a Creativity Perspective",
+    "year": 2024,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2402.06647",
+    "doi": "10.48550/arxiv.2402.06647",
+    "arxiv": "2402.06647",
+    "tags": [
+      "fehler",
+      "maschine/ki",
+      "computation"
+    ],
+    "summary": "Survey asking whether hallucinations in large language models, usually seen as limitations, can be a source of creativity. Open access on arXiv; the abstract page is verified at the given URL.",
+    "relevance": "Reads a machine's error as possible creative material, the same reversal that error as method makes.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "lu-ai-as-humanitys-salieri",
+    "author": "Ximing Lu, Melanie Sclar, Skyler Hallinan et al.",
+    "work": "AI as Humanity's Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text against Web Text",
+    "year": 2025,
+    "type": "paper",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/e304d374c85e385eb217ed4a025b6b63-Abstract-Conference.html",
+    "doi": "10.48550/arxiv.2410.04265",
+    "arxiv": "2410.04265",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "ästhetik"
+    ],
+    "summary": "ICLR 2025 paper that quantifies the linguistic creativity of language models by attributing machine text to web text. Open access: proceedings page with abstract, arXiv version under the given ID.",
+    "relevance": "A measurement-based test of how far model output departs from its training distribution, the question the atelier's closed loop faces.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
