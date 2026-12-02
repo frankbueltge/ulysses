@@ -58,6 +58,18 @@ const PR = JSON.parse(readFileSync(path.join(here, "data/present.json"), "utf8")
 const pjs = readFileSync(path.join(here, "data/present.js"), "utf8");
 ok(JSON.stringify(JSON.parse(pjs.slice(pjs.indexOf("{"), pjs.lastIndexOf("}") + 1))) === JSON.stringify(PR), "present.js equals present.json");
 ok(PR.counts.passages_found === PR.counts.passages && Object.values(PR.passages).every((p) => p.found.startsWith("word for word")), "section VI: every passage found");
+// state 5: after.js carries exactly after.json; every passage found; the prose's claims hold in the data
+const AF = JSON.parse(readFileSync(path.join(here, "data/after.json"), "utf8"));
+const ajs = readFileSync(path.join(here, "data/after.js"), "utf8");
+ok(JSON.stringify(JSON.parse(ajs.slice(ajs.indexOf("{"), ajs.lastIndexOf("}") + 1))) === JSON.stringify(AF), "after.js equals after.json");
+ok(Object.values(AF.passages).every((p) => p.found.startsWith("word for word")), "state 5: every passage found");
+ok(AF.counts.answered_posted_after_answer === 0 && AF.counts.answered_rows === 3, "state 5: no answered row posted after its answer");
+ok(AF.counts.reports_read === AF.scan.length && AF.counts.reports_missing === 0, "state 5: every report of the span read");
+ok(AF.counts.postings_total === Object.values(AF.rows).reduce((n, r) => n + r.postings.length, 0), "state 5: the postings counted");
+for (const r of PR.log.concat([PR.edge])) ok(r.pages.every((d8) => AF.rows[String(r.n)].postings.some((p) => p.d8 === d8)), `state 5: every report state 4 read for EN ${r.n} is among the postings`);
+ok(JSON.stringify(AF.rows["58330"].new_pages) === JSON.stringify(AF.studio.days), "state 5: the two later days are the Studio's");
+const moved = Object.entries(AF.rows).filter(([, r]) => r.postings.some((p) => p.removed)).map(([k]) => k);
+ok(JSON.stringify(moved) === JSON.stringify(["58330"]) && AF.counts.abb_changed_in_place === AF.rows["58330"].postings.filter((p) => p.removed).length, "state 5: only the closed row changed words already posted, on " + AF.counts.abb_changed_in_place + " days");
 const lagsSorted = PR.log.map((r) => r.lag).sort((a, b) => a - b);
 ok(PR.lag === (lagsSorted[1] + lagsSorted[2]) / 2, "the lag laid over the case is the median of the four");
 for (const c of PR.case) { const due = Date.parse(c.due), pos = Date.parse(c.posted); ok((pos - due) / 864e5 === PR.lag, `${c.cell}: posted ${PR.lag} days after due`); }
@@ -188,7 +200,7 @@ for (const width of [1100, 390]) {
 
   // ---- state 3: the check
   const st = await page.$eval("#state", (n) => n.textContent);
-  ok(st.includes("STATE 4 OF 4") && st.includes("PRESENTED"), `${width}: the state label says ${st}`);
+  ok(st.includes("STATE 5") && st.includes("PRESENTED") && st.includes("ANSWERED 2 DECEMBER"), `${width}: the state label says ${st}`);
   const lede = await page.$eval(".lede", (n) => n.textContent);
   ok(lede.includes("by its own account") && lede.includes("alleges a fourth"), `${width}: the opening says three by the maker's account, four alleged`);
   const cs = await page.$$eval("[data-c]", (ns) => ns.map((n) => [n.getAttribute("data-c"), n.textContent]));
@@ -288,6 +300,52 @@ for (const width of [1100, 390]) {
       }
     }
   }
+  // ---- state 5: the log after the close
+  const as = await page.$$eval("[data-a]", (ns) => ns.map((n) => [n.getAttribute("data-a"), n.textContent]));
+  const aIn = (readFileSync(path.join(here, "index.html"), "utf8").match(/data-a="/g) || []).length;
+  ok(as.length === aIn && as.length >= 13, `${width}: every figure of the state of 2 December rendered (${as.length} of ${aIn})`);
+  for (const [k, t] of as) ok(t === shown(at(AF, k)), `${width}: data-a ${k} shows ${t}, data ${at(AF, k)}`);
+  const aq = await page.$$eval("#after q[data-aq]", (ns) => ns.map((n) => [n.getAttribute("data-aq"), n.textContent]));
+  ok(aq.length >= 8, `${width}: ${aq.length} quotations in the state of 2 December`);
+  for (const [id, t] of aq) ok(AF.passages[id] && norm(AF.passages[id].text) === norm(t), `${width}: state 5 quotation ${id}`);
+  await page.click('#doors button[data-door="ai"]');
+  for (const [k, r] of Object.entries(AF.rows)) {
+    const ticks = await page.$$eval(`#pub [data-log="${k}"] [data-post]`, (ns) => ns.map((n) => n.getAttribute("data-post")));
+    ok(JSON.stringify(ticks) === JSON.stringify(r.postings.map((p) => p.day)), `${width}: EN ${k} carries ${ticks.length} report ticks`);
+    const am = await page.$$eval(`#pub [data-log="${k}"] [data-amend]`, (ns) => ns.map((n) => n.getAttribute("data-amend")));
+    const end = (PR.log.find((x) => String(x.n) === k) || {}).end_posted;
+    const want = end ? r.postings.filter((p) => p.day > end).map((p) => p.day) : [];
+    ok(JSON.stringify(am) === JSON.stringify(want), `${width}: EN ${k} amended after its end on ${am}`);
+  }
+  ok(width < 620 || (await page.$eval('#pub [data-amtx="58330"]', (n) => n.textContent)) === "amended twice after, no result added", `${width}: the closed row says it was amended twice`);
+  for (const [k, r] of Object.entries(AF.rows)) {
+    await page.click(`#pub [data-log="${k}"]`, { force: true });
+    const btn = await page.$$eval(`#pdet [data-reader="${k}"] .days button`, (ns) => ns.map((n) => [n.getAttribute("data-day"), n.className]));
+    ok(JSON.stringify(btn.map((b) => b[0])) === JSON.stringify(r.postings.map((p) => p.day)), `${width}: EN ${k} readable on ${btn.length} days`);
+    for (let i = 0; i < r.postings.length; i++) {
+      const p = r.postings[i];
+      ok((btn[i][1] === "moved") === (p.removed > 0), `${width}: EN ${k} ${p.day} marked ${btn[i][1] || "unmoved"}`);
+      await page.click(`#pdet [data-reader="${k}"] .days button[data-day="${p.day}"]`);
+      const got = await page.$eval(`#pdet [data-reader="${k}"]`, (n) => ({
+        said: n.querySelector(".daysay").textContent,
+        del: [...n.querySelectorAll(".entry del")].map((x) => x.textContent),
+        ins: [...n.querySelectorAll(".entry ins")].map((x) => x.textContent),
+        add: [...n.querySelectorAll(".entry .w-added")].map((x) => x.textContent).join(" "),
+        body: (() => { const c = n.querySelector(".entry").cloneNode(true); c.querySelectorAll("del, .ehead").forEach((x) => x.remove()); return c.textContent; })(),
+      }));
+      ok(JSON.stringify(got.del) === JSON.stringify(p.segs.filter((g) => g[0] === "removed").map((g) => g[1])), `${width}: EN ${k} ${p.day} strikes ${got.del}`);
+      ok(JSON.stringify(got.ins) === JSON.stringify(p.segs.filter((g) => g[0] === "changed").map((g) => g[1])), `${width}: EN ${k} ${p.day} puts in ${got.ins}`);
+      ok(norm(got.add) === norm(p.segs.filter((g) => g[0] === "added").map((g) => g[1]).join(" ")) && norm(got.add).split(" ").filter(Boolean).length === p.added, `${width}: EN ${k} ${p.day} adds ${p.added} words`);
+      ok(norm(got.body) === norm(p.segs.filter((g) => g[0] !== "removed").map((g) => g[1]).join(" ")), `${width}: EN ${k} ${p.day} reads as posted`);
+      ok(got.said.startsWith("Posted " + day(p.day)) && (i === 0 || p.same_as_prev || got.said.includes(p.added + " words added")) && (!p.removed || got.said.includes(p.removed + " words already posted taken out")), `${width}: EN ${k} ${p.day} says ${got.said.slice(0, 90)}`);
+    }
+  }
+  await page.click('#pub [data-log="58330"]', { force: true });
+  const dq5 = await page.$$eval("#pdet q[data-aq]", (ns) => ns.map((n) => [n.getAttribute("data-aq"), n.textContent]));
+  for (const pid of ["a-when", "a-endUsers", "a-amended", "a-palo", "a-unknown"]) ok(dq5.some(([q, t]) => q === pid && norm(t) === norm(AF.passages[pid].text)), `${width}: the closed row quotes ${pid} after its close`);
+  const s5 = await page.$$eval("#srcs5 > li", (ns) => ns.length);
+  ok(s5 === Object.keys(AF.sources).length + 2, `${width}: ${s5} sources of the state of 2 December listed`);
+
   // a duty set off by hand in section I appears in section VI
   await page.click('button[data-mode="doubt"]');
   await page.click('#doors button[data-door="log"]');

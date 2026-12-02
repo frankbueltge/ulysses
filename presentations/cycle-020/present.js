@@ -1,10 +1,12 @@
 /* Cannot Be Ruled Out, state 4 (the presentation, 1 December 2026): section VI, a doubt with a day. The nuclear
    regulator's open evaluations of 2026, posted with the day their answer will come, and three doors laid over this
    case: as the AI texts keep a report, as the log posts one, and on Part 21's own clock. Drawn from data/present.js;
-   the reports owed come from section I as the visitor leaves it (window.DOUBT_NOW). No library. */
+   the reports owed come from section I as the visitor leaves it (window.DOUBT_NOW). No library.
+   State 5 (2 December): every daily report that carried a row, from data/after.js; the fourth row's two amendments
+   after its close; and each row readable as each day posted it, with the words already posted that were taken out. */
 (function () {
   "use strict";
-  var P = window.PRESENT, S = window.SEALED, D = window.DOUBT;
+  var P = window.PRESENT, S = window.SEALED, D = window.DOUBT, A = window.AFTER;
   var NS = "http://www.w3.org/2000/svg";
   function el(tag, attrs, parent, text) {
     var e = document.createElementNS(NS, tag);
@@ -69,8 +71,9 @@
       }
       DET.appendChild(quote(r.passages.end, P.passages, "data-pq"));
     }
+    showAfter(r, edge);
     var a = h("p", "note");
-    a.appendChild(document.createTextNode("The regulator's daily reports, fetched directly today: "));
+    a.appendChild(document.createTextNode("The regulator's daily reports state 4 read, fetched directly on 1 December: "));
     r.pages.forEach(function (d8, i) {
       var s = P.sources["nrc-" + d8];
       var x = h("a", null, day(d8.slice(0, 4) + "-" + d8.slice(4, 6) + "-" + d8.slice(6))); x.href = s.url;
@@ -80,6 +83,62 @@
     a.appendChild(document.createTextNode("."));
     DET.appendChild(a);
   }
+  /* state 5: the row after its end, and the entry as each day posted it */
+  function showAfter(r, edge) {
+    var ar = A && A.rows[String(r.n)];
+    if (!ar) return;
+    var after = edge ? [] : ar.postings.filter(function (p) { return p.day > r.end_posted; });
+    if (after.length) {
+      DET.appendChild(h("p", "afterhead", "AFTER THE CLOSE · READ 2 DECEMBER, ON THE STUDIO'S CASE"));
+      DET.appendChild(h("p", null, "State 4 drew this row as ending on " + day(r.end_posted) + ". The log posted it " +
+        (after.length === 2 ? "twice" : after.length + " times") + " more, on " + after.map(function (p) { return day(p.day); }).join(" and ") +
+        ", " + A.counts.abb_days_after_final_1 + " and " + A.counts.abb_days_after_final_2 + " days after the final report. Neither says what the evaluation found."));
+      ["a-when", "a-endUsers", "a-amended", "a-palo", "a-unknown"].forEach(function (pid) { DET.appendChild(quote(pid, A.passages, "data-aq")); });
+    }
+    var wrap = h("div", "reader"); wrap.setAttribute("data-reader", String(r.n));
+    wrap.appendChild(h("p", "afterhead", "AS EACH DAY'S REPORT POSTED IT · " + ar.postings.length + " POSTINGS"));
+    var bar = h("div", "ask days"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "The day's report");
+    var said = h("p", "note daysay"); said.setAttribute("aria-live", "polite");
+    var box = h("div", "entry"); box.setAttribute("tabindex", "0");
+    var bs = [];
+    function showDay(i) {
+      var p = ar.postings[i], prev = i ? ar.postings[i - 1] : null;
+      bs.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      said.textContent = "";
+      var t = "Posted " + day(p.day) + (p.last_update ? ", last updated " + day(p.last_update) : "") + ". ";
+      if (!prev) t += "The first posting in the reports read here.";
+      else if (p.same_as_prev) t += "The same words as on " + day(prev.day) + ".";
+      else {
+        t += "Against " + day(prev.day) + ": " + p.added + " words added";
+        if (p.removed) t += "; " + p.removed + " words already posted taken out" + (p.changed ? ", " + p.changed + " put in their place" : "") + ", with no mark in the entry";
+        t += ".";
+      }
+      said.textContent = t; said.setAttribute("data-day", p.day);
+      box.innerHTML = "";
+      box.appendChild(h("span", "ehead", p.head.join("\n") + "\nEvent Text\n"));
+      var tail = "\n";
+      p.segs.forEach(function (sg) {
+        var k = sg[0], tx = sg[1];
+        if (!tx) return;
+        if (!/[\n ]$/.test(tail) && !/^\n/.test(tx)) box.appendChild(document.createTextNode(" "));
+        box.appendChild(k === "same" ? document.createTextNode(tx) : h(k === "removed" ? "del" : k === "changed" ? "ins" : "span", "w-" + k, tx));
+        tail = tx;
+      });
+      var first = box.querySelector("del, ins") || box.querySelector(".w-added");
+      box.scrollTop = first ? Math.max(0, first.offsetTop - 60) : 0;
+    }
+    ar.postings.forEach(function (p, i) {
+      var b = h("button", null, day(p.day)); b.type = "button"; b.setAttribute("data-day", p.day);
+      if (p.removed) b.className = "moved";
+      b.addEventListener("click", function () { showDay(i); });
+      bar.appendChild(b); bs.push(b);
+    });
+    wrap.appendChild(bar); wrap.appendChild(said); wrap.appendChild(box);
+    wrap.appendChild(h("p", "note", "Underlined in blue: words added since the posting before. Struck: words already posted that were taken out. Bold: what took their place. A day marked with a dot changed words already posted. The entry's own dates of update are set aside."));
+    DET.appendChild(wrap);
+    showDay(ar.postings.length - 1);
+  }
+
   function showCase(x) {
     DET.innerHTML = "";
     if (door === "p21") {
@@ -146,6 +205,23 @@
         else el("rect", { x: X(end) - 4, y: y - 4, width: 8, height: 8, "class": "pclosed", "data-mark": "closed|" + end }, g);
         el("text", { x: W - R + 6, y: y + 3.5, "class": "chiptx", "data-lend": String(r.n) }, g,
           r.end === "answered" ? "answered · " + r.open_in_public + " d" : "closed, no result");
+      }
+      var ar = A && A.rows[String(r.n)];
+      if (ar) {
+        ar.postings.forEach(function (p) {
+          el("line", { x1: X(p.day), x2: X(p.day), y1: y + 6, y2: y + 11, "class": "ptick", "data-post": p.day }, g);
+        });
+        var after = edge ? [] : ar.postings.filter(function (p) { return p.day > r.end_posted; });
+        if (after.length) {
+          var last = after[after.length - 1].day;
+          el("line", { x1: X(r.end_posted) + 5, x2: X(last), y1: y, y2: y, "class": "afterspan" }, g);
+          after.forEach(function (p) {
+            var cx = X(p.day), s5 = 4.6;
+            el("path", { d: "M" + cx + " " + (y - s5) + "L" + (cx + s5) + " " + y + "L" + cx + " " + (y + s5) + "L" + (cx - s5) + " " + y + "Z", "class": "pamend", "data-amend": p.day }, g);
+          });
+          if (!narrow) el("text", { x: X(r.end_posted) + 9, y: y - 6, "class": "amtx", "data-amtx": String(r.n) }, g,
+            "amended " + (after.length === 2 ? "twice" : after.length + " times") + " after, no result added");
+        }
       }
       g.addEventListener("click", function () { pick(g); showLog(r, edge); });
       g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(g); showLog(r, edge); } });
@@ -249,6 +325,31 @@
     var v = n.getAttribute("data-p").split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, P);
     if (v !== undefined) n.textContent = /^\d{4}-\d\d-\d\d$/.test(String(v)) ? day(v) : String(v);
   });
+  if (A) {
+    document.querySelectorAll("[data-a]").forEach(function (n) {
+      var v = n.getAttribute("data-a").split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, A);
+      if (v !== undefined) n.textContent = /^\d{4}-\d\d-\d\d$/.test(String(v)) ? day(v) : String(v);
+    });
+    var ol5 = document.getElementById("srcs5");
+    if (ol5) {
+      Object.keys(A.sources).sort().forEach(function (k) {
+        var s = A.sources[k]; var li = h("li");
+        var x = h("a", null, s.cite); x.href = s.url; li.appendChild(x);
+        li.appendChild(h("span", "how", " · fetched " + s.fetched + ", " + s.how + " · sha256 " + s.sha256.slice(0, 16) + "…"));
+        ol5.appendChild(li);
+      });
+      var li3 = h("li");
+      li3.appendChild(document.createTextNode("The regulator's " + (A.scan.length - Object.keys(A.sources).length) + " other daily reports from " + day(A.counts.scan_from) + " to " + day(A.counts.scan_to) + ", fetched directly, which carry none of the five rows"));
+      li3.appendChild(h("span", "how", " · their SHA-256 in data/after.json"));
+      ol5.appendChild(li3);
+      var li4 = h("li");
+      var a4 = h("a", null, "The Studio, NOT REQUIRED, data.js, at studio " + A.studio.commit.slice(0, 7));
+      a4.href = "https://github.com/frankbueltge/studio/blob/" + A.studio.commit + "/" + A.studio.file;
+      li4.appendChild(a4);
+      li4.appendChild(h("span", "how", " · sha256 " + A.studio.sha256.slice(0, 16) + "… · its two days and two quotations agree"));
+      ol5.appendChild(li4);
+    }
+  }
   var ol = document.getElementById("srcs4");
   if (ol) {
     Object.keys(P.sources).forEach(function (k) {
