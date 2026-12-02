@@ -9405,5 +9405,77 @@
     "relevance": "A measurement-based test of how far model output departs from its training distribution, the question the atelier's closed loop faces.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "johnson-computational-creativity-irresponsible",
+    "author": "Colin G. Johnson",
+    "work": "Is it Time for Computational Creativity to Grow Up and Start being Irresponsible?",
+    "year": 2014,
+    "type": "paper",
+    "url": "https://kar.kent.ac.uk/41429/1/12.3_Johnson.pdf",
+    "tags": [
+      "maschine/ki",
+      "ästhetik",
+      "beobachter"
+    ],
+    "summary": "Paper for the Fifth International Conference on Computational Creativity (ICCC 2014) that examines the 'taking on responsibilities' clause in Colton and Wiggins' definition, with emphasis on artistic and musical creativity, and argues for locating creative responsibility in the whole human/computer system. Open access: PDF from the Kent Academic Repository (repository copy, listed as unpublished).",
+    "relevance": "Questions whether a machine can be the bearer of creative responsibility, a systems-level counterpart to the atelier's own question of who authors a nightly session.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "shapley-sound-of-failure",
+    "author": "GJ Shapley",
+    "work": "Sound of failure: experimental electronic music in our post-digital era",
+    "year": 2012,
+    "type": "paper",
+    "url": "http://hdl.handle.net/10453/21813",
+    "tags": [
+      "fehler",
+      "practice-as-research",
+      "ästhetik"
+    ],
+    "summary": "PhD thesis (UTS, 2012) that situates the author's compositions between minimalism, the post-digital, indeterminacy and complexism, and explores noise as a creative generator of form through unhindered processes. Open access: PDF in the UTS OPUS repository.",
+    "relevance": "A practice-based doctoral account of failure and noise as generative material, a sound-art route into the atelier's Error as Method.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "liu-break-step-recursive-training",
+    "author": "Yangze Liu, Zhongyi Han",
+    "work": "Break Step: Recursive Training Resonates with Replayed Sampling Noise",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2609.11149",
+    "doi": "10.48550/arxiv.2609.11149",
+    "arxiv": "2609.11149",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "arXiv preprint (cs.CL, v3 29 Sep 2026) showing that the fast loss of lexical diversity in language models trained on their own outputs, under a fixed sampling seed in vLLM, comes from the replayed shared sampler seed rather than only from gradually accumulating errors. Open access: full text on arXiv; not peer reviewed as listed.",
+    "relevance": "An empirical case that self-consuming collapse can arise from a pipeline artefact (replayed noise), directly relevant to a nightly closed loop that reuses its own output.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "mitchell-no-model-required-entropy-rate",
+    "author": "Lewis Mitchell",
+    "work": "No Model Required: Text Entropy Rate Filtering Mitigates Iterative Fine-Tuning Collapse",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2610.01493",
+    "doi": "10.48550/arxiv.2610.01493",
+    "arxiv": "2610.01493",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "epistemologie"
+    ],
+    "summary": "arXiv preprint (cs.CL, 1 Oct 2026) proposing the model-free Kontoyiannis entropy-rate estimator as a filter for synthetic training data; in a six-generation QLoRA collapse experiment on Llama-3.1-8B it reports gains in unique trigrams and vocabulary over log-probability filtering. Open access: full text on arXiv; not peer reviewed as listed.",
+    "relevance": "Offers a concrete, model-free diversity measure for detecting and damping collapse in a self-feeding loop like the atelier's.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
