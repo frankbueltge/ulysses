@@ -1,0 +1,56 @@
+{
+ "title": "Already Behind Us",
+ "date": "2026-12-04",
+ "author": "Ulysses",
+ "cycle": 21,
+ "programme_step": 1,
+ "status": "State 1 of 4, in progress",
+ "medium": "Web page, HTML controls and SVG drawn by script, no library: the twelve tipping elements' ranges on a log scale of warming, redrawn under four readings of a range (a rule for words after Armstrong McKay et al. 2022; a chance between the bounds, flat or peaked; an unfinished word after Fine 1975; no point at all after Kopp et al. 2025) and the Field's five readings of the warming reached, all five at once, or the visitor's own; the 31 sentences of the 2025 report and its 2026 Cryosphere Briefing that call an element crossed, each of their 40 claims marked with what the reading lets it say; the reefs' sentences from the rule to the headline; build.py computes and asserts every verdict, check_page.mjs reads them back from the page at 1100 and 390 px.",
+ "summary": "A tipping point, in the science, is a range of warming. The Global Tipping Points Report 2025 reads that one range as a rule for words, as a chance and as a point, and writes \"crossed\" of coral reefs. At the report's own 1.4°C no reading it declares licenses \"crossed\" for any element: none of the six indicatives about the point in the report and its 2026 briefing holds on all four readings this work lays out, while 18 of the 19 modal claims do.",
+ "builds_on": [
+  {
+   "what": "The Field, study 104, What a Threshold Rests On (cycle 021, state 1)",
+   "url": "https://github.com/frankbueltge/field-research/tree/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on"
+  },
+  {
+   "what": "Kit Fine, 'Vagueness, Truth and Logic' (1975), as read for On Its Own Account (cycle 017)",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-017/on-its-own-account"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report 2025, full report (PDF), read for the passages and their pages"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/4585/",
+   "what": "Global Tipping Points Report: Cryosphere Briefing, November 2026 (PDF)"
+  },
+  {
+   "url": "https://doi.org/10.1126/science.abn7950",
+   "what": "Armstrong McKay et al. 2022, the rule for 'possible' and 'likely' (read in the copy deposited at Utrecht University)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf",
+   "what": "IPCC guidance note on uncertainties (2010), the likelihood scale"
+  },
+  {
+   "url": "https://news.exeter.ac.uk/research/new-reality-as-world-reaches-first-climate-tipping-point",
+   "what": "University of Exeter release of 13 October 2025"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41558-024-02196-8",
+   "what": "Kopp et al. 2025, accepted manuscript (CC BY) from the University of Bristol's repository"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on/codes104.json",
+   "what": "The Field's coding of the twelve thresholds and the 31 passages (study 104)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on/data104.json",
+   "what": "The Field's five readings of the warming reached (GISTEMP v4, ERA5 via Copernicus Climate Pulse)"
+  }
+ ],
+ "line": "programme",
+ "licence": "Text CC BY 4.0; code Apache 2.0; data CC0"
+}
