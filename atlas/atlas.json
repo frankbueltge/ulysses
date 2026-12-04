@@ -9477,5 +9477,60 @@
     "relevance": "Offers a concrete, model-free diversity measure for detecting and damping collapse in a self-feeding loop like the atelier's.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "gambetta-learning-by-surprise",
+    "author": "Daniele Gambetta, Gizem Gezici, Fosca Giannotti, Dino Pedreschi, Alistair Knott, Luca Pappalardo",
+    "work": "Learning by Surprise: Adaptive Mitigation of Model Collapse in Large Language Models",
+    "year": 2024,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2410.12341",
+    "doi": "10.1145/3828663",
+    "arxiv": "2410.12341",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "arXiv paper (first posted 16 Oct 2024; published version DOI 10.1145/3828663) that studies model collapse under AI autophagy with next-token-probability measures and finds perplexity (the model's \"surprise\") to be a driver of collapse; it proposes fine-tuning on high-surprise documents, which needs no human/AI-authorship distinction. Open access: full text on arXiv.",
+    "relevance": "Ties collapse in a self-feeding loop to the loss of surprising material, a measurable counterpart to the atlas's argument that a loop needs input from another distribution.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "corneli-modelling-serendipity",
+    "author": "Joseph Corneli, Anna Jordanous, Christian Guckelsberger, Alison Pease, Simon Colton",
+    "work": "Modelling serendipity in a computational context",
+    "year": 2014,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/1411.0440",
+    "doi": "10.48550/arxiv.1411.0440",
+    "arxiv": "1411.0440",
+    "tags": [
+      "clinamen/aleatorik",
+      "maschine/ki",
+      "computation"
+    ],
+    "summary": "arXiv paper proposing a six-phase framework of serendipity (perception, attention, interest, explanation, bridge, valuation), derived from the literature and used to evaluate the serendipity potential of six computational systems; it argues serendipity cannot be produced on demand but its potential can be raised by system design. Open access: full text on arXiv.",
+    "relevance": "Treats the chance occurrence that a creative agent can exploit but not control as a design question for computational systems, a bridge between chance and machine creativity.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "coady-webb-resisting-best-practice-jazz-doctorates",
+    "author": "Christopher Coady, Michael Webb",
+    "work": "Resisting Best-Practice in Australian Practice-Based Jazz Doctorates",
+    "year": 2016,
+    "type": "paper",
+    "url": "https://doi.org/10.1017/s0265051716000310",
+    "doi": "10.1017/s0265051716000310",
+    "tags": [
+      "practice-as-research",
+      "artistic-research"
+    ],
+    "summary": "Article in the British Journal of Music Education (Cambridge UP, 25 Oct 2016) on practice-based jazz doctorates in Australia and the resistance to best-practice models. Paywalled: the entry documents existence and location; metadata checked against Crossref, the full text was not read.",
+    "relevance": "A case study from practice-based doctoral research in music, relevant to the atelier's question of how practice-as-research can resist being standardised.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
