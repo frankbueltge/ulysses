@@ -1,12 +1,13 @@
 {
- "read_on": "2026-12-04",
+ "read_on": "2026-12-05",
  "texts": {
   "r25.txt": "654a08f744ed5df8ead6033bb07604599231a39671119649055208ebaccc0dcf",
   "b26.txt": "120549c9e979b73e1145abe831175faf3bac8f5d97c0ed02b009ddf5fb27d90c",
   "am22.txt": "33dbbfd2c2968e78ccaadc98444ed8e5cf388d11b28f3d44f0a0218cd4762d92",
-  "kopp.txt": "44d6e1070060b473b4f86501951df7b38433c4e330e7c7cac7f9bcb7ab745c59",
+  "am22sm.txt": "2ccd69660c2e4f5bfbcb8e22c9bad7ad0138453dcb1f8969540c18f583c10e05",
+  "kopp.txt": "2d8fb37356ecdab171c8ab0f9518cbe4de181a963351f24ff2056ad349c518ae",
   "ipcc.txt": "197313feb7faaa86ff33f8c481c23fcc808c3dd436de7680e6cecb7baac1f0ef",
-  "exeter.html": "758775e4363826182990de16d01ff29ec3fec10d0883680a7134ee0799182902"
+  "exeter.html": "7d83170f6c34ccc709ea2906a5cf4200d1f90fe746d24d6287d35d5e72f7acf7"
  },
  "passages": {
   "C01": [
@@ -150,8 +151,56 @@
   "K-benchmarks": [
    9
   ],
+  "B26-now": [
+   3
+  ],
   "K-lenton2008": [
    11
+  ],
+  "DEF-GrIS": [
+   4
+  ],
+  "DEF-WAIS": [
+   5
+  ],
+  "DEF-EASB": [
+   6
+  ],
+  "DEF-EAIS": [
+   8
+  ],
+  "DEF-GLCR": [
+   8
+  ],
+  "DEF-PFAT": [
+   10
+  ],
+  "DEF-SPG": [
+   13
+  ],
+  "DEF-WAM": [
+   14
+  ],
+  "DEF-AMOC": [
+   12
+  ],
+  "DEF-AMAZ": [
+   17
+  ],
+  "DEF-BORF": [
+   15
+  ],
+  "DEF-REEF": [
+   14
+  ],
+  "DEF-PFAT+": [
+   10
+  ],
+  "DEF-AMAZ+": [
+   17
+  ],
+  "DEF-REEF+": [
+   14
   ]
  }
 }

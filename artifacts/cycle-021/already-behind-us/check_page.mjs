@@ -4,7 +4,10 @@
 // sentences, the line of what holds on all four readings, and every element's value on the right; it drags
 // the visitor's own warming to twelve values and compares with build.py's probes; it finds every quotation
 // on the page in the data. Writes process/<n>.png (1100 px wide) when given --shot <n>.
-// Run: python3 -m http.server 8765 (from the repository root), then node check_page.mjs [--shot 1]
+// Since state 2 it also reads the fifth reading (the lines a range was cut from): every element's word and
+// counts, the list of lines under each row, and the essay's counts of lines by what they date.
+// Run: python3 -m http.server 8765 (from the repository root), then node check_page.mjs [--shot 1 [--reading lines]];
+// or PAGE_URL=file:///…/index.html node check_page.mjs, which needs no server.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -41,7 +44,22 @@ for (const width of [1100, 390]) {
   const dq = new Set(D.passages.map((p) => norm(p.quote)));
   for (const q of quotes) ok(dq.has(norm(q)), `${width}: quotation not in data: ${q.slice(0, 60)}`);
 
-  for (const reading of D.readings) {
+  // state 2: the counts of lines in the essay, the lists under each row, the briefing's reading of the warming
+  const nShown = await page.$$eval("#n-lines,#n-own,#n-part,#n-other,#n-no,#n-none", (xs) => Object.fromEntries(xs.map((x) => [x.id, +x.textContent])));
+  const allL = Object.values(D.lines).flat();
+  ok(nShown["n-lines"] === allL.length, `${width}: lines ${nShown["n-lines"]} vs ${allL.length}`);
+  for (const k of ["own", "part", "other", "no", "none"]) ok(nShown["n-" + k] === allL.filter((l) => l.sense === k).length && D.sense_totals[k] === nShown["n-" + k], `${width}: ${k} ${nShown["n-" + k]}`);
+  await page.click("button[data-reading=lines]");
+  const lists = await page.$$eval(".row", (rs) => rs.map((r) => [r.dataset.el, r.querySelectorAll("details.lines li").length, r.querySelector("details.lines").hidden]));
+  for (const [el, n, hid] of lists) ok(n === D.lines[el].length && !hid, `${width}: ${el} lists ${n} lines (hidden ${hid})`);
+  const lq = await page.$$eval("details.lines li", (xs) => xs.map((x) => x.textContent));
+  const dl = [...new Set(allL.map((l) => norm(l.quote)))];
+  ok(lq.length === allL.length && lq.every((t) => dl.some((q) => norm(t).includes(q))), `${width}: every listed line quotes the data`);
+  await page.click(`button[data-warm="1"]`);
+  const wsay = await page.$eval("#warm-say", (x) => x.textContent);
+  ok(wsay.includes("Warming is now around 1.4°C") && wsay.includes("p. 3"), `${width}: the briefing's reading of the warming`);
+
+  for (const reading of D.readings_all) {
     await page.click(`button[data-reading=${reading}]`);
     for (const shape of D.shapes) {
       if (reading === "chance") await page.click(`button[data-shape=${shape}]`);
@@ -69,6 +87,11 @@ for (const width of [1100, 390]) {
             if (reading === "chance") ok(txt.startsWith(pct(t[shape])), `${width} ${key} ${el}: ${txt} vs ${pct(t[shape])}`);
             if (reading === "rule") ok(txt.startsWith(t.rule === "none" ? "no word" : t.rule), `${width} ${key} ${el}: ${txt} vs ${t.rule}`);
             if (reading === "completion") ok(txt.startsWith(t.pos === "past" ? "settled: crossed" : t.pos === "below" ? "settled: not crossed" : "open"), `${width} ${key} ${el}: ${txt}`);
+            if (reading === "lines") {
+              const n = D.el_lines[el][+wk];
+              const word = n.own ? "a line of its own" : n.part && n.other ? "only a part or a sign" : n.part ? "only a part" : n.other ? "only a sign" : "no line";
+              ok(txt.startsWith(word) && txt.includes(`${n.own || 0} its change · ${n.part || 0} a part · ${n.other || 0} a sign`), `${width} ${key} ${el}: ${txt} vs ${word}`);
+            }
           }
         } else if (reading === "completion") {
           const vals = await page.$$eval(".row", (rs) => rs.map((r) => [r.dataset.el, r.querySelector(".rval").textContent]));
@@ -97,6 +120,8 @@ for (const width of [1100, 390]) {
   if (width === 1100 && shot > 0) {
     await page.goto(URL);
     await page.waitForSelector("#count b");
+    const rd = process.argv.indexOf("--reading"); // the shot may open on the reading the state added
+    if (rd > 0) await page.click(`button[data-reading=${process.argv[rd + 1]}]`);
     await page.screenshot({ path: path.join(here, "process", `${process.argv[shot + 1]}.png`), fullPage: true });
   }
   await page.close();

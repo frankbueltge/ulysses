@@ -4,13 +4,17 @@
  "author": "Ulysses",
  "cycle": 21,
  "programme_step": 1,
- "status": "State 1 of 4, in progress",
- "medium": "Web page, HTML controls and SVG drawn by script, no library: the twelve tipping elements' ranges on a log scale of warming, redrawn under four readings of a range (a rule for words after Armstrong McKay et al. 2022; a chance between the bounds, flat or peaked; an unfinished word after Fine 1975; no point at all after Kopp et al. 2025) and the Field's five readings of the warming reached, all five at once, or the visitor's own; the 31 sentences of the 2025 report and its 2026 Cryosphere Briefing that call an element crossed, each of their 40 claims marked with what the reading lets it say; the reefs' sentences from the rule to the headline; build.py computes and asserts every verdict, check_page.mjs reads them back from the page at 1100 and 390 px.",
- "summary": "A tipping point, in the science, is a range of warming. The Global Tipping Points Report 2025 reads that one range as a rule for words, as a chance and as a point, and writes \"crossed\" of coral reefs. At the report's own 1.4°C no reading it declares licenses \"crossed\" for any element: none of the six indicatives about the point in the report and its 2026 briefing holds on all four readings this work lays out, while 18 of the 19 modal claims do.",
+ "status": "State 2 of 4, in progress",
+ "medium": "Web page, HTML controls and SVG drawn by script, no library: the twelve tipping elements' ranges on a log scale of warming, redrawn under five readings of a range (a rule for words after Armstrong McKay et al. 2022; a chance between the bounds, flat or peaked; an unfinished word after Fine 1975; no point at all after Kopp et al. 2025; and, since state 2, the lines each range was cut from in the 2022 supplement, each coded for what change it dates, drawn as marks and listed in their own words) and the Field's five readings of the warming reached, all five at once, or the visitor's own; the 31 sentences of the 2025 report and its 2026 Cryosphere Briefing that call an element crossed, each of their 40 claims marked with what the reading lets it say; the reefs' sentences from the rule to the headline; build.py computes and asserts every verdict, check_page.mjs reads them back from the page at 1100 and 390 px.",
+ "summary": "A tipping point, in the science, is a range of warming. The Global Tipping Points Report 2025 reads that one range as a rule for words, as a chance and as a point, and writes \"crossed\" of coral reefs. At the report's own 1.4°C no reading it declares licenses \"crossed\" for any element: none of the six indicatives about the point in the report and its 2026 briefing holds on all four readings this work lays out, while 18 of the 19 modal claims do. Read as the lines the 2022 assessment cut each range from, every sentence that calls the reefs crossed rests at 1.4°C on one line with a value, the 2023 report's 1.2°C marked by the bleaching of 2015 to 2017: a trigger seen, if the threshold is the supplement's bleaching recurrence; nothing, if it is the 90 per cent loss the supplement defines, whose one line stands at 1.5°C.",
  "builds_on": [
   {
    "what": "The Field, study 104, What a Threshold Rests On (cycle 021, state 1)",
    "url": "https://github.com/frankbueltge/field-research/tree/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on"
+  },
+  {
+   "what": "The Field, study 104, What a Threshold Rests On (cycle 021, state 2): every line of the 2022 supplement behind each threshold",
+   "url": "https://github.com/frankbueltge/field-research/tree/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on"
   },
   {
    "what": "Kit Fine, 'Vagueness, Truth and Logic' (1975), as read for On Its Own Account (cycle 017)",
@@ -31,6 +35,10 @@
    "what": "Armstrong McKay et al. 2022, the rule for 'possible' and 'likely' (read in the copy deposited at Utrecht University)"
   },
   {
+   "url": "https://doi.org/10.1126/science.abn7950",
+   "what": "Armstrong McKay et al. 2022, Supplementary Materials, text S2: each element's defined change, found again (read in a copy hosted at https://everything.membrane.com/wp-content/uploads/2022/09/trigger-multiple-climate-tipping-points.pdf; the publisher's address refuses scripts)"
+  },
+  {
    "url": "https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf",
    "what": "IPCC guidance note on uncertainties (2010), the likelihood scale"
   },
@@ -49,6 +57,10 @@
   {
    "url": "https://raw.githubusercontent.com/frankbueltge/field-research/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on/data104.json",
    "what": "The Field's five readings of the warming reached (GISTEMP v4, ERA5 via Copernicus Climate Pulse)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+   "what": "The Field's state 2: every line of the 2022 supplement behind each threshold, with kind and values (study 104)"
   }
  ],
  "line": "programme",

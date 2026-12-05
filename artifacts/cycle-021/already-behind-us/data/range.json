@@ -1,7 +1,7 @@
 {
  "work": "Already Behind Us",
- "state": 1,
- "built": "2026-12-04",
+ "state": 2,
+ "built": "2026-12-05",
  "field": {
   "study": 104,
   "commit": "aab4dd47c49ec5fd4bcbde3d78044807eee7ec34",
@@ -12,6 +12,2837 @@
    "quotes104.json": "485394690de07f8bbe512fb84d4bedf81a46a7734649c7c0afbc06d5caae193b"
   }
  },
+ "field2": {
+  "study": 104,
+  "state": 2,
+  "commit": "70736ae9e84ce8a74420787201473c0475dc414c",
+  "tree": "https://github.com/frankbueltge/field-research/tree/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on",
+  "sha256": {
+   "codes104s2.json": "8d00c0062f618af46f3810595abbe758d7ef279edfff634ad5c456fe7b2622fe"
+  }
+ },
+ "readings_all": [
+  "rule",
+  "chance",
+  "completion",
+  "nopoint",
+  "lines"
+ ],
+ "lines": {
+  "REEF": [
+   {
+    "id": "R1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+max",
+    "values": [
+     1.5,
+     2.0
+    ],
+    "quote": "is based on modelling studies in which 70-90% of warm-water coral reefs are severely degraded at ~1.5°C",
+    "sense": "own",
+    "committed": false,
+    "note": "70-90% severely degraded at ~1.5°C, ~99% by 2°C",
+    "pts": [
+     [
+      1.5,
+      "own"
+     ],
+     [
+      2.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "R2",
+    "doc": "AM22SM",
+    "kind": "unstated",
+    "places": "max",
+    "values": [
+     2.0
+    ],
+    "quote": "a different and slightly higher critical thermal threshold of 8 Degree Heating Weeks is reached around 2°C, providing support for this as an upper bound (187)",
+    "sense": "other",
+    "committed": false,
+    "note": "a heat-stress level (8 degree heating weeks)",
+    "pts": [
+     [
+      2.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "R3",
+    "doc": "AM22SM",
+    "kind": "unstated",
+    "places": "central",
+    "values": [
+     1.5,
+     2.0
+    ],
+    "quote": "current local-scale thermal refugia in global coral reefs decline from 84% now to 0.2% at 1.5˚C (and 0% at 2.0˚C) (185)",
+    "sense": "other",
+    "committed": false,
+    "note": "thermal refugia decline",
+    "pts": [
+     [
+      1.5,
+      "other"
+     ],
+     [
+      2.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "R4",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "Current observations support the lower bound, with mass bleaching events now occurring frequently across the tropics and for example in the Great Barrier Reef five times since 1998 (187)",
+    "sense": "other",
+    "committed": false,
+    "note": "mass bleaching events",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "REEF-R23-central",
+    "doc": "R23",
+    "kind": "obs",
+    "places": "central",
+    "values": [
+     1.2
+    ],
+    "quote": "with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017",
+    "sense": "other",
+    "committed": false,
+    "note": "the bleaching events of 2015-2017: events, not the recurrence (twice a decade) the supplement takes as the die-off threshold, nor the 90% loss it takes as die-off",
+    "pts": [
+     [
+      1.2,
+      "other"
+     ]
+    ],
+    "ews": false
+   },
+   {
+    "id": "REEF-R23-max",
+    "doc": "R23",
+    "kind": "expert",
+    "places": "max",
+    "values": [
+     1.5
+    ],
+    "quote": "should be adjusted, narrowing and lowering the range to 1-1.5°C",
+    "sense": "none",
+    "committed": false,
+    "note": "the assessors' adjustment; no change named",
+    "pts": [
+     [
+      1.5,
+      "none"
+     ]
+    ],
+    "ews": false
+   }
+  ],
+  "PFAT": [
+   {
+    "id": "P1",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "central+min",
+    "values": [
+     1.0,
+     1.5
+    ],
+    "quote": "palaeorecords showing thaw in non-continuous Siberian permafrost in the MIS-5 interglacial (~1-1.5°C, providing our lower bound) and substantial permafrost thaw during LIG (~1.5°C, providing our central estimate) (55, 163)",
+    "sense": "part",
+    "committed": false,
+    "note": "thaw in non-continuous Siberian permafrost (~1-1.5°C); substantial thaw in the Last Interglacial (~1.5°C)",
+    "pts": [
+     [
+      1.0,
+      "part"
+     ],
+     [
+      1.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P2",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     1.5
+    ],
+    "quote": "vegetation models indicating widespread abrupt ecosystem",
+    "sense": "other",
+    "committed": false,
+    "note": "abrupt shifts of tundra to boreal forest, likely with thaw",
+    "pts": [
+     [
+      1.5,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.4
+    ],
+    "quote": "permafrost-enabled Earth system models showing substantial permafrost thaw under RCP4.5 scenarios (~2.4°C by 2100 in CMIP5, providing our upper bound) (164–166)",
+    "sense": "own",
+    "committed": false,
+    "note": "substantial thaw by 2100",
+    "pts": [
+     [
+      2.4,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     1.6
+    ],
+    "quote": "and in some cases under RCP2.6 (peak ~1.6°C in CMIP5) (167)",
+    "sense": "own",
+    "committed": false,
+    "note": "substantial thaw in some low-emission runs",
+    "pts": [
+     [
+      1.6,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P5",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "support",
+    "values": [
+     1.5,
+     2.0
+    ],
+    "quote": "an assessment of permafrost distribution sensitivity indicating that 4.8 million km2 of permafrost will be committed to loss at 1.5°C and 6.6 Mkm2 at 2°C (151)",
+    "sense": "part",
+    "committed": true,
+    "note": "4.8 million km² committed to loss",
+    "pts": [
+     [
+      1.5,
+      "part"
+     ],
+     [
+      2.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P6",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "support",
+    "values": [
+     3.3
+    ],
+    "quote": "palaeorecords and modelling indicate mid-Pliocene warmth (~3.3°C) would result in the majority of alpine permafrost being lost (168)",
+    "sense": "part",
+    "committed": false,
+    "note": "most alpine permafrost (Pliocene)",
+    "pts": [
+     [
+      3.3,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P7",
+    "doc": "AM22SM",
+    "kind": "unstated",
+    "places": "support",
+    "values": [
+     1.7,
+     2.8
+    ],
+    "quote": "Fennoscandia and Northwest Siberia will become unsuitable for permafrost-peatlands by ~1.7°C and ~2.8°C respectively (169)",
+    "sense": "part",
+    "committed": false,
+    "note": "two regions unsuitable for permafrost peatlands",
+    "pts": [
+     [
+      1.7,
+      "part"
+     ],
+     [
+      2.8,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "P8",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "support",
+    "values": [
+     1.0
+    ],
+    "quote": "methane budgets up to 2016-2017 show limited contribution by permafrost thaw to observed global methane increases, suggesting warming of ~1°C was insufficient to generate a significant permafrost-carbon feedback",
+    "sense": "no",
+    "committed": false,
+    "note": "~1°C insufficient for a significant permafrost-carbon feedback",
+    "pts": [
+     [
+      1.0,
+      "no"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "GrIS": [
+   {
+    "id": "G1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "range",
+    "values": [
+     0.8,
+     3.0
+    ],
+    "quote": "Threshold estimates for GrIS of 1.5°C (0.8-3°C) largely follow (39)",
+    "sense": "own",
+    "committed": false,
+    "note": "the threshold as such, after (39)",
+    "pts": [
+     [
+      0.8,
+      "own"
+     ],
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "G2",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "central",
+    "values": [
+     1.5
+    ],
+    "quote": "with additional support for a best estimate of ~1.5°C from both modelling and palaeorecords (40, 43, 44, 111, 112)",
+    "sense": "own",
+    "committed": false,
+    "note": "a best estimate of the threshold",
+    "pts": [
+     [
+      1.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "G3",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [
+     0.8
+    ],
+    "quote": "Negative surface mass balance from 2000-2005 (at regional warming of ~2°C, i.e. at ~0.8°C GMST) and early warning signals from Central-west Greenland after regional 2°C provide a lower threshold bound (11, 37)",
+    "sense": "other",
+    "committed": false,
+    "note": "a negative surface mass balance and early-warning signals",
+    "pts": [
+     [
+      0.8,
+      "other"
+     ]
+    ],
+    "ews": true,
+    "values_from": null
+   },
+   {
+    "id": "G4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     3.0
+    ],
+    "quote": "(44) indicates 5m of sea level rise equivalent (SLE) from GrIS is locked in at >3°C",
+    "sense": "own",
+    "committed": true,
+    "note": "5 m of ~7 m sea-level equivalent locked in: the majority",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "G5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.5,
+     4.5
+    ],
+    "quote": "(64) indicates that ~2.5°C is likely sufficient for collapse in >10ky and ~4.5°C is sufficient for collapse within 6ky",
+    "sense": "own",
+    "committed": true,
+    "note": "collapse in more than 10,000 years, or within 6,000",
+    "pts": [
+     [
+      2.5,
+      "own"
+     ],
+     [
+      4.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "G6",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "max",
+    "values": [
+     0.5,
+     2.5
+    ],
+    "quote": "palaeoclimate data suggests past GrIS and WAIS retreats occurred in the 300-400 ppm CO2 range (i.e. ~0.5-2.5°C at an Earth system sensitivity of ~6°C per CO2 doubling, but also depending on orbital forcing) (42)",
+    "sense": "part",
+    "committed": false,
+    "note": "past retreats, in the clause's word",
+    "pts": [
+     [
+      0.5,
+      "part"
+     ],
+     [
+      2.5,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "G7",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "max",
+    "values": [
+     3.0,
+     2.5
+    ],
+    "quote": "IPCC AR6 assess >3°C as leading to near complete GrIS loss over multiple millennia (and that >2.5°C was sufficient for this in the mid-Pliocene Warm Period)",
+    "sense": "own",
+    "committed": true,
+    "note": "near complete loss over multiple millennia",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ],
+     [
+      2.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "GrIS-R25-max",
+    "doc": "R25",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     3.4
+    ],
+    "quote": "an updated threshold range of 0.8-3.4°C",
+    "sense": "own",
+    "committed": false,
+    "note": "near full melt",
+    "pts": [
+     [
+      3.4,
+      "own"
+     ]
+    ],
+    "ews": false
+   }
+  ],
+  "WAIS": [
+   {
+    "id": "W1",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "support",
+    "values": [
+     0.5,
+     2.5
+    ],
+    "quote": "Palaeorecords indicate that WAIS retreats previously occurred when CO2 was 300-400ppm (i.e. ~0.5-2.5°C at an Earth system sensitivity of ~6°C per CO2 doubling, but also depending on orbital forcing) (42)",
+    "sense": "part",
+    "committed": false,
+    "note": "past retreats, in the clause's word",
+    "pts": [
+     [
+      0.5,
+      "part"
+     ],
+     [
+      2.5,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W2",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "central+min",
+    "values": [
+     1.0,
+     1.5
+    ],
+    "quote": "likely occurred during previous interglacials (including the Last Interglacial; LIG) at around ~1-1.5°C (46, 50, 120)",
+    "sense": "own",
+    "committed": false,
+    "note": "past retreats in interglacials, which the main text calls past collapses (46)",
+    "pts": [
+     [
+      1.0,
+      "own"
+     ],
+     [
+      1.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.7
+    ],
+    "quote": "long-term WAIS collapse could be committed by ~2.7°C (64)",
+    "sense": "own",
+    "committed": true,
+    "note": "long-term collapse committed",
+    "pts": [
+     [
+      2.7,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.0,
+     3.0
+    ],
+    "quote": "or at ~2-3°C (122)",
+    "sense": "own",
+    "committed": true,
+    "note": "long-term collapse committed",
+    "pts": [
+     [
+      2.0,
+      "own"
+     ],
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.0,
+     2.7
+    ],
+    "quote": "2-2.7°C (123, 124)",
+    "sense": "own",
+    "committed": true,
+    "note": "long-term collapse committed",
+    "pts": [
+     [
+      2.0,
+      "own"
+     ],
+     [
+      2.7,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W6",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     2.5,
+     3.0
+    ],
+    "quote": "or 2.5-3°C (40)",
+    "sense": "own",
+    "committed": true,
+    "note": "long-term collapse committed",
+    "pts": [
+     [
+      2.5,
+      "own"
+     ],
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W7",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "max",
+    "values": [
+     3.0
+    ],
+    "quote": "palaeoclimate models and records indicating no WAIS during the warm Pliocene (~3°C) (125, 126)",
+    "sense": "own",
+    "committed": false,
+    "note": "no ice sheet in the warm Pliocene",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W8",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     3.0
+    ],
+    "quote": "Including Marine Ice Cliff Instability (MICI) in models results in near-term WAIS collapse by ~3°C (51, 127)",
+    "sense": "own",
+    "committed": false,
+    "note": "near-term collapse with ice-cliff instability",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W9",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     3.0
+    ],
+    "quote": "or in the equally warm Pliocene (128)",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse in the Pliocene, with ice-cliff instability",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W10",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "recent observations that ice shelf retreat around WAIS is progressing rapidly (131–135)",
+    "sense": "other",
+    "committed": false,
+    "note": "ice-shelf retreat progressing",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W11",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [],
+    "quote": "modelling suggesting that current melt rates might be enough for self-sustained grounding line retreat to occur (7)",
+    "sense": "part",
+    "committed": false,
+    "note": "self-sustained grounding-line retreat",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W12",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [],
+    "quote": "at least partial collapse when run to equilibrium (25)",
+    "sense": "part",
+    "committed": true,
+    "note": "at least partial collapse, at equilibrium",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W13",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "observations that grounding lines may already be close to this threshold (8, 138)",
+    "sense": "other",
+    "committed": false,
+    "note": "grounding lines close to the threshold",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W14",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "with rapid grounding line retreat close to the retrograde slope in the Thwaites and Pine Island glaciers (9, 10, 139)",
+    "sense": "other",
+    "committed": false,
+    "note": "grounding-line retreat in two glaciers",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "W15",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [],
+    "quote": "long-term irreversible retreat in the Amundsen Sea Embayment cannot be ruled out for current climate conditions (140)",
+    "sense": "part",
+    "committed": true,
+    "note": "irreversible retreat in one embayment cannot be ruled out",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "SPG": [
+   {
+    "id": "S1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "range",
+    "values": [
+     1.1,
+     1.8,
+     3.8
+    ],
+    "quote": "Threshold estimates for LABC of 1.8°C (1.1-3.8°C) were adopted from the CMIP5 assessment of (65)",
+    "sense": "own",
+    "committed": false,
+    "note": "the threshold as such, from (65)",
+    "pts": [
+     [
+      1.1,
+      "own"
+     ],
+     [
+      1.8,
+      "own"
+     ],
+     [
+      3.8,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "S2",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     1.5,
+     2.0
+    ],
+    "quote": "in the ~2040s (i.e. at ~1.5-2°C GMST) and so supports the best estimate above (66)",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse-triggered abrupt cooling in the 2040s",
+    "pts": [
+     [
+      1.5,
+      "own"
+     ],
+     [
+      2.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "S3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     1.5,
+     1.6,
+     1.9,
+     3.8
+    ],
+    "quote": "covered some additional cases compared with the CMIP5 abrupt events database (19)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt events in CMIP5 (Table S2)",
+    "pts": [
+     [
+      1.5,
+      "own"
+     ],
+     [
+      1.6,
+      "own"
+     ],
+     [
+      1.9,
+      "own"
+     ],
+     [
+      3.8,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": "Table S2 (Labrador Sea convection collapse: mean 1.9; RCP8.5 3.8, RCP4.5 1.6, RCP2.6 1.5)"
+   }
+  ],
+  "GLCR": [
+   {
+    "id": "C1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     2.0
+    ],
+    "quote": "is projected to occur globally at around 2°C (with some spatial heterogeneity), implying eventual disappearance for many of these glaciers (62)",
+    "sense": "part",
+    "committed": true,
+    "note": "peak water; eventual disappearance of many glaciers",
+    "pts": [
+     [
+      2.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C2",
+    "doc": "AM22SM",
+    "kind": "unstated",
+    "places": "central",
+    "values": [
+     2.0
+    ],
+    "quote": "2°C is sufficient to commit near-total loss of European glaciers (20)",
+    "sense": "part",
+    "committed": true,
+    "note": "European glaciers",
+    "pts": [
+     [
+      2.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     2.7
+    ],
+    "quote": "Modelling by (64) suggests warming of ~2.7°C will lead to ~68% of extra-Antarctic glacier mass being lost after 200 years",
+    "sense": "own",
+    "committed": true,
+    "note": "~68% of extra-Antarctic mass after 200 years",
+    "pts": [
+     [
+      2.7,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "quote": "Greenland and Antarctica are committed to be lost at ~2°C and ~75-80% lost by ~3°C (149)",
+    "sense": "own",
+    "committed": true,
+    "note": "~65% committed at ~2°C, 75-80% by ~3°C; the clause carries no 1°C",
+    "pts": [
+     [
+      2.0,
+      "own"
+     ],
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     3.0
+    ],
+    "quote": "Additional support for an upper bound of ~3°C is provided by a recent assessment of future glacier mass loss across multiple glacier models (150)",
+    "sense": "part",
+    "committed": false,
+    "note": "mass loss across models (a median of ~18% by 2100)",
+    "pts": [
+     [
+      3.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C6",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     1.7
+    ],
+    "quote": "with the modelling of (40) showing all glaciers (including polar glaciers) were eventually lost on millennial timescales at 1.7°C, supporting the lower bound of 1.5°C",
+    "sense": "own",
+    "committed": true,
+    "note": "all glaciers eventually lost, on millennial timescales",
+    "pts": [
+     [
+      1.7,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "C7",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "support",
+    "values": [
+     1.5,
+     5.0
+    ],
+    "quote": "This corresponds with AR6's assessment (with low confidence) that 40-50% of glacier mass outside Antarctica (but including the Arctic) will be lost at 1.5-2°C",
+    "sense": "part",
+    "committed": false,
+    "note": "40-50% of mass at 1.5-2°C; 60-75% at 3-5°C",
+    "pts": [
+     [
+      1.5,
+      "part"
+     ],
+     [
+      5.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "WAM": [
+   {
+    "id": "H1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "range",
+    "values": [
+     2.1,
+     2.8,
+     3.5
+    ],
+    "quote": "primarily on the temperature range in which abrupt shifts occur in CMIP5 models (19)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt shifts in CMIP5",
+    "pts": [
+     [
+      2.1,
+      "own"
+     ],
+     [
+      2.8,
+      "own"
+     ],
+     [
+      3.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": "Table S2 (East Sahel vegetation changes: mean 2.8; RCP8.5 3.5, RCP4.5 2.8, RCP2.6 2.1; one model)"
+   },
+   {
+    "id": "H2",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "min",
+    "values": [],
+    "quote": "with additional support for the lower bound from WAM shifts occurring beyond regional warming of 2°C in the early Holocene African humid period and future (190, 191)",
+    "sense": "own",
+    "committed": false,
+    "note": "monsoon shifts beyond a regional 2°C (early Holocene); no global value",
+    "pts": [],
+    "ews": false,
+    "values_from": "regional warming of 2°C, no global figure given"
+   },
+   {
+    "id": "H3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     4.3
+    ],
+    "quote": "for the upper bound from other models showing Sahel greening during the 21st century but later declining under RCP8.5 (<4.3°C)",
+    "sense": "other",
+    "committed": false,
+    "note": "greening, then declining",
+    "pts": [
+     [
+      4.3,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "H4",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "max",
+    "values": [
+     2.5,
+     3.0
+    ],
+    "quote": "in general statistically significant changes in regional precipitation is expected by 2.5-3°C (23)",
+    "sense": "other",
+    "committed": false,
+    "note": "significant change in regional precipitation",
+    "pts": [
+     [
+      2.5,
+      "other"
+     ],
+     [
+      3.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "EASB": [
+   {
+    "id": "E1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     3.6,
+     3.9
+    ],
+    "quote": "in scenarios warmer than RCP6.0 (at 3.6-3.9°C) in (40)",
+    "sense": "own",
+    "committed": false,
+    "note": "Wilkes Basin collapse",
+    "pts": [
+     [
+      3.6,
+      "own"
+     ],
+     [
+      3.9,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E2",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     3.0
+    ],
+    "quote": "beyond ~3°C in (122)",
+    "sense": "own",
+    "committed": false,
+    "note": "Wilkes Basin collapse",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     3.0,
+     6.0
+    ],
+    "quote": "and in the 3-6°C range in (25)",
+    "sense": "own",
+    "committed": false,
+    "note": "Wilkes Basin collapse",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ],
+     [
+      6.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     4.6,
+     4.9
+    ],
+    "quote": "the Aurora basin is lost in scenarios warmer than RCP8.5 (at peak 4.6-4.9°C) in (40)",
+    "sense": "own",
+    "committed": false,
+    "note": "Aurora Basin lost",
+    "pts": [
+     [
+      4.6,
+      "own"
+     ],
+     [
+      4.9,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     5.5
+    ],
+    "quote": "by ~5.5°C in (122)",
+    "sense": "own",
+    "committed": false,
+    "note": "Aurora Basin lost",
+    "pts": [
+     [
+      5.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E6",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     6.0,
+     8.0
+    ],
+    "quote": "and in the 6-8°C range in (25)",
+    "sense": "own",
+    "committed": false,
+    "note": "Aurora Basin lost",
+    "pts": [
+     [
+      6.0,
+      "own"
+     ],
+     [
+      8.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E7",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     4.5
+    ],
+    "quote": "(124) find that both Wilkes and Aurora collapse only occurs",
+    "sense": "own",
+    "committed": false,
+    "note": "both basins collapse only beyond it",
+    "pts": [
+     [
+      4.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E8",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     4.3
+    ],
+    "quote": "find that holding RCP8.5 warming at 2100 levels (~4.3°C) until 3000CE triggers Wilkes and Aurora retreat only in extreme sub-shelf melt parameterizations",
+    "sense": "part",
+    "committed": true,
+    "note": "retreat of both basins, only under extreme melt, held to 3000 CE",
+    "pts": [
+     [
+      4.3,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E9",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     2.7
+    ],
+    "quote": "another modelling study found substantial long-term losses from both WAIS and EASB by ~2.7°C (64)",
+    "sense": "part",
+    "committed": true,
+    "note": "substantial long-term losses",
+    "pts": [
+     [
+      2.7,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E10",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "support",
+    "values": [
+     5.0
+    ],
+    "quote": "Models resolving MICI feature future EASB collapse triggered by 2100 in RCP8.5 (i.e. at <5°C) but not at ~3°C by 2300",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse by 2100 at under 5°C, not at ~3°C by 2300",
+    "pts": [
+     [
+      5.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E11",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "min",
+    "values": [
+     0.5,
+     2.5
+    ],
+    "quote": "(i.e. ~0.5-2.5°C at an Earth system sensitivity of ~6°C per CO2 doubling, but also depending on orbital forcing) (42), supporting the possibility of EASB retreat below 3°C",
+    "sense": "part",
+    "committed": false,
+    "note": "a more mobile portion retreats (palaeo)",
+    "pts": [
+     [
+      0.5,
+      "part"
+     ],
+     [
+      2.5,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E12",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "central",
+    "values": [
+     3.0
+    ],
+    "quote": "Palaeorecords and models of the warm Pliocene indicate EASB retreat by ~3°C (125, 126, 128, 144)",
+    "sense": "part",
+    "committed": false,
+    "note": "retreat (the central estimate: substantial retreat in at least the Wilkes Basin)",
+    "pts": [
+     [
+      3.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E13",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "min",
+    "values": [
+     1.5,
+     3.0
+    ],
+    "quote": "in palaeorecords (42) or models (50, 51), supporting a lower threshold bound between ~1.5°C and ~3°C",
+    "sense": "no",
+    "committed": false,
+    "note": "substantial retreat not found at ~1-1.5°C (Last Interglacial); the Field's 1.5 and 3 are the bound the clause supports",
+    "pts": [
+     [
+      1.0,
+      "no"
+     ],
+     [
+      1.5,
+      "no"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E14",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "Current observations also support current warming being insufficient to drive significant grounding line retreat in the EASBs (140)",
+    "sense": "no",
+    "committed": false,
+    "note": "current warming insufficient (observations)",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "E15",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "support",
+    "values": [
+     3.0,
+     5.0
+    ],
+    "quote": "Our range also aligns with the AR6's assessment that at 3-5°C",
+    "sense": "part",
+    "committed": true,
+    "note": "substantial parts or all of the Wilkes Basin, over multiple millennia (AR6)",
+    "pts": [
+     [
+      3.0,
+      "part"
+     ],
+     [
+      5.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "AMAZ": [
+   {
+    "id": "Z1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     3.0,
+     4.0
+    ],
+    "quote": "several different vegetation and Earth system models projecting partial dieback in the 3-4°C range (78)",
+    "sense": "part",
+    "committed": false,
+    "note": "partial dieback",
+    "pts": [
+     [
+      3.0,
+      "part"
+     ],
+     [
+      4.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z2",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+max",
+    "values": [
+     3.5,
+     5.0
+    ],
+    "quote": "abrupt vegetation shifts in the Amazon above ~3.5°C in a dynamic vegetation model (84)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt vegetation shifts in the Amazon",
+    "pts": [
+     [
+      3.5,
+      "own"
+     ],
+     [
+      5.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     3.0
+    ],
+    "quote": "localized losses in the south and east under RCP8.5 by 2070 (~3°C, (218))",
+    "sense": "part",
+    "committed": false,
+    "note": "localized losses in the south and east",
+    "pts": [
+     [
+      3.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     4.0
+    ],
+    "quote": "and 2100 (~4°C, (77)) in hydrological and statistical models",
+    "sense": "part",
+    "committed": false,
+    "note": "localized losses in the south and east",
+    "pts": [
+     [
+      4.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     4.0
+    ],
+    "quote": "at risk of tipping by ~4°C in a global hydrological model (18)",
+    "sense": "other",
+    "committed": false,
+    "note": "becoming bistable: at risk of tipping",
+    "pts": [
+     [
+      4.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z6",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     3.0
+    ],
+    "quote": "being passed at ~3°C in HadCM3 (220)",
+    "sense": "other",
+    "committed": false,
+    "note": "a precipitation threshold passed",
+    "pts": [
+     [
+      3.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z7",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+min+max",
+    "values": [
+     2.0,
+     3.0,
+     4.0,
+     5.0
+    ],
+    "quote": "dieback in the east in one vegetation model occurring at 2-3°C if CO2 fertilization rates fall by 100% vs. 1960-1990 and 4-5°C if CO2 fertilization rates fall by 75%",
+    "sense": "part",
+    "committed": false,
+    "note": "dieback in the east, if CO2 fertilisation falls",
+    "pts": [
+     [
+      2.0,
+      "part"
+     ],
+     [
+      3.0,
+      "part"
+     ],
+     [
+      4.0,
+      "part"
+     ],
+     [
+      5.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z8",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "central",
+    "values": [
+     3.0,
+     4.0
+    ],
+    "quote": "which is the basis of the commonly cited 3-4°C estimate in (78) along with (1) and (221)",
+    "sense": "own",
+    "committed": false,
+    "note": "the commonly cited estimate",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ],
+     [
+      4.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z9",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+min",
+    "values": [
+     2.0,
+     4.0
+    ],
+    "quote": "substantial retreat of the hydrologically-defined tropical rainforest niche (ignoring feedbacks) occurs by ~4°C (222)",
+    "sense": "other",
+    "committed": false,
+    "note": "retreat of a climate niche, ignoring feedbacks",
+    "pts": [
+     [
+      2.0,
+      "other"
+     ],
+     [
+      4.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z10",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+min",
+    "values": [
+     2.0,
+     3.4
+    ],
+    "quote": "~20% of HadCM3 runs exploring its parameter space committed to dieback by ~3.4°C",
+    "sense": "own",
+    "committed": true,
+    "note": "dieback committed in ~15-20% of one model's runs: a share of runs, not of the forest",
+    "pts": [
+     [
+      2.0,
+      "own"
+     ],
+     [
+      3.4,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z11",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     3.5
+    ],
+    "quote": "(at ~3.5°C in ~2200) (224)",
+    "sense": "own",
+    "committed": false,
+    "note": "widespread (~80%) dieback after 2100",
+    "pts": [
+     [
+      3.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z12",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+min",
+    "values": [
+     1.3,
+     1.7,
+     2.8
+    ],
+    "quote": "localized abrupt dieback occurring in the north and eastern Amazon from as low as ~1.3-1.7°C in three CMIP6 models (216)",
+    "sense": "part",
+    "committed": false,
+    "note": "localized abrupt dieback in the north and east",
+    "pts": [
+     [
+      1.3,
+      "part"
+     ],
+     [
+      1.7,
+      "part"
+     ],
+     [
+      2.8,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z13",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     6.2
+    ],
+    "quote": "one of the two abrupt Amazon diebacks in CMIP5 occurring at ~6.2°C (19)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt dieback in one CMIP5 model",
+    "pts": [
+     [
+      6.2,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z14",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     2.5
+    ],
+    "quote": "The lower bound is supported by the other of the two CMIP5 models to feature abrupt dieback (19)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt dieback in the other CMIP5 model",
+    "pts": [
+     [
+      2.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": "Table S2 (Amazon forest dieback: 2.5-6.2, two models)"
+   },
+   {
+    "id": "Z15",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min+max",
+    "values": [
+     2.0,
+     5.0
+    ],
+    "quote": "committed dieback reaching ~90% by ~5°C in an earlier climate-vegetation model (217)",
+    "sense": "own",
+    "committed": true,
+    "note": "~90% committed by ~5°C; partial dieback committed beyond 2°C",
+    "pts": [
+     [
+      5.0,
+      "own"
+     ],
+     [
+      2.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z16",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     2.2
+    ],
+    "quote": "dieback in one instance of HadCM3-ESE beyond ~2.2°C (225)",
+    "sense": "own",
+    "committed": false,
+    "note": "dieback in one model instance",
+    "pts": [
+     [
+      2.2,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z17",
+    "doc": "AM22SM",
+    "kind": "unstated",
+    "places": "min",
+    "values": [
+     2.0
+    ],
+    "quote": "much of the Amazon breaching a thermal threshold for substantial carbon loss around 2°C (226)",
+    "sense": "other",
+    "committed": false,
+    "note": "a thermal threshold for carbon loss",
+    "pts": [
+     [
+      2.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z18",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     2.0
+    ],
+    "quote": "(which would be associated with ~2°C warming) triggering as much change in precipitation as total deforestation in one vegetation-climate model (227)",
+    "sense": "other",
+    "committed": false,
+    "note": "a change in precipitation",
+    "pts": [
+     [
+      2.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z19",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "min",
+    "values": [
+     2.0
+    ],
+    "quote": "the Science Panel for the Amazon listed warming exceeding 2°C as one of several potential Amazon dieback triggers",
+    "sense": "own",
+    "committed": false,
+    "note": "a potential dieback trigger",
+    "pts": [
+     [
+      2.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "Z20",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [
+     0.5,
+     1.1,
+     1.5
+    ],
+    "quote": "although this does not represent a self-perpetuating dieback tipping point (15, 226, 229, 230)",
+    "sense": "other",
+    "committed": false,
+    "note": "the carbon sink's decline, which the supplement says is not a dieback tipping point",
+    "pts": [
+     [
+      0.5,
+      "other"
+     ],
+     [
+      1.1,
+      "other"
+     ],
+     [
+      1.5,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "AMAZ-R25-min",
+    "doc": "R25",
+    "kind": "assessment",
+    "places": "min",
+    "values": [
+     1.5
+    ],
+    "quote": "we lower the minimum warming threshold from 2 to 1.5°C based on recent assessments of warming/deforestation synergies",
+    "sense": "other",
+    "committed": false,
+    "note": "warming together with deforestation, which the 2022 definition leaves out",
+    "pts": [
+     [
+      1.5,
+      "other"
+     ]
+    ],
+    "ews": false
+   }
+  ],
+  "BORF": [
+   {
+    "id": "B1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+max",
+    "values": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "quote": "with the central estimate provided by vegetation modelling showing abrupt ecosystem shifts in this region beyond ~3.5°C, becoming widespread by ~4°C, and very widespread by ~5°C (marking our upper bound) (198)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt shifts beyond ~3.5°C, widespread by ~4, very widespread by ~5",
+    "pts": [
+     [
+      3.5,
+      "own"
+     ],
+     [
+      4.0,
+      "own"
+     ],
+     [
+      5.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "B2",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "support",
+    "values": [
+     1.5,
+     3.0,
+     4.0
+    ],
+    "quote": "IPCC SR1.5 (90) estimated boreal forest tipping at 3-4°C with low confidence",
+    "sense": "own",
+    "committed": false,
+    "note": "tipping at 3-4°C (SR1.5); more tree mortality by 1.5°C",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ],
+     [
+      4.0,
+      "own"
+     ],
+     [
+      1.5,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "B3",
+    "doc": "AM22SM",
+    "kind": "assessment+model",
+    "places": "support",
+    "values": [
+     3.0,
+     4.0
+    ],
+    "quote": "based on previous assessments and modelling (1, 4, 17, 199)",
+    "sense": "own",
+    "committed": false,
+    "note": "earlier assessments and modelling",
+    "pts": [
+     [
+      3.0,
+      "own"
+     ],
+     [
+      4.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "B4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     1.4
+    ],
+    "quote": "indicates substantial southern boreal forest retreat occurs by 2050 under RCP4.5 (i.e. at ~1.4°C) (85)",
+    "sense": "part",
+    "committed": false,
+    "note": "substantial southern retreat by 2050",
+    "pts": [
+     [
+      1.4,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "B5",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [
+     1.0
+    ],
+    "quote": "an emerging reversal in boreal forest greening at only ~1°C (200), this sets our lower bound of 1.5°C",
+    "sense": "other",
+    "committed": false,
+    "note": "a reversal in greening",
+    "pts": [
+     [
+      1.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   }
+  ],
+  "AMOC": [
+   {
+    "id": "M1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     4.0
+    ],
+    "quote": "in which warming greater than ~4°C along with GrIS collapse causes the AMOC to collapse",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse, with Greenland's (reversible in that model)",
+    "pts": [
+     [
+      4.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M2",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [
+     4.3
+    ],
+    "quote": "(which can be reached under RCP8.5, i.e. ~4.3°C (179))",
+    "sense": "own",
+    "committed": false,
+    "note": "rapid collapse past a freshwater forcing",
+    "pts": [
+     [
+      4.3,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "max",
+    "values": [
+     4.5,
+     5.0,
+     8.0
+    ],
+    "quote": "the ~80% weakening threshold for collapse becoming likely at ~8°C (providing our upper bound) with quasi-linear weakening rather than total collapse below ~4.5-5°C (22)",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse likely at ~8°C; weakening rather than collapse below ~4.5-5°C",
+    "pts": [
+     [
+      8.0,
+      "own"
+     ],
+     [
+      4.5,
+      "no"
+     ],
+     [
+      5.0,
+      "no"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     1.5
+    ],
+    "quote": "a CCSM3 model bias-corrected to counter this exhibiting collapse at only ~1.5°C (14)",
+    "sense": "own",
+    "committed": false,
+    "note": "collapse in a bias-corrected model",
+    "pts": [
+     [
+      1.5,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     1.4,
+     1.6,
+     1.9
+    ],
+    "quote": "a lower bound supported by two CMIP5 models showing abrupt collapses at ~1.9°C (19, 65)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt collapses in CMIP5 (Table S2)",
+    "pts": [
+     [
+      1.4,
+      "own"
+     ],
+     [
+      1.6,
+      "own"
+     ],
+     [
+      1.9,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": "Table S2 (AMOC collapse: RCP8.5 1.9, RCP4.5 1.6, RCP2.6 1.4; one model)"
+   },
+   {
+    "id": "M6",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     1.9
+    ],
+    "quote": "a lower bound supported by two CMIP5 models showing abrupt collapses at ~1.9°C (19, 65)",
+    "sense": "own",
+    "committed": false,
+    "note": "abrupt collapses in CMIP5",
+    "pts": [
+     [
+      1.9,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M7",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "potentially having already declined by ~15% (67, 180)",
+    "sense": "other",
+    "committed": false,
+    "note": "a decline of ~15%",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "M8",
+    "doc": "AM22SM",
+    "kind": "obs",
+    "places": "min",
+    "values": [],
+    "quote": "possible early warning signals of instability in AMOC fingerprint indices over the past century (12)",
+    "sense": "other",
+    "committed": false,
+    "note": "early-warning signals",
+    "pts": [],
+    "ews": true,
+    "values_from": null
+   }
+  ],
+  "EAIS": [
+   {
+    "id": "A1",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central+max",
+    "values": [
+     7.5,
+     10.0
+    ],
+    "quote": "The central estimate of 7.5°C for EAIS collapse is based on both the modelling of (25) and the palaeorecord compilation of (42)",
+    "sense": "own",
+    "committed": false,
+    "note": "the central estimate for collapse",
+    "pts": [
+     [
+      7.5,
+      "own"
+     ],
+     [
+      10.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A2",
+    "doc": "AM22SM",
+    "kind": "paleo",
+    "places": "central+max",
+    "values": [
+     7.5,
+     10.0
+    ],
+    "quote": "palaeorecords suggesting minimal EAIS volume above ~1200 ppm CO2 (i.e. ~10°C at a long-term Earth system sensitivity of 6°C per CO2 doubling)",
+    "sense": "own",
+    "committed": true,
+    "note": "minimal ice volume (palaeo, long-term)",
+    "pts": [
+     [
+      7.5,
+      "own"
+     ],
+     [
+      10.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A3",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "central",
+    "values": [],
+    "quote": "with additional support from the lower and upper bounds respectively of (122) and (64)",
+    "sense": "none",
+    "committed": false,
+    "note": "support from other studies' bounds; no change named",
+    "pts": [],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A4",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     5.0
+    ],
+    "quote": "The lower bound of 5°C is based on the modelling of (40) which found large-scale EAIS retreat in scenarios warmer than RCP8.5",
+    "sense": "part",
+    "committed": false,
+    "note": "large-scale retreat",
+    "pts": [
+     [
+      5.0,
+      "part"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A5",
+    "doc": "AM22SM",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     5.0
+    ],
+    "quote": "scenarios peaking at more than 5°C result in at least two thirds of the EAIS being lost over 10ky",
+    "sense": "own",
+    "committed": true,
+    "note": "at least two thirds lost over 10,000 years: the majority",
+    "pts": [
+     [
+      5.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A6",
+    "doc": "AM22SM",
+    "kind": "paleo+model",
+    "places": "min",
+    "values": [
+     5.0,
+     7.0,
+     8.0,
+     10.0
+    ],
+    "quote": "with substantial ice sheet growth once temperatures go below ~5-7°C GMST but able to survive if temperatures subsequently rise beyond that to ~8-10°C (25, 42, 53, 146)",
+    "sense": "other",
+    "committed": false,
+    "note": "hysteresis: regrowth below 5-7°C, survival to 8-10°C",
+    "pts": [
+     [
+      5.0,
+      "other"
+     ],
+     [
+      7.0,
+      "other"
+     ],
+     [
+      8.0,
+      "other"
+     ],
+     [
+      10.0,
+      "other"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "A7",
+    "doc": "AM22SM",
+    "kind": "assessment",
+    "places": "support",
+    "values": [
+     7.0,
+     13.0
+    ],
+    "quote": "which overlaps with AR6's assessment of a commitment to an ice-free Earth at 7-13°C (21)",
+    "sense": "own",
+    "committed": true,
+    "note": "a commitment to an ice-free Earth (AR6)",
+    "pts": [
+     [
+      7.0,
+      "own"
+     ],
+     [
+      13.0,
+      "own"
+     ]
+    ],
+    "ews": false,
+    "values_from": null
+   },
+   {
+    "id": "EAIS-R25-min",
+    "doc": "R25",
+    "kind": "model",
+    "places": "min",
+    "values": [
+     6.0
+    ],
+    "quote": "if temperatures exceed 6°C of global warming (Garbe et al., 2020)",
+    "sense": "none",
+    "committed": false,
+    "note": "the clause quoted names no change",
+    "pts": [
+     [
+      6.0,
+      "none"
+     ]
+    ],
+    "ews": false
+   }
+  ]
+ },
+ "defs": {
+  "GrIS": {
+   "text": "We take qualitative change for GrIS collapse to be loss of the majority of its volume of ~7m SLE",
+   "pages": [
+    4
+   ]
+  },
+  "WAIS": {
+   "text": "We take qualitative change for WAIS collapse to be loss of the majority of WAIS’s volume of ~3-5m SLE",
+   "pages": [
+    5
+   ]
+  },
+  "EASB": {
+   "text": "We take qualitative change for EASB collapse to be loss of the majority of the ice volume for either the Wilkes, Aurora, or Recovery Basins",
+   "pages": [
+    6
+   ]
+  },
+  "EAIS": {
+   "text": "We take qualitative change for EAIS collapse to be loss of the majority of EAIS land-based volume of ~40-45m SLE",
+   "pages": [
+    8
+   ]
+  },
+  "GLCR": {
+   "text": "We take qualitative change for GLCR to be the loss of the majority (>50%) of glaciers outside Greenland and Antarctica",
+   "pages": [
+    8
+   ]
+  },
+  "PFAT": {
+   "text": "We estimate qualitative change for PFAT as being abrupt thaw area increasing by 50%",
+   "pages": [
+    10
+   ]
+  },
+  "SPG": {
+   "text": "We take qualitative change for LABC collapse to be a 50% decline in mixed layer depth over the SPG region",
+   "pages": [
+    13
+   ]
+  },
+  "WAM": {
+   "text": "we take qualitative change for Sahel greening to be a biome shift (e.g. from desert to savanna or savanna to forest)",
+   "pages": [
+    14
+   ]
+  },
+  "AMOC": {
+   "text": "We take qualitative change for AMOC collapse to be an 80% decline in overturning strength",
+   "pages": [
+    12
+   ]
+  },
+  "AMAZ": {
+   "text": "We take a qualitative change for AMAZ dieback to be a biome shift from forest to savanna (<50% tree cover) or degraded forest",
+   "pages": [
+    17
+   ]
+  },
+  "BORF": {
+   "text": "We take qualitative change for BORF dieback to be a biome shift from forest to steppe (<50% tree cover)",
+   "pages": [
+    15
+   ]
+  },
+  "REEF": {
+   "text": "We take qualitative change for REEF die-off to be a 90% loss of low-latitude coral reefs",
+   "pages": [
+    14
+   ]
+  },
+  "PFAT+": {
+   "text": "We base the PFAT threshold range on estimates for gradual thaw (PFGT) on the assumption that their extent expands at a similar rate in models",
+   "pages": [
+    10
+   ]
+  },
+  "AMAZ+": {
+   "text": "due to climate change rather than deforestation",
+   "pages": [
+    17
+   ]
+  },
+  "REEF+": {
+   "text": "after reaching a die-off threshold of bleaching event recurrence of twice a decade",
+   "pages": [
+    14
+   ]
+  }
+ },
+ "el_lines": {
+  "REEF": [
+   {},
+   {
+    "other": 1
+   },
+   {
+    "other": 1
+   },
+   {
+    "other": 1
+   },
+   {
+    "own": 1,
+    "other": 2,
+    "none": 1
+   }
+  ],
+  "PFAT": [
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 2,
+    "own": 1,
+    "other": 1,
+    "no": 1
+   }
+  ],
+  "GrIS": [
+   {
+    "own": 1,
+    "other": 1,
+    "part": 1
+   },
+   {
+    "own": 1,
+    "other": 1,
+    "part": 1
+   },
+   {
+    "own": 1,
+    "other": 1,
+    "part": 1
+   },
+   {
+    "own": 1,
+    "other": 1,
+    "part": 1
+   },
+   {
+    "own": 2,
+    "other": 1,
+    "part": 1
+   }
+  ],
+  "WAIS": [
+   {
+    "part": 1,
+    "own": 1
+   },
+   {
+    "part": 1,
+    "own": 1
+   },
+   {
+    "part": 1,
+    "own": 1
+   },
+   {
+    "part": 1,
+    "own": 1
+   },
+   {
+    "part": 1,
+    "own": 2
+   }
+  ],
+  "SPG": [
+   {},
+   {
+    "own": 1
+   },
+   {
+    "own": 1
+   },
+   {
+    "own": 1
+   },
+   {
+    "own": 3
+   }
+  ],
+  "GLCR": [
+   {},
+   {},
+   {},
+   {},
+   {
+    "part": 1
+   }
+  ],
+  "WAM": [
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "EASB": [
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 1
+   },
+   {
+    "part": 1,
+    "no": 2
+   }
+  ],
+  "AMAZ": [
+   {
+    "other": 1
+   },
+   {
+    "part": 1,
+    "other": 2
+   },
+   {
+    "part": 1,
+    "other": 2
+   },
+   {
+    "part": 1,
+    "other": 2
+   },
+   {
+    "part": 1,
+    "other": 4
+   }
+  ],
+  "BORF": [
+   {
+    "other": 1
+   },
+   {
+    "part": 1,
+    "other": 1
+   },
+   {
+    "part": 1,
+    "other": 1
+   },
+   {
+    "part": 1,
+    "other": 1
+   },
+   {
+    "other": 2,
+    "part": 1
+   }
+  ],
+  "AMOC": [
+   {},
+   {
+    "own": 1
+   },
+   {
+    "own": 1
+   },
+   {
+    "own": 1
+   },
+   {
+    "own": 2
+   }
+  ],
+  "EAIS": [
+   {},
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "sense_totals": {
+  "own": 55,
+  "other": 22,
+  "none": 3,
+  "part": 25,
+  "no": 3
+ },
+ "valued_lines": 96,
  "docs": {
   "R25": {
    "cite": "Global Tipping Points Report 2025 (University of Exeter and partners, 13 October 2025)",
@@ -28,6 +2859,12 @@
    "url": "https://doi.org/10.1126/science.abn7950",
    "copy": "https://dspace.library.uu.nl/server/api/core/bitstreams/83a8794a-3c3b-48b8-8be1-3b17c9604458/content",
    "sha256": "a7879eabdaef79ffb91eab3df30b1d975f2c0761976b40c962bd3a3ea31ee8f3"
+  },
+  "AM22SM": {
+   "cite": "Armstrong McKay et al. (2022), Supplementary Materials (text S2, Table S2)",
+   "url": "https://www.science.org/doi/suppl/10.1126/science.abn7950/suppl_file/science.abn7950_sm.pdf",
+   "copy": "https://everything.membrane.com/wp-content/uploads/2022/09/trigger-multiple-climate-tipping-points.pdf",
+   "sha256": "0beac294c3426a26c0e94215c657143895b95db926d4855b4585172ac120fac3"
   },
   "R23": {
    "cite": "Global Tipping Points Report 2023 (T. M. Lenton et al., eds.)",
@@ -1217,6 +4054,14 @@
    "text": "these temperature targets should be acknowledged as policy benchmarks intended to limit cumulative harm, not inherent thresholds of the Earth system that cannot be exceeded without catastrophe.",
    "pages": [
     9
+   ]
+  },
+  {
+   "id": "B26-now",
+   "doc": "B26",
+   "text": "Warming is now around 1.4°C",
+   "pages": [
+    3
    ]
   },
   {
@@ -6247,6 +9092,1254 @@
    "C31": {
     "EASB": "nopoint"
    }
+  },
+  "lines|flat|0": {
+   "C01": {
+    "REEF": "lines-none"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-false"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-none"
+   },
+   "C07": {
+    "REEF": "arith-false"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-none"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-false"
+   },
+   "C13": {
+    "REEF": "arith-false"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-none"
+   },
+   "C17": {
+    "REEF": "lines-none",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-none"
+   },
+   "C19": {
+    "REEF": "lines-none"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-false"
+   },
+   "C22": {
+    "REEF": "arith-false"
+   },
+   "C23": {
+    "REEF": "lines-none"
+   },
+   "C24": {
+    "REEF": "arith-false"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-none",
+    "REEF": "lines-none"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-false"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|flat|1": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|flat|2": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|flat|3": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|flat|4": {
+   "C01": {
+    "REEF": "lines-own"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-own"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-own"
+   },
+   "C17": {
+    "REEF": "lines-own",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-own"
+   },
+   "C19": {
+    "REEF": "lines-own"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-own"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-own",
+    "SPG": "lines-own",
+    "REEF": "lines-own"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|flat|all": {
+   "C01": {
+    "REEF": "varies"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "varies"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "varies"
+   },
+   "C07": {
+    "REEF": "varies"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "varies"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "varies"
+   },
+   "C13": {
+    "REEF": "varies"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "varies"
+   },
+   "C17": {
+    "REEF": "varies",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "varies"
+   },
+   "C19": {
+    "REEF": "varies"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "varies"
+   },
+   "C22": {
+    "REEF": "varies"
+   },
+   "C23": {
+    "REEF": "varies"
+   },
+   "C24": {
+    "REEF": "varies"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "varies",
+    "SPG": "varies",
+    "REEF": "varies"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "varies"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|0": {
+   "C01": {
+    "REEF": "lines-none"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-false"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-none"
+   },
+   "C07": {
+    "REEF": "arith-false"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-none"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-false"
+   },
+   "C13": {
+    "REEF": "arith-false"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-none"
+   },
+   "C17": {
+    "REEF": "lines-none",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-none"
+   },
+   "C19": {
+    "REEF": "lines-none"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-false"
+   },
+   "C22": {
+    "REEF": "arith-false"
+   },
+   "C23": {
+    "REEF": "lines-none"
+   },
+   "C24": {
+    "REEF": "arith-false"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-none",
+    "REEF": "lines-none"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-false"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|1": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|2": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|3": {
+   "C01": {
+    "REEF": "lines-other"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-other"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-other"
+   },
+   "C17": {
+    "REEF": "lines-other",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-other"
+   },
+   "C19": {
+    "REEF": "lines-other"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-other"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-part",
+    "SPG": "lines-own",
+    "REEF": "lines-other"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|4": {
+   "C01": {
+    "REEF": "lines-own"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "arith-true"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "lines-own"
+   },
+   "C07": {
+    "REEF": "arith-true"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "lines-own"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "arith-true"
+   },
+   "C13": {
+    "REEF": "arith-true"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "lines-own"
+   },
+   "C17": {
+    "REEF": "lines-own",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "lines-own"
+   },
+   "C19": {
+    "REEF": "lines-own"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "arith-true"
+   },
+   "C22": {
+    "REEF": "arith-true"
+   },
+   "C23": {
+    "REEF": "lines-own"
+   },
+   "C24": {
+    "REEF": "arith-true"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "lines-own",
+    "SPG": "lines-own",
+    "REEF": "lines-own"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "arith-true"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
+  },
+  "lines|peaked|all": {
+   "C01": {
+    "REEF": "varies"
+   },
+   "C02": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C03": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C04": {
+    "REEF": "varies"
+   },
+   "C05": {
+    "-": "norange"
+   },
+   "C06": {
+    "AMOC": "varies"
+   },
+   "C07": {
+    "REEF": "varies"
+   },
+   "C08": {
+    "-": "norange"
+   },
+   "C09": {
+    "REEF": "varies"
+   },
+   "C10": {
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C11": {
+    "WAIS": "lines-own"
+   },
+   "C12": {
+    "REEF": "varies"
+   },
+   "C13": {
+    "REEF": "varies"
+   },
+   "C14": {
+    "-": "norange"
+   },
+   "C15": {
+    "-": "norange"
+   },
+   "C16": {
+    "REEF": "varies"
+   },
+   "C17": {
+    "REEF": "varies",
+    "GrIS": "lines-own",
+    "WAIS": "lines-own"
+   },
+   "C18": {
+    "REEF": "varies"
+   },
+   "C19": {
+    "REEF": "varies"
+   },
+   "C20": {
+    "-": "norange"
+   },
+   "C21": {
+    "REEF": "varies"
+   },
+   "C22": {
+    "REEF": "varies"
+   },
+   "C23": {
+    "REEF": "varies"
+   },
+   "C24": {
+    "REEF": "varies"
+   },
+   "C25": {
+    "WAIS": "lines-own",
+    "GrIS": "lines-own",
+    "PFAT": "varies",
+    "SPG": "varies",
+    "REEF": "varies"
+   },
+   "C26": {
+    "WAIS": "lines-own"
+   },
+   "C27": {
+    "WAIS": "lines-own"
+   },
+   "C28": {
+    "GrIS": "lines-own"
+   },
+   "C29": {
+    "SPG": "varies"
+   },
+   "C30": {
+    "PFAT": "lines-own"
+   },
+   "C31": {
+    "EASB": "within"
+   }
   }
  },
  "counts": {
@@ -6543,6 +10636,94 @@
    "within": 19,
    "varies": 8,
    "norange": 5
+  },
+  "lines|flat|0": {
+   "lines-none": 10,
+   "lines-own": 15,
+   "arith-false": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|flat|1": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|flat|2": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|flat|3": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|flat|4": {
+   "lines-own": 26,
+   "arith-true": 8,
+   "norange": 5,
+   "within": 1
+  },
+  "lines|flat|all": {
+   "varies": 19,
+   "lines-own": 15,
+   "norange": 5,
+   "within": 1
+  },
+  "lines|peaked|0": {
+   "lines-none": 10,
+   "lines-own": 15,
+   "arith-false": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|peaked|1": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|peaked|2": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|peaked|3": {
+   "lines-other": 8,
+   "lines-own": 17,
+   "arith-true": 8,
+   "norange": 5,
+   "lines-part": 1,
+   "within": 1
+  },
+  "lines|peaked|4": {
+   "lines-own": 26,
+   "arith-true": 8,
+   "norange": 5,
+   "within": 1
+  },
+  "lines|peaked|all": {
+   "varies": 19,
+   "lines-own": 15,
+   "norange": 5,
+   "within": 1
   }
  },
  "claims": 40,
@@ -6638,6 +10819,32 @@
    }
   },
   {
+   "w": 0.95,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-none": 12,
+    "lines-own": 8,
+    "lines-part": 6,
+    "arith-false": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 0.95,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-none": 12,
+    "lines-own": 8,
+    "lines-part": 6,
+    "arith-false": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
    "w": 1.0,
    "reading": "rule",
    "shape": "flat",
@@ -6727,6 +10934,32 @@
     "within": 19,
     "arith-false": 8,
     "norange": 5
+   }
+  },
+  {
+   "w": 1.0,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-none": 10,
+    "lines-own": 15,
+    "arith-false": 8,
+    "norange": 5,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.0,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-none": 10,
+    "lines-own": 15,
+    "arith-false": 8,
+    "norange": 5,
+    "lines-part": 1,
+    "within": 1
    }
   },
   {
@@ -6830,6 +11063,34 @@
    }
   },
   {
+   "w": 1.1,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-none": 9,
+    "lines-own": 16,
+    "arith-false": 7,
+    "norange": 5,
+    "lines-part": 1,
+    "arith-true": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.1,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-none": 9,
+    "lines-own": 16,
+    "arith-false": 7,
+    "norange": 5,
+    "lines-part": 1,
+    "arith-true": 1,
+    "within": 1
+   }
+  },
+  {
    "w": 1.2,
    "reading": "rule",
    "shape": "flat",
@@ -6922,6 +11183,34 @@
    }
   },
   {
+   "w": 1.2,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.2,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
    "w": 1.25,
    "reading": "rule",
    "shape": "flat",
@@ -7011,6 +11300,34 @@
     "within": 19,
     "arith-true": 8,
     "norange": 5
+   }
+  },
+  {
+   "w": 1.25,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.25,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
    }
   },
   {
@@ -7106,6 +11423,34 @@
    }
   },
   {
+   "w": 1.3,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.3,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 16,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-none": 1,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
    "w": 1.45,
    "reading": "rule",
    "shape": "flat",
@@ -7194,6 +11539,32 @@
    }
   },
   {
+   "w": 1.45,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 17,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.45,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-other": 8,
+    "lines-own": 17,
+    "arith-true": 8,
+    "norange": 5,
+    "lines-part": 1,
+    "within": 1
+   }
+  },
+  {
    "w": 1.5,
    "reading": "rule",
    "shape": "flat",
@@ -7282,6 +11653,28 @@
    }
   },
   {
+   "w": 1.5,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.5,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
    "w": 1.6,
    "reading": "rule",
    "shape": "flat",
@@ -7370,6 +11763,28 @@
    }
   },
   {
+   "w": 1.6,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.6,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
    "w": 1.8,
    "reading": "rule",
    "shape": "flat",
@@ -7455,6 +11870,28 @@
     "within": 19,
     "arith-true": 8,
     "norange": 5
+   }
+  },
+  {
+   "w": 1.8,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 1.8,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-own": 26,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
    }
   },
   {
@@ -7546,6 +11983,30 @@
    }
   },
   {
+   "w": 2.0,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-all": 6,
+    "lines-own": 20,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 2.0,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-all": 6,
+    "lines-own": 20,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
    "w": 2.4,
    "reading": "rule",
    "shape": "flat",
@@ -7631,6 +12092,30 @@
     "within": 19,
     "arith-true": 8,
     "norange": 5
+   }
+  },
+  {
+   "w": 2.4,
+   "reading": "lines",
+   "shape": "flat",
+   "counts": {
+    "lines-all": 6,
+    "lines-own": 20,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
+   }
+  },
+  {
+   "w": 2.4,
+   "reading": "lines",
+   "shape": "peaked",
+   "counts": {
+    "lines-all": 6,
+    "lines-own": 20,
+    "arith-true": 8,
+    "norange": 5,
+    "within": 1
    }
   }
  ],
@@ -8217,14 +12702,15 @@
   "EAIS": "false"
  },
  "found": {
-  "read_on": "2026-12-04",
+  "read_on": "2026-12-05",
   "texts": {
    "r25.txt": "654a08f744ed5df8ead6033bb07604599231a39671119649055208ebaccc0dcf",
    "b26.txt": "120549c9e979b73e1145abe831175faf3bac8f5d97c0ed02b009ddf5fb27d90c",
    "am22.txt": "33dbbfd2c2968e78ccaadc98444ed8e5cf388d11b28f3d44f0a0218cd4762d92",
-   "kopp.txt": "44d6e1070060b473b4f86501951df7b38433c4e330e7c7cac7f9bcb7ab745c59",
+   "am22sm.txt": "2ccd69660c2e4f5bfbcb8e22c9bad7ad0138453dcb1f8969540c18f583c10e05",
+   "kopp.txt": "2d8fb37356ecdab171c8ab0f9518cbe4de181a963351f24ff2056ad349c518ae",
    "ipcc.txt": "197313feb7faaa86ff33f8c481c23fcc808c3dd436de7680e6cecb7baac1f0ef",
-   "exeter.html": "758775e4363826182990de16d01ff29ec3fec10d0883680a7134ee0799182902"
+   "exeter.html": "7d83170f6c34ccc709ea2906a5cf4200d1f90fe746d24d6287d35d5e72f7acf7"
   },
   "passages": {
    "C01": [
@@ -8368,8 +12854,56 @@
    "K-benchmarks": [
     9
    ],
+   "B26-now": [
+    3
+   ],
    "K-lenton2008": [
     11
+   ],
+   "DEF-GrIS": [
+    4
+   ],
+   "DEF-WAIS": [
+    5
+   ],
+   "DEF-EASB": [
+    6
+   ],
+   "DEF-EAIS": [
+    8
+   ],
+   "DEF-GLCR": [
+    8
+   ],
+   "DEF-PFAT": [
+    10
+   ],
+   "DEF-SPG": [
+    13
+   ],
+   "DEF-WAM": [
+    14
+   ],
+   "DEF-AMOC": [
+    12
+   ],
+   "DEF-AMAZ": [
+    17
+   ],
+   "DEF-BORF": [
+    15
+   ],
+   "DEF-REEF": [
+    14
+   ],
+   "DEF-PFAT+": [
+    10
+   ],
+   "DEF-AMAZ+": [
+    17
+   ],
+   "DEF-REEF+": [
+    14
    ]
   }
  }

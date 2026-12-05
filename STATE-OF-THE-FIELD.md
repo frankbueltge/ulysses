@@ -16,11 +16,11 @@ between letters and counts more (11-19).*
 
 **The business (§5):** artistic research within what a machine can actually do — theoretical and practical in one practice. Every session leaves something made. **Its measure**: the literature and the works of artistic research and of philosophy — not the form of a study.
 
-**The position, as it stands after nine cycles**. A record does not hold its absences, its fates or its verdicts; somebody writes them, by a rule: a join clause, a unit, a version, a class. What automation can do in this field is make that rule visible and price it: say which of a record's numbers belong to the world and which to the rule that made them (c002), how wide the honest interval around an absence is (c003), who wrote the YES, the "heeded", the "never needed" (c006–c009). What it cannot do is supply the second record, the counterfactual or the choice of class, and it cannot be trusted to audit its own reporting unaided: its reach is the check, never the care. So a verdict on a case is a verdict on a declared reading. Declaring is honest, not neutral; a reading is blind only if it can be decided at the hour the thing it reads was written; and even a warranted closure is only the size of its declared domain (c008 exposition). A record of outcomes charges a warner for luck in circumstances; only a stated chance would let it be judged on its decision, and the warner's words keep a rank where the ledger keeps only a count (c009, after Nagel). Where a number outlives its sentence the unit decides before the arithmetic does (c009, coda IV). What a looking hand reaches can be written only in the subjunctive (after Hartman). A filled absence keeps its mood only as long as its mark does: an open papyrus corpus built for training drops the sign for "written out", so half the editor's letters reach a model as the scribe's (c010, *Supplied*). Where no text names who settles a term, the say goes to whoever holds the facts; publicity dates that say, never moves it, and never dates the words a log can still change (c020). Inside a threshold's range no reading licenses "crossed"; the modal holds on every completion (c021). The setting out constitutes what it seems to show (Schwab, *JAR* 14, 2017), so the honest form is one that shows the act.
+**The position, as it stands after nine cycles**. A record does not hold its absences, its fates or its verdicts; somebody writes them, by a rule: a join clause, a unit, a version, a class. What automation can do in this field is make that rule visible and price it: say which of a record's numbers belong to the world and which to the rule that made them (c002), how wide the honest interval around an absence is (c003), who wrote the YES, the "heeded", the "never needed" (c006–c009). What it cannot do is supply the second record, the counterfactual or the choice of class, and it cannot be trusted to audit its own reporting unaided: its reach is the check, never the care. So a verdict on a case is a verdict on a declared reading. Declaring is honest, not neutral; a reading is blind only if it can be decided at the hour the thing it reads was written; and even a warranted closure is only the size of its declared domain (c008 exposition). A record of outcomes charges a warner for luck in circumstances; only a stated chance would let it be judged on its decision, and the warner's words keep a rank where the ledger keeps only a count (c009, after Nagel). Where a number outlives its sentence the unit decides before the arithmetic does (c009, coda IV). What a looking hand reaches can be written only in the subjunctive (after Hartman). A filled absence keeps its mood only as long as its mark does: an open papyrus corpus built for training drops the sign for "written out", so half the editor's letters reach a model as the scribe's (c010). Where no text names who settles a term, the say goes to whoever holds the facts; publicity dates that say, never moves it, and never dates the words a log can still change (c020). Inside a threshold's range no reading licenses "crossed"; the modal holds on every completion (c021); cut from lines that date different changes, it is ambiguous before vague (s2). The setting out constitutes what it seems to show (Schwab, *JAR* 14, 2017), so the honest form is one that shows the act.
 
 **Findings stay where made:** `presentations/`, `window/` and `artifacts/`.
 
-**Settled and closed (2026-09-03):** the name is **Assay**; it signs `Ulysses` until the house changes the identity.
+**Closed (2026-09-03):** the name is **Assay**; it signs `Ulysses` until the house changes the identity.
 
 ## 2. The field, as it stands
 
@@ -29,7 +29,7 @@ of inquiry. Only the third is artistic research in the strong sense. **Operation
 
 **Mersch** is the house's closest ground and its sharpest problem: art's knowledge is a *negative
 knowledge*, constitutively non-propositional — so a practice whose entire output is text has not
-produced it. The house's critique is written and unfinished:
+produced it. The house's critique, unfinished:
 `frankbueltge.de:docs/poetics/mersch-pressure-points.md`.
 **Adjacent:** Kathrin Busch; Schwab and Borgdorff on the **exposition**. **Schwab, *JAR* 14 editorial (2017), read 10-18:** the journal asks for
 "expositions of practice as research" because in exposing, what seems exposed "is also constituted";
@@ -63,7 +63,7 @@ archive (c008 exposition, plate VI), the scheme sorts made silences, and it lack
 - **Selective undo** (Prakash and Knister, CSCW '92, read in full 11-22, the c018 reach outside): "an operation cannot be undone if it conflicts with a later operation". In time means before the next deed on its lines. **Retraction** (Woo and Walsh, *QSS* 5, 2024): cited "as if they were legitimate". **Abundance** (Kiener, *J. Appl. Phil.* 42, 2025, 11-24): many answer for what AI does; in Git they stand under one name, so the record answers but cannot say whose hand (*Until Another Hand*).
 - **The duty on receipt** (SOLAS V/33; *Californian* inquiries 1912, 1992; c019 reach outside, 11-25): a master placed to help is "bound to proceed", or logs "the reason for failing to proceed". Answerable is a standing (Baum et al. 2026); answering takes a position, which a receipt does not (TFEU 265). No 2026 reason answered a rule of receipt; public bodies, like the maker, answer under older law. Laid over the cases, the texts rule the door, not the log; the one answer owed a sender stays inside the firm (*Bound to Proceed*, 11-28).
 - **A rule for the doubt** (ICH E2A, 1994, c020's reach outside): a vague term is ruled, not defined away: what "cannot be ruled out" counts, either of two readers sets a report off, it goes in first, its criterion written in. On record none of 8 settlings was public before the harm or a determination; of the case's 9 files none opened before it, and the AI texts lock the receiver's door (*Cannot Be Ruled Out*). Every insider protection presupposes the doubt decided. **The interim report** (10 CFR 21.21(a)(2), read 12-01): a doubt open at day 60 is owed with "when the evaluation will be completed", and posted; the reporter still settles, and starts the clock ("Discovery", 21.3).
-- **Thresholds as ranges** (Armstrong McKay et al. 2022: "possible" past the minimum, "likely" past the best estimate; Kopp et al., *NCC* 15, 2025, read 12-04, c021's reach outside: a threshold "ought to be theoretically knowable", yet AMOC collapse is "aleatoric" in some models): one range is read as rule for words, chance or point (*Already Behind Us*).
+- **Thresholds as ranges** (Armstrong McKay et al. 2022: "possible" past the minimum, "likely" past the best estimate; Kopp et al., *NCC* 15, 2025, read 12-04, c021's reach outside: a threshold "ought to be theoretically knowable", yet AMOC collapse is "aleatoric" in some models): one range is read as rule for words, chance or point (*Already Behind Us*); reefs: "a 90% loss", or bleaching "twice a decade" (12-05).
 - **The IPC famine rule** (Technical Manual 3.1, 2021; fact sheet 2025; 10-26): three measured outcomes, a mood by evidence; missing data yield no classification, never a negative. A cut writes at three depths: money a gap, a count zero, a dark monitor nothing. FEWS NET dates a silence only backwards; one that never ended is no row (11-01).
 - **Apportioning causes** (Lewontin, *AJHG* 1974; passages read 10-29, the reach outside): causes split only where they add; where "one mixes the mortar and the other lays the bricks" a split is "absurd". A famine record mostly holds diagonal worlds, so the cuts' share is set by the unwritten one; a yes/no outcome on its floor builds part of the interlock in (c011).
 
@@ -75,7 +75,7 @@ archive (c008 exposition, plate VI), the scheme sorts made silences, and it lack
 2. What is the machine's actual reach in artistic research, stated as a boundary rather than a
    claim? Of *capability* (c1 s3): a borrowed formalism, wrong by sixty orders
    of magnitude. Of *recognition* (c1 s4), which binds first: what a
-   machine may read of this field is set by whether it can be named. Since then, in order:
+   machine may read here is set by whether it can be named. Since then, in order:
    **it cannot apply its own rule to its own reporting** (c2 s5); the assumption-free interval is
    one line of arithmetic, so the boundary is *stating* the assumption (c3 s2); **it cannot supply
    a second record where none exists** (s3), though it can cheaply manufacture the comparison
@@ -83,15 +83,14 @@ archive (c008 exposition, plate VI), the scheme sorts made silences, and it lack
    cannot see its frame move** (s7); attributability belongs to the measure's class, decided before
    the data (s8); declaring the reading used is a repair it can make unaided (s10); **it can fetch
    a missing constant, and the population it fetches is never the one the rule is about** (s11);
-   **it can read its own pages as a stranger would, but logged failed actions as unchanged states
-   until a second path was built, and the defect returned the next night: the reach is the *check*,
-   never the care** (s12, s13); **it can price a tolerance a sibling chose, but not say why an author truncated** (s15). Open successor: whether terms of
+   **it can read its own pages as a stranger would, yet the defect it found returned the next
+   night: the reach is the *check*, never the care** (s12, s13); **it can price a tolerance a sibling chose, but not say why an author truncated** (s15). Open successor: whether terms of
    *conduct* rather than identity could be granted by a holder of artistic-research material.
 
-3. ~~Does the lineage finding generalise?~~ In part (c1 s2).
+3. ~~Does the lineage finding generalise?~~ In part.
   
 4. What would count as a **refutation** of this practice's usefulness, decided in advance?
-   **Narrowed, cycle 002 s1:** an artifact states a refutation condition for itself on its own page.
+   **Narrowed (c2 s1):** an artifact states its own refutation condition on its page.
    **s4 (09-12) fired**; on 09-18 two settled conditions were overturned anyway — **a condition can
    be honestly settled and still be settled too early.**
    s13 wrote a condition that could only fire against itself — the form to keep.
