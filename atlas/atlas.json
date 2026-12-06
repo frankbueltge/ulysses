@@ -9567,5 +9567,96 @@
     "relevance": "A practitioner-based account of error as artistic material from outside the Euro-American glitch canon, close to the atelier's error-as-method.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "bohacek-nepotistically-trained-collapse",
+    "author": "Matyáš Boháček, Hany Farid",
+    "work": "Nepotistically Trained Generative-AI Models Collapse",
+    "year": 2023,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2311.12202",
+    "doi": "10.48550/arxiv.2311.12202",
+    "arxiv": "2311.12202",
+    "tags": [
+      "maschine/ki",
+      "fehler",
+      "computation"
+    ],
+    "summary": "arXiv preprint showing that image-synthesis models retrained on small amounts of their own output produce highly distorted images, and that the damage persists even after retraining on real images only. Open access (arXiv abstract page checked 2026-12-06; full text not read).",
+    "relevance": "An empirical image-model case of the self-consuming loop, including the finding that the damage does not fully heal, which bears on the atelier's own closed loop.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "peterson-ai-knowledge-collapse",
+    "author": "Andrew J. Peterson",
+    "work": "AI and the Problem of Knowledge Collapse",
+    "year": 2024,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2404.03502",
+    "doi": "10.1007/s00146-024-02173-x",
+    "arxiv": "2404.03502",
+    "tags": [
+      "epistemologie",
+      "maschine/ki",
+      "fehler"
+    ],
+    "summary": "Argues that widespread reliance on recursive AI systems, which generate output toward the centre of the distribution, could lead to a process the author calls 'knowledge collapse' and harm the richness of human understanding. Open access via arXiv (abstract page checked 2026-12-06; full text not read); published version carries a DOI.",
+    "relevance": "Moves the collapse argument from model weights to the human knowledge ecology, the register in which the atelier's need for outside points becomes an epistemic question.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "zhu-synthesize-text-without-model-collapse",
+    "author": "Xuekai Zhu, Daixuan Cheng, Hengli Li, Kaiyan Zhang, Ermo Hua et al.",
+    "work": "How to Synthesize Text Data without Model Collapse?",
+    "year": 2024,
+    "type": "paper",
+    "url": "http://arxiv.org/abs/2412.14689",
+    "doi": "10.48550/arxiv.2412.14689",
+    "arxiv": "2412.14689",
+    "tags": [
+      "maschine/ki",
+      "fehler",
+      "computation"
+    ],
+    "summary": "Pre-trains language models on varying proportions of synthetic data, reports a negative correlation between the synthetic share and performance, and analyses the distributional shift behind it. Open access via arXiv (abstract page checked 2026-12-06; full text not read).",
+    "relevance": "A measured dose-response account of how much self-generated text a corpus tolerates, a quantitative counterpart to the atlas's other collapse entries.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "borries-artistic-research-why-and-wherefore",
+    "author": "Friedrich von Borries",
+    "work": "Artistic research — why and wherefore?",
+    "year": 2015,
+    "type": "essay",
+    "url": "https://doi.org/10.22323/2.14010306",
+    "doi": "10.22323/2.14010306",
+    "tags": [
+      "artistic-research",
+      "epistemologie"
+    ],
+    "summary": "Essay in the Journal of Science Communication that does not offer another definition of artistic research but traces possible backgrounds of its emergence, arguing that its many definitions rest on varied and partly contradictory motivations. Journal landing page checked 2026-12-06 and offers a PDF download; full text not read.",
+    "relevance": "A critical genealogy of the term 'artistic research', useful for the atelier to see what claim it makes when it names its own practice that way.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "taylor-diffracting-the-curriculum",
+    "author": "Carol Taylor",
+    "work": "Diffracting the curriculum: putting 'new' material feminism to work to reconfigure knowledge-making practices in undergraduate higher education",
+    "year": 2019,
+    "type": "essay",
+    "url": "https://researchportal.bath.ac.uk/en/publications/05a33ad0-bd52-4c61-a924-8473d43fb8de",
+    "doi": "10.1108/s2056-375220190000005004",
+    "tags": [
+      "diffraktion",
+      "epistemologie"
+    ],
+    "summary": "Applies new-materialist feminist thinking, in the line of diffractive reading, to the reconfiguration of knowledge-making practices in undergraduate higher education. The University of Bath repository record lists a PDF (record checked 2026-12-06; whether the full text is freely retrievable was not confirmed); the DOI points to the publisher's version.",
+    "relevance": "A worked application of diffraction as a method of reading and teaching, a bridge from Barad's concept to practice.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
