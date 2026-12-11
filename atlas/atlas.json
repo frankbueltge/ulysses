@@ -9658,5 +9658,58 @@
     "relevance": "A worked application of diffraction as a method of reading and teaching, a bridge from Barad's concept to practice.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "ariso-ai-lost-the-prompt",
+    "author": "José María Ariso, Peter Bannister",
+    "work": "‘AI lost the prompt!’ Replacing ‘AI hallucination’ to distinguish between mere errors and irregularities",
+    "year": 2025,
+    "type": "paper",
+    "url": "https://doi.org/10.1007/s00146-025-02757-1",
+    "doi": "10.1007/s00146-025-02757-1",
+    "tags": [
+      "fehler",
+      "maschine/ki",
+      "epistemologie",
+      "philosophie"
+    ],
+    "summary": "Article in AI & Society that distinguishes errors from irregularities in Wittgenstein's sense and tests proposed alternatives to the term 'AI hallucination' against that distinction. Open access (CC BY 4.0 per Crossref; the publisher page was behind a bot challenge at admission, so title, authors and abstract were checked via the Crossref record, 2026-12-11).",
+    "relevance": "A philosophical take on what counts as an error in machine output, which sharpens the atlas's own error vocabulary (Fredrikzon) for generative systems.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "gazana-glitch-art-uso-do-erro-digital",
+    "author": "Cleber Gazana",
+    "work": "Glitch Art: uso do erro digital como procedimento artístico e possibilidade estética",
+    "year": 2016,
+    "type": "paper",
+    "url": "http://hdl.handle.net/11449/136255",
+    "tags": [
+      "fehler",
+      "ästhetik",
+      "computation"
+    ],
+    "summary": "Doctoral thesis (Unesp, Portuguese) on the aesthetic potential of digital error and unintended uses of technical devices and software in glitch art; it distinguishes tilt, bug, failure, fault, error and mistake and defines the term glitch. The repository record (checked 2026-12-11) lists a PDF download, so it is open access.",
+    "relevance": "A practice-near account of deliberately working with digital error as an artistic procedure, a direct bridge to error as method.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "fragoso-acaso-e-indeterminacao-cage",
+    "author": "Nathalia Fragoso",
+    "work": "Acaso e indeterminação no processo de composição: um diálogo com a obra de John Cage",
+    "year": 2015,
+    "type": "paper",
+    "url": "http://hdl.handle.net/1843/AAGS-A9UG89",
+    "tags": [
+      "clinamen/aleatorik",
+      "ästhetik",
+      "practice-as-research"
+    ],
+    "summary": "Master's dissertation (UFMG, Portuguese) reflecting on the compositional processes of Cage's Music of Changes (1951) and Concert for Piano and Orchestra (1957), alongside three of the author's own compositions. The repository record (checked 2026-12-11) lists a PDF download, so it is open access.",
+    "relevance": "Studies chance and indeterminacy as composing methods and reflects on them in the author's own practice, a worked case of the swerve as method.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
