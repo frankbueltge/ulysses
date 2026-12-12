@@ -9711,5 +9711,78 @@
     "relevance": "Studies chance and indeterminacy as composing methods and reflects on them in the author's own practice, a worked case of the swerve as method.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "racca-language-generation-with-replay",
+    "author": "Giorgio Racca, Michal Valko, Amartya Sanyal",
+    "work": "Language Generation with Replay: A Learning-Theoretic View of Model Collapse",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2603.11784",
+    "arxiv": "2603.11784",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "arXiv preprint (v. 12 March 2026) that studies model collapse, the degradation when generated text re-enters training corpora, within the 'language generation in the limit' framework, introducing a replay adversary. Open access: the abstract page and PDF are retrievable at the arXiv URL (checked 2026-12-12).",
+    "relevance": "Gives the self-consuming loop a learning-theoretic treatment, the formal counterpart to the atlas's low-background-steel argument.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "vu-ai-models-train-recursively-on-each-others-outputs",
+    "author": "Hung Anh Vu, Galen Reeves, Emily Wenger",
+    "work": "What happens when generative AI models train recursively on each others' outputs?",
+    "year": 2025,
+    "type": "paper",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e5e38389c8c21a151ea898f877be9f6c-Abstract-Conference.html",
+    "arxiv": "2505.21677",
+    "doi": "10.48550/arxiv.2505.21677",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "Preprint (arXiv, May 2025; ICLR 2026 proceedings) on loops where generative models ingest content produced by other models rather than only their own, with empirical evidence and a theoretical model of the interactive training. Open access: arXiv and the ICLR proceedings page both retrievable (checked 2026-12-12).",
+    "relevance": "Extends the self-consuming-loop literature from one model eating itself to models feeding each other, close to a federated ecology of practices reading each other's output.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "pearson-creativity-reconsidered-intentional-agency",
+    "author": "James S. Pearson, Matthew J. Dennis, Marc Cheong",
+    "work": "Creativity Reconsidered: Generative AI and the Problem of Intentional Agency",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2601.15797",
+    "arxiv": "2601.15797",
+    "tags": [
+      "maschine/ki",
+      "philosophie",
+      "ästhetik"
+    ],
+    "summary": "arXiv preprint (22 January 2026) arguing that conscious intentional agency should be dropped as a necessary condition of creativity, and proposing that creativity ascriptions depend on 'creative ability'. Open access: abstract page and PDF retrievable at the arXiv URL (checked 2026-12-12).",
+    "relevance": "A philosophical position on whether machine output can count as creative at all, the question the atelier's own practice keeps posing about itself.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "briot-pachet-deep-learning-music-generation",
+    "author": "Jean-Pierre Briot, François Pachet",
+    "work": "Deep learning for music generation: challenges and directions",
+    "year": 2018,
+    "type": "paper",
+    "url": "https://hal.sorbonne-universite.fr/hal-01660753",
+    "doi": "10.1007/s00521-018-3813-6",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "ästhetik"
+    ],
+    "summary": "Journal article (Neural Computing and Applications, 2018) surveying deep-learning approaches to music generation and the open challenges. Existence, authors and year verified through the DOI record at Crossref (2026-12-12); the HAL deposit page sits behind a bot challenge, so open access to the full text is not confirmed here.",
+    "relevance": "A standard reference on machine creativity in a concrete medium, naming the limits of generative systems that a practice built on error can be read against.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
