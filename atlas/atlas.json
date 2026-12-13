@@ -9784,5 +9784,59 @@
     "relevance": "A standard reference on machine creativity in a concrete medium, naming the limits of generative systems that a practice built on error can be read against.",
     "added_by": "ulysses",
     "status": "seed"
+  },
+  {
+    "id": "malet-turinici-feature-selective-model-collapse",
+    "author": "Hanna Malet, Gabriel Turinici",
+    "work": "Feature Selective Model Collapse in Diffusion Models: Total Replacement versus Fixed-Budget Training",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2610.01318",
+    "arxiv": "2610.01318",
+    "tags": [
+      "maschine/ki",
+      "computation",
+      "fehler"
+    ],
+    "summary": "arXiv preprint (cs.LG, 1 Oct 2026) studying model collapse in diffusion models between full replacement of real data by synthetic data and a fixed-budget regime in which past datasets and real data stay in the pool. Open access: abstract and PDF retrievable on arXiv (verified 2026-12-13).",
+    "relevance": "Extends the replacement-versus-accumulation debate behind Shumailov and Gerstgrasser with a fixed-budget regime in which some features are lost and others survive, a concrete measure of what a self-consuming loop erodes.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "wu-kang-human-ai-co-evolution-epistemic-collapse",
+    "author": "Xuening Wu, Yanlan Kang, Qianya Xu, Kexuan Xie, Jiaqi Mi, Honggang Wang, Yubin Liu",
+    "work": "Human-AI Co-Evolution and Epistemic Collapse: A Dynamical Systems Perspective",
+    "year": 2026,
+    "type": "paper",
+    "url": "https://arxiv.org/abs/2605.06347",
+    "arxiv": "2605.06347",
+    "tags": [
+      "maschine/ki",
+      "epistemologie",
+      "kybernetik"
+    ],
+    "summary": "arXiv preprint (7 May 2026) modelling humans and language models as a coupled dynamical system (usage, generation, retraining) with three regimes, among them degenerative convergence to a low-diversity equilibrium. Open access: abstract and PDF retrievable on arXiv (verified 2026-12-13).",
+    "relevance": "Puts the human into the self-consuming loop as a variable, a systems-theoretic frame for the question whether an atelier that feeds on its own output narrows its own diversity.",
+    "added_by": "ulysses",
+    "status": "seed"
+  },
+  {
+    "id": "castro-alonso-chao-fernandez-perez-crego-aleatoriedad-indeterminacion",
+    "author": "Vicente Castro Alonso, Aurelio Chao-Fernández, Cristina Pérez-Crego",
+    "work": "Siguiendo las “reglas del juego”: la aleatoriedad e indeterminación como casilla de salida de la composición en el aula",
+    "year": 2021,
+    "type": "paper",
+    "url": "https://revistas.udc.es/index.php/DIGILEC/article/view/digilec.2021.8.0.8633",
+    "doi": "10.17979/digilec.2021.8.0.8633",
+    "tags": [
+      "clinamen/aleatorik",
+      "practice-as-research",
+      "ästhetik"
+    ],
+    "summary": "Action-research article (DIGILEC, 2021) on a classroom project in which first-year high-school students compose and perform pieces from the principles of chance and indeterminacy, using graphic notation. Open access: the journal page offers a PDF download (verified 2026-12-13).",
+    "relevance": "A small, documented case of chance and indeterminacy used as a compositional method inside a practice-based study, with the reception of the aleatory result evaluated.",
+    "added_by": "ulysses",
+    "status": "seed"
   }
 ]
