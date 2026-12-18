@@ -4,6 +4,8 @@
 // State 3 (the check, 17 December 2026): the fifth reading runs on two codings of the lines, this work's and the
 // Field's blind readers', and keeps a verdict only where both agree unless the visitor picks one; each value carries
 // its role (a point, a central value, the lower or upper end of an interval); the check's record is drawn from data.
+// State 4 (the presentation, 18 December 2026): a claim about a named part is read only against lines of that part;
+// section VI lets the visitor set that rule against the one of state 3 and shows the works behind the line it turns on.
 (function () {
   "use strict";
   const R = window.RANGE;
@@ -60,10 +62,13 @@
   }
   // the fifth reading: a range read as the lines it was cut from (mirror of build.py's lines_verdict). A point, a
   // central value or an upper end grounds "crossed"; any value, a lower end included, grounds "may".
-  function linesVerdict(kind, part, lines, w) {
+  function linesVerdict(kind, part, lines, w, where) {
     const match = part ? ["own", "part"] : ["own"];
     const pts = [];
-    for (const l of lines) for (const p of l.pts) pts.push(p);
+    for (const l of lines) {
+      const moved = !!where && part && l.place && !where.includes(l.place);
+      for (const p of l.pts) pts.push([p[0], moved && p[1] === "part" ? "other" : p[1], p[2], p[3]]);
+    }
     const ind = pts.filter((p) => match.includes(p[1]) && ["point", "central", "hi"].includes(p[2])).map((p) => p[0]);
     const anyv = pts.filter((p) => match.includes(p[1])).map((p) => p[0]);
     const reach = new Set(pts.filter((p) => p[0] <= w + EPS && ["own", "part", "other"].includes(p[1])).map((p) => p[1]));
@@ -97,13 +102,14 @@
   }
   const nums = (n) => `${n.own || 0} its change · ${n.part || 0} a part · ${n.other || 0} a sign`;
   const short = (n) => `${n.own || 0} · ${n.part || 0} · ${n.other || 0}`;
-  function per(p, w, reading, sl) {
+  function per(p, w, reading, sl, rule) {
     if (!p.elements.length) return { "-": verdict("none", null, null, w, "rule", "flat") };
+    const where = rule === "any" ? null : p.place;
     const o = {};
     for (const x of p.elements) {
       if (p.kind === "estimate" || p.kind === "bound" || p.kind === "none") o[x] = verdict(p.kind, p.value, E[x], w, reading === "lines" ? "rule" : reading, sl);
       else if (reading === "lines") {
-        const a = linesVerdict(p.kind, p.part, LN.atelier[x], w), b = linesVerdict(p.kind, p.part, LN.field[x], w);
+        const a = linesVerdict(p.kind, p.part, LN.atelier[x], w, where), b = linesVerdict(p.kind, p.part, LN.field[x], w, where);
         o[x] = sl === "atelier" ? a : sl === "field" ? b : a === b ? a : "coders-differ";
       } else o[x] = verdict(p.kind, p.value, E[x], w, reading, sl);
     }
@@ -205,6 +211,7 @@
     if (l.recoded) meta.push("recoded at the check (5 December: " + SN[l.first] + ")");
     if (l.values_from) meta.push("values from: " + l.values_from);
     if (l.note) meta.push(l.note);
+    if (l.place) meta.push("its part: " + R.sector[l.place] + " (" + l.place_why + ")");
     return `<li data-coder="${coder}"><span class="sense s-${l.sense}">${SN[l.sense]}</span> <span class="lv">${esc(valuesOf(l))}</span> “${esc(l.quote)}” <span class="pmeta">${meta.map(esc).join(" · ")}</span></li>`;
   }
   for (const e of R.elements) {
@@ -415,6 +422,99 @@
   document.getElementById("field-link").href = R.field.tree;
   document.getElementById("field2-link").href = R.field2.tree;
   document.getElementById("field3-link").href = R.field3.tree;
+  document.getElementById("field4-link").href = R.field4.tree;
+  for (const k of ["W46", "W50", "W120", "TC14"]) {
+    const d = R.present.docs[k];
+    const li = document.createElement("li");
+    li.innerHTML = `${esc(d.cite)} — <a href="${esc(d.url)}">${esc(d.url)}</a>${d.read ? ` (read: <a href="${esc(d.read)}">${esc(d.read)}</a>)` : ""} <span class="h">read 18 December 2026: sha256 ${d.sha256}</span>`;
+    srcs.appendChild(li);
+  }
+  {
+    const li = document.createElement("li");
+    li.innerHTML = `The Field, reading 106 and its paper (18 December 2026), at commit ${R.field4.commit.slice(0, 12)}: <a href="${esc(R.field4.tree)}">${esc(R.field4.tree)}</a> <span class="h">codes106.json sha256 ${R.field4.sha256["codes106.json"]}</span>`;
+    srcs.appendChild(li);
+  }
+
+  // ---- VI, which part (state 4, the presentation)
+  const PW = R.present.passages.reduce((o, x) => ((o[x.id] = x), o), {});
+  const workCards = document.getElementById("wp-works");
+  const WORKQ = { "46": ["W46-site", "W46-loss", "W46-model"], "50": ["W50-loss"], "120": ["W120-model", "W120-indirect", "W120-when"] };
+  const WDOC = { "46": "W46", "50": "W50", "120": "W120" };
+  for (const wk of R.field4.works) {
+    const d = R.present.docs[WDOC[wk.ref]];
+    const li = document.createElement("li");
+    li.dataset.ref = wk.ref;
+    const kind = wk.model ? "a model" : "a record";
+    li.innerHTML = `<div class="wk-h"><b>(${esc(wk.ref)})</b> ${esc(d.cite.split(";")[0])} <span class="tag t-${wk.model ? "model" : "record"}">${kind}</span></div>` +
+      `<div class="wk-w"><span class="note">where:</span> ${esc(wk.where)}</div>` +
+      `<ul class="wq">${WORKQ[wk.ref].map((id) => `<li>“${esc(PW[id].text)}” <span class="pmeta">${PW[id].found ? "found again, 18 December" : "not found"}</span></li>`).join("")}</ul>` +
+      `<div class="wk-why"><span class="note">the Field:</span> ${esc(wk.why)}</div>`;
+    workCards.appendChild(li);
+  }
+  const st6 = { rule: "named", warm: "4" };
+  const askRule = document.getElementById("ask-part");
+  const askW6 = document.getElementById("ask-warm6");
+  R.warming.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.warm = String(i); b.textContent = `${m.label} · ${fmt(m.value)}`;
+    askW6.appendChild(b);
+  });
+  askRule.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { st6.rule = b.dataset.rule; render6(); } });
+  askW6.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { st6.warm = b.dataset.warm; render6(); } });
+  const grid = document.getElementById("wp-grid");
+  const PC = R.passages.filter((p) => p.place);
+  const X6 = (t) => ((t - 0.7) / (2.0 - 0.7)) * 1000;
+  for (const p of PC) {
+    const row = document.createElement("div"); row.className = "wp-row"; row.dataset.id = p.id;
+    row.innerHTML = `<div class="wp-q">“${esc(p.quote)}” <span class="pmeta">${esc(DOCN[p.doc] || p.doc)}${pg(p.pages) ? ", " + pg(p.pages) : ""} · names ${esc(p.place_words)}</span></div>`;
+    for (const c of ["atelier", "field"]) {
+      const cell = document.createElement("div"); cell.className = "wp-cell"; cell.dataset.coder = c;
+      cell.innerHTML = `<p class="lh">${CODERN[c]}</p>`;
+      const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "wp-band"); svg.setAttribute("viewBox", "0 0 1000 34"); svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `the part-lines behind this claim in ${CODERN[c]}, 0.7 to 2°C`);
+      cell.appendChild(svg);
+      const v = document.createElement("div"); v.className = "wp-v"; cell.appendChild(v);
+      row.appendChild(cell);
+    }
+    grid.appendChild(row);
+  }
+  function render6() {
+    for (const b of askRule.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.rule === st6.rule));
+    for (const b of askW6.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.warm === st6.warm));
+    const w = W[+st6.warm];
+    for (const p of PC) {
+      const row = grid.querySelector(`[data-id="${p.id}"]`);
+      for (const c of ["atelier", "field"]) {
+        const cell = row.querySelector(`[data-coder="${c}"]`);
+        const v = R.which[p.id][`${st6.rule}|${c}|${st6.warm}`];
+        cell.dataset.v = v;
+        const where = st6.rule === "named" ? p.place : null;
+        const svg = cell.querySelector("svg"); svg.innerHTML = "";
+        el("line", { x1: 0, x2: 1000, y1: 17, y2: 17, class: "wp-axis" }, svg);
+        el("line", { x1: X6(w), x2: X6(w), y1: 0, y2: 34, class: "wp-w" }, svg);
+        const items = [];
+        for (const l of LN[c].WAIS) {
+          if (!l.pts.some((q) => q[1] === "part")) continue;
+          const counts = !(where && l.place && !where.includes(l.place));
+          for (const [val, sense, role] of l.pts) if (sense === "part") {
+            const x = X6(Math.min(Math.max(val, 0.7), 2.0));
+            const g = el("g", { class: "wp-m " + (counts ? "counts" : "elsewhere") + (val <= w + EPS ? " reached" : "") }, svg);
+            const big = role === "hi" || role === "point" || role === "central";
+            el("line", { x1: x, x2: x, y1: big ? 3 : 10, y2: big ? 31 : 24 }, g);
+            const t = el("title", {}, g); t.textContent = `${l.id}: ${val}°C ${RN[role] || "point"}${l.place ? ", " + R.sector[l.place] : ", no part named"}${counts ? "" : ", another part for this claim"}`;
+          }
+          items.push(`<li class="${counts ? "counts" : "elsewhere"}">${esc(l.id)} ${esc(valuesOf(l))}${l.place ? " · " + esc(R.sector[l.place]) : " · no part named"}${counts ? "" : " · <b>another part for this claim</b>"}</li>`);
+        }
+        cell.querySelector(".wp-v").innerHTML = `<span class="vlabel v-${v}">${esc(LABEL[v])}</span><ul class="wp-l">${items.join("")}</ul>`;
+      }
+    }
+    const d = R.differ_rule[st6.rule][+st6.warm];
+    const say = document.getElementById("wp-say");
+    say.dataset.agree = String(R.claims - d);
+    say.innerHTML = `At ${fmt(w)}, ${st6.rule === "named" ? "a part read as the part the claim names" : "a part read as any part (state 3)"}: the two codings give the same verdict to <b>${R.claims - d}</b> of ${R.claims} claims.` +
+      (d ? ` They part on the Amundsen sector’s denial: this work’s coding lets the interglacial line contradict it, the Field’s readers’ does not.` : " On none do they part.");
+  }
+  render6();
   for (const n of document.querySelectorAll("[data-f]")) n.textContent = String(R.facts[n.dataset.f]);
 
   // ---- render

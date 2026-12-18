@@ -4,7 +4,7 @@
 // sentence, every claim's mark under the sentences, the line of what holds on all four readings, and every element's
 // value on the right; it drags the visitor's own warming to thirteen values and compares with build.py's probes; it
 // finds every quotation on the page in the data, reads every figure the prose states against build.py's, and reads
-// the check's record. Writes process/<n>.png (1100 px wide) when given --shot <n>.
+// the check's record; since state 4 it reads section VI on both rules for a part and every sourced warming. Writes process/<n>.png (1100 px wide) when given --shot <n>.
 // Run: python3 -m http.server 8765 (from the repository root), then node check_page.mjs [--shot 3 [--reading lines]];
 // or PAGE_URL=file:///…/index.html node check_page.mjs, which needs no server.
 import { createRequire } from "node:module";
@@ -144,6 +144,30 @@ for (const width of [1100, 390]) {
     const shown = await page.$$eval("#count b", (bs) => Object.fromEntries(bs.map((b) => [b.dataset.k, +b.textContent])));
     ok(same(shown, pr.counts), `${width} own ${pr.w} ${pr.reading} ${pr.shape}: ${JSON.stringify(shown)} vs ${JSON.stringify(pr.counts)}`);
   }
+  // VI, which part (state 4): every cell's verdict and the agreement line, on both rules and every sourced warming;
+  // the three works behind the line, each quotation as present.py found it
+  const works = await page.$$eval("#wp-works > li", (xs) => xs.map((x) => [x.dataset.ref, x.textContent]));
+  ok(works.length === 3 && works.map((w) => w[0]).join() === "46,50,120", `${width}: the three works behind the line`);
+  for (const [ref, txt] of works) {
+    const wk = D.field4.works.find((w) => w.ref === ref);
+    ok(norm(txt).includes(norm(wk.where)) && norm(txt).includes(wk.model ? "a model" : "a record"), `${width}: work ${ref} where and kind`);
+  }
+  const wq = await page.$$eval("#wp-works .wq li", (xs) => xs.map((x) => x.textContent));
+  ok(wq.length === 7 && wq.every((t) => D.present.passages.some((p) => p.found && norm(t).includes(norm(p.text)))), `${width}: ${wq.length} quotations of the works, each found again`);
+  for (const rule of D.part_rules) {
+    await page.click(`#ask-part button[data-rule=${rule}]`);
+    for (let wi = 0; wi < D.warming.length; wi++) {
+      await page.click(`#ask-warm6 button[data-warm="${wi}"]`);
+      const cells = await page.$$eval(".wp-row", (rs) => rs.flatMap((r) => [...r.querySelectorAll(".wp-cell")].map((c) => [r.dataset.id, c.dataset.coder, c.dataset.v])));
+      ok(cells.length === 6, `${width} ${rule} ${wi}: ${cells.length} cells`);
+      for (const [id, c, v] of cells) ok(D.which[id][`${rule}|${c}|${wi}`] === v, `${width} ${rule} ${wi} ${id} ${c}: ${v} vs ${D.which[id][`${rule}|${c}|${wi}`]}`);
+      const agree = await page.$eval("#wp-say", (x) => +x.querySelector("b").textContent);
+      ok(agree === D.claims - D.differ_rule[rule][wi], `${width} ${rule} ${wi}: agreement ${agree}`);
+    }
+  }
+  ok(D.differ_rule.named.every((d) => d === 0) && D.differ_rule.any[4] === 1, `${width}: the rule moves one verdict, on the last twelve months`);
+  const progress = await page.$eval("#progress", (x) => x.textContent);
+  ok(progress.startsWith("presented") && D.state === 4, `${width}: presented, state ${D.state}`);
   ok(errors.length === 0, `${width}: console errors ${errors.join(" | ")}`);
 
   // legibility: on first view the reef row stands within two screens of the top of the controls

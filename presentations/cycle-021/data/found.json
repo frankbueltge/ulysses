@@ -1,0 +1,278 @@
+{
+ "read_on": "2026-12-17",
+ "texts": {
+  "r25.txt": "654a08f744ed5df8ead6033bb07604599231a39671119649055208ebaccc0dcf",
+  "b26.txt": "120549c9e979b73e1145abe831175faf3bac8f5d97c0ed02b009ddf5fb27d90c",
+  "r23.txt": "eec9f22e20a686b5436ea27ef10fd16fa3b494020a0c6eb71625debd32f3939d",
+  "am22.txt": "33dbbfd2c2968e78ccaadc98444ed8e5cf388d11b28f3d44f0a0218cd4762d92",
+  "am22sm.txt": "2ccd69660c2e4f5bfbcb8e22c9bad7ad0138453dcb1f8969540c18f583c10e05",
+  "kopp.txt": "d0c9746cfbe74b215090fc0187e4ca6f64c481a227b6e920ce23aa82a9ff54e5",
+  "ipcc.txt": "197313feb7faaa86ff33f8c481c23fcc808c3dd436de7680e6cecb7baac1f0ef",
+  "exeter.html": "3a614ae73d802706139d7588721ae9f5e98d7102c94cc71df6fa0913485ccecf"
+ },
+ "passages": {
+  "C01": [
+   8
+  ],
+  "C02": [
+   8
+  ],
+  "C03": [
+   22
+  ],
+  "C04": [
+   22,
+   108
+  ],
+  "C05": [
+   22
+  ],
+  "C06": [
+   42,
+   249
+  ],
+  "C07": [
+   43
+  ],
+  "C08": [
+   46
+  ],
+  "C09": [
+   46
+  ],
+  "C10": [
+   46
+  ],
+  "C11": [
+   115
+  ],
+  "C12": [
+   126
+  ],
+  "C13": [
+   137
+  ],
+  "C14": [
+   138
+  ],
+  "C15": [
+   142
+  ],
+  "C16": [
+   142
+  ],
+  "C17": [
+   142
+  ],
+  "C18": [
+   149
+  ],
+  "C19": [
+   159
+  ],
+  "C20": [
+   175
+  ],
+  "C21": [
+   262
+  ],
+  "C22": [
+   263
+  ],
+  "C23": [
+   265
+  ],
+  "C24": [
+   272
+  ],
+  "C25": [
+   3,
+   4
+  ],
+  "C26": [
+   6
+  ],
+  "C27": [
+   7
+  ],
+  "C28": [
+   5
+  ],
+  "C29": [
+   10
+  ],
+  "C30": [
+   12
+  ],
+  "C31": [
+   6
+  ],
+  "C32": [
+   7
+  ],
+  "C33": [
+   108
+  ],
+  "C34": [
+   265
+  ],
+  "C35": [
+   61
+  ],
+  "C36": [
+   115
+  ],
+  "C37": [
+   129
+  ],
+  "C38": [
+   267
+  ],
+  "C39": [
+   4
+  ],
+  "C40": [
+   5
+  ],
+  "C41": [
+   5
+  ],
+  "AM22-rule": [
+   10
+  ],
+  "R25-mc": [
+   139
+  ],
+  "R25-mc-how": [
+   140
+  ],
+  "R25-insurance": [
+   140
+  ],
+  "R25-wmo": [
+   142
+  ],
+  "IPCC-likely": [
+   5
+  ],
+  "EX-title": [
+   1
+  ],
+  "EX-lede": [
+   1
+  ],
+  "EX-whom": [
+   1
+  ],
+  "EX-agenda": [
+   1
+  ],
+  "EX-chance": [
+   1
+  ],
+  "K-unique": [
+   4
+  ],
+  "K-knowable": [
+   4
+  ],
+  "K-aleatoric": [
+   4
+  ],
+  "K-benchmarks": [
+   9
+  ],
+  "B26-now": [
+   3
+  ],
+  "K-lenton2008": [
+   11
+  ],
+  "R23-reef": [
+   108
+  ],
+  "DEF-GrIS": [
+   4
+  ],
+  "DEF-WAIS": [
+   5
+  ],
+  "DEF-EASB": [
+   6
+  ],
+  "DEF-EAIS": [
+   8
+  ],
+  "DEF-GLCR": [
+   8
+  ],
+  "DEF-PFAT": [
+   10
+  ],
+  "DEF-SPG": [
+   13
+  ],
+  "DEF-WAM": [
+   14
+  ],
+  "DEF-AMOC": [
+   12
+  ],
+  "DEF-AMAZ": [
+   17
+  ],
+  "DEF-BORF": [
+   15
+  ],
+  "DEF-REEF": [
+   14
+  ],
+  "DEF-PFAT+": [
+   10
+  ],
+  "DEF-AMAZ+": [
+   17
+  ],
+  "DEF-REEF+": [
+   14
+  ]
+ },
+ "lines": {
+  "looked_for": 251,
+  "missing": []
+ },
+ "docs": {
+  "R25": {
+   "sha256": "947297c20a95f3c4c372d802ff887256777a4cfa400ed31d0f3c8fbdc77ca89b",
+   "same": true
+  },
+  "B26": {
+   "sha256": "0bd0d5f3c188d0e378f15b21484bf6a3b2e259cd3ac768ec6338760a6afc532a",
+   "same": true
+  },
+  "AM22": {
+   "sha256": "a7879eabdaef79ffb91eab3df30b1d975f2c0761976b40c962bd3a3ea31ee8f3",
+   "same": true
+  },
+  "AM22SM": {
+   "sha256": "0beac294c3426a26c0e94215c657143895b95db926d4855b4585172ac120fac3",
+   "same": true
+  },
+  "R23": {
+   "sha256": "4deffff0416b790a1d58548109b0f31155af33aad5ab5abcce04af13bc48d646",
+   "same": null
+  },
+  "IPCC10": {
+   "sha256": "d5754b11d70c36aed86188bae3427dd1890b1bef0487c8ebcd1682fd7e84a9c2",
+   "same": true
+  },
+  "EX25": {
+   "sha256": "3a614ae73d802706139d7588721ae9f5e98d7102c94cc71df6fa0913485ccecf",
+   "same": false
+  },
+  "K25": {
+   "sha256": "3f1fe4b34cd04f98522097ad4489eaea40d013f1565894c29d4b6a488edafd6e",
+   "same": false
+  }
+ }
+}

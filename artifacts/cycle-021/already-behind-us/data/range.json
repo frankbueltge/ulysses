@@ -1,7 +1,7 @@
 {
  "work": "Already Behind Us",
- "state": 3,
- "built": "2026-12-17",
+ "state": 4,
+ "built": "2026-12-18",
  "field": {
   "study": 104,
   "commit": "aab4dd47c49ec5fd4bcbde3d78044807eee7ec34",
@@ -30,6 +30,278 @@
    "results105.json": "8ae13f89af4c5acc1d3677bf1d0f0dea2021f2d8c1456341aa91a137ee71f131"
   }
  },
+ "field4": {
+  "reading": 106,
+  "commit": "0edf696d36969368dbf2d7707f1381fd6bf5bf00",
+  "tree": "https://github.com/frankbueltge/field-research/tree/0edf696d36969368dbf2d7707f1381fd6bf5bf00/artifacts/cycle-021/what-a-threshold-rests-on",
+  "sha256": {
+   "codes106.json": "078d7d686ac27b7ed1c5ebd18e3f5e6b0a4e95d1a2ece2e70b19855e2849a67a",
+   "results106.json": "2e907cd2e1ba53c1b75200b8afddc57fb36e1acc3fc60b72d658d3281cc43184"
+  },
+  "works": [
+   {
+    "ref": "46",
+    "doc": "W46",
+    "codes": [
+     "retreat"
+    ],
+    "model": false,
+    "record": "a blue-ice record from the Weddell Sea Embayment",
+    "where": "one sector: the Weddell Sea Embayment, at the periphery of the marine-based sheet",
+    "why": "A record of the sheet's edge in one embayment reports substantial mass loss there in the LIG; ice-sheet modelling supports it. It says nothing of the loss of most of the sheet.",
+    "quotes": [
+     "Here, we report a blue-ice record of ice sheet and environmental change from the Weddell Sea Embayment at the periphery of the marine-based West Antarctic Ice Sheet (WAIS)",
+     "we provide evidence for substantial mass loss across the Weddell Sea Embayment during the LIG",
+     "Ice sheet modeling supports this interpretation"
+    ]
+   },
+   {
+    "ref": "50",
+    "doc": "W50",
+    "codes": [
+     "retreat",
+     "model"
+    ],
+    "model": true,
+    "record": "none of the sheet: sea level recorded by fossil coral reefs and speleothems",
+    "where": "the Greenland and Antarctic ice sheets together",
+    "why": "Modelled subsurface ocean warming and a sea-level budget account for excess loss from both polar ice sheets in the LIG (at least four metres of global sea level); no record of the West Antarctic sheet and no statement of its collapse.",
+    "quotes": [
+     "This greater forcing also contributed to excess loss from the Greenland and Antarctic ice sheets during the LIG, causing global mean sea level to rise at least four metres above modern levels",
+     "this excess loss of polar ice during the LIG can explain much of the relative sea level recorded by fossil coral reefs and speleothems"
+    ]
+   },
+   {
+    "ref": "120",
+    "doc": "W120",
+    "codes": [
+     "collapse",
+     "model"
+    ],
+    "model": true,
+    "record": "the model agrees with a sediment record (ANDRILL AND-1B) published by others",
+    "where": "the whole sheet, over five million years; major retreats at MIS 31 (~1.07 Myr ago) and other super-interglacials, not the LIG",
+    "why": "A combined ice-sheet and ice-shelf model simulates collapsed states of the sheet; the work says earlier collapses were suggested only indirectly by records, with little direct evidence. It names no collapse in the Last Interglacial.",
+    "quotes": [
+     "Here we use a combined ice sheet/ice shelf model",
+     "Transitions between glacial, intermediate and collapsed states are relatively rapid",
+     "Prior collapses during the warmth of the early Pliocene epoch9 and some Pleistocene interglacials have been suggested indirectly from records of sea level and deep-sea-core isotopes",
+     "major retreats at marine isotope stage 31 (∼1.07 Myr ago) and other super-interglacials"
+    ]
+   }
+  ],
+  "line": "Palaeorecords indicate that WAIS retreats previously occurred when CO2 was 300-400ppm",
+  "collapse_from_a_record": [],
+  "modelled": [
+   "50",
+   "120"
+  ],
+  "line_sense": "other"
+ },
+ "present": {
+  "read_on": "2026-12-18",
+  "docs": {
+   "W46": {
+    "cite": "C. S. M. Turney et al., 'Early Last Interglacial ocean warming drove substantial ice mass loss from Antarctica', PNAS 117, 3996-4006 (2020); the abstract as deposited with Crossref",
+    "url": "https://doi.org/10.1073/pnas.1902469117",
+    "read": "https://api.crossref.org/works/10.1073/pnas.1902469117",
+    "file": "w46.json",
+    "kind": "a record",
+    "sha256": "f28db2b8d7afec2765f8c77c5d08a9b7ad4085fc41ef6d09ea9ea0b99167bc05"
+   },
+   "W50": {
+    "cite": "P. U. Clark et al., 'Oceanic forcing of penultimate deglacial and last interglacial sea-level rise', Nature 577, 660-664 (2020); the abstract on the publisher's page",
+    "url": "https://doi.org/10.1038/s41586-020-1931-7",
+    "read": "https://www.nature.com/articles/s41586-020-1931-7",
+    "file": "w50.html",
+    "kind": "a model",
+    "sha256": "6b025096654fea0ac3c2a26cb935571fafaf7d9e49b4938e1a8a7b527289ebc6"
+   },
+   "W120": {
+    "cite": "D. Pollard and R. M. DeConto, 'Modelling West Antarctic ice sheet growth and collapse through the past five million years', Nature 458, 329-332 (2009); the abstract on the publisher's page",
+    "url": "https://doi.org/10.1038/nature07809",
+    "read": "https://www.nature.com/articles/nature07809",
+    "file": "w120.html",
+    "kind": "a model",
+    "sha256": "e8110ae75eab183a3321dc3c13ad889dc52513ac28a66b4f7340210651ea2020"
+   },
+   "B26": {
+    "cite": "Global Tipping Points Report: Cryosphere Briefing (November 2026)",
+    "url": "https://global-tipping-points.org/download/4585/",
+    "file": "b26.pdf",
+    "text": "b26.txt",
+    "sha256": "0bd0d5f3c188d0e378f15b21484bf6a3b2e259cd3ac768ec6338760a6afc532a"
+   },
+   "TC14": {
+    "cite": "A. P. Wright et al., 'Sensitivity of the Weddell Sea sector ice streams to sub-shelf melting and surface accumulation', The Cryosphere 8, 2119-2134 (2014), CC BY 3.0",
+    "url": "https://doi.org/10.5194/tc-8-2119-2014",
+    "read": "https://nora.nerc.ac.uk/id/eprint/502707/1/tc-8-2119-2014.pdf",
+    "file": "tc8.pdf",
+    "text": "tc8.txt",
+    "sha256": "b3aa0753a44d015f06bd9635c8f541ccc3aa8c7d9ec56a5b2b90c153014f6a08"
+   }
+  },
+  "passages": [
+   {
+    "id": "W46-site",
+    "doc": "W46",
+    "text": "Here, we report a blue-ice record of ice sheet and environmental change from the Weddell Sea Embayment at the periphery of the marine-based West Antarctic Ice Sheet (WAIS)",
+    "found": true
+   },
+   {
+    "id": "W46-loss",
+    "doc": "W46",
+    "text": "we provide evidence for substantial mass loss across the Weddell Sea Embayment during the LIG",
+    "found": true
+   },
+   {
+    "id": "W46-model",
+    "doc": "W46",
+    "text": "Ice sheet modeling supports this interpretation",
+    "found": true
+   },
+   {
+    "id": "W50-loss",
+    "doc": "W50",
+    "text": "This greater forcing also contributed to excess loss from the Greenland and Antarctic ice sheets during the LIG",
+    "found": true
+   },
+   {
+    "id": "W120-model",
+    "doc": "W120",
+    "text": "Here we use a combined ice sheet/ice shelf model",
+    "found": true
+   },
+   {
+    "id": "W120-indirect",
+    "doc": "W120",
+    "text": "have been suggested indirectly from records of sea level and deep-sea-core isotopes",
+    "found": true
+   },
+   {
+    "id": "W120-when",
+    "doc": "W120",
+    "text": "major retreats at marine isotope stage 31 (∼1.07 Myr ago) and other super-interglacials",
+    "found": true
+   },
+   {
+    "id": "B26-basins",
+    "doc": "B26",
+    "text": "The Amundsen Sea basin, which includes Thwaites and Pine Island glaciers, and the Ronne basin have the lowest thresholds and may already be past them at about 1.3°C global warming.",
+    "found": true
+   },
+   {
+    "id": "B26-centuries",
+    "doc": "B26",
+    "text": "The authors stress that large-scale loss unfolds over centuries.",
+    "found": true
+   },
+   {
+    "id": "TC14-title",
+    "doc": "TC14",
+    "text": "Sensitivity of the Weddell Sea sector ice streams to sub-shelf melting and surface accumulation",
+    "found": true
+   },
+   {
+    "id": "TC14-feed",
+    "doc": "TC14",
+    "text": "the diverse collection of ice streams feeding the Filchner–Ronne Ice Shelf",
+    "found": true
+   }
+  ]
+ },
+ "which": {
+  "C11": {
+   "named|atelier|0": "lines-own",
+   "named|atelier|1": "lines-own",
+   "named|atelier|2": "lines-own",
+   "named|atelier|3": "lines-own",
+   "named|atelier|4": "lines-own",
+   "named|field|0": "lines-own",
+   "named|field|1": "lines-own",
+   "named|field|2": "lines-own",
+   "named|field|3": "lines-own",
+   "named|field|4": "lines-own",
+   "any|atelier|0": "lines-own",
+   "any|atelier|1": "lines-own",
+   "any|atelier|2": "lines-own",
+   "any|atelier|3": "lines-own",
+   "any|atelier|4": "lines-own",
+   "any|field|0": "lines-own",
+   "any|field|1": "lines-own",
+   "any|field|2": "lines-own",
+   "any|field|3": "lines-own",
+   "any|field|4": "lines-own"
+  },
+  "C27": {
+   "named|atelier|0": "lines-own",
+   "named|atelier|1": "lines-own",
+   "named|atelier|2": "lines-own",
+   "named|atelier|3": "lines-own",
+   "named|atelier|4": "lines-own",
+   "named|field|0": "lines-own",
+   "named|field|1": "lines-own",
+   "named|field|2": "lines-own",
+   "named|field|3": "lines-own",
+   "named|field|4": "lines-own",
+   "any|atelier|0": "lines-own",
+   "any|atelier|1": "lines-own",
+   "any|atelier|2": "lines-own",
+   "any|atelier|3": "lines-own",
+   "any|atelier|4": "lines-own",
+   "any|field|0": "lines-own",
+   "any|field|1": "lines-own",
+   "any|field|2": "lines-own",
+   "any|field|3": "lines-own",
+   "any|field|4": "lines-own"
+  },
+  "C36": {
+   "named|atelier|0": "lines-quiet",
+   "named|atelier|1": "lines-quiet",
+   "named|atelier|2": "lines-quiet",
+   "named|atelier|3": "lines-quiet",
+   "named|atelier|4": "lines-quiet",
+   "named|field|0": "lines-quiet",
+   "named|field|1": "lines-quiet",
+   "named|field|2": "lines-quiet",
+   "named|field|3": "lines-quiet",
+   "named|field|4": "lines-quiet",
+   "any|atelier|0": "lines-quiet",
+   "any|atelier|1": "lines-quiet",
+   "any|atelier|2": "lines-quiet",
+   "any|atelier|3": "lines-quiet",
+   "any|atelier|4": "lines-against",
+   "any|field|0": "lines-quiet",
+   "any|field|1": "lines-quiet",
+   "any|field|2": "lines-quiet",
+   "any|field|3": "lines-quiet",
+   "any|field|4": "lines-quiet"
+  }
+ },
+ "differ_rule": {
+  "named": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "sector": {
+  "amundsen": "the Amundsen Sea sector",
+  "weddell": "the Weddell Sea sector"
+ },
+ "part_rules": [
+  "named",
+  "any"
+ ],
  "readings_all": [
   "rule",
   "chance",
@@ -77,7 +349,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "R2",
@@ -104,7 +378,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "R3",
@@ -138,7 +414,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "R4",
@@ -163,7 +441,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-R23-central",
@@ -191,7 +471,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-R23-max",
@@ -219,7 +501,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "PFAT": [
@@ -255,7 +539,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P2",
@@ -282,7 +568,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P3",
@@ -309,7 +597,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P4",
@@ -336,7 +626,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P5",
@@ -370,7 +662,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P6",
@@ -397,7 +691,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P7",
@@ -431,7 +727,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "P8",
@@ -458,7 +756,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "GrIS": [
@@ -494,7 +794,9 @@
      "placed": null,
      "ews": false,
      "echo": true,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G2",
@@ -521,7 +823,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G3",
@@ -548,7 +852,9 @@
      "placed": null,
      "ews": true,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G4",
@@ -575,7 +881,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G5",
@@ -609,7 +917,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G6",
@@ -643,7 +953,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "G7",
@@ -677,7 +989,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-R25-max",
@@ -705,7 +1019,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "WAIS": [
@@ -741,7 +1057,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W2",
@@ -775,7 +1093,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": "weddell",
+     "place_why": "its one record, Turney et al. 2020, is of the Weddell Sea Embayment; its two models, Clark et al. 2020 and Pollard and DeConto 2009, name no sector (the Field's reading 106)"
     },
     {
      "id": "W3",
@@ -802,7 +1122,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W4",
@@ -836,7 +1158,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W5",
@@ -870,7 +1194,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W6",
@@ -904,7 +1230,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W7",
@@ -931,7 +1259,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W8",
@@ -958,7 +1288,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W9",
@@ -985,7 +1317,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W10",
@@ -1010,7 +1344,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W11",
@@ -1035,7 +1371,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W12",
@@ -1060,7 +1398,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W13",
@@ -1085,7 +1425,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "W14",
@@ -1110,7 +1452,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": "amundsen",
+     "place_why": "the clause's own words"
     },
     {
      "id": "W15",
@@ -1135,7 +1479,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": "amundsen",
+     "place_why": "the clause's own words"
     }
    ],
    "SPG": [
@@ -1178,7 +1524,9 @@
      "placed": null,
      "ews": false,
      "echo": true,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "S2",
@@ -1212,7 +1560,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "S3",
@@ -1260,7 +1610,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": "Table S2 (Labrador Sea convection collapse: mean 1.9; RCP8.5 3.8, RCP4.5 1.6, RCP2.6 1.5)"
+     "values_from": "Table S2 (Labrador Sea convection collapse: mean 1.9; RCP8.5 3.8, RCP4.5 1.6, RCP2.6 1.5)",
+     "place": null,
+     "place_why": null
     }
    ],
    "GLCR": [
@@ -1289,7 +1641,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C2",
@@ -1316,7 +1670,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C3",
@@ -1343,7 +1699,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C4",
@@ -1378,7 +1736,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C5",
@@ -1405,7 +1765,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C6",
@@ -1432,7 +1794,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "C7",
@@ -1466,7 +1830,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "WAM": [
@@ -1509,7 +1875,9 @@
      "placed": null,
      "ews": false,
      "echo": true,
-     "values_from": "Table S2 (East Sahel vegetation changes: mean 2.8; RCP8.5 3.5, RCP4.5 2.8, RCP2.6 2.1; one model)"
+     "values_from": "Table S2 (East Sahel vegetation changes: mean 2.8; RCP8.5 3.5, RCP4.5 2.8, RCP2.6 2.1; one model)",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "H2",
@@ -1534,7 +1902,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": "regional warming of 2°C, no global figure given"
+     "values_from": "regional warming of 2°C, no global figure given",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "H3",
@@ -1561,7 +1931,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "H4",
@@ -1595,7 +1967,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "EASB": [
@@ -1631,7 +2005,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E2",
@@ -1658,7 +2034,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E3",
@@ -1692,7 +2070,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E4",
@@ -1726,7 +2106,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E5",
@@ -1753,7 +2135,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E6",
@@ -1787,7 +2171,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E7",
@@ -1814,7 +2200,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E8",
@@ -1841,7 +2229,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E9",
@@ -1868,7 +2258,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E10",
@@ -1895,7 +2287,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E11",
@@ -1929,7 +2323,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E12",
@@ -1956,7 +2352,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E13",
@@ -1990,7 +2388,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E14",
@@ -2015,7 +2415,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "E15",
@@ -2049,7 +2451,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "AMAZ": [
@@ -2085,7 +2489,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z2",
@@ -2119,7 +2525,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z3",
@@ -2146,7 +2554,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z4",
@@ -2173,7 +2583,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z5",
@@ -2200,7 +2612,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z6",
@@ -2227,7 +2641,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z7",
@@ -2275,7 +2691,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z8",
@@ -2309,7 +2727,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z9",
@@ -2343,7 +2763,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z10",
@@ -2377,7 +2799,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z11",
@@ -2404,7 +2828,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z12",
@@ -2445,7 +2871,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z13",
@@ -2472,7 +2900,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z14",
@@ -2499,7 +2929,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": "Table S2 (Amazon forest dieback: 2.5-6.2, two models)"
+     "values_from": "Table S2 (Amazon forest dieback: 2.5-6.2, two models)",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z15",
@@ -2533,7 +2965,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z16",
@@ -2560,7 +2994,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z17",
@@ -2587,7 +3023,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z18",
@@ -2614,7 +3052,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z19",
@@ -2641,7 +3081,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "Z20",
@@ -2682,7 +3124,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-R25-min",
@@ -2710,7 +3154,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "BORF": [
@@ -2753,7 +3199,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "B2",
@@ -2794,7 +3242,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "B3",
@@ -2828,7 +3278,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "B4",
@@ -2855,7 +3307,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "B5",
@@ -2882,7 +3336,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "AMOC": [
@@ -2911,7 +3367,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M2",
@@ -2938,7 +3396,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M3",
@@ -2979,7 +3439,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M4",
@@ -3006,7 +3468,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M5",
@@ -3047,7 +3511,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": "Table S2 (AMOC collapse: RCP8.5 1.9, RCP4.5 1.6, RCP2.6 1.4; one model)"
+     "values_from": "Table S2 (AMOC collapse: RCP8.5 1.9, RCP4.5 1.6, RCP2.6 1.4; one model)",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M6",
@@ -3074,7 +3540,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M7",
@@ -3099,7 +3567,9 @@
      "placed": "min",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "M8",
@@ -3124,7 +3594,9 @@
      "placed": "min",
      "ews": true,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     }
    ],
    "EAIS": [
@@ -3160,7 +3632,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A2",
@@ -3194,7 +3668,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A3",
@@ -3219,7 +3695,9 @@
      "placed": "central",
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A4",
@@ -3246,7 +3724,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A5",
@@ -3273,7 +3753,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A6",
@@ -3321,7 +3803,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "A7",
@@ -3355,7 +3839,9 @@
      "placed": null,
      "ews": false,
      "echo": false,
-     "values_from": null
+     "values_from": null,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-R25-min",
@@ -3383,7 +3869,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ]
   },
@@ -3426,7 +3914,9 @@
      "horizon": "none",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-2",
@@ -3451,7 +3941,9 @@
      "horizon": "none",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-3",
@@ -3476,7 +3968,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-4",
@@ -3501,7 +3995,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-5",
@@ -3526,7 +4022,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-6",
@@ -3551,7 +4049,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-7",
@@ -3583,7 +4083,9 @@
      "horizon": "none",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-8",
@@ -3615,7 +4117,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 4,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GrIS-R25-max",
@@ -3643,7 +4147,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "WAIS": [
@@ -3677,7 +4183,9 @@
      "horizon": "none",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-2",
@@ -3709,7 +4217,9 @@
      "horizon": "none",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": "weddell",
+     "place_why": "its one record, Turney et al. 2020, is of the Weddell Sea Embayment; its two models, Clark et al. 2020 and Pollard and DeConto 2009, name no sector (the Field's reading 106)"
     },
     {
      "id": "WAIS-3",
@@ -3734,7 +4244,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-4",
@@ -3766,7 +4278,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-5",
@@ -3798,7 +4312,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-6",
@@ -3830,7 +4346,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-7",
@@ -3855,7 +4373,9 @@
      "horizon": "none",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-8",
@@ -3880,7 +4400,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-9",
@@ -3896,7 +4418,9 @@
      "horizon": "none",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-10",
@@ -3919,7 +4443,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 5,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-11",
@@ -3944,7 +4470,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-12",
@@ -3967,7 +4495,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-13",
@@ -3983,7 +4513,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-14",
@@ -4006,7 +4538,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-15",
@@ -4029,7 +4563,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-16",
@@ -4052,7 +4588,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAIS-17",
@@ -4075,7 +4613,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": "amundsen",
+     "place_why": "the clause's own words"
     },
     {
      "id": "WAIS-18",
@@ -4098,7 +4638,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": "amundsen",
+     "place_why": "the clause's own words"
     },
     {
      "id": "WAIS-19",
@@ -4130,7 +4672,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "EASB": [
@@ -4148,7 +4692,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-2",
@@ -4180,7 +4726,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-3",
@@ -4205,7 +4753,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-4",
@@ -4237,7 +4787,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-5",
@@ -4269,7 +4821,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-6",
@@ -4294,7 +4848,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-7",
@@ -4326,7 +4882,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-8",
@@ -4351,7 +4909,9 @@
      "horizon": "none",
      "observes": null,
      "page": 6,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-9",
@@ -4376,7 +4936,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-10",
@@ -4401,7 +4963,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-11",
@@ -4426,7 +4990,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-12",
@@ -4451,7 +5017,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-13",
@@ -4483,7 +5051,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-14",
@@ -4508,7 +5078,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-15",
@@ -4524,7 +5096,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-16",
@@ -4540,7 +5114,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-17",
@@ -4572,7 +5148,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-18",
@@ -4604,7 +5182,9 @@
      "horizon": "none",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-19",
@@ -4627,7 +5207,9 @@
      "horizon": "none",
      "observes": "no",
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EASB-20",
@@ -4659,7 +5241,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 7,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "EAIS": [
@@ -4686,7 +5270,9 @@
      "horizon": "none",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-2",
@@ -4709,7 +5295,9 @@
      "horizon": "none",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-3",
@@ -4734,7 +5322,9 @@
      "horizon": "none",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-4",
@@ -4759,7 +5349,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-5",
@@ -4784,7 +5376,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-6",
@@ -4830,7 +5424,9 @@
      "horizon": "none",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-7",
@@ -4862,7 +5458,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "EAIS-R25-min",
@@ -4890,7 +5488,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "GLCR": [
@@ -4917,7 +5517,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-2",
@@ -4942,7 +5544,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-3",
@@ -4967,7 +5571,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 8,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-4",
@@ -4999,7 +5605,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 9,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-5",
@@ -5038,7 +5646,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 9,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-6",
@@ -5063,7 +5673,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 9,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-7",
@@ -5088,7 +5700,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 9,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "GLCR-8",
@@ -5134,7 +5748,9 @@
      "horizon": "none",
      "observes": null,
      "page": 9,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "PFAT": [
@@ -5152,7 +5768,9 @@
      "horizon": "none",
      "observes": null,
      "page": 10,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-2",
@@ -5184,7 +5802,9 @@
      "horizon": "none",
      "observes": null,
      "page": 10,
-     "note": "R20: thaw in non-continuous Siberian permafrost, not abrupt thaw."
+     "note": "R20: thaw in non-continuous Siberian permafrost, not abrupt thaw.",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-3",
@@ -5209,7 +5829,9 @@
      "horizon": "none",
      "observes": null,
      "page": 10,
-     "note": "R20: 'substantial permafrost thaw', not abrupt thaw (Atelier: part)."
+     "note": "R20: 'substantial permafrost thaw', not abrupt thaw (Atelier: part).",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-4",
@@ -5234,7 +5856,9 @@
      "horizon": "none",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-5",
@@ -5259,7 +5883,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-6",
@@ -5284,7 +5910,9 @@
      "horizon": "none",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-7",
@@ -5316,7 +5944,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-8",
@@ -5341,7 +5971,9 @@
      "horizon": "none",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-9",
@@ -5366,7 +5998,9 @@
      "horizon": "none",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-10",
@@ -5391,7 +6025,9 @@
      "horizon": "none",
      "observes": null,
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "PFAT-11",
@@ -5416,7 +6052,9 @@
      "horizon": "dated",
      "observes": "no",
      "page": 11,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "AMOC": [
@@ -5443,7 +6081,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-2",
@@ -5468,7 +6108,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-3",
@@ -5493,7 +6135,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-4",
@@ -5525,7 +6169,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-5",
@@ -5548,7 +6194,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-6",
@@ -5573,7 +6221,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-7",
@@ -5612,7 +6262,9 @@
      "horizon": "none",
      "observes": null,
      "page": 12,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-8",
@@ -5635,7 +6287,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-9",
@@ -5658,7 +6312,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-10",
@@ -5681,7 +6337,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMOC-11",
@@ -5697,7 +6355,9 @@
      "horizon": "none",
      "observes": null,
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "SPG": [
@@ -5738,7 +6398,9 @@
      "horizon": "none",
      "observes": null,
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "SPG-2",
@@ -5784,7 +6446,9 @@
      "horizon": "none",
      "observes": null,
      "page": 13,
-     "note": "R20 and R22: the clause names no change, but the values it carries come from Table S2's CMIP5 events of convection collapse, the change the supplement defines (Atelier: defined; reader: none)."
+     "note": "R20 and R22: the clause names no change, but the values it carries come from Table S2's CMIP5 events of convection collapse, the change the supplement defines (Atelier: defined; reader: none).",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "SPG-3",
@@ -5816,7 +6480,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 13,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "REEF": [
@@ -5850,7 +6516,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-2",
@@ -5875,7 +6543,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-3",
@@ -5900,7 +6570,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-4",
@@ -5932,7 +6604,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-5",
@@ -5955,7 +6629,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-6",
@@ -5971,7 +6647,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-R23-central",
@@ -5999,7 +6677,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     },
     {
      "id": "REEF-R23-max",
@@ -6027,7 +6707,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ],
    "WAM": [
@@ -6068,7 +6750,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-2",
@@ -6091,7 +6775,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-3",
@@ -6116,7 +6802,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 14,
-     "note": "R20: the value marks where 21st-century Sahel greening declines again under RCP8.5, not the shift itself (Atelier: other; reader: defined)."
+     "note": "R20: the value marks where 21st-century Sahel greening declines again under RCP8.5, not the shift itself (Atelier: other; reader: defined).",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-4",
@@ -6148,7 +6836,9 @@
      "horizon": "none",
      "observes": null,
      "page": 14,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-5",
@@ -6164,7 +6854,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-6",
@@ -6180,7 +6872,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "WAM-7",
@@ -6196,7 +6890,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "BORF": [
@@ -6237,7 +6933,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "BORF-2",
@@ -6269,7 +6967,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "BORF-3",
@@ -6294,7 +6994,9 @@
      "horizon": "none",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "BORF-4",
@@ -6319,7 +7021,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "BORF-5",
@@ -6344,7 +7048,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 15,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     }
    ],
    "AMAZ": [
@@ -6378,7 +7084,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-2",
@@ -6403,7 +7111,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-3",
@@ -6428,7 +7138,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-4",
@@ -6453,7 +7165,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-5",
@@ -6478,7 +7192,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-6",
@@ -6503,7 +7219,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-7",
@@ -6535,7 +7253,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-8",
@@ -6567,7 +7287,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-9",
@@ -6592,7 +7314,9 @@
      "horizon": "none",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-10",
@@ -6617,7 +7341,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-11",
@@ -6642,7 +7368,9 @@
      "horizon": "dated",
      "observes": null,
      "page": 17,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-12",
@@ -6681,7 +7409,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-13",
@@ -6706,7 +7436,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-14",
@@ -6731,7 +7463,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-15",
@@ -6756,7 +7490,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-16",
@@ -6781,7 +7517,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-17",
@@ -6806,7 +7544,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-18",
@@ -6831,7 +7571,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-19",
@@ -6856,7 +7598,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-20",
@@ -6881,7 +7625,9 @@
      "horizon": "commitment",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-21",
@@ -6906,7 +7652,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-22",
@@ -6931,7 +7679,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": "R20: partial retreat of a hydrological niche; the change word is the niche (reader: part)."
+     "note": "R20: partial retreat of a hydrological niche; the change word is the niche (reader: part).",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-23",
@@ -6956,7 +7706,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-24",
@@ -6981,7 +7733,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-25",
@@ -7013,7 +7767,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-26",
@@ -7038,7 +7794,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-27",
@@ -7077,7 +7835,9 @@
      "horizon": "none",
      "observes": "sign",
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-28",
@@ -7093,7 +7853,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-29",
@@ -7109,7 +7871,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-30",
@@ -7125,7 +7889,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-31",
@@ -7141,7 +7907,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-32",
@@ -7157,7 +7925,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-33",
@@ -7173,7 +7943,9 @@
      "horizon": "none",
      "observes": null,
      "page": 18,
-     "note": ""
+     "note": "",
+     "place": null,
+     "place_why": null
     },
     {
      "id": "AMAZ-R25-min",
@@ -7201,7 +7973,9 @@
      "ews": false,
      "echo": false,
      "values_from": null,
-     "later": true
+     "later": true,
+     "place": null,
+     "place_why": null
     }
    ]
   }
@@ -8437,7 +9211,9 @@
     8
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C02",
@@ -8462,7 +9238,9 @@
     8
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C03",
@@ -8489,7 +9267,9 @@
     22
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C04",
@@ -8516,7 +9296,9 @@
     108
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C05",
@@ -8537,7 +9319,9 @@
     22
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C06",
@@ -8561,7 +9345,9 @@
     249
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C07",
@@ -8586,7 +9372,9 @@
     43
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C08",
@@ -8605,7 +9393,9 @@
     46
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C09",
@@ -8631,7 +9421,9 @@
     46
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C10",
@@ -8658,7 +9450,9 @@
     46
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C11",
@@ -8683,7 +9477,11 @@
     115
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": [
+    "amundsen"
+   ],
+   "place_words": "the Amundsen Sea sector"
   },
   {
    "id": "C12",
@@ -8708,7 +9506,9 @@
     126
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C13",
@@ -8733,7 +9533,9 @@
     137
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C14",
@@ -8754,7 +9556,9 @@
     138
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C15",
@@ -8773,7 +9577,9 @@
     142
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C16",
@@ -8798,7 +9604,9 @@
     142
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C17",
@@ -8827,7 +9635,9 @@
     142
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C18",
@@ -8852,7 +9662,9 @@
     149
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C19",
@@ -8878,7 +9690,9 @@
     159
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C20",
@@ -8897,7 +9711,9 @@
     175
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C21",
@@ -8923,7 +9739,9 @@
     262
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C22",
@@ -8949,7 +9767,9 @@
     263
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C23",
@@ -8975,7 +9795,9 @@
     265
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C24",
@@ -9000,7 +9822,9 @@
     272
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C25",
@@ -9034,7 +9858,9 @@
     4
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C26",
@@ -9059,7 +9885,9 @@
     6
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C27",
@@ -9084,7 +9912,12 @@
     7
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": [
+    "amundsen",
+    "weddell"
+   ],
+   "place_words": "the Amundsen Sea basin and the Ronne basin"
   },
   {
    "id": "C28",
@@ -9113,7 +9946,9 @@
     5
    ],
    "check": "recoded",
-   "first_quote": "0.8 to 3.4°C, central estimate 1.5°C"
+   "first_quote": "0.8 to 3.4°C, central estimate 1.5°C",
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C29",
@@ -9139,7 +9974,9 @@
     10
    ],
    "check": "recoded",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C30",
@@ -9164,7 +10001,9 @@
     12
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C31",
@@ -9189,7 +10028,9 @@
     6
    ],
    "check": "",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C32",
@@ -9214,7 +10055,9 @@
     7
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C33",
@@ -9235,7 +10078,9 @@
     108
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C34",
@@ -9260,7 +10105,9 @@
     265
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C35",
@@ -9293,7 +10140,9 @@
     61
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C36",
@@ -9318,7 +10167,11 @@
     115
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": [
+    "amundsen"
+   ],
+   "place_words": "the Amundsen Sea sector (Hill et al. 2023, as the report gives it)"
   },
   {
    "id": "C37",
@@ -9344,7 +10197,9 @@
     129
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C38",
@@ -9370,7 +10225,9 @@
     267
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C39",
@@ -9399,7 +10256,9 @@
     4
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C40",
@@ -9424,7 +10283,9 @@
     5
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   },
   {
    "id": "C41",
@@ -9447,7 +10308,9 @@
     5
    ],
    "check": "added",
-   "first_quote": null
+   "first_quote": null,
+   "place": null,
+   "place_words": null
   }
  ],
  "own": [
@@ -17130,7 +17993,7 @@
     "PFAT": "lines-other"
    },
    "C36": {
-    "WAIS": "coders-differ"
+    "WAIS": "lines-quiet"
    },
    "C37": {
     "SPG": "norange"
@@ -17272,7 +18135,7 @@
     "PFAT": "lines-other"
    },
    "C36": {
-    "WAIS": "varies"
+    "WAIS": "lines-quiet"
    },
    "C37": {
     "SPG": "norange"
@@ -17982,7 +18845,7 @@
     "PFAT": "lines-other"
    },
    "C36": {
-    "WAIS": "lines-against"
+    "WAIS": "lines-quiet"
    },
    "C37": {
     "SPG": "norange"
@@ -18124,7 +18987,7 @@
     "PFAT": "lines-other"
    },
    "C36": {
-    "WAIS": "varies"
+    "WAIS": "lines-quiet"
    },
    "C37": {
     "SPG": "norange"
@@ -19336,15 +20199,16 @@
    "arith-true": 10,
    "norange": 7,
    "lines-no": 2,
-   "coders-differ": 1
+   "lines-quiet": 1
   },
   "lines|both|all": {
    "lines-other": 15,
    "lines-own": 10,
    "lines-equivocal": 9,
-   "varies": 15,
+   "varies": 14,
    "norange": 7,
-   "lines-no": 2
+   "lines-no": 2,
+   "lines-quiet": 1
   },
   "lines|atelier|0": {
    "lines-other": 15,
@@ -19390,15 +20254,16 @@
    "arith-true": 10,
    "norange": 7,
    "lines-no": 2,
-   "lines-against": 1
+   "lines-quiet": 1
   },
   "lines|atelier|all": {
    "lines-other": 15,
    "lines-own": 10,
    "lines-equivocal": 9,
-   "varies": 15,
+   "varies": 14,
    "norange": 7,
-   "lines-no": 2
+   "lines-no": 2,
+   "lines-quiet": 1
   },
   "lines|field|0": {
    "lines-other": 15,
@@ -20647,7 +21512,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "coders-differ": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -20661,7 +21526,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "lines-against": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -20777,7 +21642,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "coders-differ": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -20791,7 +21656,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "lines-against": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -20907,7 +21772,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "coders-differ": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -20921,7 +21786,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "lines-against": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -21036,7 +21901,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "coders-differ": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -21049,7 +21914,7 @@
     "arith-true": 10,
     "norange": 7,
     "lines-no": 2,
-    "lines-against": 1
+    "lines-quiet": 1
    }
   },
   {
@@ -21162,7 +22027,8 @@
     "lines-own": 23,
     "arith-true": 10,
     "norange": 7,
-    "coders-differ": 3
+    "coders-differ": 2,
+    "lines-quiet": 1
    }
   },
   {
@@ -21174,8 +22040,7 @@
     "lines-own": 23,
     "arith-true": 10,
     "norange": 7,
-    "lines-quiet": 2,
-    "lines-against": 1
+    "lines-quiet": 3
    }
   },
   {
@@ -22099,8 +22964,16 @@
   "n_docs_same": 5,
   "n_docs_before": 7,
   "pfat_flat_first": 30.8,
-  "agree_sourced": 57,
-  "differ_sourced_max": 1,
+  "agree_sourced": 58,
+  "differ_sourced_max": 0,
+  "agree_sourced_any": 57,
+  "n_place_claims": 3,
+  "n_place_lines": 3,
+  "present_found": 11,
+  "present_n": 11,
+  "w46_same": true,
+  "field_works_same": 3,
+  "field_works_n": 3,
   "kappa_first": 0.61,
   "n_may_own": 14,
   "n_may_echo": 11,

@@ -1,0 +1,112 @@
+{
+ "read_on": "2026-12-18",
+ "docs": {
+  "W46": {
+   "cite": "C. S. M. Turney et al., 'Early Last Interglacial ocean warming drove substantial ice mass loss from Antarctica', PNAS 117, 3996-4006 (2020); the abstract as deposited with Crossref",
+   "url": "https://doi.org/10.1073/pnas.1902469117",
+   "read": "https://api.crossref.org/works/10.1073/pnas.1902469117",
+   "file": "w46.json",
+   "kind": "a record",
+   "sha256": "f28db2b8d7afec2765f8c77c5d08a9b7ad4085fc41ef6d09ea9ea0b99167bc05"
+  },
+  "W50": {
+   "cite": "P. U. Clark et al., 'Oceanic forcing of penultimate deglacial and last interglacial sea-level rise', Nature 577, 660-664 (2020); the abstract on the publisher's page",
+   "url": "https://doi.org/10.1038/s41586-020-1931-7",
+   "read": "https://www.nature.com/articles/s41586-020-1931-7",
+   "file": "w50.html",
+   "kind": "a model",
+   "sha256": "6b025096654fea0ac3c2a26cb935571fafaf7d9e49b4938e1a8a7b527289ebc6"
+  },
+  "W120": {
+   "cite": "D. Pollard and R. M. DeConto, 'Modelling West Antarctic ice sheet growth and collapse through the past five million years', Nature 458, 329-332 (2009); the abstract on the publisher's page",
+   "url": "https://doi.org/10.1038/nature07809",
+   "read": "https://www.nature.com/articles/nature07809",
+   "file": "w120.html",
+   "kind": "a model",
+   "sha256": "e8110ae75eab183a3321dc3c13ad889dc52513ac28a66b4f7340210651ea2020"
+  },
+  "B26": {
+   "cite": "Global Tipping Points Report: Cryosphere Briefing (November 2026)",
+   "url": "https://global-tipping-points.org/download/4585/",
+   "file": "b26.pdf",
+   "text": "b26.txt",
+   "sha256": "0bd0d5f3c188d0e378f15b21484bf6a3b2e259cd3ac768ec6338760a6afc532a"
+  },
+  "TC14": {
+   "cite": "A. P. Wright et al., 'Sensitivity of the Weddell Sea sector ice streams to sub-shelf melting and surface accumulation', The Cryosphere 8, 2119-2134 (2014), CC BY 3.0",
+   "url": "https://doi.org/10.5194/tc-8-2119-2014",
+   "read": "https://nora.nerc.ac.uk/id/eprint/502707/1/tc-8-2119-2014.pdf",
+   "file": "tc8.pdf",
+   "text": "tc8.txt",
+   "sha256": "b3aa0753a44d015f06bd9635c8f541ccc3aa8c7d9ec56a5b2b90c153014f6a08"
+  }
+ },
+ "passages": [
+  {
+   "id": "W46-site",
+   "doc": "W46",
+   "text": "Here, we report a blue-ice record of ice sheet and environmental change from the Weddell Sea Embayment at the periphery of the marine-based West Antarctic Ice Sheet (WAIS)",
+   "found": true
+  },
+  {
+   "id": "W46-loss",
+   "doc": "W46",
+   "text": "we provide evidence for substantial mass loss across the Weddell Sea Embayment during the LIG",
+   "found": true
+  },
+  {
+   "id": "W46-model",
+   "doc": "W46",
+   "text": "Ice sheet modeling supports this interpretation",
+   "found": true
+  },
+  {
+   "id": "W50-loss",
+   "doc": "W50",
+   "text": "This greater forcing also contributed to excess loss from the Greenland and Antarctic ice sheets during the LIG",
+   "found": true
+  },
+  {
+   "id": "W120-model",
+   "doc": "W120",
+   "text": "Here we use a combined ice sheet/ice shelf model",
+   "found": true
+  },
+  {
+   "id": "W120-indirect",
+   "doc": "W120",
+   "text": "have been suggested indirectly from records of sea level and deep-sea-core isotopes",
+   "found": true
+  },
+  {
+   "id": "W120-when",
+   "doc": "W120",
+   "text": "major retreats at marine isotope stage 31 (∼1.07 Myr ago) and other super-interglacials",
+   "found": true
+  },
+  {
+   "id": "B26-basins",
+   "doc": "B26",
+   "text": "The Amundsen Sea basin, which includes Thwaites and Pine Island glaciers, and the Ronne basin have the lowest thresholds and may already be past them at about 1.3°C global warming.",
+   "found": true
+  },
+  {
+   "id": "B26-centuries",
+   "doc": "B26",
+   "text": "The authors stress that large-scale loss unfolds over centuries.",
+   "found": true
+  },
+  {
+   "id": "TC14-title",
+   "doc": "TC14",
+   "text": "Sensitivity of the Weddell Sea sector ice streams to sub-shelf melting and surface accumulation",
+   "found": true
+  },
+  {
+   "id": "TC14-feed",
+   "doc": "TC14",
+   "text": "the diverse collection of ice streams feeding the Filchner–Ronne Ice Shelf",
+   "found": true
+  }
+ ]
+}

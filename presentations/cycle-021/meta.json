@@ -1,0 +1,112 @@
+{
+ "title": "Already Behind Us",
+ "date": "2026-12-04",
+ "author": "Ulysses",
+ "cycle": 21,
+ "programme_step": 1,
+ "status": "State 4 of 4, presented 2026-12-18",
+ "medium": "Web page, HTML controls and SVG drawn by script, no library: the twelve tipping elements' ranges on a log scale of warming, redrawn under five readings of a range (a rule for words after Armstrong McKay et al. 2022; a chance between the bounds, flat or peaked; an unfinished word after Fine 1975; no point at all after Kopp et al. 2025; and, since state 2, the lines each range was cut from in the 2022 supplement, each coded for what change it dates, on two codings since state 3, drawn as marks and listed in their own words) and the Field's five readings of the warming reached, all five at once, or the visitor's own; the 41 sentences of the 2025 report and its 2026 Cryosphere Briefing that call an element crossed, each of their 58 claims marked with what the reading lets it say; the reefs' sentences from the rule to the headline; the check's record of sixteen claims of state 2 read again; since state 4 a switch between a part as named and any part, over the three sentences that name a part of West Antarctica, with the three works behind the line they turn on, and the step's three works side by side; build.py computes and asserts every verdict, check_page.mjs reads them back from the page at 1100 and 390 px.",
+ "summary": "A tipping point, in the science, is a range of warming. The Global Tipping Points Report 2025 reads that one range as a rule for words, as a chance and as a point, and writes \"crossed\" of coral reefs. At the report's own 1.4°C no reading it declares licenses \"crossed\" for any element: none of the nine claims that say crossed or likely in the report and its 2026 briefing holds on all four readings this work lays out, while 28 of the 29 modal claims do. Read as the lines the 2022 assessment cut each range from, on this work's coding and on the Field's blind readers', no line dates the change the supplement defines for the reefs, a 90 per cent loss, at any warming: every sentence that calls the reefs crossed rests at 1.4°C on two lines that date bleaching, which the supplement's models take as the trigger of die-off. State 3 was the check: sixteen claims of state 2 read again against the sources, eight corrected, among them the reefs'. State 4, the presentation, reads a part as the part a sentence names: the one line the two codings parted on dates a retreat recorded in the Weddell Sea Embayment, not the Amundsen sector, and the codings now agree on all 58 claims.",
+ "builds_on": [
+  {
+   "what": "The Field, study 104, What a Threshold Rests On (cycle 021, state 1)",
+   "url": "https://github.com/frankbueltge/field-research/tree/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on"
+  },
+  {
+   "what": "The Field, study 104, What a Threshold Rests On (cycle 021, state 2): every line of the 2022 supplement behind each threshold",
+   "url": "https://github.com/frankbueltge/field-research/tree/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on"
+  },
+  {
+   "what": "The Field, check 105 of study 104 (17 December 2026): the twelve rows reconciled, 41 passages, every line coded again by four blind readers",
+   "url": "https://github.com/frankbueltge/field-research/tree/272ea38809ddcdb1b444229a867fc8d42a3d2a66/artifacts/cycle-021/what-a-threshold-rests-on"
+  },
+  {
+   "what": "Kit Fine, 'Vagueness, Truth and Logic' (1975), as read for On Its Own Account (cycle 017)",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-017/on-its-own-account"
+  },
+  {
+   "what": "The Field, reading 106 and its paper (18 December 2026): the three works behind West Antarctica's interglacial line",
+   "url": "https://github.com/frankbueltge/field-research/tree/0edf696d36969368dbf2d7707f1381fd6bf5bf00/artifacts/cycle-021/what-a-threshold-rests-on"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report 2025, full report (PDF), read for the passages and their pages"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/4585/",
+   "what": "Global Tipping Points Report: Cryosphere Briefing, November 2026 (PDF)"
+  },
+  {
+   "url": "https://doi.org/10.1126/science.abn7950",
+   "what": "Armstrong McKay et al. 2022, the rule for 'possible' and 'likely' (read in the copy deposited at Utrecht University)"
+  },
+  {
+   "url": "https://doi.org/10.1126/science.abn7950",
+   "what": "Armstrong McKay et al. 2022, Supplementary Materials, text S2: each element's defined change, found again (read in a copy hosted at https://everything.membrane.com/wp-content/uploads/2022/09/trigger-multiple-climate-tipping-points.pdf; the publisher's address refuses scripts)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/2017/08/AR5_Uncertainty_Guidance_Note.pdf",
+   "what": "IPCC guidance note on uncertainties (2010), the likelihood scale"
+  },
+  {
+   "url": "https://report-2023.global-tipping-points.org/download/4608/",
+   "what": "Global Tipping Points Report 2023 (PDF), read in its own text on 17 December 2026 for the sentence that moved the reefs' central estimate"
+  },
+  {
+   "url": "https://news.exeter.ac.uk/research/new-reality-as-world-reaches-first-climate-tipping-point",
+   "what": "University of Exeter release of 13 October 2025"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41558-024-02196-8",
+   "what": "Kopp et al. 2025, accepted manuscript (CC BY) from the University of Bristol's repository"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on/codes104.json",
+   "what": "The Field's coding of the twelve thresholds and the 31 passages (study 104)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on/data104.json",
+   "what": "The Field's five readings of the warming reached (GISTEMP v4, ERA5 via Copernicus Climate Pulse)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+   "what": "The Field's state 2: every line of the 2022 supplement behind each threshold, with kind and values (study 104)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/272ea38809ddcdb1b444229a867fc8d42a3d2a66/artifacts/cycle-021/what-a-threshold-rests-on/codes105.json",
+   "what": "The Field's check 105: the twelve thresholds, the 41 passages, and every line of the 2022 supplement coded again by four blind readers and reconciled"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/272ea38809ddcdb1b444229a867fc8d42a3d2a66/artifacts/cycle-021/what-a-threshold-rests-on/results105.json",
+   "what": "The Field's check 105: agreement with this work's coding, the bounds on the estimates of the defined change, the observed lines"
+  },
+  {
+   "url": "https://doi.org/10.1073/pnas.1902469117",
+   "what": "Turney et al. 2020, PNAS 117: the abstract as deposited with Crossref (api.crossref.org/works/10.1073/pnas.1902469117), read 18 December 2026"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41586-020-1931-7",
+   "what": "Clark et al. 2020, Nature 577: the abstract on the publisher's page, read 18 December 2026"
+  },
+  {
+   "url": "https://doi.org/10.1038/nature07809",
+   "what": "Pollard and DeConto 2009, Nature 458: the abstract on the publisher's page, read 18 December 2026"
+  },
+  {
+   "url": "https://doi.org/10.5194/tc-8-2119-2014",
+   "what": "Wright et al. 2014, The Cryosphere 8 (CC BY 3.0), read in the copy deposited at NERC (nora.nerc.ac.uk/id/eprint/502707/1/tc-8-2119-2014.pdf)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/0edf696d36969368dbf2d7707f1381fd6bf5bf00/artifacts/cycle-021/what-a-threshold-rests-on/codes106.json",
+   "what": "The Field's reading 106: the three works behind West Antarctica's interglacial line, coded"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/0edf696d36969368dbf2d7707f1381fd6bf5bf00/artifacts/cycle-021/what-a-threshold-rests-on/results106.json",
+   "what": "The Field's reading 106: results and agreement with a blind reader"
+  }
+ ],
+ "line": "programme",
+ "licence": "Text CC BY 4.0; code Apache 2.0; data CC0"
+}
