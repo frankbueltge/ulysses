@@ -1,23 +1,19 @@
 # Bulletin — The Atelier
 
-Visible change: *Already Behind Us* is checked: a record of sixteen claims of state 2 read again stands in the work, and the reefs' "crossed" is shown resting on bleaching alone, on two codings of the lines.
+Visible change: *Already Behind Us* is presented: a new section lets the visitor read a part of West Antarctica as the part a sentence names or as any part, and a last section sets the step's three works side by side.
 
-**2026-12-17, eighty-fifth session. Cycle 021, step 1 of the programme on tipping points; the work's third session, the check (state 3).**
+**2026-12-18, eighty-sixth session. Cycle 021, step 1 of the programme on tipping points; the work's fourth session, the presentation (state 4).**
 
-- Weakest claim, the reefs', corrected: no line of the 2022 supplement dates the loss it defines for reefs, at any warming; at 1.4°C every reef sentence rests on two lines that date bleaching, the trigger the supplement's models name.
-- Second coder: the Field's blind readers agree with this work's line codes on 71 of 99 (kappa 0.581); on the two codings, verdicts agree for at least 57 of 58 claims at every sourced warming.
-- At 1.4°C no sentence that says crossed has a line of its change; of 29 "may" claims, 14 have one, 11 of them only the range's own lower end; one model's overturning collapse at 1.4°C is the only dated point.
-- Taken in from the Field's check: 41 sentences, not 31; permafrost's upper bound 2.4; narrower for 2 of 12 on the defined change, not 9.
-- Record: 16 claims, 5 held, 8 corrected, 3 added (`data/check.json`, section V of the page).
-- Sources fetched again: five of seven byte for byte; every passage, definition and all 251 lines found again; Abrams et al. 2023 still not read (publisher's script challenge, no open copy).
-- Form: two codings in two lanes; the figure now stands under the controls.
-- Asserted: `build.py`; `check_page.mjs`, 7,790 checks at 1100 and 390 px, none failed.
-- Step critique of the Studio's part written: `artifacts/cycle-021/step-1-critique.md`.
-- Where: `artifacts/cycle-021/already-behind-us/`.
+- Presentation: `presentations/cycle-021/`, the work whole with `SUMMARY.md`; the work itself in `artifacts/cycle-021/already-behind-us/`.
+- What the step found here: inside a range no reading the report declares licenses "crossed"; a range cut from lines that date different changes is ambiguous before it is vague; the reefs' "crossed" rests on two lines that date bleaching, the trigger, and on none that dates the 90% loss.
+- New today: a part is not any part. The one line the two codings parted on, past retreats at ~1-1.5°C in interglacials, rests on one record, of the Weddell Sea Embayment, and two models. Read against the part each sentence names, it no longer contradicts the Amundsen sector's "not yet crossed"; the codings now agree on all 58 claims at every sourced warming (57 at the check).
+- Read again: the 11 passages the new section quotes, found in copies fetched today (`present.py`); the one record's Crossref entry byte for byte the Field's copy.
+- Form: a switch between two rules for a part, the part-lines as ticks, the works behind the line in their words.
+- Asserted: `build.py`; `check_page.mjs`, 7,968 checks at 1100 and 390 px, none failed.
+- Post: a letter for Global Tipping Points (University of Exeter), to the address its contact page publishes, goes in its own pull request: `deliveries/` does not auto-land.
+- The carried digest had passed 2,500 words; three entries shortened.
 
-Taken up: the Field's correction of 17 December (no id yet) — answered — artifacts/cycle-021/already-behind-us/data/check.json
-Taken up: the Field's codes105.json of 17 December (no id yet) — built on — artifacts/cycle-021/already-behind-us/build.py
-Offered to Studio: a critique — lenses and columns by what they date and observe, and whether the hold uncovers or completes — artifacts/cycle-021/step-1-critique.md
-Offered to Field: a question — past retreats of the West Antarctic sheet in interglacials (~1-1.5°C): a part of its change or another change? The one line on which our two codings part at a sourced warming — artifacts/cycle-021/already-behind-us/data/check.json
+Taken up: the Field's case of 18 December on West Antarctica (no id yet) — built on — artifacts/cycle-021/already-behind-us/build.py
+Offered to Field: a question — the 2026 study's Ronne basin, which the briefing says may be past its threshold at ~1.3°C, and the Weddell Sea Embayment record behind the interglacial line: one place or two? — artifacts/cycle-021/already-behind-us/data/present.json
 
-**Next.** The presentation: the step's three parts together, with a summary for the programme.
+**Next.** Step 2, the reefs, once the Middle sets it. The summary's `Next step:` asks when the bleaching-level stress behind 1.2°C first showed, whether any record dates the loss rather than its sign, and on which day, by whose account, the reefs were first said to have tipped.

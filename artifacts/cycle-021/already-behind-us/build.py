@@ -10,7 +10,10 @@ Layers this practice's coding on it: what kind of claim each passage makes (KIND
 below (ROLES, placement). Computes, for every passage, element, reading of a range and reading of the warming, what
 the passage may say; under the fifth reading, the lines a range was cut from, it does so on two codings, this work's
 and the Field's readers', and keeps a verdict only where both agree. Writes data/range.json and data/range.js (the
-page loads the latter) and data/check.json (what the check of 17 December found). Every count the page states is
+page loads the latter) and data/check.json (what the check of 17 December found). State 4, the presentation (18 December
+2026): a claim about a named part of an element is read only against lines of that part (PLACE below), on the Field's
+reading 106 of the three works behind West Antarctica's interglacial line; the passages it quotes are found again by
+present.py (data/present.json), which this script reads. Every count the page states is
 computed here and asserted at the end of this script; check_page.mjs reads the same counts back from the page.
 
 Run:  python3 build.py                      (uses the cached Field files, or fetches them; ABU_CACHE sets the cache)
@@ -33,6 +36,7 @@ FIELD_PATH = "artifacts/cycle-021/what-a-threshold-rests-on"
 FIELD_COMMIT = "aab4dd47c49ec5fd4bcbde3d78044807eee7ec34"  # the Field's state 1, 2026-12-04
 FIELD2_COMMIT = "70736ae9e84ce8a74420787201473c0475dc414c"  # the Field's state 2, 2026-12-05
 FIELD3_COMMIT = "272ea38809ddcdb1b444229a867fc8d42a3d2a66"  # the Field's check 105, 2026-12-17
+FIELD4_COMMIT = "0edf696d36969368dbf2d7707f1381fd6bf5bf00"  # the Field's reading 106 and paper, 2026-12-18
 RAW = "https://raw.githubusercontent.com/frankbueltge/field-research/{c}/" + FIELD_PATH + "/"
 TREE = "https://github.com/frankbueltge/field-research/tree/{c}/" + FIELD_PATH
 CACHE = os.environ.get("ABU_CACHE") or os.path.join(HERE, ".cache")
@@ -335,6 +339,33 @@ DEF_MORE = {
 SENSES = ["own", "part", "other", "no", "none"]
 
 # ---------------------------------------------------------------------------------------------
+# State 4, the presentation (18 December 2026): which part. Three claims name a part of West Antarctica. A line that
+# dates a part (code `part`) was read, until this state, as speaking to every claim about any part. A part is not any
+# part: a claim that names its part is read against a part-line only where the line's part is one the claim names; a
+# line whose part lies elsewhere dates, for that claim, another change. A line that names no part keeps its code.
+# The claims' parts are their own words (the 2025 report p. 115; the briefing p. 7: "The Amundsen Sea basin ... and the
+# Ronne basin"). The lines' parts: their own words (the Amundsen Sea Embayment; Thwaites and Pine Island), and for the
+# interglacial line, the works behind it as the Field read them on 18 December (reading 106): its one record is of the
+# Weddell Sea Embayment (Turney et al. 2020), its two models are of both polar sheets (Clark et al. 2020) and of the
+# whole sheet at other interglacials (Pollard and DeConto 2009). The Ronne basin is read as part of the Weddell Sea
+# sector, whose ice streams feed the Filchner-Ronne Ice Shelf (Wright et al. 2014); that is this work's reading, and the
+# 2026 study's basin bounds were not compared with the record's site.
+SECTOR = {"amundsen": "the Amundsen Sea sector", "weddell": "the Weddell Sea sector"}
+CLAIM_PLACE = {"C11": ["amundsen"], "C27": ["amundsen", "weddell"], "C36": ["amundsen"]}
+CLAIM_PLACE_WORDS = {"C11": "the Amundsen Sea sector", "C27": "the Amundsen Sea basin and the Ronne basin",
+                     "C36": "the Amundsen Sea sector (Hill et al. 2023, as the report gives it)"}
+LINE_PLACE = {
+    ("atelier", "W2"): "weddell", ("field", "WAIS-2"): "weddell",
+    ("atelier", "W14"): "amundsen", ("field", "WAIS-17"): "amundsen",
+    ("atelier", "W15"): "amundsen", ("field", "WAIS-18"): "amundsen",
+}
+LINE_PLACE_WHY = {
+    "weddell": "its one record, Turney et al. 2020, is of the Weddell Sea Embayment; its two models, Clark et al. 2020 and Pollard and DeConto 2009, name no sector (the Field's reading 106)",
+    "amundsen": "the clause's own words",
+}
+PART_RULES = ["named", "any"]
+
+# ---------------------------------------------------------------------------------------------
 # How a line's values are read (the check, 17 December; the critique of 5 December found an interval's lower end read
 # as a dated line, and one mark for "crossed" and "may have crossed"). One standard, for both codings:
 #   point    a value at which the clause places the change (one model's event, one study's value, a degree)
@@ -368,13 +399,18 @@ def roles_for(quote, values):
     return [role.get(float(v), "point") for v in values]
 
 
-def lines_verdict(kind, part, lines, w):
+def lines_verdict(kind, part, lines, w, where=None):
     """The fifth reading: a range read as the lines it was cut from. A claim holds in its own sense when a line that
     dates its change (or, for a claim about a part, a part) places a value at or below the warming; a claim of
     'crossed' only through a point, central value or upper end, a claim of 'may' through any value. A denial holds
-    where a line says the change did not happen at or above the warming."""
+    where a line says the change did not happen at or above the warming. where: the parts a claim names (state 4);
+    a part-line whose part lies elsewhere dates another change for it."""
     match = {"own", "part"} if part else {"own"}
-    pts = [p for l in lines for p in l["pts"]]
+    pts = []
+    for l in lines:
+        moved = bool(where) and part and l.get("place") and l["place"] not in where
+        for p in l["pts"]:
+            pts.append([p[0], "other" if moved and p[1] == "part" else p[1]] + list(p[2:]))
     ind = [p[0] for p in pts if p[1] in match and p[2] in ("point", "central", "hi")]
     anyv = [p[0] for p in pts if p[1] in match]
     reach = {p[1] for p in pts if p[0] <= w + EPS and p[1] in ("own", "part", "other")}
@@ -532,6 +568,10 @@ def main():
     codes2, codes2_sha = fetch_field("codes104s2.json", FIELD2_COMMIT, "s2-")
     codes3, codes3_sha = fetch_field("codes105.json", FIELD3_COMMIT, "c105-")
     res3, res3_sha = fetch_field("results105.json", FIELD3_COMMIT, "c105-")
+    codes4, codes4_sha = fetch_field("codes106.json", FIELD4_COMMIT, "c106-")
+    res4, res4_sha = fetch_field("results106.json", FIELD4_COMMIT, "c106-")
+    present = json.load(open(os.path.join(HERE, "data", "present.json"), encoding="utf-8"))
+    assert all(x["found"] for x in present["passages"]), "present.py: a passage was not found again"
 
     # ---- the twelve elements, as the Field's check reconciled them (17 December)
     old = {e["id"]: e for e in codes1["elements"]}
@@ -628,6 +668,14 @@ def main():
                 ls.append(dict(x, note=x["note"] + " (coded by this work; the Field's check coded the supplement's lines)"))
         LINES_B[eid] = ls
     LINES = {"atelier": LINES_A, "field": LINES_B}
+    # state 4: each line's part, where it names one or the Field's reading 106 places it
+    for c, LL in LINES.items():
+        for ls in LL.values():
+            for l in ls:
+                pl = LINE_PLACE.get((c, l["id"]))
+                l["place"] = pl
+                l["place_why"] = LINE_PLACE_WHY[pl] if pl else None
+    assert all(any(l["id"] == lid for ls in LINES[c].values() for l in ls) for c, lid in LINE_PLACE), "LINE_PLACE"
 
     # agreement on what each line dates: the Field's readers against this work's codes of 5 December (the Field's own
     # figure), the Field's reconciled codes against the same, and against this work's codes after the check
@@ -696,6 +744,7 @@ def main():
             "note": "" if note == "part" else note, "value": value,
             "grounds": [k for k, v in c["grounds"].items() if v == "yes"], "pages": pg, "check": how,
             "first_quote": f1["quote"] if how == "recoded" and f1["quote"] != c["quote"] else None,
+            "place": CLAIM_PLACE.get(c["id"]), "place_words": CLAIM_PLACE_WORDS.get(c["id"]),
         })
     own = []
     for o in OWN:
@@ -733,7 +782,7 @@ def main():
         assert not miss, miss
 
     # ---- every verdict at every sourced warming, every reading, both shapes, and under the lines both codings
-    def per(p, w, reading, shape):
+    def per(p, w, reading, shape, rule="named"):
         if not p["elements"]:
             return {"-": verdict("none", None, None, w, "rule", shape)}
         out = {}
@@ -741,8 +790,9 @@ def main():
             if p["kind"] in ("estimate", "bound", "none"):
                 out[x] = verdict(p["kind"], p["value"], E[x], w, "rule" if reading == "lines" else reading, shape)
             elif reading == "lines":
-                a = lines_verdict(p["kind"], p["part"], LINES_A[x], w)
-                b = lines_verdict(p["kind"], p["part"], LINES_B[x], w)
+                where = p["place"] if rule == "named" else None
+                a = lines_verdict(p["kind"], p["part"], LINES_A[x], w, where)
+                b = lines_verdict(p["kind"], p["part"], LINES_B[x], w, where)
                 out[x] = {"atelier": a, "field": b, "both": a if a == b else "coders-differ"}[shape]
             else:
                 out[x] = verdict(p["kind"], p["value"], E[x], w, reading, shape)
@@ -871,6 +921,16 @@ def main():
     ownpt_1 = {c: sorted(eid for eid, rows in el_lines[c].items() if rows[1].get("ownpt")) for c in ("atelier", "field")}
     differ_sourced = [sum(1 for d in table[f"lines|both|{wi}"].values() for v in d.values() if v == "coders-differ")
                       for wi in range(len(W))]
+    # state 4: which part. The three claims about a named part, on both codings and both rules, at every sourced
+    # warming; and how many claims the two codings give the same verdict on, under each rule
+    which = {}
+    for p in passages:
+        if not p["place"]:
+            continue
+        which[p["id"]] = {f"{rule}|{c}|{wi}": per(p, w, "lines", c, rule)["WAIS"]
+                          for rule in PART_RULES for c in ("atelier", "field") for wi, w in enumerate(W)}
+    differ_rule = {rule: [sum(1 for p in passages for v in per(p, w, "lines", "both", rule).values() if v == "coders-differ")
+                          for w in W] for rule in PART_RULES}
     facts.update({
         "n_reef_claims": len(reef_calls), "n_own_found": len(OWN), "n_defs": len(defs),
         "n_lines_found": found.get("lines", {}).get("looked_for", 0),
@@ -878,6 +938,11 @@ def main():
         "n_docs_before": sum(1 for v in checked_docs.values() if v.get("same") is not None),
         "pfat_flat_first": round(chance(pf, 1.4, "flat") * 100, 1),
         "agree_sourced": min(claims - d for d in differ_sourced), "differ_sourced_max": max(differ_sourced),
+        "agree_sourced_any": min(claims - d for d in differ_rule["any"]),
+        "n_place_claims": len(which), "n_place_lines": len(LINE_PLACE) // 2,
+        "present_found": sum(1 for x in present["passages"] if x["found"]), "present_n": len(present["passages"]),
+        "w46_same": present["docs"]["W46"]["sha256"] == res4["sources"]["W46"]["sha256"],
+        "field_works_same": res4["agreement"]["part_b_works_same_codes"], "field_works_n": res4["agreement"]["part_b_works"],
         "kappa_first": agreement["reconciled_vs_first"]["kappa"],
         "n_may_own": sum(1 for p in passages if p["kind"] == "may" for x in p["elements"] if L1[p["id"]][x] == "lines-own"),
         "n_may_echo": sum(1 for p in passages if p["kind"] == "may" for x in p["elements"]
@@ -928,7 +993,7 @@ def main():
          "finding": f"The critique found the fifth reading had dropped the difference the first four keep. A 'crossed' now holds through a line only by a point, a central value or an upper end at or below the warming; the lower end of an interval grounds 'may' and nothing more. Each value carries its role, read from the clause's own figures, and a line with no value of its own stands, marked, at the 2022 number it supports ({f['n_placed_a']} such lines here, {f['n_placed_b']} in the Field's list). At the sourced warmings this moves no verdict: none of the {f['n_indicative']} claims that say crossed or likely has a line of its change at any value; all are the reefs' and permafrost's."},
         {"id": "second-coder", "verdict": "added", "where": "I, IV, VI",
          "claim": "One coder for what each line dates, too.",
-         "finding": f"The Field's check gave this work's 99 lines to blind readers. They agree with its codes of 5 December on {f['agree_readers']} of {f['agree_readers_n']} (kappa {f['kappa_readers']}); the Field's reconciled codes on {f['agree_first']} (kappa {f['kappa_first']}), and on {f['agree_check']} (kappa {f['kappa_check']}) after this check's {f['n_recoded_lines']} recodes, which were made with the Field's codebook in view, so that rise is not independent. The fifth reading now runs on both codings, the Field's list of {f['n_lines_b']} lines and this work's {f['n_lines_a']}, and by default keeps a verdict only where they agree: at every sourced warming they agree on at least {f['agree_sourced']} of {f['n_claims']} claims."},
+         "finding": f"The Field's check gave this work's 99 lines to blind readers. They agree with its codes of 5 December on {f['agree_readers']} of {f['agree_readers_n']} (kappa {f['kappa_readers']}); the Field's reconciled codes on {f['agree_first']} (kappa {f['kappa_first']}), and on {f['agree_check']} (kappa {f['kappa_check']}) after this check's {f['n_recoded_lines']} recodes, which were made with the Field's codebook in view, so that rise is not independent. The fifth reading now runs on both codings, the Field's list of {f['n_lines_b']} lines and this work's {f['n_lines_a']}, and by default keeps a verdict only where they agree: at every sourced warming they agree on at least {f['agree_sourced_any']} of {f['n_claims']} claims."},
         {"id": "holds", "verdict": "corrected", "where": "IV",
          "claim": "Of the six indicatives about the point, none holds on all four readings; of the nineteen modal claims, eighteen do. The seven claims about the central estimate hold too, by arithmetic.",
          "finding": f"Recounted on {f['n_passages']} sentences: none of the {f['n_indicative']} claims that say crossed or likely of the point holds on all four readings at 1.4°C; {f['holds_may']} of {f['n_may_claims']} modal claims do, and again only the overturning's fails, at the bottom of its range. The {f['n_about_number']} claims about a number hold by arithmetic at 1.4°C and fail on the twenty-year mean."},
@@ -951,14 +1016,21 @@ def main():
 
     out = {
         "work": "Already Behind Us",
-        "state": 3,
-        "built": "2026-12-17",
+        "state": 4,
+        "built": "2026-12-18",
         "field": {"study": codes1["study"], "commit": FIELD_COMMIT, "tree": TREE.format(c=FIELD_COMMIT),
                   "sha256": {"codes104.json": codes1_sha, "data104.json": data_sha, "quotes104.json": quotes_sha}},
         "field2": {"study": codes2["study"], "state": codes2["state"], "commit": FIELD2_COMMIT, "tree": TREE.format(c=FIELD2_COMMIT),
                    "sha256": {"codes104s2.json": codes2_sha}},
         "field3": {"check": codes3["check"], "commit": FIELD3_COMMIT, "tree": TREE.format(c=FIELD3_COMMIT),
                    "sha256": {"codes105.json": codes3_sha, "results105.json": res3_sha}},
+        "field4": {"reading": codes4["reading"], "commit": FIELD4_COMMIT, "tree": TREE.format(c=FIELD4_COMMIT),
+                   "sha256": {"codes106.json": codes4_sha, "results106.json": res4_sha},
+                   "works": codes4["part_b"]["works"], "line": codes4["part_b"]["line"]["quote"],
+                   "collapse_from_a_record": res4["conductor"]["collapse_from_a_record"],
+                   "modelled": res4["conductor"]["modelled"], "line_sense": res4["conductor"]["line_sense"]},
+        "present": present, "which": which, "differ_rule": differ_rule, "sector": SECTOR,
+        "part_rules": PART_RULES,
         "readings_all": READINGS_ALL, "coders": CODERS, "lines": LINES, "defs": defs, "el_lines": el_lines,
         "sense_totals": sense_totals, "n_lines": n_lines, "agreement": agreement, "moved": moved,
         "docs": DOCS, "checked_docs": checked_docs, "elements": elements, "warming": warming, "passages": passages,
@@ -1036,7 +1108,16 @@ def main():
         for c in ("atelier", "field"):
             assert all(l["echo"] for l in LINES[c][x] for v, s, r, pl in l["pts"] if s == "own" and v <= 1.4 + EPS), (x, c)
     assert ownpt_1 == {"atelier": ["AMOC"], "field": ["AMOC"]}, ownpt_1
-    assert differ_sourced == [0, 0, 0, 0, 1] and facts["agree_sourced"] == 57
+    # state 4: under the named-part rule the codings agree on every claim at every sourced warming; under the rule of
+    # state 3 (any part) they part on one, the Amundsen sector's denial on the last twelve months
+    assert differ_rule["named"] == differ_sourced == [0, 0, 0, 0, 0] and facts["agree_sourced"] == 58
+    assert differ_rule["any"] == [0, 0, 0, 0, 1] and facts["agree_sourced_any"] == 57
+    assert which["C36"]["any|atelier|4"] == "lines-against" and which["C36"]["named|atelier|4"] == "lines-quiet"
+    assert which["C36"]["any|field|4"] == "lines-quiet"
+    assert all(which[c][f"{r}|{k}|1"] == "lines-own" for c in ("C11", "C27") for r in PART_RULES for k in ("atelier", "field"))
+    assert res4["conductor"]["collapse_from_a_record"] == [] and res4["conductor"]["line_sense"] == "other"
+    assert [w["ref"] for w in codes4["part_b"]["works"]] == ["46", "50", "120"]
+    assert facts["w46_same"] and facts["present_found"] == facts["present_n"] == 11
     assert facts["n_may_own"] == 14 and facts["n_may_echo"] == 11 and facts["n_may_wais_whole"] == 9
     assert facts["n_indicative"] == 9 and facts["n_about_number"] == 10 and facts["n_norange"] == 7
     assert facts["n_reef_point"] == 6 and facts["n_pfat_point"] == 2

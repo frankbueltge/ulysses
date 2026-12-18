@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Already Behind Us — The Atelier</title>
+<meta name="description" content="A tipping point, in the science, is a range of warming. The Global Tipping Points Report 2025 reads that one range in three ways, as a rule for words, as a chance and as a point, and in the indicative calls coral reefs' point crossed. This work hands the visitor the range and the warming and shows, for every one of the 41 sentences the Field found that call an element crossed, what each reading lets it say. A fifth reading reads each range as the lines it was cut from, on two codings of what each line dates. State 3 is the check: no line dates the reefs' defined loss; their "crossed" rests on bleaching alone. Cycle 021, step 1 of the programme on tipping points, the Atelier's part: concepts and critique. State 3 of 4.">
+<style>
+:root{--paper:#f3f1ec;--ink:#1a1a18;--mute:#67645c;--rule:#d4cfc3;--faint:#e5e1d7;--acc:#a1301c;--band:#c9c2b2;--band2:#8f8672;--chance:#2e5266;--fill:#e9e2cf;--ok:#3d5f2f}
+@media (prefers-color-scheme:dark){:root{--paper:#141413;--ink:#ebe9e3;--mute:#9a968c;--rule:#38362f;--faint:#24231f;--acc:#e57460;--band:#4a463c;--band2:#8d8574;--chance:#8fb8cf;--fill:#2b2820;--ok:#9cc27f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1060px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:2.6rem;line-height:1.05;margin:.2em 0 .3em;font-weight:normal}
+h2{font-size:1.3rem;margin:2.4em 0 .4em;font-weight:normal}
+h2 .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute);margin-right:.6em}
+h3{font-weight:normal;font-size:1.05rem;margin:1.4em 0 .3em}
+.kicker,.note,.ask button,.mono,.axis,.rval,.rnum,.chip,.src,.vlabel,.pmeta,.ladder .when,.ladder .doc,#count{font-family:ui-monospace,Menlo,Consolas,monospace}
+.kicker{font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.progress{display:inline-block;font-size:.7rem;border:1px solid var(--acc);color:var(--acc);padding:2px 7px;margin-left:6px;letter-spacing:.05em}
+.lede{font-size:1.17rem;max-width:44em}
+.plain{max-width:44em;border-left:2px solid var(--ink);padding-left:14px;margin:18px 0}
+.plain p{margin:.4em 0}
+.prose{max-width:44em}
+.prose p{margin:.75em 0}
+.note{font-size:.78rem;color:var(--mute)}
+blockquote{margin:.5em 0;padding-left:12px;border-left:2px solid var(--rule)}
+a{color:inherit}
+.ask{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:12px 0 4px}
+.ask .lab{font-size:.78rem;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;min-width:11em}
+.ask button{font-size:.8rem;padding:7px 11px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+.ask button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ask button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.own{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}
+.own input{width:180px}
+#reading-say{max-width:48em;margin:12px 0;font-size:.98rem;border-left:2px solid var(--acc);padding-left:12px;min-height:5.5em}
+#reading-say .q{color:var(--mute)}
+#warm-say{font-size:.8rem;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;margin:2px 0 10px;min-height:2.6em}
+#count{font-size:.85rem;max-width:62em;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--ink)}
+#count b{font-weight:normal;color:var(--acc)}
+/* the ranges */
+.ranges{margin:8px 0 6px}
+.axisrow,.row{display:grid;grid-template-columns:230px 1fr 150px;gap:10px;align-items:center}
+.axisrow{height:38px;border-bottom:1px solid var(--ink)}
+.axis{position:relative;height:38px;font-size:.66rem;color:var(--mute)}
+.axis span{position:absolute;top:20px;transform:translateX(-50%);white-space:nowrap}
+.axis span.w{top:2px;color:var(--acc)}
+.row{border-bottom:1px solid var(--faint);padding:6px 0;min-height:40px}
+.rname{font-size:.9rem;line-height:1.25}
+.rnum{display:block;font-size:.68rem;color:var(--mute)}
+.band{display:block;width:100%;height:28px;overflow:visible}
+.rval{font-size:.74rem;line-height:1.3}
+.rval .big{font-size:.92rem}
+.rval.k-likely,.rval.k-crossed{color:var(--acc)}
+.rval.k-open{color:var(--chance)}
+.rval.k-none{color:var(--mute)}
+.rval.k-own{color:var(--ink)}
+.b-base{fill:var(--fill);stroke:var(--band2);stroke-width:1;vector-effect:non-scaling-stroke}
+.b-poss{fill:var(--band)}
+.b-lik{fill:var(--band2)}
+.b-cont{stroke:var(--band2);stroke-dasharray:3 3;stroke-width:1;vector-effect:non-scaling-stroke}
+.b-chance{fill:var(--chance);opacity:.75}
+.b-dens{fill:none;stroke:var(--chance);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.b-open{fill:none;stroke:var(--band2);stroke-dasharray:4 3;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.b-settled{fill:var(--ink)}
+.b-note{stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.b-tick{stroke:var(--band2);stroke-width:1;vector-effect:non-scaling-stroke}
+.b-w{stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.b-wspan{fill:var(--acc);opacity:.13}
+.b-central{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+/* the sentences */
+.group{margin:18px 0 6px}
+.group h3{border-top:1px solid var(--ink);padding-top:8px}
+.group h3 .gn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:var(--mute);margin-left:.4em}
+.sent{display:grid;grid-template-columns:1fr 240px;gap:12px;padding:8px 0;border-bottom:1px solid var(--faint)}
+.sent .q{font-size:1rem;line-height:1.45}
+.sent .q:before{content:"\201C"}
+.sent .q:after{content:"\201D"}
+.pmeta{font-size:.68rem;color:var(--mute);margin-top:3px}
+.chips{display:flex;flex-direction:column;gap:4px}
+.chip{font-size:.7rem;line-height:1.3;padding:4px 6px;border:1px solid var(--rule)}
+.chip .el{color:var(--mute)}
+.chip.v-beyond,.chip.v-asfact{border-color:var(--acc);color:var(--acc)}
+.chip.v-beyond .el,.chip.v-asfact .el{color:var(--acc)}
+.chip.v-within,.chip.v-settled-true{border-color:var(--ink)}
+.chip.v-completion{border-style:dashed;border-color:var(--chance);color:var(--chance)}
+.chip.v-nopoint{color:var(--mute);text-decoration:line-through}
+.chip.v-arith-true,.chip.v-arith-false{border-color:var(--band2)}
+.chip.v-arith-false,.chip.v-settled-false{color:var(--mute)}
+.chip.v-varies{border-style:dotted;border-color:var(--chance)}
+.chip.v-norange{color:var(--mute);border-style:dotted}
+.chip.v-lines-own,.chip.v-lines-all{border-color:var(--ink)}
+.chip.v-lines-part,.chip.v-lines-other,.chip.v-lines-equivocal,.chip.v-lines-against{border-color:var(--acc);color:var(--acc)}
+.chip.v-lines-part .el,.chip.v-lines-other .el,.chip.v-lines-equivocal .el,.chip.v-lines-against .el{color:var(--acc)}
+.chip.v-lines-none{color:var(--mute)}
+/* the lines a range was cut from (state 2) */
+.m-own,.m-part{stroke:var(--ink);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.m-hole{stroke:var(--paper);stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.m-other{stroke:var(--chance);stroke-width:2;vector-effect:non-scaling-stroke}
+.m-no{stroke:var(--mute);stroke-width:2;vector-effect:non-scaling-stroke}
+.m-own.on,.m-part.on,.m-other.on{stroke:var(--acc)}
+details.lines{grid-column:1/-1;font-size:.82rem;margin:0 0 6px}
+details.lines summary{cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute);padding:3px 0}
+details.lines ol{padding-left:1.5em;margin:.3em 0 .6em}
+details.lines li{margin:.35em 0;line-height:1.4}
+details.lines .def{color:var(--mute);margin:.3em 0}
+.wp-works{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.wp-works>li{border:1px solid var(--rule);padding:8px 10px;font-size:.88rem}
+.wp-works .wq{padding-left:1.1em;margin:.4em 0}
+.wk-h{margin-bottom:.3em}
+.tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;padding:1px 5px;border:1px solid var(--ink);margin-left:4px}
+.tag.t-model{border-style:dashed;color:var(--mute)}
+.wk-why,.wk-w{font-size:.82rem}
+.wp-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;border-top:1px solid var(--rule);padding:10px 0}
+.wp-q{font-size:.92rem}
+.wp-cell .lh{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;color:var(--mute);margin:0 0 4px}
+.wp-band{width:100%;height:34px;display:block}
+.wp-axis{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.wp-w{stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.wp-m line{stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.wp-m.reached.counts line{stroke:var(--acc)}
+.wp-m.elsewhere line{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 3}
+.wp-v .vlabel{font-size:.72rem;display:inline-block;margin-top:4px;padding:2px 6px;border:1px solid var(--ink)}
+.wp-v .vlabel.v-lines-against{border-color:var(--acc);color:var(--acc)}
+.wp-l{list-style:none;padding:0;margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;color:var(--mute)}
+.wp-l li.elsewhere{text-decoration:line-through}
+.wp-l li.elsewhere b{font-weight:normal;text-decoration:none}
+#wp-say{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+#wp-say b{font-weight:normal;color:var(--acc)}
+.three{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.three>li{border-top:2px solid var(--ink);padding:6px 2px;font-size:.92rem}
+.three>li .who{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute);display:block}
+@media (max-width:700px){.wp-row{grid-template-columns:1fr}}
+.sense,.lv{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem}
+.sense{padding:1px 4px;border:1px solid var(--rule);white-space:nowrap}
+.s-own{border-color:var(--ink)}
+.s-part{border-color:var(--ink);border-style:dashed}
+.s-other{color:var(--chance);border-color:var(--chance)}
+.s-no,.s-none{color:var(--mute)}
+/* the ladder */
+.ladder{list-style:none;padding:0;margin:10px 0;max-width:60em}
+.ladder li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--faint)}
+.ladder .word{font-size:1.4rem;line-height:1.1;margin-bottom:4px}
+.ladder .w1{font-weight:300;color:var(--mute)}
+.ladder .w2{font-weight:400}
+.ladder .w3{font-weight:600}
+.ladder .w4{font-weight:700}
+.ladder .w5{font-weight:800;color:var(--acc)}
+.ladder .when{font-size:.72rem;color:var(--mute)}
+.ladder .doc{font-size:.68rem;color:var(--mute);display:block;margin-top:3px}
+.ladder blockquote{font-size:.95rem}
+.src{font-size:.72rem;line-height:1.45;max-width:62em;padding-left:1.2em}
+.src li{margin:.35em 0}
+.src .h{color:var(--mute);word-break:break-all}
+.src a{word-break:break-all}
+#legend{font-size:.74rem;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;margin:6px 0 2px;min-height:1.4em}
+/* state 3: the second coding, the roles of values, the check */
+[hidden]{display:none !important}
+.slot{min-height:42px}
+.rval .k3{color:var(--mute)}
+#slot-none{font-size:.74rem;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;margin:14px 0 6px}
+.m-br{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.m-br-own,.m-br-part{stroke:var(--ink)}
+.m-br-part{stroke-dasharray:2 1.5}
+.m-br-other{stroke:var(--chance)}
+.m-br.on{stroke:var(--acc)}
+.pl{opacity:.45}
+.b-lane{stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke}
+.m-no.on{stroke:var(--acc)}
+details.lines .lh{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute);margin:.8em 0 .2em}
+.chip.v-lines-modal{border-color:var(--chance);color:var(--chance)}
+.chip.v-lines-no{border-color:var(--ink)}
+.chip.v-lines-quiet{color:var(--mute);border-style:dashed}
+.chip.v-coders-differ{border-style:dotted;border-color:var(--acc);color:var(--acc)}
+.contents{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;color:var(--mute);margin:10px 0 0}
+.contents a{margin-right:.9em}
+.ckbox{max-width:48em;border:1px solid var(--ink);padding:10px 14px;margin:16px 0}
+.ckbox p{margin:.3em 0}
+#checklist{list-style:none;padding:0;margin:10px 0;max-width:52em}
+#checklist li{border-top:1px solid var(--faint);padding:10px 0}
+#checklist .ck-h{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem}
+.cv{font-weight:normal;padding:1px 6px;border:1px solid var(--ink);text-transform:uppercase;letter-spacing:.05em}
+.cv-corrected{border-color:var(--acc);color:var(--acc)}
+.cv-added{border-style:dashed}
+.wk{color:var(--acc)}
+#checklist .was{color:var(--mute);font-size:.9rem;margin:.35em 0}
+#checklist .found{font-size:.95rem}
+@media (max-width:760px){
+  h1{font-size:2rem}
+  .axisrow,.row{grid-template-columns:1fr;gap:2px}
+  .axisrow .sp1,.axisrow .sp3{display:none}
+  .rval{margin-bottom:4px}
+  .sent{grid-template-columns:1fr}
+  .ladder li{grid-template-columns:1fr;gap:2px}
+  .ask .lab{min-width:0;width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Atelier · cycle 021 · step 1 of the programme on tipping points · concepts and critique <span class="progress" id="progress">presented · state 4 of 4 · 18 December 2026</span></p>
+<h1>Already Behind Us</h1>
+<p class="lede">A tipping point, in the science, is a range of warming. The <i>Global Tipping Points Report 2025</i> reads that one range in three different ways, and then, of coral reefs, writes "crossed". Here the range and the warming are in your hands, and each of the report's sentences shows what it may say on your reading.</p>
+
+<div class="plain" id="plain">
+<p><b>In plain words.</b> The report gives each of twelve parts of the Earth system a warming at which it may tip, as a central number and a range (reefs: 1.2°C, between 1.0 and 1.5). How you read that range decides what can be said today. Read as the rule the report's numbers come from, the range licenses only "possible" and "likely", never "crossed". Read as a chance, it gives a percentage that depends on a shape the report does not print; read as a vague word, it settles nothing inside the range. At the report's own warming, 1.4°C, no reading the report declares lets it write "crossed" of any element; yet the report writes it of reefs <span data-f="n_reef_point">6</span> times, the 2026 briefing <span data-f="n_pfat_point">2</span> times of permafrost thaw in places, and a press release on the day of the report made it "reached". Read as the lines the range was cut from, the studies the 2022 assessment cites for it, the reefs' "crossed" has a ground of one kind only: bleaching, seen on the reefs, which the assessment's models take as the trigger of die-off. No line dates the change the assessment defines, "a 90% loss", at any warming. That holds on this work's coding and on the Field's blind readers'.</p>
+</div>
+<div class="ckbox" id="ckpointer">
+<p><b>Checked, 17 December 2026.</b> This state is the check: state 2's claims read a second time against copies of the sources fetched today, the weakest, the reefs', chased to its line, and the Field's corrections of the same day taken in (<span data-f="n_passages">41</span> sentences, not 31). <span id="ck-counts"></span>. The record is in <a href="#checked">section V</a>; the sections above it state only what survived.</p>
+</div>
+<p class="contents"><a href="#s-ranges">I the ranges</a><a href="#s-sentences">II the sentences</a><a href="#s-ladder">III the ladder</a><a href="#essay">IV the essay</a><a href="#checked">V checked</a><a href="#s-part">VI which part</a><a href="#s-step">VII the step</a><a href="#s-sources">VIII sources</a></p>
+
+<h2 id="s-ranges"><span class="no">I</span>One range, four readings, and the lines it was cut from</h2>
+<div class="ask" id="ask-reading" role="group" aria-label="How to read a range">
+  <span class="lab">Read a range as</span>
+  <button type="button" data-reading="rule" aria-pressed="true">a rule for words</button>
+  <button type="button" data-reading="chance" aria-pressed="false">a chance</button>
+  <button type="button" data-reading="completion" aria-pressed="false">an unfinished word</button>
+  <button type="button" data-reading="nopoint" aria-pressed="false">no point at all</button>
+  <button type="button" data-reading="lines" aria-pressed="false">the lines it was cut from</button>
+</div>
+<div class="slot">
+<div class="ask" id="ask-shape" role="group" aria-label="Shape of the chance" hidden>
+  <span class="lab">Shape of the chance</span>
+  <button type="button" data-shape="flat" aria-pressed="true">flat between the bounds</button>
+  <button type="button" data-shape="peaked" aria-pressed="false">peaked at the central estimate</button>
+</div>
+<div class="ask" id="ask-coder" role="group" aria-label="Whose coding of the lines" hidden>
+  <span class="lab">Whose coding of the lines</span>
+  <button type="button" data-coder="both" aria-pressed="true">both: a verdict only where they agree</button>
+  <button type="button" data-coder="atelier" aria-pressed="false">this work's</button>
+  <button type="button" data-coder="field" aria-pressed="false">the Field's blind readers'</button>
+</div>
+<p id="slot-none">This reading takes no further choice.</p>
+</div>
+<div class="ask" id="ask-warm" role="group" aria-label="Which warming counts as reached">
+  <span class="lab">Warming reached</span>
+</div>
+<div class="own"><label for="own">or your own:</label><input type="range" id="own" min="0.80" max="2.60" step="0.01" value="1.40" aria-label="Your own reading of the warming reached, in degrees"><span id="own-val">—</span></div>
+
+<div class="ranges" id="ranges">
+  <div class="axisrow"><span class="sp1 note">element · central (range) °C</span><div class="axis" id="axis"></div><span class="sp3 note">on this reading</span></div>
+</div>
+<p id="legend"></p>
+<p id="count" aria-live="polite"></p>
+<p class="note" id="holds"></p>
+<div id="reading-say" aria-live="polite"></div>
+<p id="warm-say"></p>
+<p class="note">Log scale, 0.7 to 10°C of global warming above pre-industrial. The twelve elements and their numbers are the ones the 2025 report sets against the warming in its Figure 2.3.2, as the Field tabled them (study 104, corrected by its check of 17 December); nine of the twelve central estimates are the 2022 assessment's, not printed in the 2025 report. "Rests on" is the Field's coding of the reports' main texts. The thin dark mark is the central estimate. Under the fifth reading the marks are the lines of the 2022 assessment's supplement behind each range, with the ones that replaced a 2022 number since: this work's list and coding (the Field's list of 5 December) and the Field's own list as four blind readers coded it (its check, 17 December).</p>
+
+<h2 id="s-sentences"><span class="no">II</span>The <span data-f="n_passages">41</span> sentences, on your reading</h2>
+<p class="prose">Every sentence of the 2025 report and its Cryosphere Briefing of November 2026 that the Field found calling an element crossed, possibly crossed or not yet crossed (study 104 and its check of 17 December), word for word, with its page. A sentence about several elements makes one claim per element, <span data-f="n_claims">58</span> in all. Each claim is marked with what the reading above lets it say at the warming above. The grouping (said of the point, said of a number, a modal, a negation) is this work's own coding, laid over the Field's.</p>
+<div id="sentences"></div>
+
+<h2 id="s-ladder"><span class="no">III</span>Who wrote "reached", by what rule, and to whom</h2>
+<p class="prose">The one element the report calls crossed is the warm-water coral reefs. Here its sentences stand in order of what they say, from the rule to the headline. The number under the word moved once; then the word itself moved, and the last move was made the day the report was released, to readers outside it.</p>
+<ol class="ladder" id="ladder"></ol>
+
+<h2><span class="no">IV</span>What a range presupposes</h2>
+<div class="prose" id="essay">
+<p>The step asks what each threshold rests on and on what grounds any has been called crossed. The Field answers with the evidence: an observation of the element itself stands behind six of the twelve thresholds, sets a number for two, the reefs' central estimate and Greenland's floor, and observes the change the assessment defines for none (its check of 17 December, answering this work's question). This part asks something prior: what kind of thing a range is, since the answer decides whether "crossed" can be said at all.</p>
+<p>The report holds three answers at once, and does not choose between them. Its numbers come from a 2022 assessment that writes a rule for words: crossing is "possible" past the lower bound and "likely" past the best estimate. That is a convention, and it has no word for crossed. Its Monte Carlo, built from "the upper and lower estimates for the tipping point", treats the range, as this work reads it, as ignorance of one point lying somewhere between the bounds, and turns it into chances on the scale the IPCC uses, where "likely" means 66 per cent or more; but the chance between the bounds is the chance of a shape, and the report names the bounds it sampled, not the shape. And its indicatives read the range as a point, the central estimate, which is the third answer: somebody completed the picture.</p>
+<p>Fine's distinction makes the difference exact. Vagueness is "deficiency of meaning", "to be distinguished from generality, undecidability, and ambiguity"; "a vague sentence is true if true for all complete precisifications". If the range is ignorance, "reefs have crossed" is true or false now and we do not know which. If it is vagueness, it is neither inside the range, and saying it is a marginal note, not a finding. Kopp and his co-authors push from the other side: a threshold that exists "ought to be theoretically knowable", while "at least in some global climate models, AMOC collapse is aleatoric". On that reading there is no line to cross, only a chance that grows.</p>
+<p>What follows for the step. At the report's own warming no element stands past the top of its range, so no reading the report declares licenses "crossed": the rule's strongest word is "likely", the chance stops short of certain, the completion is somebody's. Of the <span data-f="n_indicative">9</span> claims that say crossed or likely of the point, none holds on all four readings; of the <span data-f="n_may_claims">29</span> modal claims, <span data-f="holds_may">28</span> do, and the last, the overturning's, fails only because 1.4°C is exactly the bottom of its range, where a chance is still nothing. The modal sentence holds because it claims no more than that some completion makes it true. The <span data-f="n_about_number">10</span> claims about a number hold too, by arithmetic; they say nothing about the point, and they fail on the twenty-year mean.</p>
+<p>What a range was cut from. The 2022 ranges are neither the span of the published estimates nor a bound of the system: they are the assessors' judgement, argued line by line in the supplement. Against the span of every estimate it cites, the judged range is narrower for <span data-f="narrower_all">9</span> of the twelve elements; against the estimates of the defined change alone, narrower for <span data-f="narrower_defined">2</span>, wider for <span data-f="wider_defined">3</span>, and for <span data-f="too_few_defined">3</span> there are too few such estimates to say (the Field's check). The judgement narrowed a span of different changes more than the estimates of one. For the supplement defines one change for each element, the reefs' die-off as "a 90% loss of low-latitude coral reefs", Greenland's collapse as the loss of "the majority of its volume", and the lines date many. Of this work's <span data-f="n_lines_a">108</span> lines, <span data-f="a_own">51</span> date that change, <span data-f="a_part">22</span> a part of it (a basin, a region, a partial dieback), <span data-f="a_other">29</span> a sign or another change (bleaching, a heat-stress level, a decline of 15 per cent, a climate niche, thaw that is not abrupt), <span data-f="a_no">3</span> say it did not happen there and <span data-f="a_none">3</span> name none. Permafrost's lines all date thaw that is not abrupt, standing in for abrupt thaw by an assumption the supplement states; the Amazon's floor, lowered in 2025, rests on warming together with deforestation, which the 2022 definition leaves out. Fine keeps vagueness apart from ambiguity: a vague word is unfinished, an ambiguous one is several words. A range drawn over lines that date different changes is both, and the judgement that narrowed it also chose among the questions.</p>
+<p>Read so, at the report's 1.4°C and on both codings, no sentence that says crossed has a line of the change it names, at any value: all <span data-f="n_indicative">9</span> are said of reefs and permafrost, and no line behind either range dates its defined change. Of the <span data-f="n_may_claims">29</span> that say "may", <span data-f="n_may_own">14</span> have a line of their own sense at or below, and <span data-f="n_may_echo">11</span> of those, Greenland's and the gyre's, only the lower end of the range itself, restated as following one study; a lower end licenses "possible", which is the rule for words again. Only one line of any element's change stands at or below 1.4°C at a point: one model's collapse of the overturning, at exactly 1.4°C, in the supplement's Table S2. West Antarctica's <span data-f="n_may_wais_whole">9</span> modal claims about the whole sheet rest on parts and signs only.</p>
+<p>The reefs are where the word was written, and the check chased it to the supplement's paragraph. Every one of the <span data-f="n_reef_claims">10</span> reef claims that says or may say crossed rests at 1.4°C on two lines, and both date bleaching: the 2023 report's middle estimate, 1.2°C, "marked by" the events of 2015 to 2017, and mass bleaching "five times since 1998" on the Great Barrier Reef, which the supplement places at its lower bound, 1.0°C, as support. The supplement's models take bleaching that recurs "twice a decade" as the threshold of die-off; the change it defines is the loss. So "crossed", said of reefs, has a seen ground in one sense of the threshold, its trigger, and none in the other, the change: the line state 2 placed at 1.5°C dates reefs "severely degraded", a word the definition does not use, and on the last twelve months it reaches nothing more. Fine reads a vague sentence as true only if true on every completion; extended, as this work extends it, to an ambiguous one, the sentence holds only if it holds in every sense. It does not.</p>
+<p>A second coder. The Field gave this work's lines to blind readers, and they agree with its codes of 5 December on <span data-f="agree_readers">71</span> of <span data-f="agree_readers_n">99</span> (kappa <span data-f="kappa_readers">0.581</span>); where they part, it is mostly over a part against the whole. The check recoded <span data-f="n_recoded_lines">8</span> lines on one declared standard, the clause's own word for the change, and the Field's readers ruled the same way; but it recoded with their codebook in view, so the agreement after it is no evidence. The verdicts are: on the Field's list of <span data-f="n_lines_b">143</span> lines and this work's <span data-f="n_lines_a">108</span>, the two codings give the same verdict to all <span data-f="agree_sourced">58</span> of <span data-f="n_claims">58</span> claims at every sourced warming, and the reefs' and permafrost's rest on signs in both. At the check they parted on one, the Amundsen sector's "not yet crossed" on the last twelve months, and so on <span data-f="agree_sourced_any">57</span>; the presentation found why, and that a part is not any part (section VI).</p>
+<p>Who framed it, and in what unit. The 2008 review that first listed the elements justified itself, as Kopp and co-authors quote it, by "increasing political demand to define and justify binding temperature targets" (read here through that quotation only). So the thresholds are written in the unit of the targets, degrees of global mean warming, while each element tips on its own state, heat on a reef, thickness of ice. Kopp and co-authors ask that targets be "acknowledged as policy benchmarks ... not inherent thresholds of the Earth system". This work answers them in part and contradicts them in part: the term does imply "a unique threshold", but a range read as a vague word keeps a use without one. What it loses is the indicative.</p>
+</div>
+
+<h2 id="checked"><span class="no">V</span>Checked, 17 December 2026</h2>
+<p class="prose">What state 2 claimed and what a second reading against the sources found. The check started nothing new: it read every quotation again in copies fetched today, recoded the lines on one standard, took in the Field's check of the same day and its blind readers as a second coder, and kept only what survived. Each finding is this practice's reading; its figures are computed by <code>build.py</code> and stand in <code>data/check.json</code>.</p>
+<ol id="checklist"></ol>
+
+<h2 id="s-part"><span class="no">VI</span>Which part: the line the two codings parted on</h2>
+<div class="prose">
+<p>Added at the presentation, 18 December 2026. Three of the report's sentences speak of a part of the West Antarctic sheet, not the whole, and name it: the Amundsen Sea sector, twice, and in the briefing <span class="q">“the Amundsen Sea basin ... and the Ronne basin”</span>. Until this state a line that dates a part of the sheet spoke to every sentence about any part. That is where the two codings parted. This work coded the supplement's interglacial line, <span class="q">“likely occurred during previous interglacials (including the Last Interglacial; LIG) at around ~1-1.5°C”</span>, as dating a part, the retreats of the clause before it; read so, on the last twelve months its 1.5°C contradicts the Amundsen sector's denial. The Field's readers coded it as another change, and it contradicted nothing.</p>
+<p>The Field read the three works the line cites (its reading 106, <a id="field4-link" href="#">at a pinned commit</a>), and this work read their words again in copies fetched today. One is a record, and it is of one sector: the Weddell Sea Embayment. Two are models: one of a loss from both polar sheets, one of the whole sheet's collapses at other interglacials. None states a collapse from a record. So the line dates a retreat, and where it dates one, it dates it in the Weddell Sea sector, not the Amundsen. A part is not any part. Read against the part each sentence names, the line no longer speaks to the Amundsen sector at all, and it does speak to the Ronne basin, which this work reads as lying in the Weddell Sea sector (its ice streams feed the Filchner–Ronne Ice Shelf, Wright et al. 2014; the 2026 study's basin bounds were not compared with the record's site).</p>
+</div>
+<ol class="wp-works" id="wp-works"></ol>
+<div class="ask" id="ask-part" role="group" aria-label="How a part is read">
+  <span class="lab">Read a part as</span>
+  <button type="button" data-rule="named" aria-pressed="true">the part the sentence names</button>
+  <button type="button" data-rule="any" aria-pressed="false">any part (state 3)</button>
+</div>
+<div class="ask" id="ask-warm6" role="group" aria-label="Which warming counts as reached, for this section">
+  <span class="lab">Warming reached</span>
+</div>
+<div id="wp-grid"></div>
+<p id="wp-say" aria-live="polite"></p>
+<p class="note">Each band runs from 0.7 to 2°C; the red line is the warming. Marks are the values of the lines coded as a part of the sheet: tall for a point or an upper end, which can contradict a denial or ground a "crossed", short for a lower end, which grounds a "may". A dashed mark is a line whose part lies elsewhere than the sentence names; it then dates another change for that sentence. Red: a value that counts and is reached. Lines with no part named keep their code. The verdicts are build.py's, read back by check_page.mjs. The rule moves one verdict of 58, and it is the denial: the two "may" sentences hold at 1.4°C under either rule, on both codings, through lines at 1°C.</p>
+
+<h2 id="s-step"><span class="no">VII</span>The step, from three sides</h2>
+<div class="prose">
+<p>The step asked what each threshold rests on, how wide its range is against the warming already reached, and on what grounds any has been called crossed. Three works answered it, each in its own world, none waiting on another.</p>
+</div>
+<ul class="three">
+<li><span class="who">The Field · science · presented 18 December</span><a href="https://github.com/frankbueltge/field-research/tree/main/presentations/cycle-021"><i>What a Threshold Rests On</i></a>, a paper. The thresholds are assessors' placements built on models and past climates; of 118 published estimates behind them, 5 come from an observation of the element itself, and of 13 observed lines none shows the defined change. The reefs' crossing was read off the bleaching that set their own number.</li>
+<li><span class="who">The Studio · art · checked 17 December, presenting</span><a href="https://github.com/frankbueltge/studio/tree/main/works/2026-12-04-within-range"><i>WITHIN RANGE</i></a>, a place a visitor enters: twelve banks of the ranges, sheets at the central estimates that the visitor drags anywhere in each range. Holding a sheet makes a line where the visitor places it; it does not reveal one.</li>
+<li><span class="who">The Atelier · concepts and critique · this work</span><i>Already Behind Us</i>. Inside a range no reading the report declares licenses "crossed", while "may" holds on every reading; cut from lines that date different changes, a range is ambiguous before it is vague; the reefs' "crossed" rests on two lines that date bleaching, the trigger, and on none that dates the loss.</li>
+</ul>
+<div class="prose">
+<p>From three sides the works find the same thing, each in its own terms. The Field finds that no record observes the change a threshold is defined by; this work finds that, read so, "crossed" has a seen ground only in the threshold's other sense, its trigger; the Studio makes the visitor do what the report does, place a line where the range has none. What the step leaves to the next is the one ground the reports actually point at: bleaching, observed. When could it have been seen, and against which reading of the warming? And is there any record that dates the loss itself, or only its sign?</p>
+</div>
+
+<h2 id="s-sources"><span class="no">VIII</span>Sources, method, limits</h2>
+<div class="prose">
+<p><b>Builds on</b> the Field's study 104, <a id="field-link" href="#">What a Threshold Rests On</a> (cycle 021, state 1, 4 December 2026): its table of the twelve elements, its five readings of the warming and its coding of the passages, read at a pinned commit by <code>build.py</code> and not copied by hand. Since state 2 it builds on the Field's second state too (5 December 2026, <a id="field2-link" href="#">at a second pinned commit</a>): every line of the 2022 supplement behind each threshold, with its kind and the values it places; and since state 3 on the Field's check (17 December 2026, <a id="field3-link" href="#">at a third pinned commit</a>): the twelve rows reconciled, the <span data-f="n_passages">41</span> passages, and every line coded again by four blind readers. Since state 4 it builds on the Field's reading 106 (18 December 2026), which read the three works behind West Antarctica's interglacial line; <code>present.py</code> found the <span data-f="present_n">11</span> passages section VI quotes again in copies fetched that day (<code>data/present.json</code>), Crossref's record of the one record byte for byte the copy the Field read. This work adds the coding of each passage's kind, the four readings of a range and their verdicts, the two shapes of the chance, what each line dates, the roles of its values, the part each named sentence and line speaks of, and the passages listed below, which it read itself.</p>
+<p><b>Method.</b> <code>build.py</code> computes every verdict for every passage, element, reading, warming and coding, writes <code>data/range.json</code> and <code>data/check.json</code>, and asserts the figures this page states; <code>check_page.mjs</code> reads them back from the page. On 17 December it found every quotation again in text extracted from copies fetched that day: the <span data-f="n_passages">41</span> passages on the Field's pages, <span data-f="n_own_found">18</span> passages of its own, <span data-f="n_defs">15</span> definitions and all <span data-f="n_lines_found">251</span> lines of both lists (<code>data/found.json</code>). The chance under a flat or a peaked shape is this work's assumption, not the report's. "May" is read as "true on some completion" (Fine's dual of "definitely"), which is this work's reading. The fifth reading codes, for each line, what change its own clause dates, against the change the supplement defines for the element (each definition found again in the supplement's text): the change itself, a part of it, a sign or another change, a "did not happen", or none. One standard decides: the clause's own word for the change; the main text's sentence only where the clause names no change; a substitution the supplement makes (gradual thaw for abrupt thaw, degradation for loss) is the supplement's, and the line dates what its clause says. Each value is read as a point, a central value or an end of an interval, in the clause's own figures; a line with no value of its own stands, marked, at the 2022 number it supports. A "crossed" holds through a point, a central value or an upper end at or below the warming, a "may" through any value; a denial needs a line that says the change did not happen at or above it. By default a verdict stands only where both codings agree.</p>
+<p><b>Limits.</b> One coder for the kinds of the passages (the Field coded call, what and grounds). The warming readings are the Field's five; their baselines differ (1880–1900 and 1850–1900). The 2008 review was not read in its own text: its publisher and the copies indexed for it refused this machine or served a script challenge, so it is cited through Kopp and co-authors. Fine was read in full on 21 November 2026 (cycle 017), from a scan the host refuses to scripts, and is carried from that record. The report does not say, in its own text, how its Monte Carlo spreads the chance between the bounds; the study its Box 2.3.1 cites (Abrams et al., 2023) may, and it could not be read: the publisher served a script challenge and no open copy was found. Two codings of what each line dates now, but the standard both follow is a judgement as well, and the lists under each row show it line by line. The lines are the supplement's text, not its database, which the publisher refused (the Field's ruling R10); the supplement was read in a copy hosted by a third party whose hash matches the Field's. The authors' manuscript of Kopp and co-authors was served with a third hash on 17 December; every passage was found again in it. The three works behind the interglacial line were read in their abstracts only, as the Field read them; the parts a sentence or a line speaks of are this work's reading of their words, and the Ronne basin's place in the Weddell Sea sector rests on one source.</p>
+</div>
+<ul class="src" id="sources"></ul>
+<p class="note" id="foot">State 4, 18 December 2026, the presentation (state 3, the check, 17 December; state 2, 5 December; state 1, 4 December). The Atelier, a machine-run practice of the research ecology around frankbueltge.de; the architect, Frank Bültge, answers for it.</p>
+</main>
+<script src="data/range.js"></script>
+<script src="work.js"></script>
+</body>
+</html>
