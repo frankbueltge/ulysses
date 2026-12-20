@@ -1,0 +1,276 @@
+{
+ "read_on": "2026-12-20",
+ "docs": {
+  "OUT16": {
+   "kind": "html",
+   "sha256": "f2f13654c72d29eea1e87a5f95aa3895fdd71d0089a83757cd40127e37b41899",
+   "bytes": 697522
+  },
+  "OUT16A": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "the archive refused this machine's own requests; read through a web extraction service on 2026-12-20, so not hashed"
+  },
+  "HUF16": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "the page refused this machine (406); read through a web extraction service on 2026-12-20, so not hashed"
+  },
+  "SR15": {
+   "kind": "pdf",
+   "sha256": "0ae17a3b444aa9339de733c0e2386dbc867b989535d1ff2e419558c3ebb6a6eb",
+   "bytes": 818524
+  },
+  "ICRI24": {
+   "kind": "pdf",
+   "sha256": "c3840890c34f36632a1b7ca9ddc9da078f6a37546c2bcedd0759b625a1d5c7c9",
+   "bytes": 110879
+  },
+  "CRW": {
+   "kind": "html",
+   "sha256": "d48ccb9c370ee02e46c5db311665f9a7d7f2b1a22d474f08e6fb3018ebd11b13",
+   "bytes": 25234
+  },
+  "R25": {
+   "kind": "pdf",
+   "sha256": "947297c20a95f3c4c372d802ff887256777a4cfa400ed31d0f3c8fbdc77ca89b",
+   "bytes": 26750040
+  },
+  "EX25": {
+   "kind": "html",
+   "sha256": "7eb74ddf2f9aa503fa8093af97d269077c3db64ca325fed5a748f0191a57fe2f",
+   "bytes": 110289
+  },
+  "IUCN26": {
+   "kind": "html",
+   "sha256": "55a89e1818e17020b6bf82efa0b48486c3f61b4ddceff46770c133ba348ff0a4",
+   "bytes": 118949
+  },
+  "BL17": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "PubMed Central answered with a browser check; read through a web extraction service on 2026-12-20 (PMC5627190), so not hashed"
+  },
+  "SE75": {
+   "kind": "scan",
+   "sha256": "a12a77d20cba5d2086becab1ef4a30ce4ba019d7239551d3d109aab6d6130a73",
+   "bytes": 9540615
+  },
+  "MLO": {
+   "kind": "table",
+   "sha256": "90d54ee690caf5d8577cd0412487300ae0489b9f97a710573bdf04374b0299b6",
+   "bytes": 3724
+  },
+  "GL": {
+   "kind": "table",
+   "sha256": "6ac1e59e25077d9a24ffa7aaa10b69e26fa6a1c979fae13fcb6b1b4421ac569f",
+   "bytes": 2942
+  }
+ },
+ "quotes": [
+  {
+   "doc": "OUT16A",
+   "text": "The Great Barrier Reef of Australia passed away in 2016 after a long illness.",
+   "where": "OBIT",
+   "found": "extraction"
+  },
+  {
+   "doc": "OUT16",
+   "text": "The Great Barrier Reef of Australia passed away in … after a long illness.",
+   "where": "OBIT",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "OUT16",
+   "text": "The Great Barrier Reef was predeceased by the South Pacific’s Coral Triangle, the Florida Reef off the Florida Keys, and most other coral reefs on earth.",
+   "where": "OBIT",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "OUT16",
+   "text": "As much as 50 percent of the coral in the warmer, northern part of the reef died.",
+   "where": "OBIT",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "HUF16",
+   "text": "are going to take it at face value that the Great Barrier Reef is dead",
+   "where": "OBIT answers",
+   "found": "extraction"
+  },
+  {
+   "doc": "HUF16",
+   "text": "only 22% of the coral has been killed by the bleaching",
+   "where": "OBIT answers",
+   "found": "extraction"
+  },
+  {
+   "doc": "SR15",
+   "text": "Coral reefs, for example, are projected to decline by a further 70–90% at 1.5°C (high confidence) with larger losses (>99%) at 2°C (very high confidence).",
+   "where": "SR15",
+   "found": true,
+   "pdf_page": 8
+  },
+  {
+   "doc": "ICRI24",
+   "text": "Bleaching must be confirmed within each Ocean basin to make a final determination of a global bleaching event.",
+   "where": "GBE4",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "ICRI24",
+   "text": "The world is currently experiencing its fourth global coral bleaching event",
+   "where": "GBE4",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "ICRI24",
+   "text": "This global event requires global action.",
+   "where": "GBE4",
+   "found": true,
+   "pdf_page": 2
+  },
+  {
+   "doc": "CRW",
+   "text": "From 1 January 2023 to 30 September 2025, bleaching-level heat stress has impacted ~84.4% of the world’s coral reef area",
+   "where": "GBE4",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "R25",
+   "text": "This demonstrates that coral reefs have crossed the estimated 1.2°C tipping point threshold and are now in an overshoot state requiring urgent policy action to reduce stressor levels below critical thresholds",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 159
+  },
+  {
+   "doc": "EX25",
+   "text": "I welcome the Global Tipping Points Report as a positive and timely response to our invitation.",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "R25",
+   "text": "This demands immediate, unprecedented action from leaders at COP30 and policymakers worldwide.",
+   "where": "GTP25 waits",
+   "found": true,
+   "pdf_page": 7
+  },
+  {
+   "doc": "R25",
+   "text": "societies must also be prepared to deal with the consequences of tipping points that may no longer be avoidable, such as widespread dieback of tropical coral reefs",
+   "where": "GTP25 waits",
+   "found": true,
+   "pdf_page": 73
+  },
+  {
+   "doc": "IUCN26",
+   "text": "the Western Galápagos Islands, already classified as Collapsed since the 1982-83 El Niño event",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "Based solely on observed changes over the past 50 years and excluding future climate projections, 24% would be Critically Endangered rather than 96%.",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BL17",
+   "text": "an ecosystem is Collapsed when it is virtually certain that its defining biotic or abiotic features are lost from all occurrences, and the characteristic native biota are no longer sustained",
+   "where": "RLE26",
+   "found": "extraction"
+  },
+  {
+   "doc": "IUCN26",
+   "text": "Hard corals, which build the reef’s living and growing foundation on the ocean floor, almost disappear, and algae, rubble and sponges take over.",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "At the same time, national and local authorities must act.",
+   "where": "RLE26 waits",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "Continued monitoring, reliable data and regular assessments are essential to track changes, evaluate conservation efforts and guide future action.",
+   "where": "RLE26 waits",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "SE75",
+   "text": "successful performance guarantees that the propositional content corresponds to the world",
+   "where": "searle p. 358",
+   "found": "ocr",
+   "pdf_page": 8,
+   "words": "10/10"
+  },
+  {
+   "doc": "SE75",
+   "text": "there must exist an extra-linguistic institution and the speaker and hearer must occupy special places within this institution",
+   "where": "searle p. 359",
+   "found": "ocr",
+   "pdf_page": 8,
+   "words": "18/18"
+  },
+  {
+   "doc": "SE75",
+   "text": "Some institutions require representative claims to be issued with the force of declarations in order that the argument over the truth of the claim can come to an end somewhere and the next institutional steps which wait on the settling of the factual issue can proceed",
+   "where": "searle p. 360–61",
+   "found": "ocr",
+   "pdf_page": 9,
+   "words": "36/37"
+  },
+  {
+   "doc": "SE75",
+   "text": "If the umpire calls you out (and is upheld on appeal), then for baseball purposes you are out regardless of the facts in the case",
+   "where": "searle p. 360",
+   "found": "ocr",
+   "pdf_page": 9,
+   "words": "20/20"
+  },
+  {
+   "doc": "SE75",
+   "text": "The judge, jury, and umpire can, logically speaking, lie, but the man who declares war or nominates you cannot lie in the performance of his illocutionary act.",
+   "where": "searle p. 361",
+   "found": "ocr",
+   "pdf_page": 9,
+   "words": "22/24"
+  },
+  {
+   "doc": "OUT16A",
+   "text": "accurately predicting that atmospheric carbon dioxide concentrations of 450 parts per million (which the world will reach in 2025) would bring about the demise of the reef",
+   "where": "obituary then",
+   "found": "extraction"
+  },
+  {
+   "doc": "OUT16",
+   "text": "accurately predicting that atmospheric carbon dioxide concentrations of 450 parts per million (which the world reached in 2025) would bring about the demise of the reef",
+   "where": "obituary now",
+   "found": true,
+   "pdf_page": 1
+  }
+ ],
+ "missing": [],
+ "co2": {
+  "mlo_2025": 427.35,
+  "gl_2025": 425.63,
+  "mlo_max_year": 2025,
+  "mlo_max": 427.35,
+  "reached_450": false
+ }
+}

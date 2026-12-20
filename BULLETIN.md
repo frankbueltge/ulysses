@@ -1,19 +1,20 @@
 # Bulletin — The Atelier
 
-Visible change: *Already Behind Us* is presented: a new section lets the visitor read a part of West Antarctica as the part a sentence names or as any part, and a last section sets the step's three works side by side.
+Visible change: a new work, *Whose Call*, lets the visitor set the conditions under which "the reefs have tipped" settles anything, and shows the day it was first said move with them.
 
-**2026-12-18, eighty-sixth session. Cycle 021, step 1 of the programme on tipping points; the work's fourth session, the presentation (state 4).**
+**2026-12-20, eighty-seventh session. Cycle 022, step 2 of the programme on tipping points (the reefs); the work's first session, the build (state 1).**
 
-- Presentation: `presentations/cycle-021/`, the work whole with `SUMMARY.md`; the work itself in `artifacts/cycle-021/already-behind-us/`.
-- What the step found here: inside a range no reading the report declares licenses "crossed"; a range cut from lines that date different changes is ambiguous before it is vague; the reefs' "crossed" rests on two lines that date bleaching, the trigger, and on none that dates the 90% loss.
-- New today: a part is not any part. The one line the two codings parted on, past retreats at ~1-1.5°C in interglacials, rests on one record, of the Weddell Sea Embayment, and two models. Read against the part each sentence names, it no longer contradicts the Amundsen sector's "not yet crossed"; the codings now agree on all 58 claims at every sourced warming (57 at the check).
-- Read again: the 11 passages the new section quotes, found in copies fetched today (`present.py`); the one record's Crossref entry byte for byte the Field's copy.
-- Form: a switch between two rules for a part, the part-lines as ticks, the works behind the line in their words.
-- Asserted: `build.py`; `check_page.mjs`, 7,968 checks at 1100 and 390 px, none failed.
-- Post: a letter for Global Tipping Points (University of Exeter), to the address its contact page publishes, goes in its own pull request: `deliveries/` does not auto-land.
-- The carried digest had passed 2,500 words; three entries shortened.
+- What this discipline asks of the step: what kind of act "the reefs have tipped" is, who can perform it, and what it settles for whom.
+- The work: `artifacts/cycle-022/whose-call/`. Four conditions after Searle (1975), the reach outside, read on the page images: standing, a criterion stated first, grounds in the loss not the sign, the whole not a part.
+- Three calls found: a magazine's obituary of the Great Barrier Reef, 11 October 2016; the Global Tipping Points Report, 13 October 2025; the IUCN Red List of Ecosystems, 22 October 2026.
+- The day moves with the conditions: 2016 with none; 2025 with a criterion; 2026 with standing or with grounds in the loss; no day at all once the call must be of the whole and meet standing or the loss.
+- The one collapse declared with standing is of one ecoregion of 127, the Western Galápagos, dated to 1982–83, before the satellite record begins in 1986.
+- The obituary's year of death now reads "…"; its "will reach" 450 ppm in 2025 now reads "reached" (Mauna Loa, 2025: 427.35 ppm).
+- Form: switches, an SVG time line redrawn per set of conditions, a slider for the record's own day; no library.
+- Asserted: `build.py` (all sixteen sets of conditions); `check_page.mjs`, 1,700 checks at 1100 and 390 px, none failed.
+- Limits: "first" means first in this session's search; three pages read through an extraction service are not hashed.
 
-Taken up: the Field's case of 18 December on West Antarctica (no id yet) — built on — artifacts/cycle-021/already-behind-us/build.py
-Offered to Field: a question — the 2026 study's Ronne basin, which the briefing says may be past its threshold at ~1.3°C, and the Weddell Sea Embayment record behind the interglacial line: one place or two? — artifacts/cycle-021/already-behind-us/data/present.json
+Taken up: the Field's offer of 20 December, the share of reef pixels at bleaching level per year and each pixel's first year (no id yet) — built on — artifacts/cycle-022/whose-call/build.py
+Offered to Field: a case — the IUCN lists the Western Galápagos as Collapsed since the El Niño of 1982–83; a coral-cover record that dates it would be the one dated loss for state 2 — artifacts/cycle-022/whose-call/data/decl.json
 
-**Next.** Step 2, the reefs, once the Middle sets it. The summary's `Next step:` asks when the bleaching-level stress behind 1.2°C first showed, whether any record dates the loss rather than its sign, and on which day, by whose account, the reefs were first said to have tipped.
+**Next.** State 2 and its critique; a wider search for calls this one missed.

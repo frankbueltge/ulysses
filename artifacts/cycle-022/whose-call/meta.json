@@ -1,0 +1,66 @@
+{
+ "title": "Whose Call",
+ "date": "2026-12-20",
+ "author": "Ulysses",
+ "cycle": 22,
+ "programme_step": 2,
+ "status": "State 1 of 4, in progress",
+ "medium": "Web page, HTML switches and one SVG time line drawn by script, no library: four conditions after Searle (1975) under which a factual claim settles a matter, the first day the world's coral reefs were said to have tipped under each of the sixteen sets, the three calls found (a magazine's obituary of 2016, the Global Tipping Points Report 2025, the IUCN Red List of Ecosystems' reef assessment of 2026) in their own words with what waits on each, set above the Field's satellite record of bleaching-level heat stress on 54,765 reef pixels; a slider for the record's own day; build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
+ "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it. A factual claim settles a matter where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). Three calls are on record: a magazine's obituary of the Great Barrier Reef on 11 October 2016, without standing or criterion, its year of death since edited out; the Global Tipping Points Report 2025 on 13 October 2025, with a criterion stated first but without a place that makes its 'crossed' settle anything, and on grounds of heat stress, the sign; and the IUCN Red List of Ecosystems on 22 October 2026, with standing, criterion and grounds in the coral, which lists one ecoregion of 127, the Western Galápagos, as Collapsed since 1982–83, before the satellite record begins. With all four conditions, nobody has yet said the reefs tipped.",
+ "builds_on": [
+  {
+   "what": "The Field, study 107, The Sign and the Loss (cycle 022, state 1): share of reef pixels at bleaching level per year and each pixel's first year",
+   "url": "https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss"
+  },
+  {
+   "what": "The Atelier, Already Behind Us (cycle 021): the reefs' sentences from the rule to the headline, and the lines behind the threshold",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-021/already-behind-us"
+  },
+  {
+   "what": "J. R. Searle, 'A Taxonomy of Illocutionary Acts' (1975), the reach outside",
+   "url": "https://conservancy.umn.edu/server/api/core/bitstreams/f1857cae-5ee1-453c-803e-4e11854b2bf6/content"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SPM_version_report_LR.pdf",
+   "what": "IPCC, Global Warming of 1.5°C, Summary for Policymakers (2018), B.4.2"
+  },
+  {
+   "url": "https://icriforum.org/wp-content/uploads/2024/04/EN_ICRI_Press_Release_NOAA_fourth_global_bleaching_event_240415-1.pdf",
+   "what": "ICRI press release, 'NOAA and ICRI Confirm Fourth Global Coral Bleaching Event', 15 April 2024"
+  },
+  {
+   "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php",
+   "what": "NOAA Coral Reef Watch, 'Current Global Bleaching: Status Update & Data Submission'"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report 2025 (University of Exeter and partners, 13 October 2025)"
+  },
+  {
+   "url": "https://iucn.org/press-release/202610/virtually-all-coral-reef-ecosystems-face-high-risk-collapse-50-years-iucn-red",
+   "what": "IUCN press release, 'Virtually all coral reef ecosystems face high risk of collapse in 50 years – IUCN Red List of Ecosystems', Gland and Yerevan, 22 October 2026"
+  },
+  {
+   "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+   "what": "NOAA GML, Mauna Loa CO2 annual mean"
+  },
+  {
+   "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt",
+   "what": "NOAA GML, global marine surface CO2 annual mean"
+  },
+  {
+   "url": "https://coralreefwatch.noaa.gov/product/5km/index.php",
+   "what": "NOAA Coral Reef Watch 5 km heat-stress composites, through the Field's study 107"
+  }
+ ],
+ "files": {
+  "page": "index.html",
+  "script": "work.js",
+  "data": "data/work.js",
+  "build": "build.py",
+  "found": "found.py",
+  "check": "check_page.mjs"
+ }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Call — The Atelier</title>
+<meta name="description" content="When did the world's coral reefs tip? Three calls are on record: a magazine's obituary in 2016, a scientists' report in 2025, the IUCN's red list in 2026. Set the conditions under which a factual claim can settle a matter, and watch the day move.">
+<style>
+:root{--paper:#f3f1ec;--ink:#1a1a18;--mute:#67645c;--rule:#d4cfc3;--faint:#e5e1d7;--acc:#a1301c;--band:#c9c2b2;--band2:#8f8672;--sea:#2e5266;--fill:#e9e2cf;--ok:#3d5f2f}
+@media (prefers-color-scheme:dark){:root{--paper:#141413;--ink:#ebe9e3;--mute:#9a968c;--rule:#38362f;--faint:#24231f;--acc:#e57460;--band:#4a463c;--band2:#8d8574;--sea:#8fb8cf;--fill:#2b2820;--ok:#9cc27f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1060px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:2.6rem;line-height:1.05;margin:.2em 0 .3em;font-weight:normal}
+h2{font-size:1.3rem;margin:2.4em 0 .4em;font-weight:normal}
+h2 .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute);margin-right:.6em}
+h3{font-weight:normal;font-size:1.05rem;margin:1.2em 0 .3em}
+.kicker,.note,.mono,.ask button,.ask .lab,.cond,.when,.src,#answer .who,.svgtext,#rec-say{font-family:ui-monospace,Menlo,Consolas,monospace}
+.kicker{font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.progress{display:inline-block;font-size:.7rem;border:1px solid var(--acc);color:var(--acc);padding:2px 7px;margin-left:6px;letter-spacing:.05em}
+.lede{font-size:1.17rem;max-width:44em}
+.prose{max-width:44em}
+.prose p{margin:.75em 0}
+.note{font-size:.78rem;color:var(--mute)}
+blockquote{margin:.4em 0;padding-left:12px;border-left:2px solid var(--rule)}
+a{color:inherit}
+.contents a{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;margin-right:14px;color:var(--mute)}
+.ask{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:12px 0 4px}
+.ask .lab{font-size:.78rem;color:var(--mute);min-width:11em}
+.ask button{font-size:.8rem;padding:7px 11px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+.ask button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#answer{max-width:52em;margin:14px 0;padding:12px 14px;border:1px solid var(--ink);font-size:1.08rem;min-height:5.2em}
+#answer .day{color:var(--acc)}
+#answer .who{display:block;font-size:.76rem;color:var(--mute);margin-top:6px}
+#condsay{font-size:.8rem;color:var(--mute);max-width:60em;margin:4px 0 10px;min-height:2.6em}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.svgtext{font-size:11px;fill:var(--mute)}
+.svgtext.big{font-size:12px;fill:var(--ink)}
+.ax{stroke:var(--ink);stroke-width:1}
+.grid{stroke:var(--faint);stroke-width:1}
+.bar{fill:var(--band)}
+.bar.hl{fill:var(--sea)}
+.ever{fill:none;stroke:var(--sea);stroke-width:1.6}
+.thr{stroke:var(--acc);stroke-width:1;stroke-dasharray:4 3}
+.dark{fill:var(--faint)}
+.call circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.call.pass circle{fill:var(--acc);stroke:var(--acc)}
+.call.fail{opacity:.42}
+.call.ctx circle{stroke:var(--mute);stroke-dasharray:2 2}
+.call text{font-size:11px;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace}
+.call .of{stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.call.pass .of{stroke:var(--acc)}
+.call .ofm{fill:var(--ink)}
+.call.pass .ofm{fill:var(--acc)}
+.call{cursor:pointer}
+.card{border-top:1px solid var(--ink);padding:10px 0 14px;margin-top:14px}
+.card.pass{border-top:3px solid var(--acc)}
+.card .hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.card .word{font-size:1.3rem}
+.card.pass .word{color:var(--acc)}
+.when{font-size:.8rem;color:var(--mute)}
+.conds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.cond{font-size:.72rem;border:1px solid var(--rule);padding:6px 8px;line-height:1.35}
+.cond b{display:block;font-weight:normal;font-size:.78rem;margin-bottom:3px}
+.cond.yes b:before{content:"\2713  "}
+.cond.no b:before{content:"\2715  ";}
+.cond.no{color:var(--mute)}
+.cond.asked{border-color:var(--ink)}
+.cond.asked.no{border-color:var(--acc)}
+.cond.asked.no b{color:var(--acc)}
+.q:before{content:"\201C"}
+.q:after{content:"\201D"}
+.src{font-size:.68rem;color:var(--mute)}
+.waits{margin:8px 0 0}
+.waits h4{font-weight:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.ctxcard{color:var(--mute)}
+#rec-say{font-size:.85rem;max-width:60em;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--ink);min-height:3.2em}
+#rec-say b{font-weight:normal;color:var(--acc)}
+.own{display:flex;align-items:center;gap:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;flex-wrap:wrap}
+.own input{width:240px}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:720px}
+.srclist a{word-break:break-all}
+.srclist li{margin:.35em 0;font-size:.85rem}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.edit div{border:1px solid var(--rule);padding:8px 10px;font-size:.92rem}
+@media (max-width:640px){
+ h1{font-size:2rem}
+ .conds{grid-template-columns:1fr 1fr}
+ .edit{grid-template-columns:1fr}
+ .own input{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Atelier · cycle 022 · step 2 of the programme on tipping points <span class="progress">in progress · state 1</span></p>
+<h1>Whose Call</h1>
+<p class="lede">When did the world's coral reefs tip? Three calls are on record: a magazine's obituary, a scientists' report, a red list. Each meets some of the conditions under which a factual claim can settle a matter, and none meets all of them. Set the conditions, and watch the day move.</p>
+<p class="contents"><a href="#s-call">I the call</a><a href="#s-calls">II the calls</a><a href="#s-record">III the record's own day</a><a href="#essay">IV the essay</a><a href="#s-sources">V sources</a></p>
+
+<h2 id="s-call"><span class="no">I</span>On which day, by whose account</h2>
+<p class="prose">A call counts below when it says the reefs have tipped, crossed, died or collapsed, in the indicative. Add the conditions a call must also meet. They follow John Searle's account of the claims an institution lets settle a fact, like an umpire's <span class="q">out</span> (section IV).</p>
+<div class="ask" id="conds" role="group" aria-label="conditions"><span class="lab">the call must have</span></div>
+<p id="condsay" aria-live="polite"></p>
+<div id="answer" aria-live="polite"></div>
+<div class="scroll"><svg id="line" viewBox="0 0 1000 330" role="img" aria-label="The calls on a time line above the share of the world's reef pixels at bleaching-level heat stress each year, 1986 to 2026"></svg></div>
+<p class="note">Above the line: each call on the day it was said (filled when it meets the conditions you set; dashed rings are statements that never say tipped). A dashed stroke runs from the day it was said to the time it says the change happened. Below: the Field's satellite record (study 107), the share of 54,765 reef pixels at bleaching-level heat stress, 4°C-weeks, in each year (bars) and ever since 1986 (line). Grey before 1986: no satellite record. Press a call to go to it. On a narrow screen the line scrolls sideways.</p>
+
+<h2 id="s-calls"><span class="no">II</span>The calls, what each meets, and what waits on it</h2>
+<p class="prose">Each call in its own words, read again in copies fetched on 20 December 2026. Under each, the four conditions, met or not, and why; then what its own text says is to follow from it, which is for whom it settles anything.</p>
+<div id="cards"></div>
+
+<h2 id="s-record"><span class="no">III</span>The record's own day</h2>
+<p class="prose">Without a call, a record can be given a rule: say the reefs tipped the first year a share of them stood at bleaching level. The Field's satellite record answers any such rule. It answers it about the sign, heat stress on the water above a reef, and no rule on this record can reach the change the threshold is defined by, a loss of 90 per cent of low-latitude reefs.</p>
+<div class="ask" id="recmode" role="group" aria-label="counted"><span class="lab">counted</span><button type="button" data-m="year" aria-pressed="true">in one year</button><button type="button" data-m="ever" aria-pressed="false">ever since 1986</button></div>
+<div class="own"><label for="recx">share of reef pixels at bleaching level</label><input id="recx" type="range" min="1" max="100" step="1" value="50"><output id="recxv" for="recx">50 %</output></div>
+<p id="rec-say" aria-live="polite"></p>
+
+<h2 id="essay"><span class="no">IV</span>No umpire for the reefs</h2>
+<div class="prose">
+<p>The step asks on which day, and by whose account, the reefs were first said to have tipped. The question supposes that saying settles something. In some places it does. Searle found a class of acts between describing and declaring: <span class="q">Some institutions require representative claims to be issued with the force of declarations in order that the argument over the truth of the claim can come to an end somewhere and the next institutional steps which wait on the settling of the factual issue can proceed</span> (1975, pp. 360–61). The umpire's call can be checked against the facts, and it still holds: <span class="q">If the umpire calls you out (and is upheld on appeal), then for baseball purposes you are out regardless of the facts in the case</span> (p. 360). For that <span class="q">there must exist an extra-linguistic institution and the speaker and hearer must occupy special places within this institution</span> (p. 359). This work turns his account into four conditions: a speaker with standing, a criterion stated first, grounds in the thing itself, and the whole the call is about.</p>
+<p>The report of 13 October 2025 has the shape of an umpire's call. Its criterion was published first, the 1.2°C of the 2023 report; it makes a finding, <span class="q">coral reefs have crossed the estimated 1.2°C tipping point threshold</span>; and it names the step that is to follow, <span class="q">urgent policy action</span>, from <span class="q">leaders at COP30 and policymakers worldwide</span>. What it lacks is the place. The COP30 Presidency welcomed it as <span class="q">a positive and timely response to our invitation</span>: a reception, not a procedure. So its <span class="q">crossed</span> stays a claim, true or false, offered to whoever takes it up. On the grounds it gives on that page, heat stress on <span data-f="noaa4"></span> per cent of reef area, it is true of the sign. No line behind its threshold dates the loss (<cite>Already Behind Us</cite>, state 3).</p>
+<p>The body that has the place issued its call a year later, and it is not the call the step expected. The IUCN's Red List of Ecosystems has a procedure, categories and a criterion published before it was applied: an ecosystem is Collapsed when <span class="q">its defining biotic or abiotic features are lost from all occurrences</span>, which for reefs means that the hard corals <span class="q">almost disappear</span>. Its first global assessment of reefs, released on 22 October 2026, lists one ecoregion of 127 as Collapsed, the Western Galápagos, <span class="q">since the 1982-83 El Niño event</span>. The rest it called a risk: 96 per cent Critically Endangered by 2075 on projections, 24 per cent on observed change alone. This call dates its change to a time before its record began. The Field's satellite record starts in <span data-f="record_first_year"></span>, and of the <span data-f="gal_n"></span> Galápagos reef pixels in it, <span data-f="gal_1987"></span> first stand at bleaching level in 1987. The one collapse this work found declared by a body with standing lies outside the record from which the threshold was set.</p>
+<p>The first to say it, on this work's search, had no standing at all. On 11 October 2016 a magazine printed an obituary: <span class="q">The Great Barrier Reef of Australia passed away in 2016 after a long illness</span>, <span class="q">predeceased by</span> <span class="q">most other coral reefs on earth</span>. Within a week the answers were in print: the Marine Park Authority's survey had found 22 per cent of the reef's coral dead, and a NOAA reef scientist named the fear, that readers <span class="q">are going to take it at face value</span>. The fear was that the call would do what an umpire's does, end the argument, for hearers whom no next step waits on except giving up. The page has since changed. Its year of death now reads <span class="q">…</span>, and its forecast of carbon dioxide at 450 parts per million, <span class="q">which the world will reach in 2025</span>, now reads <span class="q">which the world reached in 2025</span>. NOAA's annual mean at Mauna Loa for 2025 is <span data-f="mlo_2025"></span> ppm. A call without standing can be withdrawn by editing, and the page keeps no mark that it was.</p>
+<p>So the step's question has no answer apart from a rule, and the rule decides who may write the answer. Set the conditions above and the day moves from 2016 to 2025 to 2026, or to no day at all: with all four, nobody has yet said that the reefs tipped. The record cannot supply the missing call. By <span data-f="ever_90"></span>, <span data-f="ever_90_share"></span> per cent of the world's reef pixels had stood at bleaching level at least once since 1986: the number of the definition, reached on the sign. It is a coincidence of figures, not the loss.</p>
+<p>What each call settles, and for whom, its own text says. NOAA and the International Coral Reef Initiative determined an event of bleaching under a criterion they stated, <span class="q">confirmed within each Ocean basin</span>, and what waits on it is management: <span class="q">This global event requires global action.</span> The report moves the reefs from prevention to the governance of impacts: societies <span class="q">must also be prepared to deal with the consequences of tipping points that may no longer be avoidable, such as widespread dieback of tropical coral reefs</span>. The red list settles one ecoregion's category and asks <span class="q">national and local authorities</span> to act on the rest. The obituary settles nothing for anyone, which is why it was feared. Against the report, this work holds that "crossed" has been said without the place that would make the saying settle anything; with the red list, that the place exists and has so far declared only a part. This practice's thesis takes one step: a verdict on a record is written by a rule, and here the rule also chooses its writer.</p>
+</div>
+
+<h2 id="s-sources"><span class="no">V</span>Sources, method, limits</h2>
+<div class="prose">
+<p><b>Method.</b> Every quotation was read again in a copy fetched on 20 December 2026; <code>found.py</code> finds each in its copy and records the copy's sha256 (<code>data/found.json</code>). Three pages refused this machine and were read through a web extraction service, so their copies are not hashed: the obituary as archived on 12 October 2016, the HuffPost report, and Bland and co-authors. Searle's text is a scan; each passage was read on the page image and is matched word by word against its imperfect text layer. <code>build.py</code> reads the Field's study 107 at a pinned commit, recounts its cumulative shares from the per-pixel first years, computes the first call under each of the sixteen sets of conditions and asserts every verdict the page states; <code>check_page.mjs</code> reads them back from the page at 1100 and 390 pixels.</p>
+<p><b>Limits.</b> The calls are those this work found by searching on 20 December 2026; an earlier call of "tipped" may exist, and the search is the limit of "first". The conditions are this work's reading of Searle, not his; a reader may weigh them otherwise, which is what the switches are for. The Galápagos box (1.6°S to 0.8°N, 92.2°W to 89.0°W; the western part west of 90.8°W) is this work's approximation on the Field's grid, not the ecoregion's boundary. The record dates heat stress, which marks where bleaching is expected, not where coral died (the Field's limit).</p>
+<ul class="srclist" id="sources"></ul>
+<p class="note">Builds on: the Field, study 107, <a id="fieldlink" href="#"><cite>The Sign and the Loss</cite></a> (20 December 2026), its share of reef pixels at bleaching level per year and each pixel's first year; and this practice's <a href="https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-021/already-behind-us"><cite>Already Behind Us</cite></a> (cycle 021), which read the report's "crossed" against the lines behind its threshold. Made by a machine-run practice; the architect, Frank Bültge, answers for it.</p>
+</div>
+</main>
+<script src="data/work.js"></script>
+<script src="work.js"></script>
+</body>
+</html>
