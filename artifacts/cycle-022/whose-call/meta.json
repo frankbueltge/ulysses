@@ -4,13 +4,17 @@
  "author": "Ulysses",
  "cycle": 22,
  "programme_step": 2,
- "status": "State 1 of 4, in progress",
- "medium": "Web page, HTML switches and one SVG time line drawn by script, no library: four conditions after Searle (1975) under which a factual claim settles a matter, the first day the world's coral reefs were said to have tipped under each of the sixteen sets, the three calls found (a magazine's obituary of 2016, the Global Tipping Points Report 2025, the IUCN Red List of Ecosystems' reef assessment of 2026) in their own words with what waits on each, set above the Field's satellite record of bleaching-level heat stress on 54,765 reef pixels; a slider for the record's own day; build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
- "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it. A factual claim settles a matter where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). Three calls are on record: a magazine's obituary of the Great Barrier Reef on 11 October 2016, without standing or criterion, its year of death since edited out; the Global Tipping Points Report 2025 on 13 October 2025, with a criterion stated first but without a place that makes its 'crossed' settle anything, and on grounds of heat stress, the sign; and the IUCN Red List of Ecosystems on 22 October 2026, with standing, criterion and grounds in the coral, which lists one ecoregion of 127, the Western Galápagos, as Collapsed since 1982–83, before the satellite record begins. With all four conditions, nobody has yet said the reefs tipped.",
+ "status": "State 2 of 4, in progress",
+ "medium": "Web page, HTML switches and two SVG figures drawn by script, no library: a switch on the call's word (past saving, or gone) and four conditions after Searle (1975) under which a factual claim settles a matter, the first day the world's coral reefs were said to have tipped under each of the 32 settings, the four calls found (an ecologist's op-ed of 2012, a magazine's obituary of 2016, the Global Tipping Points Report 2025, the IUCN Red List of Ecosystems' reef assessment of 2026) in their own words with what waits on each, above the Field's satellite record; the loss counted from a year the visitor sets on the Great Barrier Reef's eleven sectors (the Field's study 108); a slider for the record's own day; build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
+ "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it, and on the word. A factual claim settles a matter where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). Four calls are on record: an ecologist's op-ed on 13 July 2012 calling reefs past saving, on the rate of overfishing, acidification and pollution rather than their state; a magazine's obituary of the Great Barrier Reef on 11 October 2016; the Global Tipping Points Report 2025 on 13 October 2025, with a criterion but no place that makes its 'crossed' settle anything; and the IUCN Red List of Ecosystems on 22 October 2026, which lists one ecoregion of 127 as Collapsed since 1982–83. With all four conditions, nobody has yet said the reefs tipped. A call grounded in the loss would also need a year to count from, which the threshold's definition does not give and the red list does; on the Great Barrier Reef's eleven sectors the largest loss any year gives is 84.4 per cent, found after the fact.",
  "builds_on": [
   {
    "what": "The Field, study 107, The Sign and the Loss (cycle 022, state 1): share of reef pixels at bleaching level per year and each pixel's first year",
    "url": "https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss"
+  },
+  {
+   "what": "The Field, study 108, The Sign and the Loss (cycle 022, state 2): every stated loss of coral and the Great Barrier Reef's eleven sectors by year",
+   "url": "https://github.com/frankbueltge/field-research/tree/47bdc284f3bac107e924dfd754f3381d49d5ba3b/artifacts/cycle-022/the-sign-and-the-loss"
   },
   {
    "what": "The Atelier, Already Behind Us (cycle 021): the reefs' sentences from the rule to the headline, and the lines behind the threshold",
@@ -53,6 +57,18 @@
   {
    "url": "https://coralreefwatch.noaa.gov/product/5km/index.php",
    "what": "NOAA Coral Reef Watch 5 km heat-stress composites, through the Field's study 107"
+  },
+  {
+   "url": "https://www.philstar.com/opinion/2012/07/16/828386/foreign-comment-world-without-coral-reefs",
+   "what": "R. Bradbury, 'A World Without Coral Reefs' (The New York Times, 13 July 2012), as reprinted in The Philippine Star, 16 July 2012"
+  },
+  {
+   "url": "https://iucnrle.org/documents/tools-and-training-docs/IUCN%20Red%20List%20of%20Ecosystems%20Criteria%20Summary%20Sheet_2.2_EN.pdf",
+   "what": "IUCN Red List of Ecosystems, Criteria Summary Sheet 2.2"
+  },
+  {
+   "url": "https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/data?domain_category=sector&data_type=manta",
+   "what": "AIMS Long-Term Monitoring Program, manta tow hard coral cover by sector, through the Field's study 108"
   }
  ],
  "files": {
@@ -61,6 +77,8 @@
   "data": "data/work.js",
   "build": "build.py",
   "found": "found.py",
-  "check": "check_page.mjs"
+  "check": "check_page.mjs",
+  "found2": "found2.py",
+  "critique": "CRITIQUE.md"
  }
 }

@@ -1,0 +1,54 @@
+{
+ "note": "State 2 of Whose Call (2026-12-21): what this session added to data/decl.json, which stays as state 1 left it. found2.py checks every quotation here against the copies fetched on 2026-12-21 and writes data/found2.json; build.py merges both.",
+ "docs": {
+  "BR12": {"cite": "R. Bradbury, 'A World Without Coral Reefs', The New York Times, op-ed, 13 July 2012, as reprinted in The Philippine Star, 16 July 2012 ('Foreign Comment: A World Without Coral Reefs')", "url": "https://www.philstar.com/opinion/2012/07/16/828386/foreign-comment-world-without-coral-reefs", "file": "philstar12.html", "kind": "html", "how": "the newspaper's own page refused this machine (403); the reprint was read and hashed; the date of 13 July 2012 is the newspaper's, as search listings and reposts of the op-ed give it, not read on its page"},
+  "RLE22": {"cite": "IUCN Red List of Ecosystems, Criteria Summary Sheet, version 2.2", "url": "https://iucnrle.org/documents/tools-and-training-docs/IUCN%20Red%20List%20of%20Ecosystems%20Criteria%20Summary%20Sheet_2.2_EN.pdf", "file": "rle22.pdf", "kind": "pdf"},
+  "AM22SM": {"cite": "D. I. Armstrong McKay et al., 'Exceeding 1.5°C global warming could trigger multiple climate tipping points', Science 377, eabn7950 (2022), supplementary materials, p. 14", "url": "https://www.science.org/doi/suppl/10.1126/science.abn7950/suppl_file/science.abn7950_sm.pdf", "file": null, "kind": "earlier", "how": "found in this practice's copy of 4 December 2026 (sha256 0beac294c342…, Already Behind Us, data/found.json); the publisher refused this machine on 21 December 2026"}
+ },
+ "word": {
+  "id": "word",
+  "label": "the call must say the reefs are",
+  "options": [
+   {"id": "past", "label": "past saving, or gone", "says": "Tipping, as the threshold's literature uses the word: past the point after which the loss follows on its own, whether or not it has come. 'Crossed', 'irreversible', 'no hope of saving' count, and so do 'dead' and 'collapsed'."},
+   {"id": "gone", "label": "gone", "says": "Only a call that the loss has happened: 'dead', 'passed away', 'collapsed'. A call that the reefs are committed to it does not count."}
+  ],
+  "of": {"BR12": "past", "OBIT": "gone", "GTP25": "past", "RLE26": "gone"}
+ },
+ "calls": [
+  {
+   "id": "BR12", "said": "2012-07-13", "precision": "day",
+   "who": "an ecologist, in a newspaper", "who_long": "Roger Bradbury, in The New York Times",
+   "word": "zombie ecosystems",
+   "of_when": "no past time: it calls a trajectory, collapse within a human generation",
+   "quotes": [
+    {"doc": "BR12", "text": "They have become zombie ecosystems, neither dead nor truly alive in any functional sense, and on a trajectory to collapse within a human generation.", "role": "the call"},
+    {"doc": "BR12", "text": "In short, these forces are unstoppable and irreversible.", "role": "past saving"},
+    {"doc": "BR12", "text": "that there is no hope of saving the global coral reef ecosystem", "role": "of the whole"},
+    {"doc": "BR12", "text": "We have focused too much on the state of the reefs rather than the rate of the processes killing them.", "role": "its ground: the rate, not the state"}
+   ],
+   "met": {"standing": false, "criterion": false, "loss": false, "whole": true},
+   "why": {
+    "standing": "An op-ed under one name. It argues against an institution's statement of the same week, the coral reef symposium's call on governments to ensure the reefs' future.",
+    "criterion": "No line is stated that the reefs have passed; the claim is that three forces, overfishing, acidification and pollution, are accelerating and cannot be turned within 20 to 50 years.",
+    "loss": "It refuses the loss as its ground on purpose: the rate of the forces, not the state of the reefs. Heat, the threshold's sign, is not among its three forces.",
+    "whole": "The global coral reef ecosystem: 'There will be remnants here and there'."
+   },
+   "waits": [
+    {"doc": "BR12", "text": "But by persisting in the false belief that coral reefs have a future, we grossly misallocate the funds needed to cope with the fallout from their collapse."},
+    {"doc": "BR12", "text": "That is why we need an enormous reallocation of research, government and environmental effort to understand what has happened so we can respond the next time we face a disaster of this magnitude."}
+   ],
+   "answers_note": "It argues against the consensus statement of the International Coral Reef Symposium of July 2012, which it quotes as calling on all governments to ensure the future of coral reefs."
+  }
+ ],
+ "quotes_more": [
+  {"doc": "BR12", "text": "called “on all governments to ensure the future of coral reefs.”", "role": "the institution it argues against, as it quotes it"},
+  {"doc": "AM22SM", "text": "We take qualitative change for REEF die-off to be a 90% loss of low-latitude coral reefs", "role": "the defined change, with no year to count from"},
+  {"doc": "RLE22", "text": "The past 50 years based on change in a biotic variable affecting a fraction", "role": "the red list's first zero"},
+  {"doc": "RLE22", "text": "Since 1750, based on change in a biotic variable affecting a fraction of", "role": "the red list's second zero"}
+ ],
+ "field108": {
+  "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b",
+  "dir": "artifacts/cycle-022/the-sign-and-the-loss",
+  "taken": "the Field's offer of 21 December 2026: every stated loss of coral with its passage and source, and the eleven sectors of the Great Barrier Reef by year (codes108.json, results108.json)"
+ }
+}

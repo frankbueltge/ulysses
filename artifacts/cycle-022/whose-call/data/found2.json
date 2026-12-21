@@ -1,0 +1,92 @@
+{
+ "read_on": "2026-12-21",
+ "docs": {
+  "BR12": {
+   "kind": "html",
+   "sha256": "bf4b24c88844aedf7d73f96d2eced6405ab177b8a55e68e886cd225340ca3ece",
+   "bytes": 210679
+  },
+  "RLE22": {
+   "kind": "pdf",
+   "sha256": "07c510907426bdcb27051d4ea93d39d756225953ee4d5d52f0702c0cbc06cbc2",
+   "bytes": 519849
+  },
+  "AM22SM": {
+   "kind": "earlier",
+   "sha256": null,
+   "how": "found in this practice's copy of 4 December 2026 (sha256 0beac294c342…, Already Behind Us, data/found.json); the publisher refused this machine on 21 December 2026"
+  }
+ },
+ "quotes": [
+  {
+   "doc": "BR12",
+   "text": "They have become zombie ecosystems, neither dead nor truly alive in any functional sense, and on a trajectory to collapse within a human generation.",
+   "where": "BR12",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "In short, these forces are unstoppable and irreversible.",
+   "where": "BR12",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "that there is no hope of saving the global coral reef ecosystem",
+   "where": "BR12",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "We have focused too much on the state of the reefs rather than the rate of the processes killing them.",
+   "where": "BR12",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "But by persisting in the false belief that coral reefs have a future, we grossly misallocate the funds needed to cope with the fallout from their collapse.",
+   "where": "BR12 waits",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "That is why we need an enormous reallocation of research, government and environmental effort to understand what has happened so we can respond the next time we face a disaster of this magnitude.",
+   "where": "BR12 waits",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BR12",
+   "text": "called “on all governments to ensure the future of coral reefs.”",
+   "where": "the institution it argues against, as it quotes it",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "AM22SM",
+   "text": "We take qualitative change for REEF die-off to be a 90% loss of low-latitude coral reefs",
+   "where": "the defined change, with no year to count from",
+   "found": "earlier"
+  },
+  {
+   "doc": "RLE22",
+   "text": "The past 50 years based on change in a biotic variable affecting a fraction",
+   "where": "the red list's first zero",
+   "found": true,
+   "pdf_page": 2
+  },
+  {
+   "doc": "RLE22",
+   "text": "Since 1750, based on change in a biotic variable affecting a fraction of",
+   "where": "the red list's second zero",
+   "found": true,
+   "pdf_page": 2
+  }
+ ],
+ "missing": []
+}

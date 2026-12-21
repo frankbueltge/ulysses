@@ -35,16 +35,17 @@ for (const width of [1100, 390]) {
     ok(String(W.facts[k]) === v, `${width}: essay figure ${k} shows ${v}, data ${W.facts[k]}`);
   }
 
-  // the sixteen sets of conditions
-  for (let mask = 0; mask < 16; mask++) {
+  // the two words by the sixteen sets of conditions (state 2)
+  for (const word of ["past", "gone"]) for (let mask = 0; mask < 16; mask++) {
     const want = CONDS.filter((_, i) => mask & (1 << i));
+    await page.click(`#word button[data-w=${word}]`);
     await page.evaluate((want) => {
       for (const b of document.querySelectorAll("#conds button")) {
         const pressed = b.getAttribute("aria-pressed") === "true";
         if (pressed !== want.includes(b.dataset.c)) b.click();
       }
     }, want);
-    const key = want.join("+");
+    const key = word + "|" + want.join("+");
     const res = W.combos[key];
     const got = await page.evaluate(() => ({
       first: document.getElementById("answer").dataset.first,
@@ -59,10 +60,13 @@ for (const width of [1100, 390]) {
     if (res.first) {
       const c = W.calls.find((v) => v.id === res.first);
       ok(got.text.includes(words(c)) && got.text.includes(c.word), `${width} [${key}]: answer text ${got.text}`);
+      ok(got.text.includes(word === "gone" ? "said to be gone" : "said to be past saving"), `${width} [${key}]: word in answer ${got.text}`);
+      ok(word === "past" || c.says === "gone", `${width} [${key}]: ${c.id} says ${c.says}`);
+      ok(c.met.whole === !got.text.includes("of a part"), `${width} [${key}]: part named ${got.text}`);
     } else {
       ok(got.text.includes("nobody has yet said"), `${width} [${key}]: answer text ${got.text}`);
     }
-    if (want.length) ok(got.say.includes(`${res.pass.length} of ${W.facts.n_calls}`), `${width} [${key}]: count line ${got.say}`);
+    ok(got.say.includes(`${res.pass.length} of ${W.facts.n_calls}`), `${width} [${key}]: count line ${got.say}`);
   }
 
   // every card's conditions as coded
@@ -94,6 +98,47 @@ for (const width of [1100, 390]) {
       }
     }
   }
+  // counted from when (state 2): every year, both ends, read from the page against the Field's study 108
+  const F8 = W.field108;
+  for (const to of ["low", "last"]) {
+    await page.click(`#fromto button[data-t=${to}]`);
+    for (const y0 of Object.keys(F8.fromday[to])) {
+      const got = await page.evaluate((y0) => {
+        const r = document.getElementById("fromx"); r.value = y0; r.dispatchEvent(new Event("input"));
+        const s = document.getElementById("from-say");
+        return { ...s.dataset, text: s.textContent, losses: [...document.querySelectorAll("#from g[data-code]")].map((g) => [g.dataset.code, g.dataset.loss]) };
+      }, y0);
+      const row = F8.fromday[to][y0];
+      const have = Object.entries(row).filter(([, v]) => v);
+      const best = have.reduce((a, b) => (!a || b[1].loss > a[1].loss ? b : a), null);
+      ok(got.y0 === y0 && got.n === String(have.length), `${width} ${to} ${y0}: n ${got.n}, data ${have.length}`);
+      ok(got.half === String(have.filter(([, v]) => v.loss >= 50).length), `${width} ${to} ${y0}: half ${got.half}`);
+      ok(got.best === (best ? best[0] : "none") && got.bestLoss === (best ? String(best[1].loss) : "none"), `${width} ${to} ${y0}: best ${got.best} ${got.bestLoss}`);
+      if (best) ok(got.text.includes(`${best[1].loss} per cent`) && got.text.includes("none lost 90 per cent"), `${width} ${to} ${y0}: text ${got.text}`);
+      ok(have.every(([, v]) => v.loss < 90), `${width} ${to} ${y0}: a loss of 90 or more in the data`);
+      for (const [code, loss] of got.losses) ok(loss === (row[code] ? String(row[code].loss) : "none"), `${width} ${to} ${y0}: ${code} shows ${loss}`);
+    }
+  }
+  for (const z of ["1976", "1750"]) {
+    await page.click(`#zeros button[data-z="${z}"]`);
+    const got = await page.evaluate(() => ({ ...document.getElementById("from-say").dataset, text: document.getElementById("from-say").textContent }));
+    ok(got.zero === z && got.y0 === "1986" && got.text.includes("cannot count from there"), `${width} zero ${z}: ${got.text}`);
+  }
+  const fbest = F8.best;
+  ok(W.facts.best_loss === fbest.loss && W.facts.best_from === fbest.from && W.facts.best_to === fbest.to, `${width}: best facts`);
+  const rowsStated = await page.$$eval("#stated tr[data-id]", (trs) => trs.map((t) => [t.dataset.id, t.querySelector("td").textContent]));
+  ok(rowsStated.length === F8.stated.length, `${width}: ${rowsStated.length} stated losses`);
+  for (const [id, txt] of rowsStated) {
+    const r = F8.stated.find((v) => v.id === id);
+    ok(txt === (r.loss < 0 ? `gained ${-r.loss} %` : `${r.loss} %`), `${width}: stated ${id} shows ${txt}`);
+  }
+  const gal = await page.$$eval("#line .gal text", (ts) => ts.map((t) => t.textContent).join(" "));
+  ok(gal.includes(`${Math.min(...F8.stated.filter((r) => r.loss >= 90).map((r) => r.loss))} % or more died`), `${width}: Galápagos mark ${gal}`);
+  for (const q of ["q-def", "q-rle1", "q-rle2"]) {
+    const t = await page.textContent("#" + q);
+    ok(W.quotes_more.some((m) => m.text.startsWith(t) || m.text === t), `${width}: ${q} ${t}`);
+  }
+
   // the bars against the record
   const bars = await page.$$eval("#line rect.bar title", (ts) => ts.map((t) => t.textContent));
   ok(bars.length === W.years.length, `${width}: ${bars.length} bars`);
@@ -103,6 +148,9 @@ for (const width of [1100, 390]) {
     await page.click("#recmode button[data-m=year]");
     await page.evaluate(() => { const r = document.getElementById("recx"); r.value = "50"; r.dispatchEvent(new Event("input")); window.scrollTo(0, 0); });
     await page.evaluate(() => { for (const b of document.querySelectorAll("#conds button")) if (b.getAttribute("aria-pressed") === "true") b.click(); });
+    await page.click("#word button[data-w=past]");
+    await page.click("#fromto button[data-t=low]");
+    await page.evaluate(() => { const r = document.getElementById("fromx"); r.value = "1986"; r.dispatchEvent(new Event("input")); });
     await page.screenshot({ path: path.join(here, shot), fullPage: false, clip: { x: 0, y: 0, width: 1100, height: 1500 } });
     await page.setViewportSize({ width: 1100, height: 1500 });
     await page.screenshot({ path: path.join(here, shot) });

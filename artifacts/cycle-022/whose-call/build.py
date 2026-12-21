@@ -4,6 +4,8 @@
 Usage: python3 build.py [cache dir]
 Reads data/decl.json (the calls, hand-coded), data/found.json (written by found.py) and the Field's study 107 at a
 pinned commit (results107.json, pixels107.js), fetched into the cache dir if absent and checked by sha256.
+State 2 (2026-12-21) adds data/decl2.json and data/found2.json (found2.py): a call of 2012, the call's word as a
+switch, and the Field's study 108 at a pinned commit (codes108.json, results108.json) for the loss counted from when.
 Writes data/work.json and data/work.js. Standard library only.
 """
 import hashlib, itertools, json, sys, urllib.request
@@ -19,13 +21,24 @@ TREE = f"https://github.com/frankbueltge/field-research/tree/{FIELD_COMMIT}/{FIE
 D = json.loads((HERE / "data/decl.json").read_text())
 F = json.loads((HERE / "data/found.json").read_text())
 assert not F["missing"], "a quotation was not found; run found.py"
+D2 = json.loads((HERE / "data/decl2.json").read_text())
+F2 = json.loads((HERE / "data/found2.json").read_text())
+assert not F2["missing"], "a quotation was not found; run found2.py"
+D["calls"] = sorted(D["calls"] + D2["calls"], key=lambda c: c["said"])
+D["docs"] = {**D["docs"], **D2["docs"]}
+F["docs"] = {**F["docs"], **F2["docs"]}
+F["quotes"] = F["quotes"] + F2["quotes"]
+WORD = D2["word"]
+for c in D["calls"]:
+    if not c.get("context"):
+        c["says"] = WORD["of"][c["id"]]
 
 
-def field(name):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    p = CACHE / name
+def field(name, raw=RAW, cache=CACHE):
+    cache.mkdir(parents=True, exist_ok=True)
+    p = cache / name
     if not p.exists():
-        with urllib.request.urlopen(RAW + name, timeout=60) as r:
+        with urllib.request.urlopen(raw + name, timeout=60) as r:
             p.write_bytes(r.read())
     b = p.read_bytes()
     return b, hashlib.sha256(b).hexdigest()
@@ -86,26 +99,84 @@ gal_west = box(-1.6, 0.8, -92.2, -90.8)
 assert gal_all["pixels"] == 70 and gal_all["first_years"] == {"1986": 1, "1987": 69}
 assert gal_west["pixels"] == 12 and gal_west["first_years"] == {"1986": 1, "1987": 11}
 
-# ---- the calls and the conditions
+# ---- the calls, the word and the conditions (state 2: the word is a switch, 2 x 16 sets)
 conds = [c["id"] for c in D["conditions"]]
 calls = [c for c in D["calls"] if not c.get("context")]
+WORDS = {"past": {"past", "gone"}, "gone": {"gone"}}
 combos = {}
-for n in range(len(conds) + 1):
-    for sub in itertools.combinations(conds, n):
-        ok = sorted((c for c in calls if all(c["met"][k] for k in sub)), key=lambda c: c["said"])
-        combos["+".join(sub)] = {"first": ok[0]["id"] if ok else None, "pass": [c["id"] for c in ok]}
-assert len(combos) == 16
+for w, allowed in WORDS.items():
+    for n in range(len(conds) + 1):
+        for sub in itertools.combinations(conds, n):
+            ok = sorted((c for c in calls if c["says"] in allowed and all(c["met"][k] for k in sub)), key=lambda c: c["said"])
+            combos[w + "|" + "+".join(sub)] = {"first": ok[0]["id"] if ok else None, "pass": [c["id"] for c in ok]}
+assert len(combos) == 32
 # the verdicts the page states in words
-assert combos[""]["first"] == "OBIT"
-assert combos["criterion"]["first"] == "GTP25"
-assert combos["standing"]["first"] == combos["loss"]["first"] == "RLE26"
-assert combos["standing+criterion+loss+whole"]["first"] is None
+assert combos["past|"]["first"] == "BR12" and combos["gone|"]["first"] == "OBIT"
+assert combos["past|criterion"]["first"] == "GTP25" and combos["gone|criterion"]["first"] == "RLE26"
+assert combos["past|standing"]["first"] == combos["past|loss"]["first"] == "RLE26"
+assert combos["past|whole"]["first"] == "BR12" and combos["gone|whole"]["first"] == "OBIT"
+assert combos["past|standing+criterion+loss+whole"]["first"] is None
 none_combos = [k for k, v in combos.items() if v["first"] is None]
-assert all("whole" in k for k in none_combos) and len(none_combos) == 6
+assert len(none_combos) == 13 and combos["gone|criterion+whole"]["first"] is None
+assert all("whole" in k for k in none_combos)
 by_first = {}
 for k, v in combos.items():
     by_first.setdefault(v["first"] or "none", []).append(k)
 
+# ---- the loss counted from when: the Field's study 108 at a pinned commit
+F108 = D2["field108"]
+RAW108 = f"https://raw.githubusercontent.com/frankbueltge/field-research/{F108['commit']}/{F108['dir']}/"
+TREE108 = f"https://github.com/frankbueltge/field-research/tree/{F108['commit']}/{F108['dir']}"
+cb, csha = field("codes108.json", RAW108, CACHE.parent / "field108")
+r8b, r8sha = field("results108.json", RAW108, CACHE.parent / "field108")
+C108, R108 = json.loads(cb), json.loads(r8b)
+assert C108["study"] == R108["study"] == 108
+stated = []
+for r in R108["records"]:
+    if r["loss"] is None:
+        continue
+    stated.append({k: r.get(k) for k in ("id", "doc", "extent", "kind", "what", "from", "to", "loss", "loss_how", "quote")})
+    stated[-1]["cite"] = C108["docs"][r["doc"]]["cite"]
+stated.sort(key=lambda r: (r["from"]["span"][0], r["id"]))
+car = {r["id"]: r for r in stated if r["id"] in ("C02", "C03", "C04")}
+assert [car[k]["loss"] for k in ("C04", "C03", "C02")] == [80.0, 48.0, 43.4]
+assert max(r["loss"] for r in stated if r["kind"] == "cover") < 90
+assert {r["id"] for r in stated if r["loss"] >= 90} == {"C14", "C15", "C16"}
+
+sectors = []
+for sct in R108["aims"]["sectors"]:
+    sectors.append({"code": sct["code"], "name": sct["name"], "position": sct["position"],
+                    "cover": {str(y): [round(v, 2), sct["ci"][i][0], sct["ci"][i][1]] for i, (y, v) in enumerate(zip(sct["years"], sct["cover"]))}})
+ORDER = ["CG", "PC", "CL", "CA", "IN", "TO", "CU", "WH", "PO", "SW", "CB"]  # north to south, as AIMS names the sectors
+assert sorted(ORDER) == sorted(s_["code"] for s_ in sectors)
+sectors.sort(key=lambda s_: ORDER.index(s_["code"]))
+LAST = max(int(y) for s_ in sectors for y in s_["cover"])
+
+
+def loss_from(sct, y0, to):
+    """per cent of the sector's hard coral cover lost from report year y0 to the lowest after it, or to its last"""
+    cov = sct["cover"]
+    if str(y0) not in cov:
+        return None
+    later = [int(y) for y in cov if int(y) > y0]
+    if not later:
+        return None
+    y1 = min(later, key=lambda y: (cov[str(y)][0], y)) if to == "low" else max(later)
+    a, b = cov[str(y0)], cov[str(y1)]
+    return {"to": y1, "loss": round(100 * (1 - b[0] / a[0]), 1),
+            "lo": round(100 * (1 - b[2] / a[1]), 1), "hi": round(100 * (1 - b[1] / a[2]), 1)}
+
+
+fromday = {to: {} for to in ("low", "last")}
+for to in fromday:
+    for y0 in range(1986, LAST):
+        fromday[to][str(y0)] = {s_["code"]: loss_from(s_, y0, to) for s_ in sectors}
+allv = [(v["loss"], to, y0, k, v) for to in fromday for y0, row in fromday[to].items() for k, v in row.items() if v]
+best = max(allv, key=lambda t: t[0])
+worst_field = R108["aims"]["worst"]
+assert (best[3], int(best[2]), best[4]["to"], best[0]) == (worst_field["code"], worst_field["from"], worst_field["to"], worst_field["loss"])
+assert all(v[0] < 90 for v in allv)
+over90_hi = sorted({(k, int(y0)) for (l, to, y0, k, v) in allv if v["hi"] >= 90})
 # the obituary's edit against the record of CO2
 co2 = F["co2"]
 assert co2["reached_450"] is False and co2["mlo_2025"] < 450
@@ -116,7 +187,7 @@ assert cross["gistemp_vs_1880_1900"] == cross["era5_vs_1850_1900"] == "2016" and
 y2016 = next(y for y in years if y["year"] == 2016)
 
 out = {
-    "work": "Whose Call", "state": 1, "built": "2026-12-20",
+    "work": "Whose Call", "state": 2, "built": "2026-12-21",
     "field": {"study": 107, "commit": FIELD_COMMIT, "tree": TREE, "results_sha256": rsha, "pixels_sha256": psha,
               "pixels": PIX["n"], "never": R["never_ge4_1986_2025"], "first_year": first_year,
               "noaa": R["noaa"], "crossing_1p2": cross, "twenty_year_mean_2006_2025": R["warming"].get("twenty_year_mean_2006_2025")},
@@ -130,7 +201,14 @@ out = {
     "searle": D["searle"],
     "obituary_edit": D["obituary_edit"],
     "co2": co2,
+    "word": WORD,
     "combos": combos,
+    "field108": {"study": 108, "commit": F108["commit"], "tree": TREE108, "codes_sha256": csha, "results_sha256": r8sha,
+                 "taken": F108["taken"], "stated": stated, "sectors": [{k: v for k, v in s_.items()} for s_ in sectors],
+                 "rule": R108["aims"]["rule"], "last_report_year": LAST, "fromday": fromday,
+                 "best": {"code": best[3], "from": int(best[2]), "to": best[4]["to"], "loss": best[0], "lo": best[4]["lo"], "hi": best[4]["hi"]},
+                 "hi_over_90": over90_hi},
+    "quotes_more": D2["quotes_more"],
     "by_first": by_first,
     "facts": {
         "share_2016": y2016["share"], "ever_2016": y2016["ever"], "gistemp_2016": y2016["gistemp"], "era5_2016": y2016["era5"],
@@ -141,6 +219,8 @@ out = {
         "ever_90_share": next(y["ever"] for y in years if y["year"] == record_day(90, "ever")),
         "noaa4": R["noaa"]["gcbe4"], "mlo_2025": co2["mlo_2025"], "gal_n": gal_all["pixels"], "gal_1987": gal_all["first_years"]["1987"],
         "n_calls": len(calls), "n_context": len(D["calls"]) - len(calls), "n_quotes": len(F["quotes"]),
+        "best_loss": best[0], "best_name": next(s_["name"] for s_ in sectors if s_["code"] == best[3]), "best_from": int(best[2]), "best_to": best[4]["to"], "n_sectors": len(sectors),
+        "n_stated": len(stated), "car_c04": car["C04"]["loss"], "car_c03": car["C03"]["loss"], "car_c02": car["C02"]["loss"],
     },
 }
 assert out["facts"]["year_majority"] == 2016 and out["facts"]["ever_majority"] == 2005 and out["facts"]["ever_90"] == 2023
