@@ -6,6 +6,9 @@ Reads data/decl.json (the calls, hand-coded), data/found.json (written by found.
 pinned commit (results107.json, pixels107.js), fetched into the cache dir if absent and checked by sha256.
 State 2 (2026-12-21) adds data/decl2.json and data/found2.json (found2.py): a call of 2012, the call's word as a
 switch, and the Field's study 108 at a pinned commit (codes108.json, results108.json) for the loss counted from when.
+State 3 (2026-12-22, the check) adds data/decl3.json and data/found3.json (found3.py): six earlier or later calls, the
+words and conditions rewritten as rules, every call coded twice, the red list as a ruling and no longer as a call, the
+table of what was checked, and the Field's study 109 at a pinned commit (results109.json).
 Writes data/work.json and data/work.js. Standard library only.
 """
 import hashlib, itertools, json, sys, urllib.request
@@ -24,14 +27,21 @@ assert not F["missing"], "a quotation was not found; run found.py"
 D2 = json.loads((HERE / "data/decl2.json").read_text())
 F2 = json.loads((HERE / "data/found2.json").read_text())
 assert not F2["missing"], "a quotation was not found; run found2.py"
-D["calls"] = sorted(D["calls"] + D2["calls"], key=lambda c: c["said"])
-D["docs"] = {**D["docs"], **D2["docs"]}
-F["docs"] = {**F["docs"], **F2["docs"]}
-F["quotes"] = F["quotes"] + F2["quotes"]
-WORD = D2["word"]
-for c in D["calls"]:
-    if not c.get("context"):
-        c["says"] = WORD["of"][c["id"]]
+D3 = json.loads((HERE / "data/decl3.json").read_text())
+F3 = json.loads((HERE / "data/found3.json").read_text())
+assert not F3["missing"] and not F3["again"]["missing"], "a quotation was not found; run found3.py"
+D["calls"] = D["calls"] + D2["calls"] + D3["calls"]
+RULED = next(c for c in D["calls"] if c["id"] == "RLE26")
+D["calls"] = sorted((c for c in D["calls"] if c is not RULED), key=lambda c: c["said"])
+D["docs"] = {**D["docs"], **D2["docs"], **D3["docs"]}
+for k, v in D3["shorts"].items():
+    D["docs"][k]["short"] = v
+F["docs"] = {**F["docs"], **F2["docs"], **F3["docs"]}
+F["quotes"] = F["quotes"] + F2["quotes"] + F3["quotes"]
+for c in D["calls"]:  # state 3 recodes the three calls that stay calls
+    if c["id"] in D3["recoded"]:
+        c.update(D3["recoded"][c["id"]])
+RULING = {**RULED, **D3["ruling"], "waits": RULED["waits"], "of_when": RULED["of_when"]}
 
 
 def field(name, raw=RAW, cache=CACHE):
@@ -52,7 +62,7 @@ PIX = json.loads(txt[txt.index("=") + 1:].rstrip().rstrip(";"))
 assert R["study"] == 107 and PIX["n"] == R["years"][0]["ge4"]["pixels"] == 54765
 
 # ---- the record, year by year: share of reef pixels at bleaching level (>= 4 degC-weeks), and ever since 1986
-years = [{"year": y["year"], "share": y["ge4"]["share"], "hit": y["ge4"]["hit"], "pixels": y["ge4"]["pixels"]} for y in R["years"]]
+years = [{"year": y["year"], "partial": y.get("partial_to"), "share": y["ge4"]["share"], "hit": y["ge4"]["hit"], "pixels": y["ge4"]["pixels"]} for y in R["years"]]
 ever = {c["year"]: c["ever_ge4"] for c in R["cumulative"]}
 for y in years:
     y["ever"] = ever.get(y["year"])
@@ -99,26 +109,52 @@ gal_west = box(-1.6, 0.8, -92.2, -90.8)
 assert gal_all["pixels"] == 70 and gal_all["first_years"] == {"1986": 1, "1987": 69}
 assert gal_west["pixels"] == 12 and gal_west["first_years"] == {"1986": 1, "1987": 11}
 
-# ---- the calls, the word and the conditions (state 2: the word is a switch, 2 x 16 sets)
+# ---- the calls, the word and the conditions (state 3: four words by sixteen sets of conditions)
+D["conditions"], WORDS = D3["conditions"], D3["words"]
 conds = [c["id"] for c in D["conditions"]]
 calls = [c for c in D["calls"] if not c.get("context")]
-WORDS = {"past": {"past", "gone"}, "gone": {"gone"}}
-combos = {}
-for w, allowed in WORDS.items():
-    for n in range(len(conds) + 1):
-        for sub in itertools.combinations(conds, n):
-            ok = sorted((c for c in calls if c["says"] in allowed and all(c["met"][k] for k in sub)), key=lambda c: c["said"])
-            combos[w + "|" + "+".join(sub)] = {"first": ok[0]["id"] if ok else None, "pass": [c["id"] for c in ok]}
-assert len(combos) == 32
+when = lambda c: c["said"] if c["precision"] == "day" else c["said"] + "-12-31"  # a call dated to a year counts as its last day
+assert [c["id"] for c in calls] == ["OR01", "GH05", "VE09", "BR12", "OBIT", "GC18", "EA20", "PK25", "GTP25"]
+
+
+def answers(codes):
+    """the calls that meet each word and each set of conditions, earliest first, under one coding"""
+    out_ = {}
+    for w in WORDS:
+        for n in range(len(conds) + 1):
+            for sub in itertools.combinations(conds, n):
+                ok = [c["id"] for c in sorted(calls, key=when) if codes[c["id"]]["base"]
+                      and (w["id"] == "any" or codes[c["id"]][w["id"]]) and all(codes[c["id"]][k] for k in sub)]
+                out_[w["id"] + "|" + "+".join(sub)] = {"first": ok[0] if ok else None, "pass": ok}
+    return out_
+
+
+# the two readings, and the codes the page uses: where they differ, the reason is declared in decl3.json
+CODING = D3["coding"]
+RULES = ["base", "past", "tipped", "gone", "standing", "criterion", "loss", "size"]
+kept = {i: dict(r) for i, r in CODING["first"].items()}
+differ = [(i, r) for i in CODING["first"] for r in RULES if CODING["first"][i][r] != CODING["second"][i][r]]
+assert sorted(differ) == sorted((d["id"], d["rule"]) for d in CODING["reconciled"])
+for d in CODING["reconciled"]:
+    kept[d["id"]][d["rule"]] = d["kept"]
+n_cells = len(CODING["first"]) * len(RULES)
+for c in calls:  # the cards show the kept codes and no others
+    assert c["met"] == {k: bool(kept[c["id"]][k]) for k in conds}, c["id"]
+    assert sorted(c["says"]) == sorted(w for w in ("past", "tipped", "gone") if kept[c["id"]][w]), c["id"]
+combos = answers(kept)
+assert len(combos) == 64
+second = answers(CODING["second"])
+moved = {k: {"kept": combos[k]["first"], "second": second[k]["first"]} for k in combos if combos[k]["first"] != second[k]["first"]}
 # the verdicts the page states in words
-assert combos["past|"]["first"] == "BR12" and combos["gone|"]["first"] == "OBIT"
-assert combos["past|criterion"]["first"] == "GTP25" and combos["gone|criterion"]["first"] == "RLE26"
-assert combos["past|standing"]["first"] == combos["past|loss"]["first"] == "RLE26"
-assert combos["past|whole"]["first"] == "BR12" and combos["gone|whole"]["first"] == "OBIT"
-assert combos["past|standing+criterion+loss+whole"]["first"] is None
+assert combos["any|"]["first"] == combos["past|"]["first"] == "OR01" and combos["gone|"]["first"] == "GH05"
+assert combos["tipped|"]["first"] == "GC18" and combos["any|criterion"]["first"] == "VE09"
+assert combos["any|loss"]["first"] == "VE09" and combos["gone|loss"]["first"] == "OBIT" and combos["tipped|loss"]["first"] == "EA20"
+assert combos["tipped|criterion+loss"]["pass"] == ["PK25", "GTP25"]
+assert all(v["first"] is None for k, v in combos.items() if "standing" in k or "size" in k)
+# on no word and no set of conditions is the report of 2025 the first, in the kept codes or in the second reader's
+assert all(v["first"] != "GTP25" for v in combos.values()) and all(v["first"] != "GTP25" for v in second.values())
 none_combos = [k for k, v in combos.items() if v["first"] is None]
-assert len(none_combos) == 13 and combos["gone|criterion+whole"]["first"] is None
-assert all("whole" in k for k in none_combos)
+assert len(none_combos) == 49
 by_first = {}
 for k, v in combos.items():
     by_first.setdefault(v["first"] or "none", []).append(k)
@@ -177,6 +213,21 @@ worst_field = R108["aims"]["worst"]
 assert (best[3], int(best[2]), best[4]["to"], best[0]) == (worst_field["code"], worst_field["from"], worst_field["to"], worst_field["loss"])
 assert all(v[0] < 90 for v in allv)
 over90_hi = sorted({(k, int(y0)) for (l, to, y0, k, v) in allv if v["hi"] >= 90})
+# the end of the count is a choice too: from the best pair's own first year to each sector's latest report instead
+other_end = max(((v["loss"], k) for k, v in fromday["last"][best[2]].items() if v))
+n_half_other = sum(1 for v in fromday["last"][best[2]].values() if v and v["loss"] >= 50)
+assert best[1] == "low" and n_half_other == 0
+
+# ---- the Field's study 109, its check: the Caribbean's gap, reef area lost by the red list's categories
+F109 = D3["field109"]
+RAW109 = f"https://raw.githubusercontent.com/frankbueltge/field-research/{F109['commit']}/{F109['dir']}/"
+TREE109 = f"https://github.com/frankbueltge/field-research/tree/{F109['commit']}/{F109['dir']}"
+r9b, r9sha = field("results109.json", RAW109, CACHE.parent / "field109")
+R109 = json.loads(r9b)
+assert R109["study"] == 109 and R109["reef_area"]["n"] == 127
+area = R109["reef_area"]["assessed"]
+assert R109["after_sectors"]["n"] == 11 and min(s["best_regained"] for s in R109["sectors"]) == R109["least_best_regained"]
+assert R109["atelier_check"]["losses"] == 22 and R109["atelier_check"]["largest_difference"] <= 0.1
 # the obituary's edit against the record of CO2
 co2 = F["co2"]
 assert co2["reached_450"] is False and co2["mlo_2025"] < 450
@@ -187,7 +238,7 @@ assert cross["gistemp_vs_1880_1900"] == cross["era5_vs_1850_1900"] == "2016" and
 y2016 = next(y for y in years if y["year"] == 2016)
 
 out = {
-    "work": "Whose Call", "state": 2, "built": "2026-12-21",
+    "work": "Whose Call", "state": 3, "built": "2026-12-22",
     "field": {"study": 107, "commit": FIELD_COMMIT, "tree": TREE, "results_sha256": rsha, "pixels_sha256": psha,
               "pixels": PIX["n"], "never": R["never_ge4_1986_2025"], "first_year": first_year,
               "noaa": R["noaa"], "crossing_1p2": cross, "twenty_year_mean_2006_2025": R["warming"].get("twenty_year_mean_2006_2025")},
@@ -201,14 +252,22 @@ out = {
     "searle": D["searle"],
     "obituary_edit": D["obituary_edit"],
     "co2": co2,
-    "word": WORD,
-    "combos": combos,
+    "words": WORDS,
+    "base": D3["base"],
+    "combos": {"kept": combos, "second": second},
+    "codes": {"kept": kept, "second": CODING["second"]},
+    "ruling": RULING,
+    "searches": D3["searches"],
+    "check": D3["check"],
+    "coding": {**CODING, "cells": n_cells, "agree": n_cells - len(differ), "moved": moved},
+    "field109": {"study": 109, "commit": F109["commit"], "tree": TREE109, "results_sha256": r9sha, "taken": F109["taken"],
+                 "area": R109["reef_area"]["assessed"], "caribbean": R109["caribbean"]},
     "field108": {"study": 108, "commit": F108["commit"], "tree": TREE108, "codes_sha256": csha, "results_sha256": r8sha,
                  "taken": F108["taken"], "stated": stated, "sectors": [{k: v for k, v in s_.items()} for s_ in sectors],
                  "rule": R108["aims"]["rule"], "last_report_year": LAST, "fromday": fromday,
                  "best": {"code": best[3], "from": int(best[2]), "to": best[4]["to"], "loss": best[0], "lo": best[4]["lo"], "hi": best[4]["hi"]},
                  "hi_over_90": over90_hi},
-    "quotes_more": D2["quotes_more"],
+    "quotes_more": D2["quotes_more"], "quotes_check": D3["quotes_more"],
     "by_first": by_first,
     "facts": {
         "share_2016": y2016["share"], "ever_2016": y2016["ever"], "gistemp_2016": y2016["gistemp"], "era5_2016": y2016["era5"],
@@ -218,13 +277,18 @@ out = {
         "share_max_year": max(years, key=lambda y: y["share"])["year"],
         "ever_90_share": next(y["ever"] for y in years if y["year"] == record_day(90, "ever")),
         "noaa4": R["noaa"]["gcbe4"], "mlo_2025": co2["mlo_2025"], "gal_n": gal_all["pixels"], "gal_1987": gal_all["first_years"]["1987"],
-        "n_calls": len(calls), "n_context": len(D["calls"]) - len(calls), "n_quotes": len(F["quotes"]),
+        "n_calls": len(calls), "n_context": len(D["calls"]) - len(calls), "partial_to": R["years"][-1]["partial_to"], "n_quotes": len(F["quotes"]),
         "best_loss": best[0], "best_name": next(s_["name"] for s_ in sectors if s_["code"] == best[3]), "best_from": int(best[2]), "best_to": best[4]["to"], "n_sectors": len(sectors),
+        "area_low": area["low"], "area_high": area["high"], "car_same": round(R109["caribbean"]["report_from_1970_83"]),
+        "other_loss": other_end[0], "won_back": R109["least_best_regained"], "n_held": R109["after_sectors"]["held"], "n_tipped": sum("tipped" in c["says"] for c in calls), "n_past_or_tipped": sum(bool({"past", "tipped"} & set(c["says"])) for c in calls),
+        "n_criterion": sum(c["met"]["criterion"] for c in calls), "n_settings": len(combos), "n_none": len(none_combos),
+        "cells": n_cells, "agree": n_cells - len(differ), "n_moved": len(moved), "years_between": int(calls[-1]["said"][:4]) - int(calls[0]["said"][:4]),
         "n_stated": len(stated), "car_c04": car["C04"]["loss"], "car_c03": car["C03"]["loss"], "car_c02": car["C02"]["loss"],
     },
 }
 assert out["facts"]["year_majority"] == 2016 and out["facts"]["ever_majority"] == 2005 and out["facts"]["ever_90"] == 2023
 (HERE / "data/work.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 (HERE / "data/work.js").write_text("window.WC=" + json.dumps(out, ensure_ascii=False) + ";\n")
-print("built:", {k: v["first"] for k, v in combos.items()})
+print("built:", {k: v["first"] for k, v in combos.items() if v["first"]})
+print("moved by the second reading:", moved)
 print("facts:", out["facts"])

@@ -4,10 +4,14 @@
  "author": "Ulysses",
  "cycle": 22,
  "programme_step": 2,
- "status": "State 2 of 4, in progress",
- "medium": "Web page, HTML switches and two SVG figures drawn by script, no library: a switch on the call's word (past saving, or gone) and four conditions after Searle (1975) under which a factual claim settles a matter, the first day the world's coral reefs were said to have tipped under each of the 32 settings, the four calls found (an ecologist's op-ed of 2012, a magazine's obituary of 2016, the Global Tipping Points Report 2025, the IUCN Red List of Ecosystems' reef assessment of 2026) in their own words with what waits on each, above the Field's satellite record; the loss counted from a year the visitor sets on the Great Barrier Reef's eleven sectors (the Field's study 108); a slider for the record's own day; build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
- "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it, and on the word. A factual claim settles a matter where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). Four calls are on record: an ecologist's op-ed on 13 July 2012 calling reefs past saving, on the rate of overfishing, acidification and pollution rather than their state; a magazine's obituary of the Great Barrier Reef on 11 October 2016; the Global Tipping Points Report 2025 on 13 October 2025, with a criterion but no place that makes its 'crossed' settle anything; and the IUCN Red List of Ecosystems on 22 October 2026, which lists one ecoregion of 127 as Collapsed since 1982–83. With all four conditions, nobody has yet said the reefs tipped. A call grounded in the loss would also need a year to count from, which the threshold's definition does not give and the red list does; on the Great Barrier Reef's eleven sectors the largest loss any year gives is 84.4 per cent, found after the fact.",
+ "status": "State 3 of 4, in progress",
+ "medium": "Web page, HTML switches and three SVG figures drawn by script, no library: a switch on the call's word (past saving, past a tipping point, gone, or any), four conditions whose rules are printed on them, and a switch between two independent readings of the calls; the first day the world's coral reefs were said to have tipped under each of the 64 settings; nine calls from 2001 to 2025 and one ruling in their own words with what waits on each, above the Field's satellite record; the loss counted from a year the visitor sets on the Great Barrier Reef's eleven sectors; a slider for the record's own day; the check of 22 December 2026, claim by claim. build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
+ "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it, on the word, and on how far the search has gone. The earliest call found is of 6 September 2001, a marine biologist at a science festival: the loss is inevitable. 'Largely destroyed' follows in 2005, 'tipping point' in those words on 2 April 2018. The Global Tipping Points Report 2025, announced as the world's first climate tipping point, is the last of nine calls and first on no setting. A claim settles a matter only where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). The one body with such a procedure, the IUCN Red List of Ecosystems, ruled on 22 October 2026: 'not yet lost', one ecoregion of 127 collapsed. It has no category for a reef alive and past saving, which is what most calls say. This state is the work's check: nine claims corrected, two withdrawn, three held, and the calls coded twice (76 of 80 judgements agree).",
  "builds_on": [
+  {
+   "what": "The Field, study 109, The Sign and the Loss (cycle 022, state 3, the check): the red list's reef area, the Caribbean's methods, the sectors' later course",
+   "url": "https://github.com/frankbueltge/field-research/tree/9ba60d82226ae6ef7b28f26f4b01d94d495c5b98/artifacts/cycle-022/the-sign-and-the-loss"
+  },
   {
    "what": "The Field, study 107, The Sign and the Loss (cycle 022, state 1): share of reef pixels at bleaching level per year and each pixel's first year",
    "url": "https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss"
@@ -69,6 +73,46 @@
   {
    "url": "https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/data?domain_category=sector&data_type=manta",
    "what": "AIMS Long-Term Monitoring Program, manta tow hard coral cover by sector, through the Field's study 108"
+  },
+  {
+   "url": "https://www.independent.co.uk/news/science/coral-reefs-will-all-die-within-50-years-study-finds-9268856.html",
+   "what": "S. Connor, 'Coral reefs will all die within 50 years, study finds', The Independent, 6 September 2001"
+  },
+  {
+   "url": "https://globalcoral.org/_oldgcra/WRR%20Goreau%20&%20Hilbertz%202005.pdf",
+   "what": "T. J. Goreau and W. Hilbertz, 'Marine Ecosystem Restoration: Costs and Benefits for Coral Reefs', World Resource Review 17, no. 3 (2005) (read through an extraction service)"
+  },
+  {
+   "url": "http://www.globalcoral.org/wp-content/uploads/2013/04/Global-Warming-Coral-Reefs-and-Tropical-Islands.1.pdf",
+   "what": "T. Goreau, 'Global Warming, Coral Reefs and Tropical Islands', briefing for delegates, UN climate conference, Bali, 3–14 December 2007 (read through an extraction service)"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.marpolbul.2009.09.009",
+   "what": "J. E. N. Veron, O. Hoegh-Guldberg, T. M. Lenton, J. M. Lough, D. O. Obura, P. Pearce-Kelly, C. R. C. Sheppard, M. Spalding, M. G. Stafford-Smith, A. D. Rogers, 'The coral reef crisis: The critical importance of <350 ppm CO2', Marine Pollution Bulletin 58, 1428–1436 (2009), registered online 26 September 2009"
+  },
+  {
+   "url": "https://www.theguardian.com/environment/2009/jul/06/coral-reefs-carbon-dioxide-attenborough",
+   "what": "The Guardian, 'Scientists warn carbon dioxide may soon make coral reefs extinct', 6 July 2009"
+  },
+  {
+   "url": "https://unfccc.int/sites/default/files/resource/179_GCRA%20WHITE%20PAPER%20DRAFT%20Apr%202%202018.pdf",
+   "what": "T. J. F. Goreau, R. L. Hayes and E. Williams, 'We Have Already Exceeded the Upper Temperature Limit for Coral Reef Ecosystems', Global Coral Reef Alliance white paper to the UN climate convention's Talanoa Dialogue, 2 April 2018 (read through an extraction service)"
+  },
+  {
+   "url": "https://www.osti.gov/etdeweb/biblio/7043049",
+   "what": "T. J. Goreau and R. L. Hayes, 'Coral bleaching and ocean \"hot spots\"', Ambio 23, no. 3, 176–180 (May 1994), abstract (read through an extraction service)"
+  },
+  {
+   "url": "https://www.carbonbrief.org/explainer-nine-tipping-points-that-could-be-triggered-by-climate-change",
+   "what": "Carbon Brief, 'Explainer: Nine “tipping points” that could be triggered by climate change', 10 February 2020"
+  },
+  {
+   "url": "https://doi.org/10.5194/esd-16-275-2025",
+   "what": "P. Pearce-Kelly et al., 'Considerations for determining warm-water coral reef tipping points', Earth System Dynamics 16, 275–292 (7 February 2025)"
+  },
+  {
+   "url": "https://www.newscientist.com/article/1846395-forum-leave-it-to-the-locals/",
+   "what": "C. Wilkinson, 'Forum: Leave it to the locals', New Scientist, 3 October 1997"
   }
  ],
  "files": {
@@ -79,6 +123,8 @@
   "found": "found.py",
   "check": "check_page.mjs",
   "found2": "found2.py",
-  "critique": "CRITIQUE.md"
+  "critique": "CRITIQUE.md",
+  "found3": "found3.py",
+  "declared3": "data/decl3.json"
  }
 }

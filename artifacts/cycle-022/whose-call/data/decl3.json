@@ -1,0 +1,963 @@
+{
+ "note": "State 3 of Whose Call, the check (2026-12-22): what this session added to or recoded in data/decl.json and data/decl2.json, which stay as states 1 and 2 left them. found3.py checks every quotation here against copies fetched on 2026-12-22; build.py merges.",
+ "docs": {
+  "IND01": {
+   "cite": "S. Connor, 'Coral reefs will all die within 50 years, study finds', The Independent, 6 September 2001",
+   "url": "https://www.independent.co.uk/news/science/coral-reefs-will-all-die-within-50-years-study-finds-9268856.html",
+   "file": "indep01.html",
+   "kind": "html"
+  },
+  "GH05": {
+   "cite": "T. J. Goreau and W. Hilbertz, 'Marine Ecosystem Restoration: Costs and Benefits for Coral Reefs', World Resource Review 17, no. 3 (2005)",
+   "url": "https://globalcoral.org/_oldgcra/WRR%20Goreau%20&%20Hilbertz%202005.pdf",
+   "file": null,
+   "kind": "extraction",
+   "how": "the site reset this machine's connections; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "GO07": {
+   "cite": "T. Goreau, 'Global Warming, Coral Reefs and Tropical Islands', briefing for delegates, UN climate conference, Bali, 3–14 December 2007",
+   "url": "http://www.globalcoral.org/wp-content/uploads/2013/04/Global-Warming-Coral-Reefs-and-Tropical-Islands.1.pdf",
+   "file": null,
+   "kind": "extraction",
+   "how": "the site reset this machine's connections; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "VE09": {
+   "cite": "J. E. N. Veron, O. Hoegh-Guldberg, T. M. Lenton, J. M. Lough, D. O. Obura, P. Pearce-Kelly, C. R. C. Sheppard, M. Spalding, M. G. Stafford-Smith, A. D. Rogers, 'The coral reef crisis: The critical importance of <350 ppm CO2', Marine Pollution Bulletin 58, 1428–1436 (2009), registered online 26 September 2009",
+   "url": "https://doi.org/10.1016/j.marpolbul.2009.09.009",
+   "file": "veron09.pdf",
+   "kind": "pdf"
+  },
+  "GU09": {
+   "cite": "The Guardian, 'Scientists warn carbon dioxide may soon make coral reefs extinct', 6 July 2009",
+   "url": "https://www.theguardian.com/environment/2009/jul/06/coral-reefs-carbon-dioxide-attenborough",
+   "file": "guard0706.html",
+   "kind": "html"
+  },
+  "GC18": {
+   "cite": "T. J. F. Goreau, R. L. Hayes and E. Williams, 'We Have Already Exceeded the Upper Temperature Limit for Coral Reef Ecosystems', Global Coral Reef Alliance white paper to the UN climate convention's Talanoa Dialogue, 2 April 2018",
+   "url": "https://unfccc.int/sites/default/files/resource/179_GCRA%20WHITE%20PAPER%20DRAFT%20Apr%202%202018.pdf",
+   "file": null,
+   "kind": "extraction",
+   "how": "the convention's server answered this machine with a browser check; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "GH94": {
+   "cite": "T. J. Goreau and R. L. Hayes, 'Coral bleaching and ocean \"hot spots\"', Ambio 23, no. 3, 176–180 (May 1994), abstract",
+   "url": "https://www.osti.gov/etdeweb/biblio/7043049",
+   "file": null,
+   "kind": "extraction",
+   "how": "abstract only, read through a web search service on 2026-12-22, so not hashed"
+  },
+  "CB20": {
+   "cite": "Carbon Brief, 'Explainer: Nine “tipping points” that could be triggered by climate change', 10 February 2020",
+   "url": "https://www.carbonbrief.org/explainer-nine-tipping-points-that-could-be-triggered-by-climate-change",
+   "file": "cb20.html",
+   "kind": "html"
+  },
+  "PK25": {
+   "cite": "P. Pearce-Kelly et al., 'Considerations for determining warm-water coral reef tipping points', Earth System Dynamics 16, 275–292 (7 February 2025)",
+   "url": "https://doi.org/10.5194/esd-16-275-2025",
+   "file": "pk25.pdf",
+   "kind": "pdf"
+  },
+  "WI97": {
+   "cite": "C. Wilkinson, 'Forum: Leave it to the locals', New Scientist, 3 October 1997",
+   "url": "https://www.newscientist.com/article/1846395-forum-leave-it-to-the-locals/",
+   "file": "wilk97.html",
+   "kind": "html"
+  }
+ },
+ "shorts": {
+  "IND01": "The Independent, 6 September 2001",
+  "GH05": "Goreau and Hilbertz 2005",
+  "GO07": "Goreau 2007",
+  "VE09": "Veron et al. 2009",
+  "GU09": "The Guardian, 6 July 2009",
+  "GC18": "Goreau, Hayes and Williams 2018",
+  "GH94": "Goreau and Hayes 1994",
+  "CB20": "Carbon Brief, 10 February 2020",
+  "PK25": "Pearce-Kelly et al. 2025",
+  "WI97": "Wilkinson 1997",
+  "OUT16": "Outside, the page today",
+  "OUT16A": "Outside, archived 12 October 2016",
+  "HUF16": "HuffPost UK, 17 October 2016",
+  "R25": "Global Tipping Points Report 2025",
+  "EX25": "University of Exeter News, 13 October 2025",
+  "IUCN26": "IUCN press release, 22 October 2026",
+  "BL17": "Bland et al. 2017",
+  "SE75": "Searle 1975",
+  "BR12": "Bradbury 2012, as reprinted"
+ },
+ "base": "A statement counts as a call when it says, in the indicative, that all or most of the world's warm-water coral reefs, or their corals, are past saving, past a tipping point, or gone. A statement about one region, a risk, a projection or an 'if' does not count.",
+ "words": [
+  {
+   "id": "any",
+   "label": "any of the three",
+   "says": "past saving, past a tipping point, or gone"
+  },
+  {
+   "id": "past",
+   "label": "past saving",
+   "says": "the loss can no longer be averted: committed, inevitable, irreversible, doomed"
+  },
+  {
+   "id": "tipped",
+   "label": "past a tipping point",
+   "says": "in those words: passed, reached, exceeded or crossed"
+  },
+  {
+   "id": "gone",
+   "label": "gone",
+   "says": "all or most already dead, destroyed or lost"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "standing",
+   "label": "a speaker with standing",
+   "says": "it is the verdict of an institution's own published procedure"
+  },
+  {
+   "id": "criterion",
+   "label": "a line stated first",
+   "says": "the line it applies was published before the call"
+  },
+  {
+   "id": "loss",
+   "label": "a count of dead coral",
+   "says": "its grounds include a figure for coral already dead or lost"
+  },
+  {
+   "id": "size",
+   "label": "a loss of the defined size",
+   "says": "it says 90 per cent or more is lost, the change the threshold is defined by"
+  }
+ ],
+ "calls": [
+  {
+   "id": "OR01",
+   "said": "2001-09-06",
+   "precision": "day",
+   "who": "a marine biologist, at a science festival",
+   "who_long": "Rupert Ormond, at the British Association meeting in Glasgow, in The Independent",
+   "word": "inevitable",
+   "says": [
+    "past"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": false,
+    "loss": false,
+    "size": false
+   },
+   "of_when": "the next 30 to 50 years; what is past is the time to stop it",
+   "quotes": [
+    {
+     "doc": "IND01",
+     "text": "I find it very hard to avoid the conclusion that it is inevitable that most coral in almost all coral-reef areas will be lost in 30 to 50 years.",
+     "role": "the call"
+    },
+    {
+     "doc": "IND01",
+     "text": "I cannot see what can be done about it given that there is something like a 50-year time-lag between us trying to control carbon dioxide emissions and the temperature of the oceans actually beginning to alter.",
+     "role": "past saving, and its ground"
+    }
+   ],
+   "why": {
+    "standing": "A scientist speaking to a festival and its reporters.",
+    "criterion": "No line is named: the ground is the oceans' lag behind emissions.",
+    "loss": "It speaks of bleaching and mortality in over 60 countries and gives no figure for coral dead.",
+    "size": "The loss is to come."
+   },
+   "waits": [],
+   "waits_note": "Nothing: ‘I cannot see what can be done about it.’"
+  },
+  {
+   "id": "GH05",
+   "said": "2005",
+   "precision": "year",
+   "who": "a reef scientist and an architect, in a journal",
+   "who_long": "Thomas Goreau and Wolf Hilbertz, in World Resource Review",
+   "word": "largely destroyed",
+   "says": [
+    "past",
+    "gone"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": false,
+    "loss": false,
+    "size": false
+   },
+   "of_when": "no single time; it names 1998 for the Indian Ocean and 2002 for the South Pacific",
+   "quotes": [
+    {
+     "doc": "GH05",
+     "text": "The world's coral reefs have already been largely destroyed by pollution, disease, and global warming",
+     "role": "the call: gone"
+    },
+    {
+     "doc": "GH05",
+     "text": "Even if all use of carbon based fuels and Portland cement production ended overnight, reefs would still be doomed",
+     "role": "and past saving"
+    },
+    {
+     "doc": "GO07",
+     "text": "REEFS REMAIN, BUT THEY ARE MOSTLY DEAD AND ERODING, NOT GROWING",
+     "role": "said again by Goreau to the delegates at Bali, December 2007"
+    }
+   ],
+   "why": {
+    "standing": "Two authors; in 2007 Goreau spoke in Jamaica's delegation, which is a seat and not a procedure.",
+    "criterion": "No line is stated that a reef must pass.",
+    "loss": "Most corals of two oceans are said to have died; no figure is given for the world's reefs. The two readings differ here.",
+    "size": "‘Almost entirely gone or so severely degraded’, with no share."
+   },
+   "waits": [
+    {
+     "doc": "GH05",
+     "text": "the critically urgent need to restore damaged reefs"
+    }
+   ]
+  },
+  {
+   "id": "VE09",
+   "said": "2009-09-26",
+   "precision": "day",
+   "who": "ten reef and climate scientists, in a journal",
+   "who_long": "J. E. N. Veron, T. M. Lenton, D. O. Obura, P. Pearce-Kelly and six others, in Marine Pollution Bulletin",
+   "word": "committed to an irreversible decline",
+   "short": "irreversible decline",
+   "says": [
+    "past"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": true,
+    "loss": true,
+    "size": false
+   },
+   "of_when": "its own day, at 387 parts per million of carbon dioxide",
+   "quotes": [
+    {
+     "doc": "VE09",
+     "text": "allowing a lag-time of 10 years for sea temperatures to respond, most reefs world-wide are committed to an irreversible decline",
+     "role": "the call"
+    },
+    {
+     "doc": "GU09",
+     "text": "we believe that a safe level for CO2 is below 350 parts per million",
+     "role": "its line, stated first: Alex Rogers for the same group, 6 July 2009"
+    },
+    {
+     "doc": "VE09",
+     "text": "Already an estimated 19% of the world's coral reefs have been lost",
+     "role": "its count"
+    },
+    {
+     "doc": "VE09",
+     "text": "only drastic action starting now will prevent wholesale destruction of reefs",
+     "role": "and its hedge"
+    }
+   ],
+   "why": {
+    "standing": "Ten authors; the meeting behind it was held at the Royal Society, whose verdict it is not.",
+    "criterion": "350 parts per million, public since 6 July. The authors' group drew the line and made the call. The two readings differ here.",
+    "loss": "19 per cent of the world's reefs lost, from the 2008 status report.",
+    "size": "19 per cent is not 90."
+   },
+   "waits": [
+    {
+     "doc": "VE09",
+     "text": "to return to a safe level for corals will demand maintaining, enhancing and probably creating carbon dioxide sinks in addition to strong cuts to CO2 emissions"
+    }
+   ]
+  },
+  {
+   "id": "GC18",
+   "said": "2018-04-02",
+   "precision": "day",
+   "who": "three reef scientists, to the UN climate talks",
+   "who_long": "Thomas Goreau, Raymond Hayes and Ernest Williams, Global Coral Reef Alliance",
+   "word": "tipping point … suddenly passed",
+   "short": "tipping point passed",
+   "says": [
+    "tipped",
+    "gone"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": true,
+    "loss": false,
+    "size": false
+   },
+   "of_when": "the 1980s",
+   "quotes": [
+    {
+     "doc": "GC18",
+     "text": "the global temperature tipping point world-wide had been suddenly passed in the 1980s",
+     "role": "the call: tipped"
+    },
+    {
+     "doc": "GC18",
+     "text": "Most corals in the world died from heat shock after the 1980s, when the world passed the tipping point temperature threshold for mass coral bleaching.",
+     "role": "and gone"
+    },
+    {
+     "doc": "GH94",
+     "text": "followed positive anomalies more than 1 deg C above long-term monthly averages",
+     "role": "its line, stated first by the same two authors, 1994"
+    },
+    {
+     "doc": "GC18",
+     "text": "For coral reefs to survive global warming must be rapidly reversed.",
+     "role": "and not past saving"
+    }
+   ],
+   "why": {
+    "standing": "A submission, open to anyone, to the talks it addresses.",
+    "criterion": "Bleaching at 1°C above the warmest month's average, published by two of its authors in 1994.",
+    "loss": "‘Most corals’ died; its 95–99 per cent is of corals that can die in a heat wave. The two readings differ here.",
+    "size": "Most, with no share."
+   },
+   "waits": [
+    {
+     "doc": "GC18",
+     "text": "Governments must rapidly change course for this to happen."
+    }
+   ]
+  },
+  {
+   "id": "EA20",
+   "said": "2020-02-10",
+   "precision": "day",
+   "who": "the head of a monitoring programme, in an interview",
+   "who_long": "Mark Eakin, NOAA Coral Reef Watch, in Carbon Brief",
+   "word": "we've already reached",
+   "short": "already reached",
+   "says": [
+    "tipped"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": false,
+    "loss": true,
+    "size": false
+   },
+   "of_when": "no time stated; it names the bleaching of 2014–17",
+   "quotes": [
+    {
+     "doc": "CB20",
+     "text": "Eakin says “we’ve already reached” a tipping point for corals on a global basis because of climate change",
+     "role": "the call, half in the reporter's words"
+    },
+    {
+     "doc": "CB20",
+     "text": "the Great Barrier Reef lost half of its corals in just two years",
+     "role": "its count, of one reef system"
+    }
+   ],
+   "why": {
+    "standing": "The programme determines bleaching events by a procedure; this is its coordinator answering a reporter.",
+    "criterion": "No line is named.",
+    "loss": "Half the corals of the Great Barrier Reef in two years.",
+    "size": "Half, and of one reef system."
+   },
+   "waits": [],
+   "waits_note": "Nothing is asked in the passage."
+  },
+  {
+   "id": "PK25",
+   "said": "2025-02-07",
+   "precision": "day",
+   "who": "eleven reef scientists, in a journal",
+   "who_long": "Paul Pearce-Kelly and ten others, in Earth System Dynamics",
+   "word": "already been exceeded",
+   "short": "already exceeded",
+   "says": [
+    "tipped"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": true,
+    "loss": true,
+    "size": false
+   },
+   "of_when": "no time stated: whenever warming passed 1.2°C and carbon dioxide 350 parts per million",
+   "quotes": [
+    {
+     "doc": "PK25",
+     "text": "These tipping point thresholds have already been exceeded, and therefore these systems are in an overshoot state",
+     "role": "the call"
+    },
+    {
+     "doc": "PK25",
+     "text": "with approximately 50 % of global live coral cover lost",
+     "role": "its count, after IPBES 2019"
+    },
+    {
+     "doc": "PK25",
+     "text": "are reliant on policy actions to bring stressor levels back within tipping point limits",
+     "role": "and not past saving"
+    }
+   ],
+   "why": {
+    "standing": "Eleven authors.",
+    "criterion": "1.2°C, from the report of 2023, which it endorses.",
+    "loss": "About 50 per cent of global live coral cover, cited from an assessment.",
+    "size": "50 per cent is not 90."
+   },
+   "waits": [
+    {
+     "doc": "PK25",
+     "text": "are reliant on policy actions to bring stressor levels back within tipping point limits"
+    }
+   ]
+  }
+ ],
+ "recoded": {
+  "BR12": {
+   "says": [
+    "past"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": false,
+    "loss": false,
+    "size": false
+   },
+   "why": {
+    "standing": "One author on an opinion page, writing against the standing body of his field.",
+    "criterion": "No line is named; the call rests on the rate of three pressures.",
+    "loss": "It refuses that ground: ‘too much on the state of the reefs’.",
+    "size": "The collapse is to come, within a human generation."
+   }
+  },
+  "OBIT": {
+   "says": [
+    "gone"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": false,
+    "loss": true,
+    "size": false
+   },
+   "why": {
+    "standing": "A magazine's writer; no procedure makes the reef dead because the page says so.",
+    "criterion": "No line is named that a reef must pass to be dead.",
+    "loss": "Up to 50 per cent of the coral in the reef's northern part. States 1 and 2 coded this no, by a rule of 90 per cent the page did not state.",
+    "size": "Half, and of a part."
+   }
+  },
+  "GTP25": {
+   "says": [
+    "tipped"
+   ],
+   "met": {
+    "standing": false,
+    "criterion": true,
+    "loss": true,
+    "size": false
+   },
+   "why": {
+    "standing": "A report, welcomed by the COP30 Presidency as an answer to its invitation; no procedure makes its finding the reefs' status.",
+    "criterion": "The 1.2°C it reads as crossed was published in the report of 2023, under the same lead author.",
+    "loss": "Its reef chapter cites 50 per cent of global live coral cover lost in 50 years. States 1 and 2 coded this no, from one page (PDF p. 159) that names only heat stress and bleaching.",
+    "size": "50 per cent is not 90."
+   },
+   "quotes": [
+    {
+     "doc": "R25",
+     "page": 7,
+     "text": "warm-water coral reefs are crossing their thermal tipping point and experiencing unprecedented dieback",
+     "role": "the call in its summary: crossing"
+    },
+    {
+     "doc": "R25",
+     "page": 142,
+     "text": "such as those for warm-water coral reefs and the ice sheets may have already been crossed",
+     "role": "in its section on overshoot: may have been"
+    },
+    {
+     "doc": "R25",
+     "page": 159,
+     "text": "This demonstrates that coral reefs have crossed the estimated 1.2°C tipping point threshold and are now in an overshoot state requiring urgent policy action to reduce stressor levels below critical thresholds",
+     "role": "among its impacts: crossed"
+    },
+    {
+     "doc": "R25",
+     "page": 264,
+     "text": "an estimated 50% of global live coral cover lost over the last 50 years",
+     "role": "its count"
+    },
+    {
+     "doc": "R25",
+     "page": 43,
+     "text": "Returning global mean warming below 1.2°C with a minimal overshoot period and eventually returning to 1°C above preindustrial is essential for retaining functional warmwater coral reefs at meaningful scale",
+     "role": "and not past saving"
+    },
+    {
+     "doc": "EX25",
+     "text": "I welcome the Global Tipping Points Report as a positive and timely response to our invitation.",
+     "role": "the nearest institution: the COP30 Presidency, which asked"
+    }
+   ]
+  }
+ },
+ "ruling": {
+  "id": "RLE26",
+  "who": "a union's red list, by its procedure",
+  "word": "not yet lost",
+  "quotes": [
+   {
+    "doc": "IUCN26",
+    "text": "Despite serious pressure, coral reef ecosystems in most parts of the world are not yet lost.",
+    "role": "the ruling, in its release's words"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "the Western Galápagos Islands, already classified as Collapsed since the 1982-83 El Niño event",
+    "role": "by its categories: one ecoregion of 127 out"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "spanning 127 tropical and subtropical ecoregions, and encompassing 188,362 km2 of coral reefs globally",
+    "role": "what it rules on"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "faces an extremely high risk of collapse by 2075, with 96% being classified as Critically Endangered",
+    "role": "the rest: a risk"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "Based solely on observed changes over the past 50 years and excluding future climate projections, 24% would be Critically Endangered rather than 96%.",
+    "role": "and what the risk rests on"
+   },
+   {
+    "doc": "BL17",
+    "text": "an ecosystem is Collapsed when it is virtually certain that its defining biotic or abiotic features are lost from all occurrences, and the characteristic native biota are no longer sustained",
+    "role": "its criterion, published before"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "It is not too late to give coral reefs a chance to recover",
+    "role": "its Director General, on the other question"
+   }
+  ],
+  "note": "This is the one statement on the world's reefs here that has standing, a line stated first and a count behind it, and it says the opposite of the calls. States 1 and 2 of this work listed it as a call of a part. It rules on the loss. On a reef still alive and past saving it has no category: between Critically Endangered, a risk, and Collapsed, a loss, there is none."
+ },
+ "quotes_more": [
+  {
+   "doc": "R25",
+   "page": 159,
+   "text": "83.8 per cent of the world's coral reef area as of May 2025",
+   "role": "the heat-stress figure the report gives"
+  },
+  {
+   "doc": "EX25",
+   "text": "as world reaches first climate tipping point",
+   "role": "the university's headline"
+  },
+  {
+   "doc": "R25",
+   "page": 261,
+   "text": "Authors: Paul Pearce-Kelly",
+   "role": "the reef chapter's first author"
+  },
+  {
+   "doc": "R25",
+   "page": 261,
+   "text": "Reviewers: David O. Obura, Chris T. Perry",
+   "role": "the reef chapter's reviewers"
+  },
+  {
+   "doc": "WI97",
+   "text": "are now beyond redemption",
+   "role": "a call of a part, left out by the base rule"
+  },
+  {
+   "doc": "IUCN26",
+   "text": "four out of the 127 ecoregions that remain Data Deficient",
+   "role": "the rest of the count"
+  }
+ ],
+ "field109": {
+  "commit": "9ba60d82226ae6ef7b28f26f4b01d94d495c5b98",
+  "dir": "artifacts/cycle-022/the-sign-and-the-loss",
+  "taken": "the Field's offer of 22 December 2026: its correction of the Caribbean's gap, the red list's categories as a share of reef area, and its recount of this work's sector table (results109.json)"
+ },
+ "searches": [
+  {
+   "on": "2026-12-20",
+   "state": 1,
+   "any": "OBIT",
+   "gone": "OBIT"
+  },
+  {
+   "on": "2026-12-21",
+   "state": 2,
+   "any": "BR12",
+   "gone": "OBIT"
+  },
+  {
+   "on": "2026-12-22",
+   "state": 3,
+   "any": "OR01",
+   "gone": "GH05"
+  }
+ ],
+ "check": [
+  {
+   "v": "corrected",
+   "claim": "The reefs were first called past saving on 13 July 2012 and gone on 11 October 2016.",
+   "found": "Earlier calls stand: past saving on 6 September 2001, gone in 2005. Six calls were added.",
+   "src": [
+    "IND01",
+    "GH05"
+   ]
+  },
+  {
+   "v": "corrected",
+   "claim": "The report of 2025 was the first to call by a line published before.",
+   "found": "Three calls did so before it: 2009, 2018 and February 2025. On no setting above is the report first.",
+   "src": [
+    "VE09",
+    "GC18",
+    "PK25"
+   ]
+  },
+  {
+   "v": "corrected",
+   "claim": "No umpire for the reefs: the red list declared one ecoregion and was silent on the whole.",
+   "found": "It ruled on the whole in the same release: ‘not yet lost’. The section heading and the essay are rewritten.",
+   "src": [
+    "IUCN26"
+   ]
+  },
+  {
+   "v": "corrected",
+   "claim": "The report's ‘crossed’ rests on heat stress on 84 per cent of reef area.",
+   "found": "The page gives 83.8 per cent, as of May 2025; 84.4 is the agency's later figure. Its reef chapter also cites 50 per cent of live coral cover lost.",
+   "src": [
+    "R25"
+   ]
+  },
+  {
+   "v": "corrected",
+   "claim": "The report says the reefs have crossed.",
+   "found": "It says it three ways: ‘are crossing’ (PDF p. 7), ‘may have already been crossed’ (p. 142), ‘have crossed’ (p. 159).",
+   "src": [
+    "R25"
+   ]
+  },
+  {
+   "v": "withdrawn",
+   "claim": "The report of 2025 asked, as Bradbury had, for money for the aftermath.",
+   "found": "No sentence of the report says so. It asks for money to protect and repair reefs.",
+   "src": [
+    "R25"
+   ]
+  },
+  {
+   "v": "withdrawn",
+   "claim": "The Galápagos collapse lies outside the record from which the threshold was set.",
+   "found": "The threshold was not set from that record. The collapse lies before the satellite record this page draws, and no more follows.",
+   "src": []
+  },
+  {
+   "v": "corrected",
+   "claim": "This work turns Searle's account into four conditions.",
+   "found": "Only standing is Searle's (p. 359). The page now says where the others come from.",
+   "src": [
+    "SE75"
+   ]
+  },
+  {
+   "v": "corrected",
+   "claim": "‘Grounds in the loss’ and ‘the reefs, not a part’, two conditions whose coding followed rules the page did not state.",
+   "found": "Rewritten as rules a reader can apply, printed beside the switches, and coded twice.",
+   "src": []
+  },
+  {
+   "v": "corrected",
+   "claim": "The Caribbean's losses of 80, 48 and 43 per cent differ by the year they are counted from.",
+   "found": "Mostly by method and sites, as the Field's check shows: on the newer report's own earlier level the loss is 56 per cent.",
+   "src": [],
+   "field": true
+  },
+  {
+   "v": "corrected",
+   "claim": "The defined quantity, reefs counted as reefs, has no record at all (this practice's step critique of 21 December).",
+   "found": "The red list counts reef area. By its categories 9.6 to 35.0 per cent of the assessed area was lost from 1975 to 2025, the Field's arithmetic.",
+   "src": [],
+   "field": true
+  },
+  {
+   "v": "held",
+   "claim": "One ecoregion of 127.",
+   "found": "In the release, which now stands quoted. ‘96 per cent by 2075’ was loose: the class is given now, the risk runs to 2075.",
+   "src": [
+    "IUCN26"
+   ]
+  },
+  {
+   "v": "held",
+   "claim": "The largest loss any year gives on the Great Barrier Reef's sectors is 84.4 per cent.",
+   "found": "The Field recounted 22 losses of the table; the largest difference is 0.1. The essay now says that the end of the count was chosen as well as its start.",
+   "src": [],
+   "field": true
+  },
+  {
+   "v": "held",
+   "claim": "The quotations of states 1 and 2, the obituary's edited forecast, and carbon dioxide at Mauna Loa below 450 parts per million.",
+   "found": "Found again in copies fetched on 22 December 2026, but for four sources that refuse this machine and were read before: the archived obituary, HuffPost, Bland and co-authors, and the threshold's supplement.",
+   "src": []
+  }
+ ],
+ "coding": {
+  "first": {
+   "OR01": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 0,
+    "size": 0
+   },
+   "GH05": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 0,
+    "size": 0
+   },
+   "OBIT": {
+    "base": 1,
+    "past": 0,
+    "tipped": 0,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "GC18": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 0,
+    "size": 0
+   },
+   "VE09": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "BR12": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 0,
+    "size": 0
+   },
+   "EA20": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "PK25": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "GTP25": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "RLE26": {
+    "base": 0,
+    "past": 0,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 1,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   }
+  },
+  "second": {
+   "OR01": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 0,
+    "size": 0
+   },
+   "GH05": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "OBIT": {
+    "base": 1,
+    "past": 0,
+    "tipped": 0,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "GC18": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 1,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "VE09": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "BR12": {
+    "base": 1,
+    "past": 1,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 0,
+    "size": 0
+   },
+   "EA20": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 0,
+    "loss": 1,
+    "size": 0
+   },
+   "PK25": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "GTP25": {
+    "base": 1,
+    "past": 0,
+    "tipped": 1,
+    "gone": 0,
+    "standing": 0,
+    "criterion": 1,
+    "loss": 1,
+    "size": 0
+   },
+   "RLE26": {
+    "base": 0,
+    "past": 0,
+    "tipped": 0,
+    "gone": 0,
+    "standing": 1,
+    "criterion": 1,
+    "loss": 0,
+    "size": 0
+   }
+  },
+  "second_notes": {
+   "OR01": "base: the loss itself lies 30 to 50 years ahead, so it could be read as a projection (no). Read as yes because the text calls it inevitable and irreversible in the indicative. loss: 'Over 60 countries have had massive coral bleaching and mortality' counts countries, not dead coral; read as no.",
+   "GH05": "loss: the only figure is regional (Maldives) and is given to praise the authors' structures, not directly as ground for the world claim; read as yes because it is a mortality figure in the text. size: 'almost entirely gone or so severely degraded as to be non-functional' has no number and joins gone with degraded; read as no.",
+   "OBIT": "base/words: the text is a mock obituary of one reef, and only one closing sentence speaks of the world's reefs; the rules do not say whether satire or a passing sentence counts, and I took the sentence at its printed, indicative face value. criterion: it cites Veron's 2009 line of 450 ppm CO2 and says the world 'reached' it, but only for the Great Barrier Reef and as a prediction come true, not as the test by which any reef is declared dead; I read that as not applying a line (0); a looser reading would give 1. loss: the figure covers only the northern part of one reef, not the world; the rule sets no geographic scope, so I coded yes. size: 'most other coral reefs' gives no share, and 'survived by the remnants of the Belize Barrier Reef and some deepwater corals' suggests nearly all are lost without saying 90 per cent; I took the literal reading (0).",
+   "GC18": "words: 'past' not coded, because the text says reefs can survive if warming is rapidly reversed. criterion: the passages name an earlier threshold but print no number; the number (more than 1 deg C) is only in the background line; read as yes. loss: 95-99% is said of what 'can die', and the world claim is only 'most'; read as yes, as a mortality figure and not heat or a projection; a strict 'already dead' reading gives no.",
+   "VE09": "criterion: 350 ppm had been said in public two months earlier, but by the same group, together with the same verdict, and in the paper it appears as a safe level only in the title; the verdict is argued from the paper's own time-line of CO2 levels. Read as no (the authors set their own line); the letter of the rule (published before) would allow yes.",
+   "BR12": "words: 'gone' not coded, since the text says 'neither dead nor truly alive'.",
+   "EA20": "standing: the speaker coordinates an official programme, but the words are his own to a journalist; read as no. base: 'reached' is taken as past, as the words rule does. loss: the figure is regional, but the speaker gives it as his ground; read as yes. Coded on the speaker's statement, not on the rest of the explainer.",
+   "PK25": "base: the text says the threshold is exceeded, and also that the systems are 'reliant on policy actions to bring stressor levels back within tipping point limits', so past a tipping point but not past saving; read as yes on the first ground. For the same reason 'past' is not coded, although exceeded and crossed are near synonyms.",
+   "GTP25": "base: the summary says reefs 'are crossing' the point, the coral chapter says it is already passed; read as yes from the chapter. words: 'past' is close, since the text says 'even the most ambitious, current mitigation pathways will not prevent large-scale, irreversible loss of reef functions', but elsewhere it says a return below 1.2 degrees would retain functional reefs and makes the irreversible loss conditional on failed mitigation; read as not coded.",
+   "RLE26": "standing: yes because the text is the verdict of the institution's own listing procedure, though that verdict is a risk category, not 'lost'. criterion: the release applies named categories and a definition of collapse but does not print the numeric criteria or say when they were published; read as yes because it calls itself an assessment under an existing list. loss: one collapsed ecoregion of 127 and '24% would be Critically Endangered' on observed change are status counts, not figures for dead coral; read as no."
+  },
+  "how": "The session coded the ten texts by the rules below first and kept its codes to itself. A second reader, convened for the check, coded the same ten texts by the same rules without seeing them, this page or this repository. The packet's copy of the obituary was first cut short, so its first code (no call on the world's reefs) rested on half a text; a further reader coded the whole text, and that code stands here.",
+  "reconciled": [
+   {
+    "id": "GH05",
+    "rule": "loss",
+    "kept": 0,
+    "why": "The only figure, 95–99 per cent killed, is for reefs around the authors' own structures in the Maldives, and not a ground of the sentence on the world's reefs."
+   },
+   {
+    "id": "GC18",
+    "rule": "loss",
+    "kept": 0,
+    "why": "Its 95–99 per cent is said of corals that can die in a heat wave, not of corals counted dead."
+   },
+   {
+    "id": "VE09",
+    "rule": "criterion",
+    "kept": 1,
+    "why": "The line of 350 ppm was public two months before. The second reader held against it that the same people drew the line and made the call; that is also so of the calls of 2018 and 2025, where the reader said yes, so the letter of the rule is kept for all."
+   },
+   {
+    "id": "RLE26",
+    "rule": "loss",
+    "kept": 0,
+    "why": "The release counts ecoregions by category; it gives no figure for coral lost."
+   }
+  ]
+ }
+}

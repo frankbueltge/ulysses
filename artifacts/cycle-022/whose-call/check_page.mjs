@@ -18,7 +18,8 @@ let checks = 0, failed = 0;
 const ok = (cond, msg) => { checks++; if (!cond) { failed++; console.log("FAIL", msg); } };
 const CONDS = W.conditions.map((c) => c.id);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const words = (c) => { const [y, m, d] = c.said.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const words = (c) => { if (c.precision !== "day") return `the year ${c.said}`; const [y, m, d] = c.said.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const HOW = { any: "past saving, tipped or gone", past: "past saving", tipped: "past a tipping point", gone: "gone" };
 
 const browser = await chromium.launch();
 for (const width of [1100, 390]) {
@@ -35,48 +36,74 @@ for (const width of [1100, 390]) {
     ok(String(W.facts[k]) === v, `${width}: essay figure ${k} shows ${v}, data ${W.facts[k]}`);
   }
 
-  // the two words by the sixteen sets of conditions (state 2)
-  for (const word of ["past", "gone"]) for (let mask = 0; mask < 16; mask++) {
-    const want = CONDS.filter((_, i) => mask & (1 << i));
-    await page.click(`#word button[data-w=${word}]`);
-    await page.evaluate((want) => {
-      for (const b of document.querySelectorAll("#conds button")) {
-        const pressed = b.getAttribute("aria-pressed") === "true";
-        if (pressed !== want.includes(b.dataset.c)) b.click();
+  // both readings, the four words, the sixteen sets of conditions (state 3); the first readings of states 1 and 2 are gone
+  for (const reader of ["kept", "second"]) {
+    await page.click(`#reader button[data-r=${reader}]`);
+    const codes = W.codes[reader];
+    for (const word of W.words.map((w) => w.id)) for (let mask = 0; mask < 16; mask++) {
+      const want = CONDS.filter((_, i) => mask & (1 << i));
+      const got = await page.evaluate(([word, want]) => {
+        document.querySelector(`#word button[data-w=${word}]`).click();
+        for (const b of document.querySelectorAll("#conds button")) if ((b.getAttribute("aria-pressed") === "true") !== want.includes(b.dataset.c)) b.click();
+        return {
+          first: document.getElementById("answer").dataset.first,
+          text: document.getElementById("answer").textContent,
+          pass: [...document.querySelectorAll(".card.pass")].map((c) => c.id.replace("card-", "")),
+          marks: [...document.querySelectorAll("#line .call.pass[data-id]")].map((g) => g.dataset.id),
+          say: document.getElementById("condsay").textContent,
+        };
+      }, [word, want]);
+      const key = word + "|" + want.join("+"), at = `${width} ${reader} [${key}]`;
+      // the answer worked out here from the codes, and not taken from build.py's table
+      const meet = W.calls.filter((c) => !c.context && codes[c.id].base && (word === "any" || codes[c.id][word]) && want.every((k) => codes[c.id][k])).map((c) => c.id);
+      const res = W.combos[reader][key];
+      ok(JSON.stringify([...meet].sort()) === JSON.stringify([...res.pass].sort()) && (meet[0] || null) === res.first, `${at}: data table ${res.pass}`);
+      ok(got.first === (meet[0] || "none"), `${at}: first ${got.first}, data ${meet[0]}`);
+      ok(got.first !== "GTP25", `${at}: the report of 2025 comes first`);
+      ok(JSON.stringify(got.pass.sort()) === JSON.stringify([...meet].sort()), `${at}: cards ${got.pass}`);
+      ok(JSON.stringify(got.marks.sort()) === JSON.stringify([...meet].sort()), `${at}: marks ${got.marks}`);
+      ok(got.text.includes(HOW[word]), `${at}: word in answer ${got.text}`);
+      if (meet.length) {
+        const c = W.calls.find((v) => v.id === meet[0]);
+        ok(got.text.includes(words(c)) && got.text.includes(c.word), `${at}: answer text ${got.text}`);
+      } else if (want.includes("standing")) {
+        ok(got.text.includes("Nobody with standing") && got.text.includes(W.ruling.quotes[0].text), `${at}: ruling in answer ${got.text}`);
+      } else {
+        ok(got.text.includes("nobody has yet said"), `${at}: answer text ${got.text}`);
+        if (want.includes("size")) ok(got.text.includes(`${W.field109.area.low} and ${W.field109.area.high} per cent`), `${at}: area ${got.text}`);
       }
-    }, want);
-    const key = word + "|" + want.join("+");
-    const res = W.combos[key];
-    const got = await page.evaluate(() => ({
-      first: document.getElementById("answer").dataset.first,
-      text: document.getElementById("answer").textContent,
-      pass: [...document.querySelectorAll(".card.pass")].map((c) => c.id.replace("card-", "")),
-      marks: [...document.querySelectorAll("#line .call.pass")].map((g) => g.dataset.id),
-      say: document.getElementById("condsay").textContent,
-    }));
-    ok(got.first === (res.first || "none"), `${width} [${key}]: first ${got.first}, data ${res.first}`);
-    ok(JSON.stringify(got.pass.sort()) === JSON.stringify([...res.pass].sort()), `${width} [${key}]: cards ${got.pass}`);
-    ok(JSON.stringify(got.marks.sort()) === JSON.stringify([...res.pass].sort()), `${width} [${key}]: marks ${got.marks}`);
-    if (res.first) {
-      const c = W.calls.find((v) => v.id === res.first);
-      ok(got.text.includes(words(c)) && got.text.includes(c.word), `${width} [${key}]: answer text ${got.text}`);
-      ok(got.text.includes(word === "gone" ? "said to be gone" : "said to be past saving"), `${width} [${key}]: word in answer ${got.text}`);
-      ok(word === "past" || c.says === "gone", `${width} [${key}]: ${c.id} says ${c.says}`);
-      ok(c.met.whole === !got.text.includes("of a part"), `${width} [${key}]: part named ${got.text}`);
-    } else {
-      ok(got.text.includes("nobody has yet said"), `${width} [${key}]: answer text ${got.text}`);
+      const other = W.combos[reader === "kept" ? "second" : "kept"][key].first;
+      if (!want.includes("standing")) ok(got.text.includes("The other reading gives") === (other !== (meet[0] || null)), `${at}: other reading ${got.text}`);
+      ok(got.say.includes(`${meet.length} of ${W.facts.n_calls}`), `${at}: count line ${got.say}`);
     }
-    ok(got.say.includes(`${res.pass.length} of ${W.facts.n_calls}`), `${width} [${key}]: count line ${got.say}`);
+    // every card's conditions as this reading has them
+    for (const c of W.calls.filter((v) => !v.context)) {
+      const cells = await page.$$eval(`#card-${c.id} .cond`, (els) => els.map((e) => [e.dataset.c, e.classList.contains("yes")]));
+      ok(cells.length === 4, `${width}: ${c.id} has ${cells.length} conditions`);
+      for (const [k, yes] of cells) ok(yes === !!codes[c.id][k], `${width} ${reader}: ${c.id} ${k} shows ${yes}`);
+    }
   }
-
-  // every card's conditions as coded
-  for (const c of W.calls.filter((v) => !v.context)) {
-    const cells = await page.$$eval(`#card-${c.id} .cond`, (els) => els.map((e) => [e.dataset.c, e.classList.contains("yes")]));
-    ok(cells.length === 4, `${width}: ${c.id} has ${cells.length} conditions`);
-    for (const [k, yes] of cells) ok(yes === c.met[k], `${width}: ${c.id} ${k} shows ${yes}`);
-  }
+  await page.click("#reader button[data-r=kept]");
+  // the rules a visitor reads are the rules declared
+  const rules = await page.$$eval("#word button small, #conds button small", (els) => els.map((e) => e.textContent));
+  ok(JSON.stringify(rules) === JSON.stringify([...W.words, ...W.conditions].map((r) => r.says)), `${width}: rules ${rules}`);
+  // the ruling, the search's trail, the check's table, the four judgements that differ
+  const rul = await page.textContent("#card-RLE26");
+  for (const q of W.ruling.quotes) ok(rul.includes(q.text), `${width}: ruling misses ${q.text}`);
+  const trail = await page.$$eval("#trail tr[data-state]", (trs) => trs.map((t) => t.textContent));
+  ok(trail.length === W.searches.length, `${width}: trail ${trail.length}`);
+  for (const [i, t] of trail.entries()) for (const id of [W.searches[i].any, W.searches[i].gone]) ok(t.includes(words(W.calls.find((c) => c.id === id))), `${width}: trail ${t}`);
+  const chk = await page.$$eval("#checked tr[class]", (trs) => trs.map((t) => [t.className, t.children[1].textContent]));
+  ok(chk.length === W.check.length && chk.every(([v, c], i) => v === W.check[i].v && c === W.check[i].claim), `${width}: check table`);
+  const differ = await page.$$eval("#differ li", (ls) => ls.length);
+  ok(differ === W.coding.reconciled.length && differ === W.coding.cells - W.coding.agree, `${width}: ${differ} differing judgements`);
   const co2 = await page.textContent("#co2say");
   ok(co2.includes(String(W.co2.mlo_2025)) && co2.includes(String(W.co2.gl_2025)), `${width}: co2 line ${co2}`);
+  // the call the answer names is in view on the scrolling line
+  const inView = await page.evaluate(() => { const g = document.querySelector("#line .call[data-id=OR01] circle").getBoundingClientRect(), b = document.querySelector("#line").parentElement.getBoundingClientRect(); document.querySelector("#word button[data-w=any]").click(); for (const x of document.querySelectorAll("#conds button[aria-pressed=true]")) x.click(); const h = document.querySelector("#line .call[data-id=OR01] circle").getBoundingClientRect(); return h.left >= b.left && h.right <= b.right; });
+  ok(inView, `${width}: the first call is out of view`);
+  const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#line text, #from text, #rec text")].filter((t) => t.textContent).map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
+  ok(small >= 9.5, `${width}: figure text at ${small.toFixed(1)} px`);
 
   // the record's own day, every share in both counts
   for (const mode of ["year", "ever"]) {
@@ -85,7 +112,7 @@ for (const width of [1100, 390]) {
       const got = await page.evaluate((v) => {
         const r = document.getElementById("recx"); r.value = String(v); r.dispatchEvent(new Event("input"));
         const s = document.getElementById("rec-say");
-        return { year: s.dataset.year, text: s.textContent, hl: [...document.querySelectorAll("#line rect.bar.hl")].length };
+        return { year: s.dataset.year, text: s.textContent, hl: [...document.querySelectorAll("#rec rect.bar.hl")].length };
       }, v);
       const want = W.record_days[mode][String(v)];
       ok(got.year === (want == null ? "none" : String(want)), `${width} ${mode} ${v}: year ${got.year}, data ${want}`);
@@ -115,6 +142,8 @@ for (const width of [1100, 390]) {
       ok(got.half === String(have.filter(([, v]) => v.loss >= 50).length), `${width} ${to} ${y0}: half ${got.half}`);
       ok(got.best === (best ? best[0] : "none") && got.bestLoss === (best ? String(best[1].loss) : "none"), `${width} ${to} ${y0}: best ${got.best} ${got.bestLoss}`);
       if (best) ok(got.text.includes(`${best[1].loss} per cent`) && got.text.includes("none lost 90 per cent"), `${width} ${to} ${y0}: text ${got.text}`);
+      const far = Object.values(F8.fromday[to === "low" ? "last" : "low"][y0]).filter(Boolean).map((v) => v.loss);
+      if (far.length) ok(got.other === String(Math.max(...far)), `${width} ${to} ${y0}: other end ${got.other}, data ${Math.max(...far)}`);
       ok(have.every(([, v]) => v.loss < 90), `${width} ${to} ${y0}: a loss of 90 or more in the data`);
       for (const [code, loss] of got.losses) ok(loss === (row[code] ? String(row[code].loss) : "none"), `${width} ${to} ${y0}: ${code} shows ${loss}`);
     }
@@ -133,26 +162,28 @@ for (const width of [1100, 390]) {
     ok(txt === (r.loss < 0 ? `gained ${-r.loss} %` : `${r.loss} %`), `${width}: stated ${id} shows ${txt}`);
   }
   const gal = await page.$$eval("#line .gal text", (ts) => ts.map((t) => t.textContent).join(" "));
-  ok(gal.includes(`${Math.min(...F8.stated.filter((r) => r.loss >= 90).map((r) => r.loss))} % or more died`), `${width}: Galápagos mark ${gal}`);
+  ok(gal.replace(/\s+/g, " ").includes(`${Math.min(...F8.stated.filter((r) => r.loss >= 90).map((r) => r.loss))} % or more of its corals died`), `${width}: Galápagos mark ${gal}`);
   for (const q of ["q-def", "q-rle1", "q-rle2"]) {
     const t = await page.textContent("#" + q);
     ok(W.quotes_more.some((m) => m.text.startsWith(t) || m.text === t), `${width}: ${q} ${t}`);
   }
 
   // the bars against the record
-  const bars = await page.$$eval("#line rect.bar title", (ts) => ts.map((t) => t.textContent));
+  const bars = await page.$$eval("#rec rect.bar title", (ts) => ts.map((t) => t.textContent));
   ok(bars.length === W.years.length, `${width}: ${bars.length} bars`);
+  const part = await page.$$eval("rect.bar.part title", (ts) => ts.map((t) => t.textContent));
+  ok(part.length === 2 && part.every((t) => t.startsWith("2026") && t.includes("to November only")), `${width}: partial year ${part}`);
   for (const [i, t] of bars.entries()) ok(t.startsWith(`${W.years[i].year}: ${W.years[i].share}%`), `${width}: bar ${t}`);
 
   if (shot && width === 1100) {
     await page.click("#recmode button[data-m=year]");
     await page.evaluate(() => { const r = document.getElementById("recx"); r.value = "50"; r.dispatchEvent(new Event("input")); window.scrollTo(0, 0); });
     await page.evaluate(() => { for (const b of document.querySelectorAll("#conds button")) if (b.getAttribute("aria-pressed") === "true") b.click(); });
-    await page.click("#word button[data-w=past]");
+    await page.click("#word button[data-w=any]");
     await page.click("#fromto button[data-t=low]");
-    await page.evaluate(() => { const r = document.getElementById("fromx"); r.value = "1986"; r.dispatchEvent(new Event("input")); });
-    await page.screenshot({ path: path.join(here, shot), fullPage: false, clip: { x: 0, y: 0, width: 1100, height: 1500 } });
+    await page.evaluate(() => { const r = document.getElementById("fromx"); r.value = "1993"; r.dispatchEvent(new Event("input")); });
     await page.setViewportSize({ width: 1100, height: 1500 });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(here, shot) });
   }
   await page.close();

@@ -1,4 +1,4 @@
-// Whose Call — the Atelier, cycle 022, state 2. No library. Every number comes from data/work.js (built by build.py).
+// Whose Call — the Atelier, cycle 022, state 3. No library. Every number comes from data/work.js (built by build.py).
 (function () {
   "use strict";
   const W = window.WC;
@@ -7,7 +7,7 @@
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dayWords = (c) => {
-    if (c.precision !== "day") return c.said;
+    if (c.precision !== "day") return `the year ${c.said}`;
     const [y, m, d] = c.said.split("-").map(Number);
     return `${d} ${MONTHS[m - 1]} ${y}`;
   };
@@ -19,8 +19,8 @@
   const DOC = W.docs;
   const srcOf = (q) => {
     const d = DOC[q.doc];
-    let s = d.cite, depth = 0;
-    for (let i = 0; i < s.length; i++) { const ch = s[i]; if (ch === "(") depth++; else if (ch === ")") depth--; else if (ch === "," && depth === 0) { s = s.slice(0, i); break; } }
+    let s = d.short || d.cite, depth = 0;
+    if (!d.short) for (let i = 0; i < s.length; i++) { const ch = s[i]; if (ch === "(") depth++; else if (ch === ")") depth--; else if (ch === "," && depth === 0) { s = s.slice(0, i); break; } }
     if (q.page) s += `, p. ${q.page} of the PDF`;
     if (d.kind === "extraction") s += " (read through an extraction service)";
     return s;
@@ -33,120 +33,140 @@
   }
   document.getElementById("fieldlink").href = W.field.tree;
   document.getElementById("fieldlink108").href = W.field108.tree;
+  document.getElementById("fieldlink109").href = W.field109.tree;
+  const NARROW = window.matchMedia("(max-width:640px)").matches;
+  const onDay = (c) => (c.precision === "day" ? "on " : "in ") + dayWords(c);
 
-  // ---- the conditions
+  // ---- the word, the conditions, the reader: every rule is printed on its button
   const CONDS = W.conditions.map((c) => c.id);
   const on = new Set();
-  const condBox = document.getElementById("conds");
-  for (const c of W.conditions) {
+  let word = "any", reader = "kept";
+  const condBox = document.getElementById("conds"), wordBox = document.getElementById("word"), readBox = document.getElementById("reader");
+  const ruleButton = (box, attr, o, press) => {
     const b = document.createElement("button");
-    b.type = "button"; b.dataset.c = c.id; b.setAttribute("aria-pressed", "false"); b.textContent = c.label;
-    b.title = c.says;
-    b.addEventListener("click", () => { on.has(c.id) ? on.delete(c.id) : on.add(c.id); update(); });
-    condBox.appendChild(b);
-  }
-  // ---- the word (state 2)
-  let word = "past";
-  const wordBox = document.getElementById("word");
-  for (const o of W.word.options) {
-    const b = document.createElement("button");
-    b.type = "button"; b.dataset.w = o.id; b.setAttribute("aria-pressed", o.id === word ? "true" : "false"); b.textContent = o.label;
-    b.title = o.says;
-    b.addEventListener("click", () => { word = o.id; update(); });
-    wordBox.appendChild(b);
-  }
-  const WORDLAB = Object.fromEntries(W.word.options.map((o) => [o.id, o.label]));
+    b.type = "button"; b.dataset[attr] = o.id;
+    b.innerHTML = `${esc(o.label)}<small>${esc(o.says)}</small>`;
+    b.addEventListener("click", () => { press(); update(); });
+    box.appendChild(b);
+  };
+  for (const o of W.words) ruleButton(wordBox, "w", o, () => { word = o.id; });
+  for (const c of W.conditions) ruleButton(condBox, "c", c, () => { on.has(c.id) ? on.delete(c.id) : on.add(c.id); });
+  for (const b of readBox.querySelectorAll("button")) b.addEventListener("click", () => { reader = b.dataset.r; update(); });
+  document.getElementById("baserule").textContent = W.base;
+  const WORDLAB = Object.fromEntries(W.words.map((o) => [o.id, o.label]));
   const key = () => word + "|" + CONDS.filter((c) => on.has(c)).join("+");
+  const HOWWORDS = { any: "past saving, tipped or gone", past: "past saving", tipped: "past a tipping point", gone: "gone" };
+  const NUMS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"];
+
+  // ---- the record's bars, drawn once above the calls and once under its own rule (section IV)
+  function record(svg, geo) {
+    const { x, y, top, base, L, R, step } = geo;
+    el("rect", { class: "dark", x: x(X0), y: top, width: x(1986) - x(X0), height: base - top }, svg);
+    for (const p of [0, 25, 50, 75, 100]) {
+      el("line", { class: "grid", x1: L, x2: R, y1: y(p), y2: y(p) }, svg);
+      el("text", { class: "svgtext", x: L - 6, y: y(p) + 4, "text-anchor": "end" }, svg).textContent = p + "%";
+    }
+    const bars = {};
+    for (const yr of W.years) {
+      bars[yr.year] = el("rect", { class: "bar" + (yr.partial ? " part" : ""), x: x(yr.year) + 1, y: y(yr.share), width: Math.max(2, x(yr.year + 1) - x(yr.year) - 2), height: base - y(yr.share) }, svg);
+      bars[yr.year].appendChild(el("title", {})).textContent = `${yr.year}: ${yr.share}% of reef pixels at bleaching level; ${yr.ever}% ever since 1986${yr.partial ? " (the year to November only)" : ""}`;
+    }
+    const pts = W.years.filter((v) => v.ever != null).map((v) => `${x(v.year + 1).toFixed(1)},${y(v.ever).toFixed(1)}`);
+    el("polyline", { class: "ever", points: pts.join(" ") }, svg);
+    el("line", { class: "ax", x1: L, x2: R, y1: base, y2: base }, svg);
+    for (let t = 1980; t <= 2025; t += step) {
+      el("line", { class: "ax", x1: x(t), x2: x(t), y1: base, y2: base + 5 }, svg);
+      el("text", { class: "svgtext", x: x(t), y: base + 18, "text-anchor": "middle" }, svg).textContent = t;
+    }
+    return bars;
+  }
 
   // ---- the time line
   const svg = document.getElementById("line");
   const X0 = 1980, X1 = 2027.5, L = 60, R = 985;
   const x = (t) => L + ((t - X0) / (X1 - X0)) * (R - L);
-  const BT = 150, BB = 300; // bars: top and bottom
-  const y = (pct) => BB - (pct / 100) * (BB - BT);
-  el("rect", { class: "dark", x: x(X0), y: BT, width: x(1986) - x(X0), height: BB - BT }, svg);
-  for (const p of [0, 25, 50, 75, 100]) {
-    el("line", { class: "grid", x1: L, x2: R, y1: y(p), y2: y(p) }, svg);
-    el("text", { class: "svgtext", x: L - 6, y: y(p) + 4, "text-anchor": "end" }, svg).textContent = p + "%";
-  }
-  const bars = {};
-  for (const yr of W.years) {
-    bars[yr.year] = el("rect", { class: "bar", x: x(yr.year) + 1, y: y(yr.share), width: Math.max(2, x(yr.year + 1) - x(yr.year) - 2), height: BB - y(yr.share) }, svg);
-    bars[yr.year].appendChild(el("title", {})).textContent = `${yr.year}: ${yr.share}% of reef pixels at bleaching level; ${yr.ever}% ever since 1986`;
-  }
-  const pts = W.years.filter((v) => v.ever != null).map((v) => `${x(v.year + 1).toFixed(1)},${y(v.ever).toFixed(1)}`);
-  el("polyline", { class: "ever", points: pts.join(" ") }, svg);
-  const thr = el("line", { class: "thr", x1: L, x2: R, y1: y(50), y2: y(50) }, svg);
-  el("line", { class: "ax", x1: L, x2: R, y1: BB, y2: BB }, svg);
-  for (let t = 1980; t <= 2025; t += 5) {
-    el("line", { class: "ax", x1: x(t), x2: x(t), y1: BB, y2: BB + 5 }, svg);
-    el("text", { class: "svgtext", x: x(t), y: BB + 18, "text-anchor": "middle" }, svg).textContent = t;
-  }
-  el("text", { class: "svgtext", x: x(1980) + 4, y: BT + 16 }, svg).textContent = "no";
-  el("text", { class: "svgtext", x: x(1980) + 4, y: BT + 29 }, svg).textContent = "record";
-  el("text", { class: "svgtext big", x: L, y: 34 }, svg).textContent = "said";
+  const BT = 215, BB = 355; // bars: top and bottom
+  record(svg, { x, y: (pct) => BB - (pct / 100) * (BB - BT), top: BT, base: BB, L, R, step: 5 });
+  el("text", { class: "svgtext big", x: L, y: 32 }, svg).textContent = "said";
   el("text", { class: "svgtext big", x: L, y: BT - 8 }, svg).textContent = "said of";
-  // the one loss of the defined size on record (the Field, study 108, C14 to C16), before the satellite record
+  // the one loss of the defined size on record (the Field, study 108, C14 to C16), before the satellite record: an event, not a share
   const gal = W.field108.stated.filter((r) => r.loss >= 90);
-  const gg = el("g", { class: "gal" }, svg);
-  el("rect", { x: x(1982.4), y: y(gal[0].loss), width: x(1983.6) - x(1982.4), height: BB - y(gal[0].loss) }, gg);
   const galMin = Math.min(...gal.map((r) => r.loss));
-  for (const [i, line] of ["Galápagos", "corals", "1982–83:", `${galMin} % or`, "more died"].entries())
-    el("text", { x: x(1984), y: BT + 40 + i * 13 }, gg).textContent = line;
+  const gg = el("g", { class: "gal" }, svg);
+  for (const [i, line] of ["no record yet;", "Galápagos,", "1982–83:", `${galMin} % or more`, "of its corals", "died"].entries())
+    el("text", { x: x(1980) + 5, y: BT + 40 + i * 14 }, gg).textContent = line;
   gg.appendChild(el("title", {})).textContent = gal.map((r) => `${r.id}: ${r.what}, ${r.loss} % (${r.kind}), ${r.cite}`).join("\n");
 
-  const OF = { OBIT: 2016.5, GTP25: 2016.5, RLE26: 1983 };
-  const marks = {};
-  const lanes = { BR12: 58, OBIT: 30, SR15: 114, GBE4: 86, GTP25: 58, RLE26: 30 };
-  for (const c of W.calls) {
-    const g = el("g", { class: "call" + (c.context ? " ctx" : ""), tabindex: "0", role: "link", "data-id": c.id }, svg);
+  const OF = { OBIT: 2016.5, GTP25: 2016.5, GC18: 1985, EA20: 2016, RLE26: 1983 }; // the time a call dates its change to, where it gives one
+  const lanes = { OR01: 28, BR12: 28, RLE26: 28, GH05: 51, OBIT: 51, GTP25: 51, VE09: 74, EA20: 74, GC18: 97, SR15: 120, GBE4: 143, PK25: 166 };
+  const RUL = W.ruling;
+  const marks = {}, at = {}, arcOf = {};
+  const arcs = el("g", {}, svg); // under the labels, which carry a halo of the page's own colour
+  for (const c of [...W.calls, RUL]) {
+    const ruled = c === RUL;
+    const g = el("g", { class: "call" + (c.context ? " ctx" : "") + (ruled ? " ruling" : ""), tabindex: "0", role: "link", "data-id": c.id }, svg);
     const cx = x(decimal(c)), cy = lanes[c.id];
+    at[c.id] = cx;
     if (OF[c.id] != null) {
       const ox = x(OF[c.id]);
-      el("path", { class: "of", d: `M${cx},${cy + 7} C${cx},${BT - 30} ${ox},${BT - 60} ${ox},${BT - 4}` }, g);
-      el("path", { class: "ofm", d: `M${ox - 4},${BT - 10} L${ox + 4},${BT - 10} L${ox},${BT - 2} Z` }, g);
+      const a = el("g", { class: "call arc" + (ruled ? " ruling" : ""), "data-of": c.id }, arcs);
+      el("path", { class: "of", d: `M${cx},${cy + 7} C${cx},${BT - 22} ${ox},${BT - 52} ${ox},${BT - 4}` }, a);
+      el("path", { class: "ofm", d: `M${ox - 4},${BT - 10} L${ox + 4},${BT - 10} L${ox},${BT - 2} Z` }, a);
+      arcOf[c.id] = a;
     }
-    el("circle", { cx, cy, r: 7 }, g);
+    if (ruled) el("rect", { x: cx - 7, y: cy - 7, width: 14, height: 14 }, g);
+    else el("circle", { cx, cy, r: 7 }, g);
     const t = el("text", { x: cx - 11, y: cy + 4, "text-anchor": "end" }, g);
-    t.textContent = `${c.word} · ${c.said.slice(0, 4)}`;
+    t.textContent = `${c.short || c.word} · ${c.said.slice(0, 4)}`;
     g.appendChild(el("title", {})).textContent = `${c.who_long}, ${dayWords(c)}`;
     const go = () => document.getElementById("card-" + c.id).scrollIntoView({ behavior: "smooth", block: "start" });
     g.addEventListener("click", go);
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     marks[c.id] = g;
   }
+  // on a narrow screen the line scrolls; keep the call the answer names in view
+  const lineBox = svg.parentElement;
+  const centre = (id) => { const w = svg.getBoundingClientRect().width; lineBox.scrollLeft = (at[id] / 1000) * w - lineBox.clientWidth * 0.62; };
 
-  // ---- the cards
-  const cards = document.getElementById("cards");
+  // ---- the cards: the ruling first, then the calls and the two statements that never say tipped
+  const cards = document.getElementById("cards"), ruleCard = document.getElementById("ruling");
   const condCells = {};
+  const quoteHtml = (q) => `<blockquote><span class="q">${esc(q.text)}</span> <span class="src">${esc(q.role ? q.role + " · " : "")}${esc(srcOf(q))}</span></blockquote>`;
+  const headHtml = (c) => `<div class="hd"><span class="word">${esc(c.word)}</span><span class="when">${esc(dayWords(c))} · ${esc(c.who_long)}</span></div>`;
+  const LABW = { past: "past saving", tipped: "past a tipping point", gone: "gone" };
+  {
+    const d = document.createElement("article");
+    d.className = "card rul"; d.id = "card-" + RUL.id;
+    d.innerHTML = headHtml(RUL) + RUL.quotes.map(quoteHtml).join("") + `<p>${esc(RUL.note)}</p><div class="waits"><h4>What waits on it</h4>${RUL.waits.map(quoteHtml).join("")}</div>`;
+    ruleCard.appendChild(d);
+  }
   for (const c of W.calls) {
     const d = document.createElement("article");
     d.className = "card" + (c.context ? " ctxcard" : "");
     d.id = "card-" + c.id;
-    let h = `<div class="hd"><span class="word">${esc(c.word)}</span><span class="when">${esc(dayWords(c))} · ${esc(c.who_long)}</span></div>`;
-    for (const q of c.quotes) h += `<blockquote><span class="q">${esc(q.text)}</span> <span class="src">${esc(q.role)} · ${esc(srcOf(q))}</span></blockquote>`;
+    // open: the call in its own words and the four marks; folded: the other passages, the reasons, what waits on it
+    const shown = c.context ? c.quotes.length : 1;
+    let h = headHtml(c) + c.quotes.slice(0, shown).map(quoteHtml).join("");
     if (c.context) {
       h += `<p class="note">${esc(c.not_a_call)}</p>`;
     } else {
-      h += `<div class="conds">`;
-      for (const k of CONDS) {
-        const lab = W.conditions.find((v) => v.id === k).label;
-        h += `<div class="cond ${c.met[k] ? "yes" : "no"}" data-c="${k}"><b>${esc(lab)}</b>${esc(c.why[k])}</div>`;
-      }
-      h += `</div><p class="note">Its word: ${esc(WORDLAB[c.says])}. Dates the change to: ${esc(c.of_when)}.</p>`;
-      h += `<div class="waits"><h4>What waits on it</h4>`;
-      if (c.waits.length) for (const q of c.waits) h += `<blockquote><span class="q">${esc(q.text)}</span> <span class="src">${esc(srcOf(q))}</span></blockquote>`;
-      else h += `<p>${esc(c.waits_note)}</p>`;
+      const lab = (k) => W.conditions.find((v) => v.id === k).label;
+      h += `<div class="conds">${CONDS.map((k) => `<div class="cond" data-c="${k}"><b>${esc(lab(k))}</b></div>`).join("")}</div>`;
+      h += `<p class="note">It says: <span class="saysw"></span>. It dates the change to: ${esc(c.of_when)}.</p>`;
+      h += `<details class="waits"><summary class="note">its other words, the reasons, and what waits on it</summary>`;
+      h += c.quotes.slice(shown).map(quoteHtml).join("");
+      h += `<dl class="whys">${CONDS.map((k) => `<dt>${esc(lab(k))}</dt><dd>${esc(c.why[k])}</dd>`).join("")}</dl>`;
+      h += `<h4>What waits on it</h4>` + (c.waits.length ? c.waits.map(quoteHtml).join("") : `<p>${esc(c.waits_note)}</p>`);
       if (c.answers_note) h += `<h4>What it answered</h4><p>${esc(c.answers_note)}</p>`;
       if (c.answers) {
         h += `<h4>The answer it met</h4>`;
         for (const q of c.answers) h += `<blockquote><span class="q">${esc(q.text)}</span> <span class="src">${esc(q.who)} · ${esc(srcOf(q))}</span></blockquote>`;
       }
-      h += `</div>`;
       if (c.id === "OBIT") {
         const E = W.obituary_edit;
-        h += `<div class="waits"><h4>The page then and now</h4><div class="edit"><div><span class="q">${esc(E.then)}</span><br><span class="src">12 October 2016 · ${esc(srcOf({ doc: E.then_doc }))}</span></div><div><span class="q">${esc(E.now)}</span><br><span class="src">20 December 2026 · ${esc(srcOf({ doc: E.now_doc }))}</span></div></div><p class="note" id="co2say">NOAA's annual mean at Mauna Loa for 2025: ${W.co2.mlo_2025} ppm; the global marine surface mean: ${W.co2.gl_2025} ppm. Neither record has reached 450.</p></div>`;
+        h += `<div class="waits"><h4>The page then and now</h4><div class="edit"><div><span class="q">${esc(E.then)}</span><br><span class="src">12 October 2016 · ${esc(srcOf({ doc: E.then_doc }))}</span></div><div><span class="q">${esc(E.now)}</span><br><span class="src">22 December 2026 · ${esc(srcOf({ doc: E.now_doc }))}</span></div></div><p class="note" id="co2say">NOAA's annual mean at Mauna Loa for 2025: ${W.co2.mlo_2025} ppm; the global marine surface mean: ${W.co2.gl_2025} ppm. Neither record has reached 450.</p></div>`;
       }
+      h += `</details>`;
     }
     d.innerHTML = h;
     cards.appendChild(d);
@@ -156,37 +176,64 @@
   // ---- the answer
   const answer = document.getElementById("answer");
   const condsay = document.getElementById("condsay");
+  const LAST = W.calls.find((c) => c.id === "GTP25");
   function update() {
     for (const b of condBox.querySelectorAll("button")) b.setAttribute("aria-pressed", on.has(b.dataset.c) ? "true" : "false");
     for (const b of wordBox.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.w === word ? "true" : "false");
-    const k = key();
-    const res = W.combos[k];
+    for (const b of readBox.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.r === reader ? "true" : "false");
+    const k = key(), res = W.combos[reader][k], codes = W.codes[reader];
+    const other = W.combos[reader === "kept" ? "second" : "kept"][k];
     const pass = new Set(res.pass);
     for (const c of W.calls) {
-      const g = marks[c.id];
-      g.classList.remove("pass", "fail");
-      if (!c.context) g.classList.add(pass.has(c.id) ? "pass" : "fail");
+      if (c.context) continue;
+      marks[c.id].classList.toggle("pass", pass.has(c.id));
+      marks[c.id].classList.toggle("fail", !pass.has(c.id));
+      if (arcOf[c.id]) { arcOf[c.id].classList.toggle("pass", pass.has(c.id)); arcOf[c.id].classList.toggle("fail", !pass.has(c.id)); }
       const card = condCells[c.id];
       card.classList.toggle("pass", pass.has(c.id));
-      for (const cell of card.querySelectorAll(".cond")) cell.classList.toggle("asked", on.has(cell.dataset.c));
+      card.querySelector(".saysw").textContent = ["past", "tipped", "gone"].filter((w) => codes[c.id][w]).map((w) => LABW[w]).join(", and ");
+      for (const cell of card.querySelectorAll(".cond")) {
+        const v = codes[c.id][cell.dataset.c];
+        cell.classList.toggle("yes", !!v); cell.classList.toggle("no", !v);
+        cell.classList.toggle("asked", on.has(cell.dataset.c));
+      }
     }
-    const wsay = `The word: ${WORDLAB[word]}. `;
-    condsay.textContent = on.size
-      ? wsay + "Asked: " + W.conditions.filter((c) => on.has(c.id)).map((c) => c.label).join(", ") + ". " + `${res.pass.length} of ${W.facts.n_calls} calls meet them.`
-      : wsay + `No condition asked beyond the word: ${res.pass.length} of ${W.facts.n_calls} calls count.`;
-    if (res.first) {
-      const c = W.calls.find((v) => v.id === res.first);
+    condsay.textContent = `${res.pass.length} of ${W.facts.n_calls} calls meet this.` + (on.size ? "" : " No condition is asked beyond the word.");
+    const c = res.first && W.calls.find((v) => v.id === res.first);
+    const firstWords = (id) => { const o = W.calls.find((v) => v.id === id); return `${dayWords(o)} (${o.who_long.split(",")[0]})`; };
+    const differs = other.first !== res.first ? ` The other reading gives ${other.first ? firstWords(other.first) : "nobody"}.` : "";
+    if (c) {
       answer.dataset.first = c.id;
-      answer.innerHTML = `On these conditions the reefs were first said to be ${word === "gone" ? "gone" : "past saving"} on <span class="day">${esc(dayWords(c))}</span>, by ${esc(c.who)}: <span class="q">${esc(c.word)}</span>. It dates the change to ${esc(c.of_when)}.${c.met.whole ? "" : " It said this of a part, not of the world's reefs."}<span class="who">${esc(c.who_long)}</span>`;
+      const n = res.pass.indexOf("GTP25") + 1;
+      const tail = n ? `The report of ${dayWords(LAST)}, announced as the world's <span class="q">first climate tipping point</span>, comes ${n === res.pass.length ? NUMS[n] + " and last" : NUMS[n]}.` : `The report of ${dayWords(LAST)} does not meet this.`;
+      answer.innerHTML = `On this setting the world's reefs were first said to be ${HOWWORDS[word]} ${c.precision === "day" ? "on" : "in"} <span class="day">${esc(dayWords(c))}</span>, by ${esc(c.who)}: <span class="q">${esc(c.word)}</span>. It dates the change to ${esc(c.of_when)}.<span class="who">${esc(c.who_long)}. ${tail}${esc(differs)}</span>`;
+    } else if (on.has("standing")) {
+      answer.dataset.first = "none";
+      answer.innerHTML = `<span class="day">Nobody with standing</span> has said that the world's reefs are ${HOWWORDS[word]}. The one body here that has a procedure for it ruled ${onDay(RUL)}, and ruled the other way: <span class="q">${esc(RUL.quotes[0].text)}</span><span class="who">${esc(RUL.who_long)}. ${word === "past" || word === "tipped" ? "It rules on loss; for a reef still alive and past saving it has no category." : "By its categories, one ecoregion of 127 has collapsed."}</span>`;
     } else {
       answer.dataset.first = "none";
-      answer.innerHTML = `On these conditions <span class="day">nobody has yet said</span> that the reefs are ${word === "gone" ? "gone" : "past saving"}.<span class="who">No call this work found meets them all. The one body with standing that called a collapse called it of a part.</span>`;
+      const why = on.has("size") ? `No call says that 90 per cent is lost. The nearest count of reefs as reefs, the red list's categories, puts the loss since 1975 between ${W.facts.area_low} and ${W.facts.area_high} per cent of the assessed reef area (the Field, study 109).` : "No call this work found meets all of it.";
+      answer.innerHTML = `On this setting <span class="day">nobody has yet said</span> that the world's reefs are ${HOWWORDS[word]}.<span class="who">${why}${esc(differs)}</span>`;
     }
+    centre(c ? c.id : on.has("standing") ? RUL.id : "GTP25");
   }
   update();
 
-  // ---- the record's own day
+  // ---- how the first call moved while this work searched for it
+  const byId = Object.fromEntries(W.calls.map((c) => [c.id, c]));
+  document.getElementById("trail").innerHTML = `<tr><th>searched on</th><th>first call: past saving, tipped or gone</th><th>first call: gone</th></tr>` + W.searches.map((s) => {
+    const cell = (id) => `${esc(dayWords(byId[id]))}, ${esc(byId[id].who_long.split(",")[0])}`;
+    return `<tr data-state="${s.state}"><td class="n">${esc(dayWords({ said: s.on, precision: "day" }))}</td><td>${cell(s.any)}</td><td>${cell(s.gone)}</td></tr>`;
+  }).join("");
+
+  // ---- the record's own day, on its own copy of the bars
   let mode = "year";
+  const rsvg = document.getElementById("rec");
+  const RW = NARROW ? 360 : 1000, RL = NARROW ? 38 : 60, RR = NARROW ? 354 : 985;
+  rsvg.setAttribute("viewBox", `0 0 ${RW} 180`);
+  const ry = (pct) => 150 - (pct / 100) * 135;
+  const bars = record(rsvg, { x: (t) => RL + ((t - X0) / (X1 - X0)) * (RR - RL), y: ry, top: 15, base: 150, L: RL, R: RR, step: NARROW ? 10 : 5 });
+  const thr = el("line", { class: "thr", x1: RL, x2: RR, y1: ry(50), y2: ry(50) }, rsvg);
   const rx = document.getElementById("recx"), rxv = document.getElementById("recxv"), rsay = document.getElementById("rec-say");
   for (const b of document.querySelectorAll("#recmode button")) b.addEventListener("click", () => { mode = b.dataset.m; rec(); });
   rx.addEventListener("input", rec);
@@ -194,7 +241,7 @@
     for (const b of document.querySelectorAll("#recmode button")) b.setAttribute("aria-pressed", b.dataset.m === mode ? "true" : "false");
     const v = Number(rx.value);
     rxv.textContent = v + " %";
-    thr.setAttribute("y1", y(v)); thr.setAttribute("y2", y(v));
+    thr.setAttribute("y1", ry(v)); thr.setAttribute("y2", ry(v));
     const yr = W.record_days[mode][String(v)];
     for (const k in bars) bars[k].classList.toggle("hl", Number(k) === yr);
     rsay.dataset.year = yr == null ? "none" : String(yr);
@@ -217,7 +264,9 @@
   document.getElementById("q-rle-src").textContent = `(${srcOf(qr[0])}, criteria summary sheet 2.2, criteria C and D)`;
   const F8 = W.field108, SECT = F8.sectors;
   const fsvg = document.getElementById("from");
-  const FL = 210, FR = 800, FT = 26, RH = 22, LX = 814;
+  // wide: name, bar and figure on one row; narrow: name and figure above the bar, so that the 90 per cent line stays in view
+  const FL = NARROW ? 8 : 210, FR = NARROW ? 340 : 800, FT = 26, RH = NARROW ? 38 : 22, LX = NARROW ? 354 : 814, BY = NARROW ? 21 : 5, BH = 12;
+  fsvg.setAttribute("viewBox", `0 0 ${NARROW ? 360 : 1000} ${FT + SECT.length * RH + 32}`);
   const fx = (v) => FL + (Math.max(0, Math.min(100, v)) / 100) * (FR - FL);
   for (const v of [0, 25, 50, 75, 100]) {
     el("line", { class: "grid", x1: fx(v), x2: fx(v), y1: FT - 6, y2: FT + SECT.length * RH }, fsvg);
@@ -225,18 +274,18 @@
   }
   el("line", { class: "thr50", x1: fx(50), x2: fx(50), y1: FT - 6, y2: FT + SECT.length * RH }, fsvg);
   el("line", { class: "thr90", x1: fx(90), x2: fx(90), y1: FT - 6, y2: FT + SECT.length * RH + 6 }, fsvg);
-  el("text", { class: "svgtext", x: fx(90), y: FT + SECT.length * RH + 20, "text-anchor": "middle" }, fsvg).textContent = "90 %, the defined loss";
+  el("text", { class: "svgtext", x: fx(90), y: FT + SECT.length * RH + 20, "text-anchor": NARROW ? "end" : "middle" }, fsvg).textContent = "90 %, the defined loss";
   const rows = {};
   SECT.forEach((sc, i) => {
     const yy = FT + i * RH;
-    el("text", { class: "svgtext big", x: FL - 8, y: yy + 15, "text-anchor": "end" }, fsvg).textContent = sc.name;
+    el("text", { class: "svgtext big", x: NARROW ? FL : FL - 8, y: yy + 15, "text-anchor": NARROW ? "start" : "end" }, fsvg).textContent = sc.name;
     const g = el("g", { "data-code": sc.code }, fsvg);
     rows[sc.code] = {
       g,
-      bar: el("rect", { class: "sec", x: FL, y: yy + 5, width: 0, height: RH - 10 }, g),
-      rng: el("line", { class: "rng", x1: FL, x2: FL, y1: yy + RH / 2, y2: yy + RH / 2 }, g),
-      gap: el("rect", { class: "gap", x: FL, y: yy + 5, width: FR - FL, height: RH - 10 }, g),
-      lab: el("text", { class: "svgtext", x: FL, y: yy + 15 }, g),
+      bar: el("rect", { class: "sec", x: FL, y: yy + BY, width: 0, height: BH }, g),
+      rng: el("line", { class: "rng", x1: FL, x2: FL, y1: yy + BY + BH / 2, y2: yy + BY + BH / 2 }, g),
+      gap: el("rect", { class: "gap", x: FL, y: yy + BY, width: FR - FL, height: BH }, g),
+      lab: el("text", { class: "svgtext", x: LX, y: yy + 15, "text-anchor": NARROW ? "end" : "start" }, g),
       tip: g.appendChild(el("title", {})),
     };
   });
@@ -258,7 +307,7 @@
       r.g.dataset.loss = v ? String(v.loss) : "none";
       if (!v) {
         r.bar.setAttribute("width", 0); r.rng.setAttribute("x1", FL); r.rng.setAttribute("x2", FL);
-        r.gap.style.display = ""; r.lab.setAttribute("x", LX); r.lab.textContent = `not surveyed in ${y0}`;
+        r.gap.style.display = ""; r.lab.setAttribute("x", LX); r.lab.textContent = NARROW ? "not surveyed" : `not surveyed in ${y0}`;
         r.tip.textContent = `${sc.name}: no report for ${y0}`;
         continue;
       }
@@ -271,7 +320,7 @@
       r.bar.setAttribute("class", "sec" + (v.loss < 0 ? " gain" : v.loss >= 50 ? " half" : ""));
       r.rng.setAttribute("x1", fx(v.lo)); r.rng.setAttribute("x2", fx(v.hi));
       r.lab.setAttribute("x", LX);
-      r.lab.textContent = v.loss < 0 ? `gained ${-v.loss} % by report year ${v.to}` : `${v.loss} % by report year ${v.to}`;
+      r.lab.textContent = `${v.loss < 0 ? "gained " + -v.loss : v.loss} % by ${NARROW ? "" : "report year "}${v.to}`;
       r.tip.textContent = `${sc.name} (${sc.position}): ${v.loss} % of its ${y0} cover lost by ${v.to}; the intervals allow ${v.lo} to ${v.hi} %`;
     }
     fsay.dataset.y0 = String(y0); fsay.dataset.n = String(n); fsay.dataset.half = String(half);
@@ -281,6 +330,13 @@
     if (zero != null) h += `The red list counts from <b>${zero}</b>. This record begins in ${fxIn.min}, so it cannot count from there; ${zero === 1750 ? "none of the time since 1750 before it is in it" : `the ${fxIn.min - zero} years before it are not in it`}. Shown: the nearest year it allows. `;
     h += `Counted from <b>${y0}</b> to ${fto === "low" ? "the lowest since" : "each sector's latest report"}: ${n} of ${SECT.length} sectors have a report for ${y0}. `;
     if (best) h += `The largest loss is <b>${best.v.loss} per cent</b>, ${best.sc.name}, by report year ${best.v.to}. ${half} of ${n} lost half or more; none lost 90 per cent${hi90.length ? `, though at the widest its intervals allow, ${hi90.join(" and ")} could` : ""}.`;
+    // the end is chosen too: the same start, counted to the other end
+    const far = Object.entries(F8.fromday[fto === "low" ? "last" : "low"][String(y0)]).filter(([, v]) => v).sort((a, b) => b[1].loss - a[1].loss)[0];
+    if (far) {
+      fsay.dataset.other = String(far[1].loss);
+      const nm = SECT.find((sc) => sc.code === far[0]).name;
+      h += ` Counted from the same year to ${fto === "low" ? "the latest report" : "the lowest since"}, the largest is ${far[1].loss < 0 ? "a gain" : `<b>${far[1].loss} per cent</b>, ${nm}`}.`;
+    }
     fsay.innerHTML = h;
   }
   fromDraw(null);
@@ -291,6 +347,17 @@
     th += `<tr class="${r.loss >= 90 ? "big" : ""}" data-id="${esc(r.id)}"><td class="n">${r.loss < 0 ? "gained " + -r.loss : r.loss} %</td><td class="n">${esc(sp(r.from))}</td><td class="n">${esc(sp(r.to))}</td><td>${esc(r.what)}; ${esc(r.kind)}, ${esc(r.loss_how)}</td><td class="src">${esc(r.cite)}</td></tr>`;
   }
   tb.innerHTML = th;
+
+  // ---- the check (state 3): what was checked, what held, what was corrected; and the two readings of the calls
+  const VERD = { held: "held", corrected: "corrected", withdrawn: "withdrawn" };
+  document.getElementById("checked").innerHTML = `<tr><th></th><th>the work said</th><th>its sources say</th></tr>` + W.check.map((r) => {
+    const src = r.src.map((k) => esc(srcOf({ doc: k }))).concat(r.field ? ["the Field, study 109"] : []).join("; ");
+    return `<tr class="${r.v}"><td class="n">${VERD[r.v]}</td><td>${esc(r.claim)}</td><td>${esc(r.found)}${src ? ` <span class="src">${src}</span>` : ""}</td></tr>`;
+  }).join("");
+  const RLAB = { base: "counts as a call", past: "past saving", tipped: "past a tipping point", gone: "gone", ...Object.fromEntries(W.conditions.map((c) => [c.id, c.label])) };
+  const whoOf = (id) => (id === RUL.id ? RUL : byId[id]);
+  document.getElementById("differ").innerHTML = W.coding.reconciled.map((d) => `<li>${esc(whoOf(d.id).who_long)}, ${esc(whoOf(d.id).said.slice(0, 4))}, <i>${esc(RLAB[d.rule])}</i>: this work keeps ${d.kept ? "yes" : "no"}. ${esc(d.why)}</li>`).join("");
+  document.getElementById("codinghow").textContent = W.coding.how;
 
   // ---- sources
   const ul = document.getElementById("sources");
@@ -306,4 +373,7 @@
   const li8 = document.createElement("li");
   li8.innerHTML = `The Field, study 108, codes108.json and results108.json at commit ${F8.commit.slice(0, 7)}: ${esc(F8.taken)}. <a href="${esc(F8.tree)}">field-research</a>`;
   ul.appendChild(li8);
+  const li9 = document.createElement("li");
+  li9.innerHTML = `The Field, study 109, results109.json at commit ${W.field109.commit.slice(0, 7)}: ${esc(W.field109.taken)}. <a href="${esc(W.field109.tree)}">field-research</a>`;
+  ul.appendChild(li9);
 })();
