@@ -1,0 +1,127 @@
+{
+  "note": "Hand-coded by the Atelier, 2026-12-20 (Whose Call, state 1). Every quotation is checked by found.py against a copy fetched that day, or marked as read through an extraction service. The conditions are this work's reading after Searle (1975); each carries its reason.",
+  "docs": {
+    "OUT16": {"cite": "R. Jacobsen, 'Obituary: Great Barrier Reef (25 Million BC-2016)', Outside, 11 October 2016 (datePublished in the page's own metadata)", "url": "https://www.outsideonline.com/outdoor-adventure/environment/obituary-great-barrier-reef-25-million-bc-2016/", "file": "outside16.html", "kind": "html"},
+    "OUT16A": {"cite": "The same page as archived on 12 October 2016 (Internet Archive snapshot 20161012144236)", "url": "https://web.archive.org/web/20161012144236/http://www.outsideonline.com/2112086/obituary-great-barrier-reef-25-million-bc-2016", "file": null, "kind": "extraction", "how": "the archive refused this machine's own requests; read through a web extraction service on 2026-12-20, so not hashed"},
+    "HUF16": {"cite": "O. Williams, 'Great Barrier Reef Obituary Goes Viral, But It's Not Dead Yet', HuffPost UK, 17 October 2016", "url": "https://www.huffingtonpost.co.uk/entry/great-barrier-reef-obituary-goes-viral-but-its-not-dead-yet_uk_5804b646e4b0ee335212a286", "file": null, "kind": "extraction", "how": "the page refused this machine (406); read through a web extraction service on 2026-12-20, so not hashed"},
+    "SR15": {"cite": "IPCC, Global Warming of 1.5°C, Summary for Policymakers (2018), B.4.2", "url": "https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SPM_version_report_LR.pdf", "file": "sr15spm.pdf", "kind": "pdf"},
+    "ICRI24": {"cite": "ICRI press release, 'NOAA and ICRI Confirm Fourth Global Coral Bleaching Event', 15 April 2024", "url": "https://icriforum.org/wp-content/uploads/2024/04/EN_ICRI_Press_Release_NOAA_fourth_global_bleaching_event_240415-1.pdf", "file": "icri24.pdf", "kind": "pdf"},
+    "CRW": {"cite": "NOAA Coral Reef Watch, 'Current Global Bleaching: Status Update & Data Submission'", "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php", "file": "crwgbe.html", "kind": "html"},
+    "R25": {"cite": "Global Tipping Points Report 2025 (University of Exeter and partners, 13 October 2025)", "url": "https://global-tipping-points.org/download/1418/", "file": "r25.pdf", "kind": "pdf"},
+    "EX25": {"cite": "University of Exeter News, 'New reality as world reaches first climate tipping point', 13 October 2025", "url": "https://news.exeter.ac.uk/research/new-reality-as-world-reaches-first-climate-tipping-point/", "file": "exeter.html", "kind": "html"},
+    "IUCN26": {"cite": "IUCN press release, 'Virtually all coral reef ecosystems face high risk of collapse in 50 years – IUCN Red List of Ecosystems', Gland and Yerevan, 22 October 2026", "url": "https://iucn.org/press-release/202610/virtually-all-coral-reef-ecosystems-face-high-risk-collapse-50-years-iucn-red", "file": "iucn26.html", "kind": "html"},
+    "BL17": {"cite": "L. M. Bland et al., 'Using multiple lines of evidence to assess the risk of ecosystem collapse', Proc. R. Soc. B 284, 20170660 (2017)", "url": "https://doi.org/10.1098/rspb.2017.0660", "file": null, "kind": "extraction", "how": "PubMed Central answered with a browser check; read through a web extraction service on 2026-12-20 (PMC5627190), so not hashed"},
+    "SE75": {"cite": "J. R. Searle, 'A Taxonomy of Illocutionary Acts', in K. Gunderson (ed.), Language, Mind, and Knowledge, Minnesota Studies in the Philosophy of Science 7 (University of Minnesota Press, 1975), 344–369", "url": "https://conservancy.umn.edu/server/api/core/bitstreams/f1857cae-5ee1-453c-803e-4e11854b2bf6/content", "file": "searle1975.pdf", "kind": "scan", "how": "a scan; its text layer is OCR with errors, so each quotation was read on the page image and is checked here word by word with OCR noise allowed"},
+    "MLO": {"cite": "NOAA GML, Mauna Loa CO2 annual mean", "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt", "file": "mlo.txt", "kind": "table"},
+    "GL": {"cite": "NOAA GML, global marine surface CO2 annual mean", "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt", "file": "gl.txt", "kind": "table"}
+  },
+  "conditions": [
+    {"id": "standing", "label": "a speaker with standing", "says": "Searle: a declaration needs an extra-linguistic institution, and speaker and hearer in special places within it. Met where the call is issued under an institution's own procedure, as its verdict."},
+    {"id": "criterion", "label": "a criterion stated first", "says": "The line the call applies was published before the call, so the call can be checked against it. A judge's law, an umpire's rule."},
+    {"id": "loss", "label": "grounds in the loss", "says": "The call rests on a record of the coral itself lost, the change the threshold is defined by, not on heat stress or bleaching, which are its sign."},
+    {"id": "whole", "label": "the reefs, not a part", "says": "The call is about the world's reefs, the element the threshold is for, not one reef system or one region."}
+  ],
+  "calls": [
+    {
+      "id": "OBIT", "said": "2016-10-11", "precision": "day",
+      "who": "a writer, in a magazine", "who_long": "Rowan Jacobsen, in Outside",
+      "word": "passed away",
+      "of_when": "2016, a year the page no longer prints",
+      "quotes": [
+        {"doc": "OUT16A", "text": "The Great Barrier Reef of Australia passed away in 2016 after a long illness.", "role": "the call, as published"},
+        {"doc": "OUT16", "text": "The Great Barrier Reef of Australia passed away in … after a long illness.", "role": "the call, as the page reads today"},
+        {"doc": "OUT16", "text": "The Great Barrier Reef was predeceased by the South Pacific’s Coral Triangle, the Florida Reef off the Florida Keys, and most other coral reefs on earth.", "role": "of the whole"},
+        {"doc": "OUT16", "text": "As much as 50 percent of the coral in the warmer, northern part of the reef died.", "role": "its ground"}
+      ],
+      "met": {"standing": false, "criterion": false, "loss": false, "whole": true},
+      "why": {
+        "standing": "A magazine's writer; no procedure makes the reef dead because the page says so.",
+        "criterion": "No line is named that a reef must pass to be dead.",
+        "loss": "Its one ground is a loss, but of up to half the coral of one part, short of the 90 per cent the threshold is defined by.",
+        "whole": "Its last paragraph has most other coral reefs on earth already dead."
+      },
+      "waits": [],
+      "waits_note": "Nothing waits on it: no step of any body is set off by an obituary.",
+      "answers": [
+        {"doc": "HUF16", "text": "are going to take it at face value that the Great Barrier Reef is dead", "who": "Russell Brainard, NOAA, as HuffPost reports him", "role": "the fear"},
+        {"doc": "HUF16", "text": "only 22% of the coral has been killed by the bleaching", "who": "HuffPost, on the Great Barrier Reef Marine Park Authority's survey", "role": "the count against it"}
+      ]
+    },
+    {
+      "id": "SR15", "said": "2018", "precision": "year", "context": true,
+      "who": "an intergovernmental assessment", "who_long": "IPCC, Special Report on 1.5°C, Summary for Policymakers",
+      "word": "projected to decline",
+      "quotes": [{"doc": "SR15", "text": "Coral reefs, for example, are projected to decline by a further 70–90% at 1.5°C (high confidence) with larger losses (>99%) at 2°C (very high confidence).", "role": "the projection"}],
+      "not_a_call": "A projection in the future tense: it names the loss and says nothing has happened yet."
+    },
+    {
+      "id": "GBE4", "said": "2024-04-15", "precision": "day", "context": true,
+      "who": "a monitoring agency and a partnership of states", "who_long": "NOAA and the International Coral Reef Initiative",
+      "word": "global bleaching event",
+      "quotes": [
+        {"doc": "ICRI24", "text": "Bleaching must be confirmed within each Ocean basin to make a final determination of a global bleaching event.", "role": "its criterion"},
+        {"doc": "ICRI24", "text": "The world is currently experiencing its fourth global coral bleaching event", "role": "the determination"},
+        {"doc": "ICRI24", "text": "This global event requires global action.", "role": "what waits"},
+        {"doc": "CRW", "text": "From 1 January 2023 to 30 September 2025, bleaching-level heat stress has impacted ~84.4% of the world’s coral reef area", "role": "its count"}
+      ],
+      "not_a_call": "The one determination on the reefs made by standing under a criterion stated first. It is of the sign, an event of bleaching, and never says tipped."
+    },
+    {
+      "id": "GTP25", "said": "2025-10-13", "precision": "day",
+      "who": "a report of 160 scientists", "who_long": "Global Tipping Points Report 2025 (University of Exeter and partners)",
+      "word": "crossed",
+      "of_when": "the year the warming passed 1.2°C: 2016 on one year of either reading, not yet on a twenty-year mean",
+      "quotes": [
+        {"doc": "R25", "page": 159, "text": "This demonstrates that coral reefs have crossed the estimated 1.2°C tipping point threshold and are now in an overshoot state requiring urgent policy action to reduce stressor levels below critical thresholds", "role": "the call"},
+        {"doc": "EX25", "text": "I welcome the Global Tipping Points Report as a positive and timely response to our invitation.", "role": "the nearest institution: the COP30 Presidency, which asked"}
+      ],
+      "met": {"standing": false, "criterion": true, "loss": false, "whole": true},
+      "why": {
+        "standing": "A report, welcomed by the COP30 Presidency as an answer to its invitation; no procedure of that or any body makes its finding the reefs' status.",
+        "criterion": "The 1.2°C it reads as crossed was published before, in the 2023 report (Already Behind Us, section III).",
+        "loss": "On that page its grounds are heat stress on 84 per cent of reef area and bleaching in 83 countries; the lines behind 1.2°C date bleaching, none the loss (Already Behind Us, state 3).",
+        "whole": "Of the world's warm-water reefs."
+      },
+      "waits": [
+        {"doc": "R25", "page": 7, "text": "This demands immediate, unprecedented action from leaders at COP30 and policymakers worldwide."},
+        {"doc": "R25", "page": 73, "text": "societies must also be prepared to deal with the consequences of tipping points that may no longer be avoidable, such as widespread dieback of tropical coral reefs"}
+      ]
+    },
+    {
+      "id": "RLE26", "said": "2026-10-22", "precision": "day",
+      "who": "a union's red list, by its procedure", "who_long": "IUCN Red List of Ecosystems, first global assessment of coral reef ecosystems",
+      "word": "Collapsed",
+      "of_when": "the El Niño of 1982–83, before the satellite record begins",
+      "quotes": [
+        {"doc": "IUCN26", "text": "the Western Galápagos Islands, already classified as Collapsed since the 1982-83 El Niño event", "role": "the call, of one ecoregion"},
+        {"doc": "IUCN26", "text": "Based solely on observed changes over the past 50 years and excluding future climate projections, 24% would be Critically Endangered rather than 96%.", "role": "the rest: a risk, not a collapse"},
+        {"doc": "BL17", "text": "an ecosystem is Collapsed when it is virtually certain that its defining biotic or abiotic features are lost from all occurrences, and the characteristic native biota are no longer sustained", "role": "its criterion, published before"},
+        {"doc": "IUCN26", "text": "Hard corals, which build the reef’s living and growing foundation on the ocean floor, almost disappear, and algae, rubble and sponges take over.", "role": "collapse, said of reefs"}
+      ],
+      "met": {"standing": true, "criterion": true, "loss": true, "whole": false},
+      "why": {
+        "standing": "A category of the IUCN Red List of Ecosystems, assigned under its protocol by over 250 experts.",
+        "criterion": "Collapse and the categories are defined in the list's published criteria (Keith et al. 2013; guidelines 2016, as Bland et al. 2017 quote them).",
+        "loss": "Collapse is defined on the coral itself, hard corals almost gone, a change of the reef and not of the water.",
+        "whole": "One ecoregion of 127. The world's reefs it calls a risk of collapse, not a collapse."
+      },
+      "waits": [
+        {"doc": "IUCN26", "text": "At the same time, national and local authorities must act."},
+        {"doc": "IUCN26", "text": "Continued monitoring, reliable data and regular assessments are essential to track changes, evaluate conservation efforts and guide future action."}
+      ]
+    }
+  ],
+  "searle": [
+    {"page": "358", "text": "successful performance guarantees that the propositional content corresponds to the world"},
+    {"page": "359", "text": "there must exist an extra-linguistic institution and the speaker and hearer must occupy special places within this institution"},
+    {"page": "360–61", "text": "Some institutions require representative claims to be issued with the force of declarations in order that the argument over the truth of the claim can come to an end somewhere and the next institutional steps which wait on the settling of the factual issue can proceed"},
+    {"page": "360", "text": "If the umpire calls you out (and is upheld on appeal), then for baseball purposes you are out regardless of the facts in the case"},
+    {"page": "361", "text": "The judge, jury, and umpire can, logically speaking, lie, but the man who declares war or nominates you cannot lie in the performance of his illocutionary act."}
+  ],
+  "obituary_edit": {
+    "then": "accurately predicting that atmospheric carbon dioxide concentrations of 450 parts per million (which the world will reach in 2025) would bring about the demise of the reef",
+    "then_doc": "OUT16A",
+    "now": "accurately predicting that atmospheric carbon dioxide concentrations of 450 parts per million (which the world reached in 2025) would bring about the demise of the reef",
+    "now_doc": "OUT16"
+  }
+}

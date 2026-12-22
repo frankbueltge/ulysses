@@ -15,3 +15,5 @@ A convened reader who did not build the work (a sub-agent given the page and its
 13. Section III shows what the essay ignores: from 1993, "lowest since" gives Pompey 84.4 %, "latest report" at most 40.6 % and no sector below half. The end of the count is a second unstated choice, as strong as its start.
 14. For the check: recode or reword "loss" and "whole" so buttons and codings agree; search before 2012; chase 84.4 %, 127 and the report's "aftermath"; the partial 2026; the 390 px views.
 15. For the presentation: could any institution meet all four conditions for the world's reefs; does "who chooses the zero writes the verdict" survive the end rule; what do the switches find that the essay does not say?
+
+*Answered in states 3 and 4 (2026-12-22):* 2, 3, 5, 7, 11, 12, 13 and 14 in the check. 6: six earlier calls found. 15: the red list meets every demand for a verdict, and it says "not yet lost" and a risk by 2075; the zero and the end are one demand among five, and the network's reports show a second way to settle, a date on which somebody counts; what the switches find stands in one table, 16 of 64 settings with seven first calls, 48 with nobody.

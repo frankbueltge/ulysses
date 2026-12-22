@@ -9,6 +9,9 @@ switch, and the Field's study 108 at a pinned commit (codes108.json, results108.
 State 3 (2026-12-22, the check) adds data/decl3.json and data/found3.json (found3.py): six earlier or later calls, the
 words and conditions rewritten as rules, every call coded twice, the red list as a ruling and no longer as a call, the
 table of what was checked, and the Field's study 109 at a pinned commit (results109.json).
+State 4 (2026-12-22, the presentation) adds data/decl4.json and data/found4.json (found4.py): the monitoring network's
+counts of 1992 to 2008 with the dates it put on what would follow, the red list's own term, what each body brought to
+its verdict, all 64 settings at once, and the Field's reading 110 at a pinned commit (codes110.json, results110.json).
 Writes data/work.json and data/work.js. Standard library only.
 """
 import hashlib, itertools, json, sys, urllib.request
@@ -30,14 +33,17 @@ assert not F2["missing"], "a quotation was not found; run found2.py"
 D3 = json.loads((HERE / "data/decl3.json").read_text())
 F3 = json.loads((HERE / "data/found3.json").read_text())
 assert not F3["missing"] and not F3["again"]["missing"], "a quotation was not found; run found3.py"
+D4 = json.loads((HERE / "data/decl4.json").read_text())
+F4 = json.loads((HERE / "data/found4.json").read_text())
+assert not F4["missing"], "a quotation was not found; run found4.py"
 D["calls"] = D["calls"] + D2["calls"] + D3["calls"]
 RULED = next(c for c in D["calls"] if c["id"] == "RLE26")
 D["calls"] = sorted((c for c in D["calls"] if c is not RULED), key=lambda c: c["said"])
-D["docs"] = {**D["docs"], **D2["docs"], **D3["docs"]}
+D["docs"] = {**D["docs"], **D2["docs"], **D3["docs"], **D4["docs"]}
 for k, v in D3["shorts"].items():
     D["docs"][k]["short"] = v
-F["docs"] = {**F["docs"], **F2["docs"], **F3["docs"]}
-F["quotes"] = F["quotes"] + F2["quotes"] + F3["quotes"]
+F["docs"] = {**F["docs"], **F2["docs"], **F3["docs"], **F4["docs"]}
+F["quotes"] = F["quotes"] + F2["quotes"] + F3["quotes"] + F4["quotes"]
 for c in D["calls"]:  # state 3 recodes the three calls that stay calls
     if c["id"] in D3["recoded"]:
         c.update(D3["recoded"][c["id"]])
@@ -232,13 +238,62 @@ assert R109["atelier_check"]["losses"] == 22 and R109["atelier_check"]["largest_
 co2 = F["co2"]
 assert co2["reached_450"] is False and co2["mlo_2025"] < 450
 
+# ---- state 4: the network's counts, and the date it put on what would follow
+FC = D4["forecasts"]
+counts = [{"year": f["year"], "lost": f["lost"], "temporary": f.get("temporary", 0)} for f in FC]
+for f in FC:
+    y, a = f["year"], f["lost"]
+    f["near_to"] = {"share": a + f["near"], "from": y + f["near_in"][0], "to": y + f["near_in"][1]}
+    f["far_to"] = {"share": a + f["near"] + f["far"], "from": y + f["far_in"][0], "to": y + f["far_in"][1]}
+    # the counts that fall inside its near term, that is on or after its first year and not after its last
+    f["counted_in_term"] = [c for c in counts if c["year"] > y and f["near_to"]["from"] <= c["year"] <= f["near_to"]["to"]]
+fc = {f["id"]: f for f in FC}
+assert [fc[k]["near_to"]["share"] for k in ("1992", "2000", "2004", "2008")] == [40, 41, 44, 34]
+assert [c["lost"] for c in fc["1992"]["counted_in_term"]] == [20, 19] == [c["lost"] for c in fc["2000"]["counted_in_term"]]
+assert fc["2004"]["counted_in_term"] == [] == fc["2008"]["counted_in_term"]
+assert fc["2008"]["near_to"] == {"share": 34, "from": 2018, "to": 2028} and fc["2004"]["near_to"]["to"] == 2024
+assert fc["2000"]["lost"] - fc["2000"]["temporary"] == 11  # what the report of 2004 takes the 27 back to
+later = {k: v for k, v in F4["silent"].items() if "comparison" not in k}
+assert len(later) == 6 and all(n == 0 for v in later.values() for n in v["hits"].values())
+assert all(n > 0 for n in F4["silent"]["gcrmn08.pdf, for comparison"]["hits"].values())
+# the calls that carry a term, in the words of their call as this page quotes them
+for k, t in D4["terms_of_calls"].items():
+    c = next(c for c in calls if c["id"] == k)
+    assert any(t["text"] in q["text"] for q in c["quotes"]), k
+    if t["from"]:
+        n = [int(v) for v in t["text"].replace("will be lost in ", "").replace(" years", "").split(" to ")]
+        assert [int(c["said"][:4]) + v for v in n] == [t["from"], t["to"]]
+
+# ---- all 64 settings at once: the sets that ask for standing or for the defined loss come last
+SETS = sorted((sub for n in range(len(conds) + 1) for sub in itertools.combinations(conds, n)),
+              key=lambda s_: (("standing" in s_) + ("size" in s_) > 0, len(s_), [conds.index(k) for k in s_]))
+grid = [{"set": list(s_), "blank": all(combos[w["id"] + "|" + "+".join(s_)]["first"] is None for w in WORDS)} for s_ in SETS]
+live = [g for g in grid if not g["blank"]]
+assert len(live) == 4 and all(not ({"standing", "size"} & set(g["set"])) for g in live) and len(grid) == 16
+firsts = sorted({v["first"] for v in combos.values() if v["first"]}, key=lambda i: when(next(c for c in calls if c["id"] == i)))
+
+# ---- the Field's reading 110 at a pinned commit: what each call rests on, the network's count, the half at its sources
+F110 = D4["field110"]
+RAW110 = f"https://raw.githubusercontent.com/frankbueltge/field-research/{F110['commit']}/{F110['dir']}/"
+TREE110 = f"https://github.com/frankbueltge/field-research/tree/{F110['commit']}/{F110['dir']}"
+c10b, c10sha = field("codes110.json", RAW110, CACHE.parent / "field110")
+C110 = json.loads(c10b)
+ID110 = {"OB16": "OBIT"}
+rests = {ID110.get(c["id"], c["id"]): c["rests"] for c in C110["calls"]}
+assert set(rests) == {c["id"] for c in calls}
+# two readings made apart: the calls the Field finds resting on a line are the calls this work finds applying a line stated first
+assert sorted(k for k, v in rests.items() if v == "line") == sorted(c["id"] for c in calls if c["met"]["criterion"])
+assert {c["year"]: c["share"] for c in C110["counted_at_90"]} == {2000: 27, 2004: 20, 2008: 19}
+half = next(c for c in C110["chain"] if c["to"] == "EDDY21")
+assert (half["from"], half["loss"], half["start"], half["end"]) == ("GTP25", 50, 1957, 2007)
+
 # the warming of the year the report's crossing falls in, on the Field's readings
 cross = R["crossing_1p2"]
 assert cross["gistemp_vs_1880_1900"] == cross["era5_vs_1850_1900"] == "2016" and cross["gistemp_trailing20"] is None
 y2016 = next(y for y in years if y["year"] == 2016)
 
 out = {
-    "work": "Whose Call", "state": 3, "built": "2026-12-22",
+    "work": "Whose Call", "state": 4, "built": "2026-12-22",
     "field": {"study": 107, "commit": FIELD_COMMIT, "tree": TREE, "results_sha256": rsha, "pixels_sha256": psha,
               "pixels": PIX["n"], "never": R["never_ge4_1986_2025"], "first_year": first_year,
               "noaa": R["noaa"], "crossing_1p2": cross, "twenty_year_mean_2006_2025": R["warming"].get("twenty_year_mean_2006_2025")},
@@ -267,6 +322,10 @@ out = {
                  "rule": R108["aims"]["rule"], "last_report_year": LAST, "fromday": fromday,
                  "best": {"code": best[3], "from": int(best[2]), "to": best[4]["to"], "loss": best[0], "lo": best[4]["lo"], "hi": best[4]["hi"]},
                  "hi_over_90": over90_hi},
+    "forecasts": FC, "counts": counts, "red_term": D4["red_term"], "terms_of_calls": D4["terms_of_calls"], "silent": F4["silent"],
+    "brings": D4["brings"], "after_check": D4["after_check"], "grid": grid, "firsts": firsts,
+    "field110": {"reading": 110, "commit": F110["commit"], "tree": TREE110, "codes_sha256": c10sha, "taken": F110["taken"], "rests": rests,
+                 "half": {k: half[k] for k in ("loss", "start", "end")}},
     "quotes_more": D2["quotes_more"], "quotes_check": D3["quotes_more"],
     "by_first": by_first,
     "facts": {
@@ -283,6 +342,10 @@ out = {
         "other_loss": other_end[0], "won_back": R109["least_best_regained"], "n_held": R109["after_sectors"]["held"], "n_tipped": sum("tipped" in c["says"] for c in calls), "n_past_or_tipped": sum(bool({"past", "tipped"} & set(c["says"])) for c in calls),
         "n_criterion": sum(c["met"]["criterion"] for c in calls), "n_settings": len(combos), "n_none": len(none_combos),
         "cells": n_cells, "agree": n_cells - len(differ), "n_moved": len(moved), "years_between": int(calls[-1]["said"][:4]) - int(calls[0]["said"][:4]),
+        "n_firsts": len(firsts), "n_blank": 4 * sum(g["blank"] for g in grid), "n_live": 4 * len(live), "n_terms": len(D4["terms_of_calls"]),
+        "n_line": sum(v == "line" for v in rests.values()), "half_from": half["start"], "half_to": half["end"],
+        "near_2000": fc["2000"]["near_to"]["share"], "near_2000_to": fc["2000"]["near_to"]["to"], "lost_2004": fc["2004"]["lost"], "lost_2008": fc["2008"]["lost"],
+        "near_2008": fc["2008"]["near"], "near_2008_from": fc["2008"]["near_to"]["from"], "near_2008_to": fc["2008"]["near_to"]["to"],
         "n_stated": len(stated), "car_c04": car["C04"]["loss"], "car_c03": car["C03"]["loss"], "car_c02": car["C02"]["loss"],
     },
 }

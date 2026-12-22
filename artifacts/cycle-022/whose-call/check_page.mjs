@@ -21,8 +21,10 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const words = (c) => { if (c.precision !== "day") return `the year ${c.said}`; const [y, m, d] = c.said.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const HOW = { any: "past saving, tipped or gone", past: "past saving", tipped: "past a tipping point", gone: "gone" };
 
+const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+
 const browser = await chromium.launch();
-for (const width of [1100, 390]) {
+await Promise.all([1100, 390].map(async (width) => {
   const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -102,7 +104,7 @@ for (const width of [1100, 390]) {
   // the call the answer names is in view on the scrolling line
   const inView = await page.evaluate(() => { const g = document.querySelector("#line .call[data-id=OR01] circle").getBoundingClientRect(), b = document.querySelector("#line").parentElement.getBoundingClientRect(); document.querySelector("#word button[data-w=any]").click(); for (const x of document.querySelectorAll("#conds button[aria-pressed=true]")) x.click(); const h = document.querySelector("#line .call[data-id=OR01] circle").getBoundingClientRect(); return h.left >= b.left && h.right <= b.right; });
   ok(inView, `${width}: the first call is out of view`);
-  const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#line text, #from text, #rec text")].filter((t) => t.textContent).map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
+  const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#line text, #from text, #rec text, #dated text")].filter((t) => t.textContent && t.getClientRects().length).map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
   ok(small >= 9.5, `${width}: figure text at ${small.toFixed(1)} px`);
 
   // the record's own day, every share in both counts
@@ -168,6 +170,94 @@ for (const width of [1100, 390]) {
     ok(W.quotes_more.some((m) => m.text.startsWith(t) || m.text === t), `${width}: ${q} ${t}`);
   }
 
+  // every setting at once (state 4): sixteen buttons in both readings, each against the codes, each setting the switches
+  for (const [k, v] of await page.$$eval("[data-w]", (els) => els.filter((e) => e.tagName === "SPAN").map((e) => [e.dataset.w, e.textContent]))) ok(COUNT[W.facts[k]] === v.toLowerCase(), `${width}: ${k} reads ${v}`);
+  for (const [id, t] of await page.$$eval("[data-day]", (els) => els.map((e) => [e.dataset.day, e.textContent]))) ok(t === words(id === W.ruling.id ? W.ruling : W.calls.find((c) => c.id === id)), `${width}: day of ${id} reads ${t}`);
+  ok((await page.$$("#all button")).length === W.words.length * 4, `${width}: buttons in the table of settings`);
+  const seen = new Set();
+  for (const reader of ["second", "kept"]) {
+    await page.click(`#reader button[data-r=${reader}]`);
+    const codes = W.codes[reader];
+    for (const b of await page.$$eval("#all button", (els) => els.map((e) => ({ ...e.dataset, text: e.textContent })))) {
+      const want = b.set.split("+").filter(Boolean);
+      const meet = W.calls.filter((c) => !c.context && codes[c.id].base && (b.w === "any" || codes[c.id][b.w]) && want.every((k) => codes[c.id][k]));
+      ok(b.first === (meet.length ? meet[0].id : "none"), `${width} ${reader}: table [${b.w}|${b.set}] ${b.first}`);
+      ok(meet.length ? b.text.startsWith(meet[0].said.slice(0, 4)) : b.text === "nobody", `${width} ${reader}: table text ${b.text}`);
+      if (reader === "kept" && meet.length) seen.add(meet[0].id);
+      const got = await page.evaluate(([w, set]) => {
+        document.querySelector(`#all button[data-w="${w}"][data-set="${set}"]`).click();
+        return { first: document.getElementById("answer").dataset.first, on: [...document.querySelectorAll("#conds button[aria-pressed=true]")].map((x) => x.dataset.c).join("+"), word: document.querySelector("#word button[aria-pressed=true]").dataset.w, lit: [...document.querySelectorAll("#all button[aria-pressed=true]")].map((x) => x.dataset.w + "|" + x.dataset.set).join() };
+      }, [b.w, b.set]);
+      ok(got.first === b.first && got.on === b.set && got.word === b.w && got.lit === `${b.w}|${b.set}`, `${width} ${reader}: table sets ${JSON.stringify(got)}`);
+    }
+  }
+  for (const reader of ["second", "kept"]) {
+    await page.click(`#reader button[data-r=${reader}]`);
+    const t = await page.textContent("#allsay"), codes = W.codes[reader], calls = W.calls.filter((c) => !c.context);
+    const firstOf = (w, want) => (calls.find((c) => codes[c.id].base && (w === "any" || codes[c.id][w]) && want.every((k) => codes[c.id][k])) || {}).id;
+    const f = { shown: [], rest: [] };
+    for (const w of W.words) for (let mask = 0; mask < 16; mask++) { const want = CONDS.filter((_, i) => mask & (1 << i)); f[want.includes("standing") || want.includes("size") ? "rest" : "shown"].push(firstOf(w.id, want)); }
+    const n = new Set(f.shown.filter(Boolean)).size, none = f.shown.filter((v) => !v).length;
+    ok(f.rest.every((v) => !v) && f.rest.length === W.facts.n_blank && f.shown.length === W.facts.n_live && t.includes(`The other ${f.rest.length} settings`) && t.includes("every one of them gives nobody"), `${width} ${reader}: ${t}`);
+    ok(t.includes(`These ${f.shown.length} settings give ${COUNT[n]} different first calls`) && t.includes(`and ${COUNT[none]} give`), `${width} ${reader}: ${t}`);
+    if (reader === "kept") ok(n === W.facts.n_firsts && seen.size === n && t.includes("Bradbury's of 2012; the report of October 2025."), `${width}: ${t}`);
+  }
+  ok(!seen.has("GTP25") && !seen.has("BR12") && W.calls.filter((c) => !c.context).length - seen.size === 2, `${width}: never first ${[...seen]}`);
+  await page.evaluate(() => document.querySelector('#all button[data-w="any"][data-set=""]').click());
+
+  // a date on it (state 4): each count, each term worked out here from the declared years, and what was counted inside it
+  const LAST_YEAR = 2026;
+  for (const f of W.forecasts) {
+    const got = await page.evaluate((id) => {
+      document.querySelector(`#dates button[data-d="${id}"]`).click();
+      const s = document.getElementById("date-say");
+      return { who: s.dataset.who, text: s.textContent, on: [...document.querySelectorAll("#dated .fc.on")].map((g) => g.dataset.id).join(), box: document.getElementById("youbox").getClientRects().length, lab: [...document.querySelectorAll("#dated .fc.on text")].map((t) => t.textContent) };
+    }, f.id);
+    const near = f.lost + f.near, from = f.year + f.near_in[0], to = f.year + f.near_in[1], far = near + f.far;
+    ok(got.who === f.id && got.on === f.id && got.box === 0, `${width} date ${f.id}: ${JSON.stringify(got)}`);
+    ok(got.text.includes(`${near} per cent between ${from} and ${to}`), `${width} date ${f.id}: term ${got.text}`);
+    ok(got.lab[0] === `${near} % by ${from}–${to}` && got.lab[1] === `${far} % by ${f.year + f.far_in[0]}–${f.year + f.far_in[1]}`, `${width} date ${f.id}: labels ${got.lab}`);
+    const inside = W.forecasts.filter((g) => g.year > f.year && g.year >= from && g.year <= to);
+    if (inside.length) for (const g of inside) ok(got.text.includes(String(g.year)) && got.text.includes(String(g.lost)), `${width} date ${f.id}: count of ${g.year} in ${got.text}`);
+    else ok(got.text.includes("no count by this rule") && got.text.includes(to < LAST_YEAR ? "are over" : `run out in ${to}`), `${width} date ${f.id}: ${got.text}`);
+  }
+  await page.click(`#dates button[data-d="${W.red_term.id}"]`);
+  const rt = await page.textContent("#date-say");
+  ok(rt.includes(`${W.red_term.share} per cent`) && rt.includes(`by ${W.red_term.term}`) && rt.includes(`${W.field109.area.low} to ${W.field109.area.high} per cent`), `${width}: red list term ${rt}`);
+  const dq = await page.textContent("#datequotes");
+  for (const f of [...W.forecasts, W.red_term]) for (const q of f.quotes) ok(dq.includes(q.text), `${width}: quotation missing ${q.text}`);
+  // the visitor's own call: said, moved, said again, taken back; it leaves nothing behind and touches none of the nine
+  await page.click('#dates button[data-d="you"]');
+  const you = async (y, press) => page.evaluate(([y, press]) => {
+    const r = document.getElementById("yourx");
+    if (y) { r.value = String(y); r.dispatchEvent(new Event("input")); }
+    if (press) document.getElementById("sayit").click();
+    const c = document.querySelector('#brings [data-you="date"]');
+    return { text: document.getElementById("date-say").textContent, said: document.getElementById("date-say").dataset.said, btn: document.getElementById("sayit").textContent, marks: [...document.querySelectorAll("#line .yours")].map((g) => g.textContent).join(), cell: c.textContent, v: c.parentElement.dataset.v, nine: document.querySelectorAll("#line .call[data-id]").length, stored: localStorage.length + sessionStorage.length + document.cookie.length };
+  }, [y, press]);
+  for (const y of [2027, 2050, 2080]) {
+    const a = await you(y, false), b = await you(null, true), c = await you(null, true);
+    ok(a.said === "0" && a.marks === "" && a.text.includes(`lost by ${y}`) && a.cell === `${y}, not yet said`, `${width} you ${y}: before ${JSON.stringify(a)}`);
+    ok(b.said === "1" && b.btn === "take it back" && b.marks.includes(`lost by ${y}`) && b.text.includes("the tenth call on this page") && b.cell === `${y}, and said`, `${width} you ${y}: said ${JSON.stringify(b)}`);
+    ok(c.said === "0" && c.btn === "say it" && c.marks === "" && c.nine === a.nine && a.nine === b.nine && c.stored === 0, `${width} you ${y}: taken back ${JSON.stringify(c)}`);
+  }
+  await you(null, true);
+  const moved = await you(2060, false);
+  ok(moved.said === "0" && moved.marks === "", `${width}: moving the date takes the call back`);
+  await you(2050, false);
+  await page.click('#dates button[data-d="2000"]');
+  const cellOff = await page.$eval('#brings [data-you="date"]', (c) => [c.textContent, c.parentElement.dataset.v]);
+  ok(cellOff[0] === "none until you set one" && cellOff[1] === "no", `${width}: the visitor's cell ${cellOff}`);
+  // what each brought: every mark, and the sentence that one column is full
+  const br = await page.$$eval("#brings tr[data-row]", (trs) => trs.map((t) => [t.dataset.row, Object.fromEntries([...t.querySelectorAll("td[data-who]")].map((d) => [d.dataset.who, d.dataset.v]))]));
+  ok(br.length === W.brings.rows.length, `${width}: ${br.length} rows brought`);
+  for (const [id, v] of br) { const r = W.brings.rows.find((x) => x.id === id); for (const k of ["red", "net", "rep"]) ok(v[k] === r[k][0], `${width}: ${id} ${k} ${v[k]}`); }
+  const full = ["red", "net", "rep", "you"].filter((k) => br.every(([, v]) => v[k] === "yes"));
+  ok(full.join() === "red" && (await page.textContent("#bringsay")).startsWith("One column is full"), `${width}: full columns ${full}`);
+  const aft = await page.$$eval("#after tr[class]", (trs) => trs.map((t) => [t.className, t.children[1].textContent]));
+  ok(aft.length === W.after_check.length && aft.every(([v, c], i) => v === W.after_check[i].v && c === W.after_check[i].claim), `${width}: corrections after the check`);
+  ok((await page.getAttribute("#fieldlink110", "href")) === W.field110.tree, `${width}: link to the Field's reading`);
+
   // the bars against the record
   const bars = await page.$$eval("#rec rect.bar title", (ts) => ts.map((t) => t.textContent));
   ok(bars.length === W.years.length, `${width}: ${bars.length} bars`);
@@ -187,7 +277,7 @@ for (const width of [1100, 390]) {
     await page.screenshot({ path: path.join(here, shot) });
   }
   await page.close();
-}
+}));
 await browser.close();
 console.log(`${checks} checks at 1100 and 390 px, ${failed} failed`);
 process.exit(failed ? 1 : 0);

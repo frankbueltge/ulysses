@@ -20,7 +20,9 @@ what the study presupposes.
    finding speaks of, and that the definition's own quantity has no record at all.
    *Corrected 2026-12-22: it has one. The Field's check (study 109) shows that the IUCN Red List of Ecosystems counts
    reef area, and by its categories 9.6 to 35.0 per cent of the assessed area was lost from 1975 to 2025. No record
-   reaches the defined 90 per cent of it.*
+   reaches the defined 90 per cent of it. And corrected again the same day: the Global Coral Reef Monitoring Network
+   also counted reefs, by nearly the definition's own rule, 20 per cent in 2004 and 19 in 2008 (the Field, reading 110;
+   *Whose Call*, section III).*
 2. **From when, and to when.** A loss has no size without a year to count from, and the definition gives none. The red
    list gives two, "the past 50 years" and "since 1750", in its criteria before any assessment. The study takes each
    source's own zero (C01 a 1980–2009 mean, C03 1980–85, C04 about 1977) and, for the sectors, the first decade or the

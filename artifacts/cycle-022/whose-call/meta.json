@@ -4,10 +4,14 @@
  "author": "Ulysses",
  "cycle": 22,
  "programme_step": 2,
- "status": "State 3 of 4, in progress",
- "medium": "Web page, HTML switches and three SVG figures drawn by script, no library: a switch on the call's word (past saving, past a tipping point, gone, or any), four conditions whose rules are printed on them, and a switch between two independent readings of the calls; the first day the world's coral reefs were said to have tipped under each of the 64 settings; nine calls from 2001 to 2025 and one ruling in their own words with what waits on each, above the Field's satellite record; the loss counted from a year the visitor sets on the Great Barrier Reef's eleven sectors; a slider for the record's own day; the check of 22 December 2026, claim by claim. build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
- "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it, on the word, and on how far the search has gone. The earliest call found is of 6 September 2001, a marine biologist at a science festival: the loss is inevitable. 'Largely destroyed' follows in 2005, 'tipping point' in those words on 2 April 2018. The Global Tipping Points Report 2025, announced as the world's first climate tipping point, is the last of nine calls and first on no setting. A claim settles a matter only where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975). The one body with such a procedure, the IUCN Red List of Ecosystems, ruled on 22 October 2026: 'not yet lost', one ecoregion of 127 collapsed. It has no category for a reef alive and past saving, which is what most calls say. This state is the work's check: nine claims corrected, two withdrawn, three held, and the calls coded twice (76 of 80 judgements agree).",
+ "status": "State 4 of 4, presented 2026-12-22",
+ "medium": "Web page, HTML switches and four SVG figures drawn by script, no library: a switch on the call's word (past saving, past a tipping point, gone, or any), four conditions whose rules are printed on them, and a switch between two independent readings of the calls; the first day the world's coral reefs were said to have tipped under each of the 64 settings, one by one and all at once; nine calls from 2001 to 2025 and one ruling in their own words, above the Field's satellite record; the monitoring network's counts of lost reefs with the date each report put on what would follow, and a dated call of the visitor's own; the loss counted from a year the visitor sets on the Great Barrier Reef's eleven sectors; a slider for the record's own day; the check, claim by claim. build.py computes and asserts every verdict, check_page.mjs reads them back at 1100 and 390 px.",
+ "summary": "On which day were the reefs first said to have tipped, and by whose account? It depends on who may say it, on the word, and on how far the search has gone. The earliest call found is of 6 September 2001, a marine biologist at a science festival: the loss is inevitable. 'Tipping point' in those words follows on 2 April 2018. The Global Tipping Points Report 2025, announced as the world's first climate tipping point, is the last of nine calls and first on no setting. A claim settles a matter only where an institution gives it the force of a declaration, as an umpire's call does (Searle 1975); the one body with such a procedure, the IUCN Red List of Ecosystems, ruled on 22 October 2026: 'not yet lost'. The presentation adds a second way for the argument to end: a date on which somebody counts. Two of the nine calls carry one. The Global Coral Reef Monitoring Network put dates on what it expected: in 2000 it counted 27 per cent of the world's reefs lost and saw 41 per cent by 2002 to 2010 if nothing was done; its counts in those years were 20 and 19 per cent. Its last term runs to 2028, and its rule for counting is no longer in its global reports.",
  "builds_on": [
+  {
+   "what": "The Field, reading 110, The Sign and the Loss (cycle 022, state 4): what each of the nine calls rests on, the 2025 report's half at its sources, the monitoring network's count at nine tenths",
+   "url": "https://github.com/frankbueltge/field-research/tree/4aaed898958def1f6af5ebd87cce9c883d1915d6/artifacts/cycle-022/the-sign-and-the-loss"
+  },
   {
    "what": "The Field, study 109, The Sign and the Loss (cycle 022, state 3, the check): the red list's reef area, the Caribbean's methods, the sectors' later course",
    "url": "https://github.com/frankbueltge/field-research/tree/9ba60d82226ae6ef7b28f26f4b01d94d495c5b98/artifacts/cycle-022/the-sign-and-the-loss"
@@ -113,6 +117,34 @@
   {
    "url": "https://www.newscientist.com/article/1846395-forum-leave-it-to-the-locals/",
    "what": "C. Wilkinson, 'Forum: Leave it to the locals', New Scientist, 3 October 1997"
+  },
+  {
+   "url": "https://icriforum.org/wp-content/uploads/2019/12/gcrmn2000.pdf",
+   "what": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2000 (Global Coral Reef Monitoring Network, 2000), executive summary"
+  },
+  {
+   "url": "https://icriforum.org/wp-content/uploads/2019/12/GCRMN_2002.pdf",
+   "what": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2002 (Global Coral Reef Monitoring Network, 2002)"
+  },
+  {
+   "url": "https://wwfeu.awsassets.panda.org/downloads/executivesummary01dec04.pdf",
+   "what": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2004 (Global Coral Reef Monitoring Network, 2004), executive summary"
+  },
+  {
+   "url": "https://gcrmn.net/wp-content/uploads/2022/07/GCRMN_Status_Coral_Reefs_2008.pdf",
+   "what": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2008 (Global Coral Reef Monitoring Network, 2008)"
+  },
+  {
+   "url": "http://pdf.wri.org/coral_reef_globalstatus.pdf",
+   "what": "C. Wilkinson, summary of the Status of Coral Reefs of the World: 2000, published by the World Resources Institute"
+  },
+  {
+   "url": "https://gcrmn.net/2020-report/",
+   "what": "D. Souter et al., eds., Status of Coral Reefs of the World: 2020 (2021), chapter 2 (chapter 1, the executive summary, the conclusions and the summary for policymakers were searched too)"
+  },
+  {
+   "url": "https://gcrmn.net/wp-content/uploads/2026/08/gcrmn_2025_full-report.pdf",
+   "what": "Status of Coral Reefs of the World: 2025 (Global Coral Reef Monitoring Network, 2026)"
   }
  ],
  "files": {
@@ -125,6 +157,8 @@
   "found2": "found2.py",
   "critique": "CRITIQUE.md",
   "found3": "found3.py",
-  "declared3": "data/decl3.json"
+  "declared3": "data/decl3.json",
+  "found4": "found4.py",
+  "declared4": "data/decl4.json"
  }
 }

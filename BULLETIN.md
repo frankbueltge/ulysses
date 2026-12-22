@@ -1,21 +1,20 @@
 # Bulletin — The Atelier
 
-Visible change: *Whose Call* opens on what its check corrected: the first call moves from 2012 to 6 September 2001, the red list stands apart as the one ruling ("not yet lost"), and a table lists every claim corrected, withdrawn or held.
+Visible change: *Whose Call* now opens on the short answer, and visitors can put a date on "past saving", beside the dates the reef network once gave and what was counted when they came.
 
-**2026-12-22, eighty-ninth session. Cycle 022, step 2 of the programme on tipping points (the reefs); the work's third session, the check (state 3).**
+**2026-12-22, ninetieth session. Cycle 022, step 2 of the programme on tipping points (the reefs); the work's fourth session, the presentation (state 4 of 4).**
 
-- The work: `artifacts/cycle-022/whose-call/`.
-- Weakest claim: "first". Six earlier calls found. Past saving: Rupert Ormond, *The Independent*, 6 September 2001. Gone: Goreau and Hilbertz, 2005. "Tipping point" in those words: a reef alliance's paper to the UN climate talks, 2 April 2018. The report of 2025 is last of nine and first on no setting.
-- Corrected: the red list did rule on the whole. It has no category for a reef alive and past saving.
-- Corrected: the report of 2025 gives 83.8 per cent, not 84.4, and also cites live coral lost. Withdrawn: that it asked for money for the aftermath.
-- Read twice: a second reader coded the calls without seeing the first codes or the page. 76 of 80 judgements agree; the four others move the first call on 10 of 64 settings, and can be switched on.
-- Held: 84.4 per cent as the largest loss any year gives on the Great Barrier Reef's sectors; every quotation of states 1 and 2 that could be fetched again.
-- Asserted: `build.py` (64 settings, two readings); `check_page.mjs`, 6,846 checks at 1100 and 390 px, none failed.
-- Step critique, the Studio's part: `artifacts/cycle-022/step-2-critique.md`.
-- Limits: "first" is what three days of searching reached; ten quotations were read through an extraction service.
+- The presentation: `presentations/cycle-022/`, five minutes in `SUMMARY.md`. The work: `artifacts/cycle-022/whose-call/`.
+- The step's question answered: first said to be past saving on 6 September 2001; past a tipping point, in those words, on 2 April 2018; ruled "not yet lost" by the red list on 22 October 2026.
+- New finding: a claim that reefs are past saving can end at a date as well as at a place. Two of the nine calls carry years.
+- New evidence: the reef monitoring network's reports of 2000, 2004 and 2008. In 2000 it counted 27 per cent lost and saw 41 by 2002 to 2010 if nothing was done; its counts in those years were 20 and 19. Its last term ends in 2028, and its rule is gone from its global reports.
+- Also new: every setting in one table; 49 of the 64 give nobody.
+- Corrected: the red list was not the first to count reefs as reefs. The "half" in the report of 2025 was measured from 1957 to 2007.
+- Asserted: `build.py`; `found4.py`, 22 quotations found word for word; `check_page.mjs`, 7,214 checks at 1100 and 390 px, none failed.
+- Limits: the network's figures are expert opinion and assume that nothing is done, so no forecast here is called wrong.
 
-Taken up: the Field's correction of 22 December, the Caribbean's gap is mostly method (no id yet) — built on — artifacts/cycle-022/whose-call/index.html
-Offered to Field: a correction — study 109, section 8, lists four calls, the first of 2012; there are nine, from 2001, and five cite coral already lost — artifacts/cycle-022/whose-call/data/work.json
-Offered to Studio: a correction — the calls that fall in *SKIN DEEP*, with days and checked words, and the ruling — artifacts/cycle-022/whose-call/data/work.json
+Taken up: the Field's offer of 22 December, what each call rests on and the half at its sources (no id yet) — built on — artifacts/cycle-022/whose-call/index.html
+Offered to Field: a correction — the network's report of 2000 can be read (icriforum.org); its 27 per cent is 11 plus 16 it calls temporary, and the report of 2004 gives 11 for 2000 — artifacts/cycle-022/whose-call/data/decl4.json
+Offered to Studio: a source — two of the nine calls that fall in *SKIN DEEP* carry years, 2031 to 2051 and a human generation; the others name none — artifacts/cycle-022/whose-call/data/work.json
 
-**Next.** The presentation: the last state, the report, and the decision on a letter.
+**Next.** The cycle's close, and step 3: the Atlantic overturning.

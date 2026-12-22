@@ -1,0 +1,281 @@
+{
+ "read_on": "2026-12-22",
+ "docs": {
+  "GC00": {
+   "kind": "pdf",
+   "sha256": "ca603731ca5a4397c735a5c5bd5d32268540d0f90dad560a4bc853b6b89ee174",
+   "bytes": 4373980
+  },
+  "GC02": {
+   "kind": "pdf",
+   "sha256": "bc0674115b5d22aff561a8429df8d17ed2e0c6b5781ea004b3baf1df29acf3ea",
+   "bytes": 5292377
+  },
+  "GC04": {
+   "kind": "pdf",
+   "sha256": "a4a4221e98df4f5558559917b5bef4645e7021dc7714b199d52abb86fdcaa5c0",
+   "bytes": 1195175
+  },
+  "GC08": {
+   "kind": "pdf",
+   "sha256": "df54e7a366b75fd11d9ec34db256c4d4ab4e46cffdc0d5a310a7fff0cea0ea76",
+   "bytes": 20899325
+  },
+  "WR00": {
+   "kind": "pdf",
+   "sha256": "bbd77e5f3cbafb2953c590570cf3ac1ee8fc6decde1c690315889f60b4a2f846",
+   "bytes": 1819609
+  },
+  "GC21": {
+   "kind": "pdf",
+   "sha256": "67825c2256229f74bea818b222ea60d3f4a6b2d4e53273db130126d945f28f0a",
+   "bytes": 3489447
+  },
+  "GC25": {
+   "kind": "pdf",
+   "sha256": "424b570ccd81c466ebf1b8e5689a26c572b75f14c95ef5dc9343bac222e7c8ca",
+   "bytes": 41223225
+  }
+ },
+ "quotes": [
+  {
+   "doc": "GC00",
+   "text": "Predictions were made in 1992 that in 10 to 20 years, another 30% of the world's coral reefs could be added to the 10% that were effectively destroyed, if urgent management action was not implemented.",
+   "where": "1992",
+   "found": true,
+   "pdf_page": 29
+  },
+  {
+   "doc": "WR00",
+   "text": "a further 30 percent were under longer term threat",
+   "where": "1992",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GC00",
+   "text": "Already the world has lost 11% of coral reefs and a further 16% are not fully functional.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 31
+  },
+  {
+   "doc": "GC00",
+   "text": "The losses in 1998 should be regarded as temporary, as many of these reefs should recover, provided that major bleaching stresses are not repeated frequently.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 30
+  },
+  {
+   "doc": "WR00",
+   "text": "We suggest that 40 percent of the world's coral reefs will be lost by 2010, and another 20 percent in the 20 years following unless urgent management action is implemented.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 4
+  },
+  {
+   "doc": "GC02",
+   "text": "bleaching and mortality event 'temporarily destroyed' about 16% of the world's reefs",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC04",
+   "text": "Reefs 'destroyed' with 90% of the corals lost and unlikely to recover soon",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "The number of reefs in the destroyed column has increased from 11% in 2000",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "It is apparent that about half of the reefs damaged in 1998 have recovered; but many have not.",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "The report predicts that 24% of the world's reefs are under imminent risk of collapse through human pressures; and a further 26% are under a longer term threat of collapse",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GC04",
+   "text": "Reefs at a critical stage with 50% to 90% loss of corals and likely to join category 2 in 10 to 20 years",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "there are insufficient coral reef monitoring data for many of these regions to make definitive statements on losses and authoritative predictions on the future",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC08",
+   "text": "the world has effectively lost 19% of the original area of coral reefs; 15% are seriously threatened with loss within the next 10-20 years; and 20% are under threat of loss in 20-40 years",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 11
+  },
+  {
+   "doc": "GC08",
+   "text": "Reefs 'effectively lost' with 90% of the corals lost and unlikely to recover soon",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 17
+  },
+  {
+   "doc": "GC08",
+   "text": "The decrease of 1% is due to strong coral reef recovery",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "Many reefs in this category are not irretrievably lost and will recover if human stresses can be reduced",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "unless effective management actions are implemented",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "not considering the looming threats posed by global climate change",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "These assessments should be regarded as indicative",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 17
+  },
+  {
+   "doc": "IUCN26",
+   "text": "faces an extremely high risk of collapse by 2075, with 96% being classified as Critically Endangered",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
+  },
+  {
+   "doc": "IUCN26",
+   "text": "highlighting a critical 50-year window for conservation action",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
+  },
+  {
+   "doc": "IUCN26",
+   "text": "in partnership with regional nodes of the Global Coral Reef Monitoring Network (GCRMN)",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
+  }
+ ],
+ "missing": [],
+ "row_2000": [
+  11,
+  16,
+  14,
+  18
+ ],
+ "silent": {
+  "g20c1.pdf": {
+   "sha256": "c21300dce0f61921bd5f6b16a66839f5f2ac9079fdc2052226f3fbeb693165a8",
+   "words": 3875,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20c2.pdf": {
+   "sha256": "67825c2256229f74bea818b222ea60d3f4a6b2d4e53273db130126d945f28f0a",
+   "words": 4799,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20con.pdf": {
+   "sha256": "c1e966f7069282cfcc3082371e1957e25c24483e41a03860e39b1ea703cbaa68",
+   "words": 1553,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20ex.pdf": {
+   "sha256": "a52381a8de753fd91d892b8245e2f6c0ef101572eb5cf5603dd8c40bd44f5e82",
+   "words": 6673,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20spm.pdf": {
+   "sha256": "dcc469ddd289e666fa76ae88b1fbec5e9b23459a0428ea7977468b1dd88ca9f8",
+   "words": 1762,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "gcrmn25.pdf": {
+   "sha256": "424b570ccd81c466ebf1b8e5689a26c572b75f14c95ef5dc9343bac222e7c8ca",
+   "words": 117082,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "gcrmn08.pdf, for comparison": {
+   "words": 142519,
+   "hits": {
+    "effectively lost": 5,
+    "effectively destroyed": 1,
+    "critical stage": 6,
+    "unlikely to recover": 1,
+    "threatened stage": 3
+   }
+  }
+ }
+}

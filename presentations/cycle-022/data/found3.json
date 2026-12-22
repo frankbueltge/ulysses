@@ -1,0 +1,389 @@
+{
+ "read_on": "2026-12-22",
+ "docs": {
+  "IND01": {
+   "kind": "html",
+   "sha256": "c5f74c6a214dea5029a1edcdf9039212089b7a90c52e51cca27389fba1e02f11",
+   "bytes": 253858
+  },
+  "GH05": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "the site reset this machine's connections; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "GO07": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "the site reset this machine's connections; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "VE09": {
+   "kind": "pdf",
+   "sha256": "3b93de19b8ee17d76b0a3af9613ba7175f41df139ea04fd072fa787ccebadb6f",
+   "bytes": 232831
+  },
+  "GU09": {
+   "kind": "html",
+   "sha256": "a85e053f9d996bd8a99e90c07ec0cce1204d09a0dfe9bc7d21cc3427de114adf",
+   "bytes": 274448
+  },
+  "GC18": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "the convention's server answered this machine with a browser check; read through a web extraction service on 2026-12-22, so not hashed"
+  },
+  "GH94": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "abstract only, read through a web search service on 2026-12-22, so not hashed"
+  },
+  "CB20": {
+   "kind": "html",
+   "sha256": "a36a6e740d8091fe7849f15932e1949baaa593b5d7293a03e7bb5c258cf540d0",
+   "bytes": 296677
+  },
+  "PK25": {
+   "kind": "pdf",
+   "sha256": "88299e993171b591aa4bc56dbf52a571ba22a24a23d7cd822d32a98f563a216b",
+   "bytes": 674170
+  },
+  "R25": {
+   "kind": "pdf",
+   "sha256": "947297c20a95f3c4c372d802ff887256777a4cfa400ed31d0f3c8fbdc77ca89b",
+   "bytes": 26750040
+  },
+  "EX25": {
+   "kind": "html",
+   "sha256": "12e6becf8f5457c7ae76ccb1ba55f2f214099c27665da8921c94c09c59c9665b",
+   "bytes": 106075
+  },
+  "IUCN26": {
+   "kind": "html",
+   "sha256": "1b67b274b58f9aba61d57676b0b542b5f91956bb59d3cc3ec405f7f56fa9ac63",
+   "bytes": 118949
+  },
+  "BL17": {
+   "kind": "extraction",
+   "sha256": null,
+   "how": "PubMed Central answered with a browser check; read through a web extraction service on 2026-12-20 (PMC5627190), so not hashed"
+  },
+  "WI97": {
+   "kind": "html",
+   "sha256": "99f7e8c43e84b2cd248c2ecdf585496b2650be4e8592ba66b13c93fd62d4d748",
+   "bytes": 190176
+  },
+  "OUT16": {
+   "kind": "html",
+   "sha256": "f2f13654c72d29eea1e87a5f95aa3895fdd71d0089a83757cd40127e37b41899",
+   "bytes": 697522
+  },
+  "SR15": {
+   "kind": "pdf",
+   "sha256": "0ae17a3b444aa9339de733c0e2386dbc867b989535d1ff2e419558c3ebb6a6eb",
+   "bytes": 818524
+  },
+  "ICRI24": {
+   "kind": "pdf",
+   "sha256": "c3840890c34f36632a1b7ca9ddc9da078f6a37546c2bcedd0759b625a1d5c7c9",
+   "bytes": 110879
+  },
+  "CRW": {
+   "kind": "html",
+   "sha256": "d48ccb9c370ee02e46c5db311665f9a7d7f2b1a22d474f08e6fb3018ebd11b13",
+   "bytes": 25234
+  },
+  "BR12": {
+   "kind": "html",
+   "sha256": "607a9061ed284b7400fd3ab849527ac36e9e43504053d3f9e0f9accd86cd1edb",
+   "bytes": 211943
+  },
+  "RLE22": {
+   "kind": "pdf",
+   "sha256": "07c510907426bdcb27051d4ea93d39d756225953ee4d5d52f0702c0cbc06cbc2",
+   "bytes": 519849
+  }
+ },
+ "quotes": [
+  {
+   "doc": "IND01",
+   "text": "I find it very hard to avoid the conclusion that it is inevitable that most coral in almost all coral-reef areas will be lost in 30 to 50 years.",
+   "where": "OR01",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IND01",
+   "text": "I cannot see what can be done about it given that there is something like a 50-year time-lag between us trying to control carbon dioxide emissions and the temperature of the oceans actually beginning to alter.",
+   "where": "OR01",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GH05",
+   "text": "The world's coral reefs have already been largely destroyed by pollution, disease, and global warming",
+   "where": "GH05",
+   "found": "extraction"
+  },
+  {
+   "doc": "GH05",
+   "text": "Even if all use of carbon based fuels and Portland cement production ended overnight, reefs would still be doomed",
+   "where": "GH05",
+   "found": "extraction"
+  },
+  {
+   "doc": "GO07",
+   "text": "REEFS REMAIN, BUT THEY ARE MOSTLY DEAD AND ERODING, NOT GROWING",
+   "where": "GH05",
+   "found": "extraction"
+  },
+  {
+   "doc": "GH05",
+   "text": "the critically urgent need to restore damaged reefs",
+   "where": "GH05",
+   "found": "extraction"
+  },
+  {
+   "doc": "VE09",
+   "text": "allowing a lag-time of 10 years for sea temperatures to respond, most reefs world-wide are committed to an irreversible decline",
+   "where": "VE09",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GU09",
+   "text": "we believe that a safe level for CO2 is below 350 parts per million",
+   "where": "VE09",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "VE09",
+   "text": "Already an estimated 19% of the world's coral reefs have been lost",
+   "where": "VE09",
+   "found": true,
+   "pdf_page": 2
+  },
+  {
+   "doc": "VE09",
+   "text": "only drastic action starting now will prevent wholesale destruction of reefs",
+   "where": "VE09",
+   "found": true,
+   "pdf_page": 6
+  },
+  {
+   "doc": "VE09",
+   "text": "to return to a safe level for corals will demand maintaining, enhancing and probably creating carbon dioxide sinks in addition to strong cuts to CO2 emissions",
+   "where": "VE09",
+   "found": true,
+   "pdf_page": 6
+  },
+  {
+   "doc": "GC18",
+   "text": "the global temperature tipping point world-wide had been suddenly passed in the 1980s",
+   "where": "GC18",
+   "found": "extraction"
+  },
+  {
+   "doc": "GC18",
+   "text": "Most corals in the world died from heat shock after the 1980s, when the world passed the tipping point temperature threshold for mass coral bleaching.",
+   "where": "GC18",
+   "found": "extraction"
+  },
+  {
+   "doc": "GH94",
+   "text": "followed positive anomalies more than 1 deg C above long-term monthly averages",
+   "where": "GC18",
+   "found": "extraction"
+  },
+  {
+   "doc": "GC18",
+   "text": "For coral reefs to survive global warming must be rapidly reversed.",
+   "where": "GC18",
+   "found": "extraction"
+  },
+  {
+   "doc": "GC18",
+   "text": "Governments must rapidly change course for this to happen.",
+   "where": "GC18",
+   "found": "extraction"
+  },
+  {
+   "doc": "CB20",
+   "text": "Eakin says “we’ve already reached” a tipping point for corals on a global basis because of climate change",
+   "where": "EA20",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "CB20",
+   "text": "the Great Barrier Reef lost half of its corals in just two years",
+   "where": "EA20",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "PK25",
+   "text": "These tipping point thresholds have already been exceeded, and therefore these systems are in an overshoot state",
+   "where": "PK25",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "PK25",
+   "text": "with approximately 50 % of global live coral cover lost",
+   "where": "PK25",
+   "found": true,
+   "pdf_page": 2
+  },
+  {
+   "doc": "PK25",
+   "text": "are reliant on policy actions to bring stressor levels back within tipping point limits",
+   "where": "PK25",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "PK25",
+   "text": "are reliant on policy actions to bring stressor levels back within tipping point limits",
+   "where": "PK25",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "R25",
+   "text": "warm-water coral reefs are crossing their thermal tipping point and experiencing unprecedented dieback",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 7
+  },
+  {
+   "doc": "R25",
+   "text": "such as those for warm-water coral reefs and the ice sheets may have already been crossed",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 142
+  },
+  {
+   "doc": "R25",
+   "text": "This demonstrates that coral reefs have crossed the estimated 1.2°C tipping point threshold and are now in an overshoot state requiring urgent policy action to reduce stressor levels below critical thresholds",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 159
+  },
+  {
+   "doc": "R25",
+   "text": "an estimated 50% of global live coral cover lost over the last 50 years",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 264
+  },
+  {
+   "doc": "R25",
+   "text": "Returning global mean warming below 1.2°C with a minimal overshoot period and eventually returning to 1°C above preindustrial is essential for retaining functional warmwater coral reefs at meaningful scale",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 43
+  },
+  {
+   "doc": "EX25",
+   "text": "I welcome the Global Tipping Points Report as a positive and timely response to our invitation.",
+   "where": "GTP25",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "Despite serious pressure, coral reef ecosystems in most parts of the world are not yet lost.",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "the Western Galápagos Islands, already classified as Collapsed since the 1982-83 El Niño event",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "spanning 127 tropical and subtropical ecoregions, and encompassing 188,362 km2 of coral reefs globally",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "faces an extremely high risk of collapse by 2075, with 96% being classified as Critically Endangered",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "Based solely on observed changes over the past 50 years and excluding future climate projections, 24% would be Critically Endangered rather than 96%.",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "BL17",
+   "text": "an ecosystem is Collapsed when it is virtually certain that its defining biotic or abiotic features are lost from all occurrences, and the characteristic native biota are no longer sustained",
+   "where": "RLE26",
+   "found": "extraction"
+  },
+  {
+   "doc": "IUCN26",
+   "text": "It is not too late to give coral reefs a chance to recover",
+   "where": "RLE26",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "R25",
+   "text": "83.8 per cent of the world's coral reef area as of May 2025",
+   "where": "the heat-stress figure the report gives",
+   "found": true,
+   "pdf_page": 159
+  },
+  {
+   "doc": "EX25",
+   "text": "as world reaches first climate tipping point",
+   "where": "the university's headline",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "R25",
+   "text": "Authors: Paul Pearce-Kelly",
+   "where": "the reef chapter's first author",
+   "found": true,
+   "pdf_page": 261
+  },
+  {
+   "doc": "R25",
+   "text": "Reviewers: David O. Obura, Chris T. Perry",
+   "where": "the reef chapter's reviewers",
+   "found": true,
+   "pdf_page": 261
+  },
+  {
+   "doc": "WI97",
+   "text": "are now beyond redemption",
+   "where": "a call of a part, left out by the base rule",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "IUCN26",
+   "text": "four out of the 127 ecoregions that remain Data Deficient",
+   "where": "the rest of the count",
+   "found": true,
+   "pdf_page": 1
+  }
+ ],
+ "missing": [],
+ "again": {
+  "checked": 26,
+  "missing": 0
+ }
+}

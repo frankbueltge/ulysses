@@ -1,6 +1,6 @@
 {
  "work": "Whose Call",
- "state": 3,
+ "state": 4,
  "built": "2026-12-22",
  "field": {
   "study": 107,
@@ -1525,6 +1525,69 @@
    "short": "Wilkinson 1997",
    "sha256": "99f7e8c43e84b2cd248c2ecdf585496b2650be4e8592ba66b13c93fd62d4d748",
    "bytes": 190176
+  },
+  "GC00": {
+   "cite": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2000 (Global Coral Reef Monitoring Network, 2000), executive summary",
+   "url": "https://icriforum.org/wp-content/uploads/2019/12/gcrmn2000.pdf",
+   "file": "gcrmn00.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2000",
+   "sha256": "ca603731ca5a4397c735a5c5bd5d32268540d0f90dad560a4bc853b6b89ee174",
+   "bytes": 4373980
+  },
+  "GC02": {
+   "cite": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2002 (Global Coral Reef Monitoring Network, 2002)",
+   "url": "https://icriforum.org/wp-content/uploads/2019/12/GCRMN_2002.pdf",
+   "file": "gcrmn02.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2002",
+   "sha256": "bc0674115b5d22aff561a8429df8d17ed2e0c6b5781ea004b3baf1df29acf3ea",
+   "bytes": 5292377
+  },
+  "GC04": {
+   "cite": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2004 (Global Coral Reef Monitoring Network, 2004), executive summary",
+   "url": "https://wwfeu.awsassets.panda.org/downloads/executivesummary01dec04.pdf",
+   "file": "gcrmn04.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2004",
+   "sha256": "a4a4221e98df4f5558559917b5bef4645e7021dc7714b199d52abb86fdcaa5c0",
+   "bytes": 1195175
+  },
+  "GC08": {
+   "cite": "C. Wilkinson, ed., Status of Coral Reefs of the World: 2008 (Global Coral Reef Monitoring Network, 2008)",
+   "url": "https://gcrmn.net/wp-content/uploads/2022/07/GCRMN_Status_Coral_Reefs_2008.pdf",
+   "file": "gcrmn08.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2008",
+   "sha256": "df54e7a366b75fd11d9ec34db256c4d4ab4e46cffdc0d5a310a7fff0cea0ea76",
+   "bytes": 20899325
+  },
+  "WR00": {
+   "cite": "C. Wilkinson, summary of the Status of Coral Reefs of the World: 2000, published by the World Resources Institute",
+   "url": "http://pdf.wri.org/coral_reef_globalstatus.pdf",
+   "file": "wri00.pdf",
+   "kind": "pdf",
+   "short": "Wilkinson's summary, 2000",
+   "sha256": "bbd77e5f3cbafb2953c590570cf3ac1ee8fc6decde1c690315889f60b4a2f846",
+   "bytes": 1819609
+  },
+  "GC21": {
+   "cite": "D. Souter et al., eds., Status of Coral Reefs of the World: 2020 (2021), chapter 2 (chapter 1, the executive summary, the conclusions and the summary for policymakers were searched too)",
+   "url": "https://gcrmn.net/2020-report/",
+   "file": "g20c2.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2020",
+   "sha256": "67825c2256229f74bea818b222ea60d3f4a6b2d4e53273db130126d945f28f0a",
+   "bytes": 3489447
+  },
+  "GC25": {
+   "cite": "Status of Coral Reefs of the World: 2025 (Global Coral Reef Monitoring Network, 2026)",
+   "url": "https://gcrmn.net/wp-content/uploads/2026/08/gcrmn_2025_full-report.pdf",
+   "file": "gcrmn25.pdf",
+   "kind": "pdf",
+   "short": "Status of Coral Reefs 2025",
+   "sha256": "424b570ccd81c466ebf1b8e5689a26c572b75f14c95ef5dc9343bac222e7c8ca",
+   "bytes": 41223225
   }
  },
  "quotes_found": [
@@ -2069,6 +2132,160 @@
    "where": "the rest of the count",
    "found": true,
    "pdf_page": 1
+  },
+  {
+   "doc": "GC00",
+   "text": "Predictions were made in 1992 that in 10 to 20 years, another 30% of the world's coral reefs could be added to the 10% that were effectively destroyed, if urgent management action was not implemented.",
+   "where": "1992",
+   "found": true,
+   "pdf_page": 29
+  },
+  {
+   "doc": "WR00",
+   "text": "a further 30 percent were under longer term threat",
+   "where": "1992",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GC00",
+   "text": "Already the world has lost 11% of coral reefs and a further 16% are not fully functional.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 31
+  },
+  {
+   "doc": "GC00",
+   "text": "The losses in 1998 should be regarded as temporary, as many of these reefs should recover, provided that major bleaching stresses are not repeated frequently.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 30
+  },
+  {
+   "doc": "WR00",
+   "text": "We suggest that 40 percent of the world's coral reefs will be lost by 2010, and another 20 percent in the 20 years following unless urgent management action is implemented.",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 4
+  },
+  {
+   "doc": "GC02",
+   "text": "bleaching and mortality event 'temporarily destroyed' about 16% of the world's reefs",
+   "where": "2000",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC04",
+   "text": "Reefs 'destroyed' with 90% of the corals lost and unlikely to recover soon",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "The number of reefs in the destroyed column has increased from 11% in 2000",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "It is apparent that about half of the reefs damaged in 1998 have recovered; but many have not.",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "The report predicts that 24% of the world's reefs are under imminent risk of collapse through human pressures; and a further 26% are under a longer term threat of collapse",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 1
+  },
+  {
+   "doc": "GC04",
+   "text": "Reefs at a critical stage with 50% to 90% loss of corals and likely to join category 2 in 10 to 20 years",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC04",
+   "text": "there are insufficient coral reef monitoring data for many of these regions to make definitive statements on losses and authoritative predictions on the future",
+   "where": "2004",
+   "found": true,
+   "pdf_page": 3
+  },
+  {
+   "doc": "GC08",
+   "text": "the world has effectively lost 19% of the original area of coral reefs; 15% are seriously threatened with loss within the next 10-20 years; and 20% are under threat of loss in 20-40 years",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 11
+  },
+  {
+   "doc": "GC08",
+   "text": "Reefs 'effectively lost' with 90% of the corals lost and unlikely to recover soon",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 17
+  },
+  {
+   "doc": "GC08",
+   "text": "The decrease of 1% is due to strong coral reef recovery",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "Many reefs in this category are not irretrievably lost and will recover if human stresses can be reduced",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "unless effective management actions are implemented",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "not considering the looming threats posed by global climate change",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 15
+  },
+  {
+   "doc": "GC08",
+   "text": "These assessments should be regarded as indicative",
+   "where": "2008",
+   "found": true,
+   "pdf_page": 17
+  },
+  {
+   "doc": "IUCN26",
+   "text": "faces an extremely high risk of collapse by 2075, with 96% being classified as Critically Endangered",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
+  },
+  {
+   "doc": "IUCN26",
+   "text": "highlighting a critical 50-year window for conservation action",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
+  },
+  {
+   "doc": "IUCN26",
+   "text": "in partnership with regional nodes of the Global Coral Reef Monitoring Network (GCRMN)",
+   "where": "red list",
+   "found": true,
+   "pdf_page": null
   }
  ],
  "searle": [
@@ -11037,6 +11254,676 @@
    ]
   ]
  },
+ "forecasts": [
+  {
+   "id": "1992",
+   "year": 1992,
+   "said": "in 1992, at a symposium in Guam",
+   "lost": 10,
+   "near": 30,
+   "near_in": [
+    10,
+    20
+   ],
+   "far": 30,
+   "far_in": [
+    20,
+    40
+   ],
+   "says": "In 1992 Clive Wilkinson, later the network's coordinator, put 10 per cent of the world's reefs as effectively lost, and a further 30 per cent as following in 10 to 20 years.",
+   "quotes": [
+    {
+     "doc": "GC00",
+     "text": "Predictions were made in 1992 that in 10 to 20 years, another 30% of the world's coral reefs could be added to the 10% that were effectively destroyed, if urgent management action was not implemented.",
+     "role": "the term of 1992, as the report of 2000 gives it"
+    },
+    {
+     "doc": "WR00",
+     "text": "a further 30 percent were under longer term threat",
+     "role": "and the longer one, 20 to 40 years"
+    }
+   ],
+   "near_to": {
+    "share": 40,
+    "from": 2002,
+    "to": 2012
+   },
+   "far_to": {
+    "share": 70,
+    "from": 2012,
+    "to": 2032
+   },
+   "counted_in_term": [
+    {
+     "year": 2004,
+     "lost": 20,
+     "temporary": 0
+    },
+    {
+     "year": 2008,
+     "lost": 19,
+     "temporary": 0
+    }
+   ]
+  },
+  {
+   "id": "2000",
+   "year": 2000,
+   "said": "in its report of 2000",
+   "lost": 27,
+   "temporary": 16,
+   "near": 14,
+   "near_in": [
+    2,
+    10
+   ],
+   "far": 18,
+   "far_in": [
+    10,
+    30
+   ],
+   "says": "In 2000 the network counted 27 per cent as lost, 16 of them killed by the heat of 1998, and put a further 14 per cent at a critical stage, lost in 2 to 10 years.",
+   "row": [
+    11,
+    16,
+    14,
+    18
+   ],
+   "quotes": [
+    {
+     "doc": "GC00",
+     "text": "Already the world has lost 11% of coral reefs and a further 16% are not fully functional.",
+     "role": "the count of 2000"
+    },
+    {
+     "doc": "GC00",
+     "text": "The losses in 1998 should be regarded as temporary, as many of these reefs should recover, provided that major bleaching stresses are not repeated frequently.",
+     "role": "and its doubt about 16 of the 27"
+    },
+    {
+     "doc": "WR00",
+     "text": "We suggest that 40 percent of the world's coral reefs will be lost by 2010, and another 20 percent in the 20 years following unless urgent management action is implemented.",
+     "role": "the term, in its editor's summary"
+    },
+    {
+     "doc": "GC02",
+     "text": "bleaching and mortality event 'temporarily destroyed' about 16% of the world's reefs",
+     "role": "the report of 2002, on the same 16"
+    }
+   ],
+   "near_to": {
+    "share": 41,
+    "from": 2002,
+    "to": 2010
+   },
+   "far_to": {
+    "share": 59,
+    "from": 2010,
+    "to": 2030
+   },
+   "counted_in_term": [
+    {
+     "year": 2004,
+     "lost": 20,
+     "temporary": 0
+    },
+    {
+     "year": 2008,
+     "lost": 19,
+     "temporary": 0
+    }
+   ]
+  },
+  {
+   "id": "2004",
+   "year": 2004,
+   "said": "in its report of 2004",
+   "lost": 20,
+   "near": 24,
+   "near_in": [
+    10,
+    20
+   ],
+   "far": 26,
+   "far_in": [
+    20,
+    40
+   ],
+   "says": "In 2004 the network counted 20 per cent as destroyed, now by a written rule of nine tenths of the corals, and put a further 24 per cent at a critical stage, joining them in 10 to 20 years.",
+   "quotes": [
+    {
+     "doc": "GC04",
+     "text": "Reefs 'destroyed' with 90% of the corals lost and unlikely to recover soon",
+     "role": "its line"
+    },
+    {
+     "doc": "GC04",
+     "text": "The number of reefs in the destroyed column has increased from 11% in 2000",
+     "role": "the 27 per cent of 2000, taken back to 11"
+    },
+    {
+     "doc": "GC04",
+     "text": "It is apparent that about half of the reefs damaged in 1998 have recovered; but many have not.",
+     "role": "why"
+    },
+    {
+     "doc": "GC04",
+     "text": "The report predicts that 24% of the world's reefs are under imminent risk of collapse through human pressures; and a further 26% are under a longer term threat of collapse",
+     "role": "what would follow"
+    },
+    {
+     "doc": "GC04",
+     "text": "Reefs at a critical stage with 50% to 90% loss of corals and likely to join category 2 in 10 to 20 years",
+     "role": "the term"
+    },
+    {
+     "doc": "GC04",
+     "text": "there are insufficient coral reef monitoring data for many of these regions to make definitive statements on losses and authoritative predictions on the future",
+     "role": "and what it says of its own standing"
+    }
+   ],
+   "near_to": {
+    "share": 44,
+    "from": 2014,
+    "to": 2024
+   },
+   "far_to": {
+    "share": 70,
+    "from": 2024,
+    "to": 2044
+   },
+   "counted_in_term": []
+  },
+  {
+   "id": "2008",
+   "year": 2008,
+   "said": "in its report of 2008",
+   "lost": 19,
+   "near": 15,
+   "near_in": [
+    10,
+    20
+   ],
+   "far": 20,
+   "far_in": [
+    20,
+    40
+   ],
+   "says": "In 2008 the network counted 19 per cent as effectively lost, by the same rule, and put a further 15 per cent at a critical stage, joining them in 10 to 20 years.",
+   "quotes": [
+    {
+     "doc": "GC08",
+     "text": "the world has effectively lost 19% of the original area of coral reefs; 15% are seriously threatened with loss within the next 10-20 years; and 20% are under threat of loss in 20-40 years",
+     "role": "the count and the terms"
+    },
+    {
+     "doc": "GC08",
+     "text": "Reefs 'effectively lost' with 90% of the corals lost and unlikely to recover soon",
+     "role": "its line"
+    },
+    {
+     "doc": "GC08",
+     "text": "The decrease of 1% is due to strong coral reef recovery",
+     "role": "why the count fell"
+    },
+    {
+     "doc": "GC08",
+     "text": "Many reefs in this category are not irretrievably lost and will recover if human stresses can be reduced",
+     "role": "and what 'lost' did not mean"
+    },
+    {
+     "doc": "GC08",
+     "text": "unless effective management actions are implemented",
+     "role": "the condition"
+    },
+    {
+     "doc": "GC08",
+     "text": "not considering the looming threats posed by global climate change",
+     "role": "and what it leaves out"
+    },
+    {
+     "doc": "GC08",
+     "text": "These assessments should be regarded as indicative",
+     "role": "and what it says of its own standing"
+    }
+   ],
+   "near_to": {
+    "share": 34,
+    "from": 2018,
+    "to": 2028
+   },
+   "far_to": {
+    "share": 54,
+    "from": 2028,
+    "to": 2048
+   },
+   "counted_in_term": []
+  }
+ ],
+ "counts": [
+  {
+   "year": 1992,
+   "lost": 10,
+   "temporary": 0
+  },
+  {
+   "year": 2000,
+   "lost": 27,
+   "temporary": 16
+  },
+  {
+   "year": 2004,
+   "lost": 20,
+   "temporary": 0
+  },
+  {
+   "year": 2008,
+   "lost": 19,
+   "temporary": 0
+  }
+ ],
+ "red_term": {
+  "id": "2026",
+  "said_year": 2026,
+  "term": 2075,
+  "share": 96,
+  "of": 127,
+  "says": "In 2026 the red list, another body with another rule, called 96 per cent of its 127 reef ecosystems Critically Endangered: a risk of collapse by 2075, not a loss.",
+  "quotes": [
+   {
+    "doc": "IUCN26",
+    "text": "faces an extremely high risk of collapse by 2075, with 96% being classified as Critically Endangered",
+    "role": "a risk, with its date"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "highlighting a critical 50-year window for conservation action",
+    "role": "and what the date is for"
+   },
+   {
+    "doc": "IUCN26",
+    "text": "in partnership with regional nodes of the Global Coral Reef Monitoring Network (GCRMN)",
+    "role": "where the network went"
+   }
+  ]
+ },
+ "terms_of_calls": {
+  "OR01": {
+   "text": "will be lost in 30 to 50 years",
+   "from": 2031,
+   "to": 2051
+  },
+  "BR12": {
+   "text": "within a human generation",
+   "from": null,
+   "to": null
+  }
+ },
+ "silent": {
+  "g20c1.pdf": {
+   "sha256": "c21300dce0f61921bd5f6b16a66839f5f2ac9079fdc2052226f3fbeb693165a8",
+   "words": 3875,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20c2.pdf": {
+   "sha256": "67825c2256229f74bea818b222ea60d3f4a6b2d4e53273db130126d945f28f0a",
+   "words": 4799,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20con.pdf": {
+   "sha256": "c1e966f7069282cfcc3082371e1957e25c24483e41a03860e39b1ea703cbaa68",
+   "words": 1553,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20ex.pdf": {
+   "sha256": "a52381a8de753fd91d892b8245e2f6c0ef101572eb5cf5603dd8c40bd44f5e82",
+   "words": 6673,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "g20spm.pdf": {
+   "sha256": "dcc469ddd289e666fa76ae88b1fbec5e9b23459a0428ea7977468b1dd88ca9f8",
+   "words": 1762,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "gcrmn25.pdf": {
+   "sha256": "424b570ccd81c466ebf1b8e5689a26c572b75f14c95ef5dc9343bac222e7c8ca",
+   "words": 117082,
+   "hits": {
+    "effectively lost": 0,
+    "effectively destroyed": 0,
+    "critical stage": 0,
+    "unlikely to recover": 0,
+    "threatened stage": 0
+   }
+  },
+  "gcrmn08.pdf, for comparison": {
+   "words": 142519,
+   "hits": {
+    "effectively lost": 5,
+    "effectively destroyed": 1,
+    "critical stage": 6,
+    "unlikely to recover": 1,
+    "threatened stage": 3
+   }
+  }
+ },
+ "brings": {
+  "who": [
+   [
+    "red",
+    "the red list",
+    "2026"
+   ],
+   [
+    "net",
+    "the network",
+    "2004 and 2008"
+   ],
+   [
+    "rep",
+    "the tipping report",
+    "2025"
+   ]
+  ],
+  "rows": [
+   {
+    "id": "place",
+    "label": "a place to say it from",
+    "red": [
+     "yes",
+     "the verdict of its own published procedure"
+    ],
+    "net": [
+     "no",
+     "by its own word: its figures “should be regarded as indicative”"
+    ],
+    "rep": [
+     "no",
+     "a report that a conference presidency welcomed"
+    ],
+    "you": [
+     "no",
+     "this page is not a place"
+    ]
+   },
+   {
+    "id": "line",
+    "label": "a line written first",
+    "red": [
+     "yes",
+     "collapsed: its defining features “are lost from all occurrences”"
+    ],
+    "net": [
+     "yes",
+     "“90% of the corals lost and unlikely to recover soon”"
+    ],
+    "rep": [
+     "yes",
+     "1.2°C, a line for the warming and not for the reefs"
+    ],
+    "you": [
+     "yes",
+     "nine tenths, borrowed from the threshold's definition"
+    ]
+   },
+   {
+    "id": "count",
+    "label": "a count of reefs",
+    "red": [
+     "yes",
+     "of reef area, from surveyed sites"
+    ],
+    "net": [
+     "yes",
+     "of reef area, by the opinion of its contributors; the last is of 2008"
+    ],
+    "rep": [
+     "part",
+     "of coral, not of reefs, and cited from others: half"
+    ],
+    "you": [
+     "no",
+     "nobody counts for you"
+    ]
+   },
+   {
+    "id": "years",
+    "label": "the years it counts between",
+    "red": [
+     "yes",
+     "1975 to 2025, or since 1750"
+    ],
+    "net": [
+     "no",
+     "“the original area of coral reefs”, no year"
+    ],
+    "rep": [
+     "part",
+     "“the last 50 years”; at its source, 1957 to 2007"
+    ],
+    "you": [
+     "no",
+     "not said"
+    ]
+   },
+   {
+    "id": "date",
+    "label": "a date for what is to come",
+    "red": [
+     "yes",
+     "2075, for a risk"
+    ],
+    "net": [
+     "yes",
+     "10 to 20 years, for what is “likely”; from 2008, that is 2018 to 2028"
+    ],
+    "rep": [
+     "no",
+     "none in the words of its call"
+    ],
+    "you": [
+     "yes",
+     ""
+    ]
+   }
+  ]
+ },
+ "after_check": [
+  {
+   "v": "corrected",
+   "claim": "State 3: the nearest count of reefs as reefs is the red list's.",
+   "found": "The monitoring network counted them until 2008, by nearly the definition's own rule: nine tenths of the corals lost and unlikely to recover soon. The Field found it; this work then read the reports of 2000 to 2008 themselves.",
+   "src": [
+    "GC04",
+    "GC08"
+   ],
+   "field": "reading 110"
+  },
+  {
+   "v": "corrected",
+   "claim": "State 3: the calls of 2025 count half the world's coral as lost in 50 years.",
+   "found": "The words are the report's. At the source it credits, the half runs from 1957 to 2007.",
+   "src": [
+    "R25"
+   ],
+   "field": "reading 110"
+  }
+ ],
+ "grid": [
+  {
+   "set": [],
+   "blank": false
+  },
+  {
+   "set": [
+    "criterion"
+   ],
+   "blank": false
+  },
+  {
+   "set": [
+    "loss"
+   ],
+   "blank": false
+  },
+  {
+   "set": [
+    "criterion",
+    "loss"
+   ],
+   "blank": false
+  },
+  {
+   "set": [
+    "standing"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "criterion"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "loss"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "criterion",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "loss",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "criterion",
+    "loss"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "criterion",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "loss",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "criterion",
+    "loss",
+    "size"
+   ],
+   "blank": true
+  },
+  {
+   "set": [
+    "standing",
+    "criterion",
+    "loss",
+    "size"
+   ],
+   "blank": true
+  }
+ ],
+ "firsts": [
+  "OR01",
+  "GH05",
+  "VE09",
+  "OBIT",
+  "GC18",
+  "EA20",
+  "PK25"
+ ],
+ "field110": {
+  "reading": 110,
+  "commit": "4aaed898958def1f6af5ebd87cce9c883d1915d6",
+  "tree": "https://github.com/frankbueltge/field-research/tree/4aaed898958def1f6af5ebd87cce9c883d1915d6/artifacts/cycle-022/the-sign-and-the-loss",
+  "codes_sha256": "3b26ec1e30900e53f4b3918a343fd52e291850b8fc71264d43d27466aa1573cb",
+  "taken": "reading 110 of 22 December 2026: what each call rests on, the network's count at 90 per cent, and the half followed to its sources",
+  "rests": {
+   "OR01": "cause",
+   "GH05": "coral",
+   "VE09": "line",
+   "BR12": "cause",
+   "OBIT": "coral",
+   "GC18": "line",
+   "EA20": "coral",
+   "PK25": "line",
+   "GTP25": "line"
+  },
+  "half": {
+   "loss": 50,
+   "start": 1957,
+   "end": 2007
+  }
+ },
  "quotes_more": [
   {
    "doc": "BR12",
@@ -11196,7 +12083,7 @@
   "n_calls": 9,
   "n_context": 2,
   "partial_to": "202611",
-  "n_quotes": 79,
+  "n_quotes": 101,
   "best_loss": 84.4,
   "best_name": "Pompey",
   "best_from": 1993,
@@ -11217,6 +12104,20 @@
   "agree": 76,
   "n_moved": 10,
   "years_between": 24,
+  "n_firsts": 7,
+  "n_blank": 48,
+  "n_live": 16,
+  "n_terms": 2,
+  "n_line": 4,
+  "half_from": 1957,
+  "half_to": 2007,
+  "near_2000": 41,
+  "near_2000_to": 2010,
+  "lost_2004": 20,
+  "lost_2008": 19,
+  "near_2008": 15,
+  "near_2008_from": 2018,
+  "near_2008_to": 2028,
   "n_stated": 16,
   "car_c04": 80.0,
   "car_c03": 48.0,
