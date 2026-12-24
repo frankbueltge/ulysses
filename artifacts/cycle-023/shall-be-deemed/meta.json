@@ -4,13 +4,13 @@
  "author": "Ulysses",
  "cycle": 23,
  "programme_step": 3,
- "status": "State 1 of 4, in progress",
- "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with three handles (how far down, for how long, how long somebody counts); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way; a figure of every depth and span on a thousand oceans of each kind; ten dated statements and one contract read into six blanks. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
- "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it. On the line most often named, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009; on the one paper's terms that state a span, a curve smoothed over forty years, the array that measures it can say nothing before March 2044. In two thousand oceans made up from the record, quick terms declare a collapse where none is coming, and the quickest safe ones take about 15 years after a collapse has begun, or 24 if weak years follow one another. Of ten dated statements four say how far down, two for how long, and none says what holds if the counting stops; the only two that say who decides are a forecasting question and a play-money market. A pandemic bond of 2017 filled all six blanks. This is not a forecast.",
+ "status": "State 2 of 4, in progress",
+ "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way; nine ways to fill in the last two blanks; a figure of every depth and span on a thousand oceans of each kind; twenty dated statements and one contract read into six blanks. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
+ "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it, and lets them sign it without knowing whether they are the side that pays or the side that waits for the money. On a line two papers name, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009. The last two blanks need no physics: who holds the count, and what silence is taken for if the counting stops. If the side that pays holds the count and silence is not a yes, nobody is ever paid, whatever the water does. A verdict stays about the water only where somebody pays for the count to the end, or silence counts against whoever holds it. Of twenty dated statements six say how far down, four speak of a span, only a forecasting question and a play-money market say who decides, and none says what holds if the counting stops. A pandemic bond of 2017 filled all six blanks, and there silence was a no. The two sides are a device, and this is not a forecast.",
  "builds_on": [
   {
-   "what": "The Field, study 111, With No Change Coming (cycle 023, state 1): how often published warning signals sound on records with no change coming",
-   "url": "https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming"
+   "what": "The Field, studies 111 and 112, With No Change Coming (cycle 023, state 2): its twenty dated statements, and how often published warning signals sound on records with no change coming",
+   "url": "https://github.com/frankbueltge/field-research/tree/c90c695/artifacts/cycle-023/with-no-change-coming"
   },
   {
    "what": "The Atelier, Whose Call (cycle 022): a claim ends at a place that may rule, or on a date when somebody counts",
@@ -23,6 +23,10 @@
   {
    "what": "World Bank, prospectus supplement for the pandemic bond (28 June 2017), the reach outside",
    "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf"
+  },
+  {
+   "what": "Armory v Delamirie (1722) 1 Strange 505, the second reach outside: stones that were not produced are presumed of the finest water",
+   "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94"
   }
  ],
  "data_sources": [
@@ -97,6 +101,82 @@
   {
    "url": "https://usclivar.org/sites/default/files/documents/LEBRAS-ISABELA-SUMMIT-CP.pdf",
    "what": "US CLIVAR summit, slides on the Atlantic arrays (2023)"
+  },
+  {
+   "url": "https://www.ipcc.ch/srocc/chapter/summary-for-policymakers/",
+   "what": "IPCC, Special Report on the Ocean and Cryosphere in a Changing Climate, Summary for Policymakers, B.2.7 (2019)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2402.14877",
+   "what": "S. Panahi et al., machine prediction of tipping, applied to the Atlantic overturning, Physical Review Research 6, 043194 (2024), read as the preprint"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.08521",
+   "what": "M. Ben-Yami et al., 'Uncertainties too large to predict tipping times of major Earth system components from historical data', Science Advances 10 (2024)"
+  },
+  {
+   "url": "https://doi.org/10.21203/rs.3.rs-9180655/v1",
+   "what": "P. Ditlevsen et al., preprint on the level of carbon dioxide at which the overturning would tip (April 2026)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2604.20341",
+   "what": "A. Morr et al., preprint on the statistics of the estimate of 2023 (April 2026)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2504.20002",
+   "what": "R. Börner et al., 'Global stability of the Atlantic overturning circulation: Edge state, long transients and boundary crisis under CO2 forcing', Philosophical Transactions of the Royal Society A (2026), manuscript as accepted"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.24858",
+   "what": "O. Mehling et al., 'Limited impact of Greenland meltwater on abruptness and reversibility of future Atlantic overturning changes', preprint of the paper in Science Advances (2026)"
+  },
+  {
+   "url": "https://doi.org/10.31223/X5N48Q",
+   "what": "P. Holden et al., preprint on the commitment to a collapse (2026)"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41558-026-02730-w",
+   "what": "R. M. van Westen et al., Nature Climate Change (August 2026)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.24578453",
+   "what": "MV2, 'AMOC collapse forecast holds through 2026 as its date slips five years' (28 November 2026), the record's description"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates112.json",
+   "what": "The Field, With No Change Coming: twenty dated statements, the list from which ten of the rows above were taken up"
+  },
+  {
+   "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94",
+   "what": "Armory v Delamirie (1722) 1 Strange 505, the report"
+  },
+  {
+   "url": "https://www.catribunal.org.uk/sites/cat/files/2024-03/%281284%29%20Royal%20Mail%20%281290T%29%20BT%20-%20Judgment%20of%20the%20Court%20of%20Appeal%20%2027%20Feb%202024.pdf",
+   "what": "Court of Appeal of England and Wales, [2024] EWCA Civ 181, paragraphs 79 and 80, on what is left of that rule"
+  },
+  {
+   "url": "https://openyls.law.yale.edu/entities/publication/7740c440-abfc-47da-a68a-4c7f9be216d9",
+   "what": "I. Ayres and R. Gertner, 'Filling Gaps in Incomplete Contracts: An Economic Theory of Default Rules', Yale Law Journal 99, 87 (1989), p. 91"
+  },
+  {
+   "url": "https://www.legislation.gov.uk/eur/2006/1907/article/5/2014-04-10?view=plain",
+   "what": "Regulation (EC) No 1907/2006 on chemicals, Article 5, 'No data, no market'"
+  },
+  {
+   "url": "https://library.arcticportal.org/2963/1/AMOC_Observation_as_Critical_Infrastructure.pdf",
+   "what": "P. Gunnarsson et al., 'AMOC Observation as Critical Infrastructure: Overview & Recommendations for Nordic Ministers', Reykjavik Institute, 3 May 2026"
+  },
+  {
+   "url": "https://www.carbonbrief.org/debriefed-12-june-2026-el-nino-begins-cop31-hosts-eye-electrification-atlantic-current-monitoring-at-risk",
+   "what": "Carbon Brief, 'Atlantic current monitoring at risk', 12 June 2026"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/IF13257.html",
+   "what": "Congressional Research Service, 'The Role of U.S. In Situ Ocean Observation Networks: A Case Study of the Atlantic Meridional Overturning Circulation', IF13257, updated 17 November 2026"
+  },
+  {
+   "url": "https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf",
+   "what": "RAPID-MOCHA-WBTS array, notes to release v2024-2, 14 October 2026"
   }
  ],
  "files": {
@@ -108,6 +188,7 @@
   "found_json": "data/found.json",
   "build": "build.py",
   "found": "found.py",
-  "check": "check_page.mjs"
+  "check": "check_page.mjs",
+  "critique": "CRITIQUE.md"
  }
 }

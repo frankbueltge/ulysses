@@ -205,22 +205,78 @@ def page(seed=23, n=100):
     return flat, [x for x, _ in fall], np.array([t for _, t in fall])
 
 
+# 3. who holds the count, and what silence is deemed to say. Each side is taken to look to its own purse and nothing else:
+# the side that pays stops the count just before the terms are met, unless silence is a yes; the side that waits stops it
+# at once, if silence is a yes; a third party counts while its money lasts, and if that is until END its count never stops.
+NOW = START + YEARS_REC
+HOLD, QUIET = ("third", "pays", "waits"), ("nil", "no", "yes")
+
+
+def outcome(v, hold, quiet, until):
+    """v: the year in which the terms are first met if somebody counts to 2200, or inf. Returns the year of the
+    verdict (or inf), what brings it, and the year in which the count stops (or inf)."""
+    inf = np.inf
+    if hold == "third" and until < END:
+        return (v, "terms", until) if v <= until else (until, "silence", until) if quiet == "yes" else (inf, None, until)
+    if hold == "pays" and quiet != "yes":
+        return inf, None, v
+    if hold == "waits" and quiet == "yes":
+        return NOW, "silence", NOW
+    return v, "terms" if v <= END else None, inf
+
+
+def nine(cut, n, until):
+    """Every holder against every meaning of silence, on the hundred and hundred oceans of the page."""
+    flat, fall, t0 = page()
+    A, B = verdicts(flat, [cut], [n])[:, 0, 0], verdicts(fall, [cut], [n])[:, 0, 0]
+    out = []
+    for h in HOLD:
+        for q in QUIET:
+            a, b = ([outcome(v, h, q, until) for v in V] for V in (A, B))
+            n_of = lambda hits: int(sum(hits))
+            out.append({"hold": h, "quiet": q, "none_coming": n_of(o[0] <= END for o in a), "begins": n_of(o[0] <= END for o in b),
+                        "begins_after": n_of(o[0] <= END and o[0] >= t for o, t in zip(b, t0)),
+                        "misread": n_of(o[1] == "terms" for o in a) + n_of(o[1] == "terms" and o[0] < t for o, t in zip(b, t0)),
+                        "stopped_none": n_of(o[2] <= END < o[0] for o in a), "stopped_begins": n_of(o[2] <= END < o[0] for o in b),
+                        "same": len({float(o[0]) for o in a + b}) == 1})
+    return {"cut": cut, "steps": n, "until": until, "cells": out}
+
+
 SETTINGS = [(cut_of(6), 2, 2109), (cut_of(6), 6, 2109), (cut_of(6), 18, 2109), (cut_of(6), 2920, 2109), (cut_of(5), 2, 2109),
             (cut_of(5), 73, 2150), (100, 2, 2109), (30, 73, 2109), (25, 73, 2109), (20, 365, 2109), (15, 730, 2060),
             (cut_of(6), 2, 2027), (40, 18, 2200), (10, 146, 2045)]
+SETTINGS = [(*s, "third", "nil") for s in SETTINGS] + [
+    (15, 365, 2027, "third", "yes"), (15, 365, 2109, "third", "no"), (15, 365, 2109, "pays", "nil"), (15, 365, 2109, "pays", "yes"),
+    (cut_of(6), 2, 2109, "pays", "no"), (15, 365, 2109, "waits", "yes"), (15, 365, 2109, "waits", "no"), (100, 2, 2109, "waits", "nil"),
+    (15, 365, 2200, "third", "yes"), (15, 365, 2200, "third", "nil")]
 
 
 def readouts():
     flat, fall, t0 = page()
     out = []
-    for cut, n, until in SETTINGS:
+    for cut, n, until, hold, quiet in SETTINGS:
         A, B = verdicts(flat, [cut], [n])[:, 0, 0], verdicts(fall, [cut], [n])[:, 0, 0]
-        a, b = A <= until, B <= until
+        A, B = (np.array([outcome(v, hold, quiet, until)[0] for v in V]) for V in (A, B))
+        a, b = A <= END, B <= END
         w = np.where(b & (B >= t0), B - t0, np.nan)
-        out.append({"cut": cut, "steps": n, "until": until, "none_coming": int(a.sum()), "before": int((b & (B < t0)).sum()),
-                    "after": int((b & (B >= t0)).sum()), "not": int((~b).sum()), "begun_not": int((~b & (t0 <= until)).sum()),
-                    "wait": None if np.isnan(w).all() else round(float(np.nanmedian(w)), 1), "met": met(cut, n), "back": back(cut, n)})
+        out.append({"cut": cut, "steps": n, "until": until, "hold": hold, "quiet": quiet, "none_coming": int(a.sum()), "before": int((b & (B < t0)).sum()),
+                    "after": int((b & (B >= t0)).sum()), "not": int((~b).sum()), "begun_not": int((~b & (t0 <= (until if hold == "third" else END))).sum()),
+                    "wait": None if np.isnan(w).all() else round(float(np.nanmedian(w)), 1), "met": met(cut, n), "back": back(cut, n),
+                    "same": len({float(v) for v in A} | {float(v) for v in B}) == 1})
     return out, [round(float(t), 1) for t in np.sort(t0)]
+
+
+def stops():
+    """The spells in which the published half-daily values stand at zero or below (the Studio's list, reckoned again)."""
+    d = netCDF4.Dataset(NC)
+    m, e = (np.ma.filled(d.variables[v][:].astype(float), np.nan) for v in ("moc_mar_hc10", "t_ek10"))
+    t = np.asarray(d.variables["time"][:])
+    ok = m > -1000
+    m, e, t = m[ok], e[ok], t[ok]
+    low = np.concatenate([[0], (m <= 0).astype(int), [0]]); a, b = np.where(np.diff(low) == 1)[0], np.where(np.diff(low) == -1)[0]
+    when = lambda i: fmt(D0 - dt.timedelta(1) + dt.timedelta(int(t[i])))
+    return [{"from": when(i), "to": when(j - 1), "days": round((j - i) / 2, 1), "low": round(float(m[i:j].min()), 1),
+             "low_by": round(float(m.mean() - m[i:j].mean()), 1), "wind_by": round(float(e.mean() - e[i:j].mean()), 1)} for i, j in zip(a, b)]
 
 
 def wind_share(k, n):
@@ -230,7 +286,7 @@ def wind_share(k, n):
     return {"low_by": round(float(-d), 1), "wind_by": round(float(-e), 1), "share": round(float(100 * e / d))}
 
 
-clean = lambda g: [[None if not np.isfinite(v) else round(float(v), 1) for v in row] for row in g]
+clean = lambda g, d=1: [[None if not np.isfinite(v) else round(float(v), d) for v in row] for row in g]
 
 if __name__ == "__main__":
     A, B, t0 = experiment(23)
@@ -259,7 +315,7 @@ if __name__ == "__main__":
         "mean": MEAN, "ysd": YSD, "record": [float(v) for v in rec],
         "spans": [{"steps": n, "name": name} for n, name in SPANS], "frontier": frontier, "lines": lines,
         "model": {"T0": T0, "LO": LO, "HI": HI, "FALL": FALL, "WEAK": WEAK, "END": END, "seed": 23, "N": N},
-        "cuts": CUTS, "grid": {"false": clean(f), "wait": clean(wait), "never": clean(never)}, "alt": alt, "quick": quick,
+        "cuts": CUTS, "grid": {"false": clean(f), "wait": clean(wait, 2), "never": clean(never)}, "alt": alt, "quick": quick,
         "facts": {
             "days_below_zero": int((dmoc < 0).sum()), "days_below_6": int((dmoc < 6).sum()), "days_below_5": int((dmoc < 5).sum()),
             "lowest_day": round(float(dmoc.min()), 1), "lowest_day_on": fmt(D0 + dt.timedelta(int(dmoc.argmin()))),
@@ -269,8 +325,9 @@ if __name__ == "__main__":
             "quickest_clean_wait_kept": round(min(v for v in kw if v is not None)),
             "yearly_carry_over": round(float((dy[1:] * dy[:-1]).sum() / (dy * dy).sum()), 2),
             "forty_year_first": fmt(D0 + dt.timedelta(2920 * P - 1)),
-            "wind_2009": wind_share(met(cut_of(6), 2)["k"], 2), "wind_30": wind_share(int(run(rec, 6).argmin()) + 5, 6)},
-        "page_check": ro, "page_onsets": onsets,
+            "wind_2009": wind_share(met(cut_of(6), 2)["k"], 2), "wind_30": wind_share(int(run(rec, 6).argmin()) + 5, 6),
+            "stops": stops(), "christmas_mean": round(float(rec[met(cut_of(6), 2)["k"] - 1:met(cut_of(6), 2)["k"] + 1].mean()), 2)},
+        "page_check": ro, "page_onsets": onsets, "nine": {"safe": nine(15, 365, HI), "named": nine(cut_of(6), 2, HI), "paid": nine(15, 365, END)},
     }
     (HERE / "data").mkdir(exist_ok=True)
     decl = HERE / "data/decl.json"
@@ -286,5 +343,10 @@ if __name__ == "__main__":
     if "forms" in W:
         pr = next(s for s in W["forms"]["statements"] if s["id"] == "PR26")
         assert W["facts"]["first_day_below_5"] in pr["aside"]["v"]
-    print(json.dumps({k: W[k] for k in ("mean", "ysd", "lines", "facts", "quick", "page_check")}, indent=0, ensure_ascii=False))
+    # the corners in which the ocean has dropped out of the sentence, and the ones in which it has not
+    for t in W["nine"].values():
+        c = {(x["hold"], x["quiet"]): x for x in t["cells"]}
+        assert all(c[k]["same"] for k in (("pays", "nil"), ("pays", "no"), ("waits", "yes")))
+        assert not any(c[k]["same"] for k in (("pays", "yes"), ("waits", "nil"), ("waits", "no")))
+    print(json.dumps({k: W[k] for k in ("mean", "facts", "nine")}, ensure_ascii=False))
     print({k: W.get("blanks", {}).get(k) for k in (W.get("blanks") or {})})

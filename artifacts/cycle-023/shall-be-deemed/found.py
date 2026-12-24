@@ -74,7 +74,7 @@ out["fields"] = {"MET_last_date": last.date().isoformat(), "MET_status": q["stat
 # searched for and not there: any word that says who would rule, or what holds if the array ends
 SEARCH = {"who rules": r"calculation agent|who (?:will|would|should) (?:decide|declare|rule)|shall be deemed|adjudicat|arbiter",
           "if the count ends": r"(?:if|should|when) (?:the )?(?:RAPID|array|observations?|monitoring|moorings?)[^.]{0,60}(?:stop|end|cease|discontinu)"}
-out["searched"] = {k: {n: len(re.findall(p, text[k], re.I)) for n, p in SEARCH.items()} for k in ("SPM", "DD23", "SM24", "DR25", "GTP25", "PR26")}
+out["searched"] = {k: {n: len(re.findall(p, text[k], re.I)) for n, p in SEARCH.items()} for k in ("SPM", "DD23", "SM24", "DR25", "GTP25", "PR26", "SROCC", "PAN24", "BY24", "DD26", "MO26", "BO26", "ME26", "HO26", "VW26")}
 out["searched"]["note"] = ("Each text is searched in two extractions, so a hit counts twice. The hits in GTP25 are the word 'adjudicating' "
                            "in the title of a cited article on climate cases.")
 
