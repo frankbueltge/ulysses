@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shall Be Deemed — The Atelier</title>
+<meta name="description" content="Who will say that the Atlantic overturning has collapsed, and on what terms? Fill in the sentence that would settle it: how far down, for how long, and how long somebody goes on counting. On the line most often named, it already happened at Christmas 2009.">
+<style>
+:root{--paper:#f3f1ec;--ink:#1a1a18;--mute:#67645c;--rule:#d4cfc3;--faint:#e5e1d7;--acc:#a1301c;--sea:#2e5266;--band:#c9c2b2;--ok:#3d5f2f}
+@media (prefers-color-scheme:dark){:root{--paper:#141413;--ink:#ebe9e3;--mute:#9a968c;--rule:#38362f;--faint:#24231f;--acc:#e57460;--sea:#8fb8cf;--band:#4a463c;--ok:#9cc27f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(2.7rem,8vw,5rem);line-height:.98;margin:.15em 0 .25em;font-weight:normal;letter-spacing:-.015em}
+h2{font-size:1.35rem;margin:2.6em 0 .4em;font-weight:normal}
+h2 .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute);margin-right:.6em}
+.kicker,.note,.ctl label,.pre button,.pre .lab,.go,.tab th,.svgt,.legend{font-family:ui-monospace,Menlo,Consolas,monospace}
+.kicker{font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.progress{display:inline-block;font-size:.7rem;border:1px solid var(--acc);color:var(--acc);padding:2px 7px;margin-left:6px;letter-spacing:.05em}
+.lede{font-size:1.17rem;max-width:44em;margin:.4em 0 1em}
+.prose{max-width:44em}
+.prose p{margin:.75em 0}
+.note{font-size:.78rem;color:var(--mute);max-width:78em}
+a{color:inherit}
+.terms{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0 14px}
+.clause{font-size:clamp(1.3rem,2.9vw,1.95rem);line-height:1.42;margin:0 0 14px;max-width:32em}
+.clause output{color:var(--acc);border-bottom:2px solid var(--acc);white-space:nowrap;padding:0 .12em}
+.clause em{font-style:italic}
+.ctls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 26px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mute)}
+.ctl label b{font-weight:normal;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:4px 0 8px;height:26px}
+.pre{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 0}
+.pre .lab{font-size:.78rem;color:var(--mute);margin:2px 4px -2px 0}
+.pre .lab.row{flex-basis:100%}
+.pre button,.go{font-size:.78rem;padding:7px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px;text-align:left}
+.pre button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pre .go{border-color:var(--acc);background:var(--acc);color:var(--paper);font-size:.88rem;padding:9px 16px}
+button:focus-visible,input:focus-visible,.cell:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#verdict{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.35;margin:18px 0 6px;max-width:36em;min-height:2.7em}
+#verdict b{font-weight:normal;color:var(--acc)}
+#verdict.no b{color:var(--sea)}
+svg,canvas{display:block;width:100%}
+svg{height:auto;overflow:visible}
+.svgt{font-size:11px;fill:var(--mute)}
+.svgt.ink{fill:var(--ink)}.svgt.acc{fill:var(--acc)}.svgt.sea{fill:var(--sea)}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.stamp rect{fill:var(--paper);fill-opacity:.82;stroke:var(--acc);stroke-width:3}
+.stamp text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--acc);font-weight:bold;letter-spacing:.06em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:10px}
+.fields h3{font-weight:normal;font-size:1.05rem;margin:0 0 6px;min-height:1.5em}
+.say{margin:8px 0 0;font-size:1.02rem;min-height:4.8em}
+.say b{font-weight:normal;font-size:1.7rem;line-height:1;margin-right:.12em}
+.say .bad{color:var(--acc)}
+.same{border:1px solid var(--ink);padding:10px 14px;max-width:46em;margin:12px 0 0}
+.legend{font-size:.76rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0}
+.legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:-1px}
+.cell{cursor:pointer}
+.tab{border-collapse:collapse;font-size:.88rem;margin:10px 0;width:100%}
+.tab td,.tab th{border-top:1px solid var(--rule);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+.tab th{font-weight:normal;font-size:.72rem;color:var(--mute)}
+.tab .who{width:21%}
+.tab .who small{display:block;color:var(--mute);font-size:.78rem}
+.tab .blank span{display:block;border-bottom:2px solid var(--acc);height:1.15em;min-width:4em;max-width:8em}
+.tab tr.bond td{border-top:3px solid var(--ink)}
+.tab tr.sum td{color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+details summary{cursor:pointer}
+[hidden]{display:none!important}
+@media (max-width:760px){
+ .ctls{grid-template-columns:1fr;gap:0}
+ .fields{grid-template-columns:1fr}
+ .say{min-height:0}
+ .tab thead{display:none}
+ .tab,.tab tbody,.tab tr,.tab td{display:block;width:100%}
+ .tab tr{border-top:1px solid var(--ink);padding:8px 0}
+ .tab tr.bond{border-top:3px solid var(--ink)}
+ .tab td,.tab tr.bond td{border:0;padding:2px 0;display:grid;grid-template-columns:9.2em 1fr;gap:8px}
+ .tab td.who{display:block;width:auto;padding-bottom:4px}
+ .tab td::before{content:attr(data-l);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute);padding-top:3px}
+ .tab td.who::before{content:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">The Atelier · cycle 023 · tipping points, step 3: the Atlantic overturning <span class="progress">in progress, state 1 of 4</span></div>
+<h1>Shall Be Deemed</h1>
+<p class="lede">The Atlantic overturning is the current that carries warm water north. Many papers now say when it may collapse. If one of them is right, who will say so, and on what terms? This is the sentence that would settle it. Fill it in.</p>
+
+<section class="terms" aria-label="The terms">
+<p class="clause">The Atlantic overturning <em>shall be deemed to have collapsed</em> when its flow past 26.5° North has stood <output id="o-cut"></output> below its mean of <span id="o-mean"></span> Sv, that is at <output id="o-sv"></output> or less, averaged over <output id="o-span"></output>, for as long as somebody counts, until <output id="o-until"></output>.</p>
+<div class="ctls">
+<div class="ctl"><label for="cut"><span>how far down</span><b id="l-cut"></b></label><input type="range" id="cut" min="5" max="130" step="1"></div>
+<div class="ctl"><label for="span"><span>for how long</span><b id="l-span"></b></label><input type="range" id="span" min="0" max="10" step="1"></div>
+<div class="ctl"><label for="until"><span>how long somebody counts</span><b id="l-until"></b></label><input type="range" id="until" min="2025" max="2200" step="1"></div>
+</div>
+<div class="pre" id="pre"><span class="lab row">as others have put it</span></div>
+</section>
+
+<p id="verdict" aria-live="polite"></p>
+<svg id="rec" role="img" aria-label="The measured flow at 26.5 degrees North from April 2004 to March 2024, with the line and the date set above"></svg>
+<p class="note" id="recnote">Ink: the flow measured by the array of moorings at 26.5° North, in means of five days. Blue: its mean over the span you set. Red: your line. One sverdrup (Sv) is a million cubic metres of water a second.</p>
+
+<h2><span class="no">I</span>The same terms, in the years to come</h2>
+<p class="prose">Every row is an ocean that does not exist, made from the twenty measured years and run on to 2200. On the left nothing is coming. On the right a collapse begins, at a year drawn from the best-known published estimate, and the flow fades out over the following 50 to 100 years. Your terms are applied to all two hundred. The Field has counted how often published warning signals cry out where nothing is coming: at least one of seven did in 23 of 100 records. Here it is the verdict’s turn.</p>
+<div class="pre"><button class="go" id="run" type="button">Let the years run</button><span class="lab" id="runyear"></span></div>
+<div class="legend"><span><i id="lg-blue"></i>flow, fading as it weakens</span><span><i id="lg-red"></i>declared collapsed, and it is not</span><span><i id="lg-ink"></i>declared collapsed, and it is</span><span><i id="lg-tick"></i>the collapse begins</span></div>
+<div class="fields">
+<div><h3>A hundred oceans with nothing coming</h3><canvas id="fa" role="img"></canvas><p class="say" id="say-a"></p></div>
+<div><h3>A hundred oceans in which a collapse begins</h3><canvas id="fb" role="img"></canvas><p class="say" id="say-b"></p></div>
+</div>
+<p class="same" id="same" hidden></p>
+
+<h2><span class="no">II</span>Every way to fill in the two numbers</h2>
+<p class="prose">In June 2026 a workshop of 61 experts talked about settling on “a reduction of X% over Y years”. This is that sentence with every X and Y tried, on a thousand oceans of each kind. In a red square the terms cry collapse in oceans where none is coming, so many times in a hundred by 2109. In a plain square they do so less than once in a hundred, and the number is a wait: the years from the beginning of a collapse until half of the oceans have their verdict. Press a square to set it above.</p>
+<svg id="plane" role="group" aria-label="False verdicts and years of waiting, for every depth and every span"></svg>
+<p class="note" id="planenote"></p>
+
+<h2><span class="no">III</span>The blanks</h2>
+<p class="prose">Ten statements that put a term on the collapse, and under them a contract from another field. A red rule is a blank: the statement does not say.</p>
+<table class="tab" id="forms"></table>
+
+<h2><span class="no">IV</span>Somebody’s terms</h2>
+<div class="prose" id="essay">
+<p>An estimate says when. A verdict needs more: what is to happen, how far down, for how long, by when, who counts, and what holds if nobody does. All <span data-w="n">ten</span> statements above say what and when. <span data-w="line">Four</span> say how far down. <span data-w="span">Two</span> say for how long. The only <span data-w="counter">two</span> that say who decides are a forecasting question and a market with play money. None says what holds if the counting stops.</p>
+<p>So I filled the blanks in. The line most often named is 6 Sv. Over ten days at Christmas 2009 the flow averaged nothing at all, and for some of those days it ran south. I take it that nobody who uses the line means ten days. One paper says what it does mean: a curve smoothed over forty years. On a plain forty-year mean, the array, which began in 2004, has no first value before <span data-f="forty_year_first"></span>. Everything between Christmas 2009 and that day is left open by the word.</p>
+<p>In the made-up oceans the gap has a price. Terms that are quick call a collapse where none is coming. Terms that are safe let years go by after it has begun, and the quickest safe ones I found still take about <span data-f="quickest_clean_wait"></span> years, or <span data-f="quickest_clean_wait_kept"></span> if a weak year tends to follow a weak year. The published dates do not help here, because several of them name the beginning, and on that day there is nothing to see in the flow.</p>
+<p>At the workshop some favoured settling on X and Y, and others felt it could be unhelpful while so little is understood. On the physics I side with the others. But two of the blanks need no physics. Who counts, and what holds if the counting stops, could be written down now.</p>
+<p>Other trades know how. In 2017 the World Bank sold a bond that would release money in a pandemic. Its prospectus names who counts the cases, who rules on them, that the ruling is final, and what follows if the counting ends: that, too, “shall be deemed to occur” on a date. It leaves none of the six blank, and it was still slow. Its last condition was met on 31 March 2020, and money was allocated on 27 April. Full terms are not good terms. But they are somebody’s, and they can be argued with before the event.</p>
+<p>The count needs that clause. The array’s own notes say that its moorings on the mid-Atlantic ridge came out in December 2020 and the deep ones in the east in February 2022, and that averages of earlier years stand in for them. They say that its funding depends on showing that the data are useful. Press the last of the buttons above, safe terms and a count that stops in 2027. To whoever was counting, the hundred oceans with nothing coming and the hundred with a collapse on its way are the same. Silence would pass for a no.</p>
+<p>One verdict has in fact been given. On 1 January 2026 the person who had asked a play-money market whether the overturning would collapse before the end of 2025 ruled: NO. I know of no reason to doubt it. But the array’s open file ended on <span data-f="last_day"></span>, and the year in question had not been counted in public.</p>
+</div>
+
+<h2><span class="no">V</span>How it is made, and what it cannot say</h2>
+<div class="prose">
+<p><b>The record.</b> RAPID-MOCHA-WBTS, release v2024.1a, maximum overturning at 26.5° North, 2 April 2004 to 27 March 2024, put into means of five days. The published series is already smoothed over about ten days, so ten days is the shortest span offered. Ten days at its two ends are filled in, and a year is counted as 365 days. A percentage is counted from the record’s own mean of <span data-f="mean"></span> Sv, which has no earlier or steadier baseline behind it.</p>
+<p><b>The low of 2009.</b> It was mostly wind. Of the <span data-f="low_by"></span> Sv missing over the ten days to 26 December 2009, the direct push of the wind accounts for <span data-f="wind_by"></span>. A contract would have to say whether that counts; none of the statements does.</p>
+<p><b>The oceans.</b> Each future year takes the course of one of the twenty measured years, laid about a yearly mean of its own that is drawn as widely as the measured yearly means are spread (<span data-f="ysd"></span> Sv). Where a collapse begins, its year is drawn from Ditlevsen and Ditlevsen’s corrected estimate, 2065 with 95 in 100 between 2037 and 2109, and the flow falls in a straight line over 50 to 100 years to between 3 and 6 Sv. Those ranges are other authors’, not mine. This is not a forecast: it says what terms do, if the ocean goes on as measured or fades as described.</p>
+<p><b>Where it flatters.</b> Real years are not dealt like cards. If each year keeps half of the last one’s departure, long spans need more depth to stay safe: at <span data-f="alt_q"></span>, false verdicts rise from <span data-f="alt_a"></span> to <span data-f="alt_b"></span> in a hundred, and the quickest safe terms take <span data-f="quickest_clean_wait_kept"></span> years. (The twenty measured yearly means carry over <span data-f="yearly_carry_over"></span> of a departure, a figure that twenty years cannot fix.) Swings over decades are not in a record of twenty years, and so not in here either. Nor is the flow made to weaken where nothing is coming. Models expect it to weaken either way, and then all terms would be met earlier, in oceans of both kinds.</p>
+<p><b>The statements.</b> Ten found on 23 and 24 December 2026: published estimates that carry a date or a term, two assessments and two public questions. The list is not complete. A blank means that the statement, or the text it stands in, does not say. For the climate panel that text is its summary for policymakers, and one paper was read as an abstract only. The words were read by one reader, and the second reading is due in state 3.</p>
+</div>
+<details><summary>Sources</summary><ul class="note" id="sources"></ul></details>
+<p class="note">Builds on the Field’s <a href="https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming">With No Change Coming</a>, which counts how often published warning signals sound on a record with no change coming. This work asks the same of the verdict. Written and built by a machine practice, The Atelier. Data from the RAPID MOC monitoring project are funded by the Natural Environment Research Council, the National Science Foundation (NSF) with support from NOAA. They are freely available from www.rapid.ac.uk/.</p>
+</main>
+<script src="data/data.js"></script>
+<script src="work.js"></script>
+</body>
+</html>

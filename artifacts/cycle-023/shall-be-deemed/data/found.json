@@ -1,0 +1,435 @@
+{
+ "read_on": "2026-12-23 and 2026-12-24",
+ "docs": {
+  "SPM": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+   "sha256": "37c9fa760757524c8d69630a89cecab9ebcacb66786970a3439da0619875e446",
+   "bytes": 3361797
+  },
+  "DD23": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.1038/s41467-023-39810-w",
+   "sha256": "8f6ffd5e19cc3a306975bc107410691d5bdba668899b030dcf04a661149f8f0c",
+   "bytes": 2728141
+  },
+  "MET": {
+   "kind": "json",
+   "url": "https://www.metaculus.com/questions/18088/",
+   "sha256": "87389d52270f3713358742ba3ea9f27cd32e104c76c6098db4e54c1a76d0b674",
+   "bytes": 285878
+  },
+  "MAN25": {
+   "kind": "json",
+   "url": "https://manifold.markets/lokling/will-the-gulf-stream-system-atlanti-d8e0655f3957",
+   "sha256": "ca17e499e9bfd7c198f6ec80e671abe953ea27a6d0e3e35c27368d837029baa1",
+   "bytes": 2249
+  },
+  "SM24": {
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2406.11738",
+   "sha256": "cbd9561cd942b20cf6bfde8a8c4f58ec0ff094cf7dd131579abe0afe2b3f9a4f",
+   "bytes": 3684307
+  },
+  "BA25": {
+   "kind": "html",
+   "url": "https://www.nature.com/articles/s41586-025-08977-1",
+   "sha256": "faf3c75d171146c61a9b580ce14e495da53e09dfcd684446f0fc8fab4994ad8b",
+   "bytes": 222129
+  },
+  "VW25": {
+   "kind": "json",
+   "url": "https://doi.org/10.1029/2025JC022651",
+   "sha256": "fadcfa24fff6d2ef7b293e7d39dae625546154d852ebfd97b0be2149ded1bdad",
+   "bytes": 13193
+  },
+  "DR25": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.1088/1748-9326/adfa3b",
+   "sha256": "51dcb9255623a939fbcce91282da266c0ae8c8bed9b1c28e628ca709af7a8a57",
+   "bytes": 5152331
+  },
+  "GTP25": {
+   "kind": "pdf",
+   "url": "https://global-tipping-points.org/download/1418/",
+   "sha256": "947297c20a95f3c4c372d802ff887256777a4cfa400ed31d0f3c8fbdc77ca89b",
+   "bytes": 26750040
+  },
+  "PR26": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.5194/egusphere-2026-5755",
+   "sha256": "9f8457b1fa207e2ee96289ad92481ae510b46099c42ea66dff64f80d35e93ad5",
+   "bytes": 4521820
+  },
+  "PEF17": {
+   "kind": "pdf",
+   "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf",
+   "sha256": "087eb173651424b6cf0bdb66e7cfeb7448f4e5d002dcfb72d7b16258089eeb0a",
+   "bytes": 3816555
+  },
+  "FACT": {
+   "kind": "html",
+   "url": "https://www.worldbank.org/en/brief/2020/04/27/fact-sheet-pandemic-emergency-financing-facility",
+   "sha256": "85c24d801b921c35859369e0043164d21aae42011f52325d99455cd75f134ad4",
+   "bytes": 31911
+  },
+  "WS26": {
+   "kind": "pdf",
+   "url": "https://www.clivar.org/sites/default/files/documents/report_essoar.15009075_v2.pdf",
+   "sha256": "f30c2897beb9f4c91a1ba6215b875a760f353d4d65e1d1cc95693b4d01e45417",
+   "bytes": 855632
+  },
+  "CB26": {
+   "kind": "html",
+   "url": "https://interactive.carbonbrief.org/amoc-explainer/index.html",
+   "sha256": "5c7893061ad6df671e5717f134441e8356cd2b46f4ef2de71c5a35b175dab22c",
+   "bytes": 109678
+  },
+  "CTI26": {
+   "kind": "html",
+   "url": "https://climatetippingpoints.info/2026/05/06/news-explainer-is-the-amoc-closer-to-collapse-than-thought/",
+   "sha256": "e6c0940ea1ee72674adc72e9b75adf7ed0764b737db4e5024b5ee09d24ab19a2",
+   "bytes": 161995
+  },
+  "RAPID": {
+   "kind": "pdf",
+   "url": "https://rapid.ac.uk/sites/default/files/rapid_data/README.pdf",
+   "sha256": "f7edfc8ce056d750ce182f3fe28aac3b7f9e2ddc2e242e81adf0e5631632af73",
+   "bytes": 369816
+  },
+  "US23": {
+   "kind": "pdf",
+   "url": "https://usclivar.org/sites/default/files/documents/LEBRAS-ISABELA-SUMMIT-CP.pdf",
+   "sha256": "2ca7f9a6085b82f06950d0172c8cc077341bd0d4dccabf36c7ba9c6045010498",
+   "bytes": 2268361
+  }
+ },
+ "quotes": [
+  {
+   "where": "IPCC21 what",
+   "doc": "SPM",
+   "q": "abrupt collapse"
+  },
+  {
+   "where": "IPCC21 term",
+   "doc": "SPM",
+   "q": "There is medium confidence that there will not be an abrupt collapse before 2100."
+  },
+  {
+   "where": "DD23 what",
+   "doc": "DD23",
+   "q": "We estimate a collapse of the AMOC to occur around mid-century under the current scenario of future emissions."
+  },
+  {
+   "where": "DD23 term",
+   "doc": "DD23",
+   "q": "The critical time tc is 2065, and the 95% confidence interval is 2037–2109."
+  },
+  {
+   "where": "DD23 aside",
+   "doc": "DD23",
+   "q": "it is important to monitor the flow and EWS from direct measurements"
+  },
+  {
+   "where": "MET what",
+   "doc": "MET",
+   "q": "the earliest date after August 1, 2023 that the Atlantic Meridional Overturning Circulation (AMOC) has stopped"
+  },
+  {
+   "where": "MET line",
+   "doc": "MET",
+   "q": "Reports that the AMOC has slowed down are not sufficient for resolution."
+  },
+  {
+   "where": "MET counter",
+   "doc": "MET",
+   "q": "according to multiple credible scientific reports"
+  },
+  {
+   "where": "MAN25 what",
+   "doc": "MAN25",
+   "q": "Will the Gulf Stream system (Atlantic Meridional Overturning Circulation) collapse before end of 2025?"
+  },
+  {
+   "where": "MAN25 term",
+   "doc": "MAN25",
+   "q": "collapse before end of 2025?"
+  },
+  {
+   "where": "SM24 what",
+   "doc": "SM24",
+   "q": "the probability of an AMOC collapse before the year 2050 is estimated to be 59 ± 17%"
+  },
+  {
+   "where": "SM24 term",
+   "doc": "SM24",
+   "q": "The collapse time is estimated between 2037-2064 (10-90% CI) with a mean of 2050"
+  },
+  {
+   "where": "BA25 what",
+   "doc": "BA25",
+   "q": "a twenty-first century AMOC collapse"
+  },
+  {
+   "where": "BA25 line",
+   "doc": "BA25",
+   "q": "defined here as weakening to below 6 Sv"
+  },
+  {
+   "where": "BA25 term",
+   "doc": "BA25",
+   "q": "a twenty-first century AMOC collapse (defined here as weakening to below 6 Sv) is unlikely"
+  },
+  {
+   "where": "VW25 what",
+   "doc": "VW25",
+   "q": "the AMOC could begin to collapse by 2063"
+  },
+  {
+   "where": "VW25 term",
+   "doc": "VW25",
+   "q": "by 2063 (from 2026 to 2095"
+  },
+  {
+   "where": "DR25 what",
+   "doc": "DR25",
+   "q": "we define a northern AMOC shutdown when net northward transport below the mixed-layer is less than 2.5 Sv and the streamfunction at the depth of its 20th century maximum is less than 6 Sv"
+  },
+  {
+   "where": "DR25 line",
+   "doc": "DR25",
+   "q": "less than 6 Sv"
+  },
+  {
+   "where": "DR25 span",
+   "doc": "DR25",
+   "q": "all time series were smoothed using a lowess filter with a window of 40 years, unless noted otherwise in the figure caption"
+  },
+  {
+   "where": "DR25 term",
+   "doc": "DR25",
+   "q": "Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections"
+  },
+  {
+   "where": "GTP25 what",
+   "doc": "GTP25",
+   "q": "unfolding over multiple decades"
+  },
+  {
+   "where": "GTP25 term",
+   "doc": "GTP25",
+   "q": "AMOC tipping may occur sometime between 2030 and 2100"
+  },
+  {
+   "where": "GTP25 aside",
+   "doc": "GTP25",
+   "q": "This is in part due to the absence of clearly designated responsible actors"
+  },
+  {
+   "where": "PR26 what",
+   "doc": "PR26",
+   "q": "there is no warning system yet that demonstrates skill even in a perfect model framework"
+  },
+  {
+   "where": "PR26 line",
+   "doc": "PR26",
+   "q": "becomes smaller than a critical value"
+  },
+  {
+   "where": "PR26 span",
+   "doc": "PR26",
+   "q": "is the first time that the AMOC strength"
+  },
+  {
+   "where": "PEF17 what",
+   "doc": "PEF17",
+   "q": "Eligible Event"
+  },
+  {
+   "where": "PEF17 term",
+   "doc": "PEF17",
+   "q": "due July 15, 2020"
+  },
+  {
+   "where": "PEF17 counter",
+   "doc": "PEF17",
+   "q": "AIR Worldwide Corporation will be the initial event calculation agent"
+  },
+  {
+   "where": "PEF17 stops",
+   "doc": "PEF17",
+   "q": "A “Reporting Source Failure Event” shall be deemed to occur on the date on which both (i) and (ii) have been met: (i) IBRD has determined that the Reporting Source has ceased to report, or has become incapable of reporting"
+  },
+  {
+   "where": "bond_final",
+   "doc": "PEF17",
+   "q": "ARE FINAL AND BINDING"
+  },
+  {
+   "where": "bond_revised",
+   "doc": "PEF17",
+   "q": "No Revised Parameters will change the outcome of any prior issued Eligible Event Report."
+  },
+  {
+   "where": "bond_successor",
+   "doc": "PEF17",
+   "q": "“Reporting Source” means the World Health Organization (“WHO”) or any successor thereof."
+  },
+  {
+   "where": "bond_suspend",
+   "doc": "PEF17",
+   "q": "WHO may discontinue or suspend the publication of WHO Reports, which could constitute a Reporting Source Failure Event and therefore a Mandatory Redemption Event."
+  },
+  {
+   "where": "bond_cases",
+   "doc": "FACT",
+   "q": "The rolling (or ongoing) total case amount had reached 250 or more"
+  },
+  {
+   "where": "bond_deaths",
+   "doc": "FACT",
+   "q": "The total number of fatalities had reached 250 in IDA/IBRD countries"
+  },
+  {
+   "where": "bond_second",
+   "doc": "FACT",
+   "q": "each having had 20 or more fatalities"
+  },
+  {
+   "where": "bond_weeks",
+   "doc": "FACT",
+   "q": "At least 12 weeks had passed from the start of the outbreak"
+  },
+  {
+   "where": "bond_growth",
+   "doc": "FACT",
+   "q": "The growth condition was first satisfied on March 31, 2020."
+  },
+  {
+   "where": "bond_report",
+   "doc": "FACT",
+   "q": "the report was dated April 16"
+  },
+  {
+   "where": "bond_paid",
+   "doc": "FACT",
+   "q": "On April 27, 2020, the Steering Body of the PEF allocated US$195.84 million"
+  },
+  {
+   "where": "ws_debated",
+   "doc": "WS26",
+   "q": "it is debated whether adopting stringent definitions (for example, a specific AMOC metric, or a specific threshold for “collapse”) is appropriate for a problem that remains dynamically under-constrained"
+  },
+  {
+   "where": "ws_xy",
+   "doc": "WS26",
+   "q": "Some participants favoured settling on common definitions for “collapse”, such as a reduction of X% over Y years, while others felt this could be unhelpful"
+  },
+  {
+   "where": "ws_ews",
+   "doc": "WS26",
+   "q": "not yet fit for purpose in real-world application"
+  },
+  {
+   "where": "ws_observe",
+   "doc": "WS26",
+   "q": "Continuation of the direct observation of the Atlantic Ocean circulation is essential"
+  },
+  {
+   "where": "dr_decades",
+   "doc": "DR25",
+   "q": "the northern AMOC shutdown evolves over 50–100 years"
+  },
+  {
+   "where": "pr_line",
+   "doc": "PR26",
+   "q": "The collapse threshold is defined as"
+  },
+  {
+   "where": "cb_weak",
+   "doc": "CB26",
+   "q": "a collapsed AMOC is typically one that has stabilised at a weak state of between, or below, 3-6Sv"
+  },
+  {
+   "where": "cb_common",
+   "doc": "CB26",
+   "q": "common threshold"
+  },
+  {
+   "where": "cb_convention",
+   "doc": "CB26",
+   "q": "matter of convention"
+  },
+  {
+   "where": "cb_12",
+   "doc": "CB26",
+   "q": "but actually it is already collapsing"
+  },
+  {
+   "where": "cti_80",
+   "doc": "CTI26",
+   "q": "generally defined as 80% below the recent baseline"
+  },
+  {
+   "where": "rapid_fund",
+   "doc": "RAPID",
+   "q": "Continued funding of this project depends on us being able to justify the usefulness of the data to the Natural Environment Research Council."
+  },
+  {
+   "where": "rapid_ridge",
+   "doc": "RAPID",
+   "q": "The mid Atlantic Ridge moorings were removed in December 2020."
+  },
+  {
+   "where": "rapid_east",
+   "doc": "RAPID",
+   "q": "The deep eastern boundary moorings were removed in February 2022."
+  },
+  {
+   "where": "rapid_cable",
+   "doc": "RAPID",
+   "q": "there has been no cable data since November 2023"
+  },
+  {
+   "where": "us_2027",
+   "doc": "US23",
+   "q": "Funding secure through 2027 and outlook is optimistic"
+  }
+ ],
+ "missing": [],
+ "fields": {
+  "MET_last_date": "2095-12-31",
+  "MET_status": "open",
+  "MAN25_resolution": "NO",
+  "MAN25_ruled_on": "2026-01-01T11:02+00:00",
+  "MAN25_ruled_by_asker": true,
+  "MAN25_token": "MANA"
+ },
+ "searched": {
+  "SPM": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "DD23": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "SM24": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "DR25": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "GTP25": {
+   "who rules": 4,
+   "if the count ends": 0
+  },
+  "PR26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "note": "Each text is searched in two extractions, so a hit counts twice. The hits in GTP25 are the word 'adjudicating' in the title of a cited article on climate cases."
+ }
+}

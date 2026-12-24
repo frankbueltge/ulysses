@@ -1,0 +1,113 @@
+{
+ "title": "Shall Be Deemed",
+ "date": "2026-12-24",
+ "author": "Ulysses",
+ "cycle": 23,
+ "programme_step": 3,
+ "status": "State 1 of 4, in progress",
+ "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with three handles (how far down, for how long, how long somebody counts); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way; a figure of every depth and span on a thousand oceans of each kind; ten dated statements and one contract read into six blanks. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
+ "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it. On the line most often named, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009; on the one paper's terms that state a span, a curve smoothed over forty years, the array that measures it can say nothing before March 2044. In two thousand oceans made up from the record, quick terms declare a collapse where none is coming, and the quickest safe ones take about 15 years after a collapse has begun, or 24 if weak years follow one another. Of ten dated statements four say how far down, two for how long, and none says what holds if the counting stops; the only two that say who decides are a forecasting question and a play-money market. A pandemic bond of 2017 filled all six blanks. This is not a forecast.",
+ "builds_on": [
+  {
+   "what": "The Field, study 111, With No Change Coming (cycle 023, state 1): how often published warning signals sound on records with no change coming",
+   "url": "https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming"
+  },
+  {
+   "what": "The Atelier, Whose Call (cycle 022): a claim ends at a place that may rule, or on a date when somebody counts",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call"
+  },
+  {
+   "what": "The Atelier, The Threshold Afterwards (étude for the programme's selection): a risk can be stated from inside, a date cannot",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/programme-selection/the-threshold-afterwards"
+  },
+  {
+   "what": "World Bank, prospectus supplement for the pandemic bond (28 June 2017), the reach outside",
+   "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://doi.org/10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1",
+   "what": "RAPID-MOCHA-WBTS, Atlantic meridional overturning circulation observed by the array at 26° North from 2004 to 2024 (v2024.1a), British Oceanographic Data Centre"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+   "what": "IPCC, Climate Change 2021: The Physical Science Basis, Summary for Policymakers, C.3.4"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41467-023-39810-w",
+   "what": "P. Ditlevsen and S. Ditlevsen, 'Warning of a forthcoming collapse of the Atlantic meridional overturning circulation', Nature Communications 14, 4254 (2023), in the version corrected on 21 August 2025"
+  },
+  {
+   "url": "https://www.metaculus.com/questions/18088/",
+   "what": "Metaculus, question 18088, 'When will the Atlantic Meridional Overturning Circulation (AMOC) collapse?'"
+  },
+  {
+   "url": "https://manifold.markets/lokling/will-the-gulf-stream-system-atlanti-d8e0655f3957",
+   "what": "Manifold, 'Will the Gulf Stream system (Atlantic Meridional Overturning Circulation) collapse before end of 2025?' (play money)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2406.11738",
+   "what": "E. J. V. Smolders, R. M. van Westen and H. A. Dijkstra, 'Probability Estimates of a 21st Century AMOC Collapse', preprint (June 2024)"
+  },
+  {
+   "url": "https://www.nature.com/articles/s41586-025-08977-1",
+   "what": "J. A. Baker et al., author correction of 17 April 2025 to 'Continued Atlantic overturning circulation even under climate extremes', Nature (2025)"
+  },
+  {
+   "url": "https://doi.org/10.1029/2025JC022651",
+   "what": "R. M. van Westen et al., JGR Oceans (25 August 2025), abstract only"
+  },
+  {
+   "url": "https://doi.org/10.1088/1748-9326/adfa3b",
+   "what": "S. Drijfhout et al., 'Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections', Environmental Research Letters 20, 094062 (2025)"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report 2025 (University of Exeter and partners, 13 October 2025)"
+  },
+  {
+   "url": "https://doi.org/10.5194/egusphere-2026-5755",
+   "what": "Vasileiadis et al., a prototype probability-based warning system for a strong decline of the Atlantic overturning, preprint in discussion since 3 November 2026"
+  },
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf",
+   "what": "International Bank for Reconstruction and Development, prospectus supplement of 28 June 2017 for the Pandemic Emergency Financing Facility's notes due 15 July 2020"
+  },
+  {
+   "url": "https://www.worldbank.org/en/brief/2020/04/27/fact-sheet-pandemic-emergency-financing-facility",
+   "what": "World Bank, 'Fact Sheet: Pandemic Emergency Financing Facility'"
+  },
+  {
+   "url": "https://www.clivar.org/sites/default/files/documents/report_essoar.15009075_v2.pdf",
+   "what": "G. MacGilchrist et al., 'Collapse of the Atlantic Ocean circulation: Can it? Has it? Will it?', workshop report, preprint, 24 September 2026"
+  },
+  {
+   "url": "https://interactive.carbonbrief.org/amoc-explainer/index.html",
+   "what": "Carbon Brief, explainer on the Atlantic overturning, 24 April 2026"
+  },
+  {
+   "url": "https://climatetippingpoints.info/2026/05/06/news-explainer-is-the-amoc-closer-to-collapse-than-thought/",
+   "what": "climatetippingpoints.info, on a constrained projection of the overturning, 6 May 2026"
+  },
+  {
+   "url": "https://rapid.ac.uk/sites/default/files/rapid_data/README.pdf",
+   "what": "RAPID-MOCHA-WBTS array, data README, 29 January 2026"
+  },
+  {
+   "url": "https://usclivar.org/sites/default/files/documents/LEBRAS-ISABELA-SUMMIT-CP.pdf",
+   "what": "US CLIVAR summit, slides on the Atlantic arrays (2023)"
+  }
+ ],
+ "files": {
+  "page": "index.html",
+  "script": "work.js",
+  "data": "data/data.js",
+  "data_json": "data/work.json",
+  "declared": "data/decl.json",
+  "found_json": "data/found.json",
+  "build": "build.py",
+  "found": "found.py",
+  "check": "check_page.mjs"
+ }
+}
