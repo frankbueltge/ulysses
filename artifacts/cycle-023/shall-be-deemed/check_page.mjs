@@ -1,6 +1,6 @@
 // Shall Be Deemed — read the verdicts and figures back from the page a visitor sees, at 1100 and 390 px, and compare
 // them with data/work.json and with a second reckoning made here from the record itself.
-// Usage: node check_page.mjs [--shot process/N.png]
+// Usage: node check_page.mjs [--width 390] [--shot process/N.png]
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -13,6 +13,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const W = JSON.parse(readFileSync(path.join(here, "data/work.json"), "utf8"));
 const D = JSON.parse(readFileSync(path.join(here, "data/decl.json"), "utf8"));
 const FOUND = JSON.parse(readFileSync(path.join(here, "data/found.json"), "utf8"));
+const D4 = JSON.parse(readFileSync(path.join(here, "data/decl4.json"), "utf8")), FOUND4 = JSON.parse(readFileSync(path.join(here, "data/found4.json"), "utf8"));
+const RELEASES = JSON.parse(readFileSync(path.join(here, "data/releases.json"), "utf8")).releases;
 const url = pathToFileURL(path.join(here, "index.html")).href;
 const shotArg = process.argv.indexOf("--shot");
 const shot = shotArg > 0 ? process.argv[shotArg + 1] : null;
@@ -34,6 +36,28 @@ const means = Object.fromEntries(W.spans.filter((s) => s.steps <= R.length).map(
 }));
 const firstMet = (cut, n) => { if (!means[n]) return ""; const L = W.mean * (1 - cut / 100) + 1e-9, h = means[n].find(([, m]) => m <= L); return h ? lastDay(h[0]) : ""; };
 
+// the count's own record, day by day and without any shortcut: what could anyone read on a given day, what was the mean
+// with every day not yet told at zero, and when would the terms be met if nobody told another day?
+const DAY = 864e5, dayN = (iso) => Math.round((Date.parse(iso) - t00) / DAY), iso = (n) => new Date(t00 + n * DAY), dateOf = (n) => `${iso(n).getUTCDate()} ${MON[iso(n).getUTCMonth()]} ${iso(n).getUTCFullYear()}`;
+const TODAY = "2026-12-24", REL = RELEASES.map((r) => ({ on: dayN(r.on), end: dayN(r.to) + 1 })), flow = (d) => (d < R.length * 5 ? R[Math.floor(d / 5)] : W.mean);
+const toldOn = (n, rel = REL) => Math.max(0, ...rel.filter((r) => r.on <= n).map((r) => r.end));
+const cumul = [0]; for (let d = 0; d < 30000; d++) cumul.push(cumul[d] + flow(d));
+const meanOn = (n, span, rel = REL) => { const hi = Math.min(n + 1, toldOn(n, rel)), lo = n + 1 - span; return hi > lo ? (cumul[hi] - cumul[lo]) / span : 0; };
+const quietly = (cut, steps, rel = REL) => {
+  const span = steps * 5, L = W.mean * (1 - cut / 100) + 1e-9, now = dayN(TODAY), n0 = Math.max(Math.min(...rel.map((r) => r.on)), span - 1); let met = 0, first = "", low = [Infinity, 0], n;
+  for (n = n0; n <= now; n++) { const m = meanOn(n, span, rel); if (m <= L) { met++; first ||= dateOf(n); } if (m < low[0]) low = [m, n]; }
+  for (n = Math.max(n0, now); L > 0 && meanOn(n, span, rel) > L; n++);
+  return { met, days: Math.max(0, now - n0 + 1), first, low, due: L > 0 ? dateOf(n) : "", now: now >= n0 ? meanOn(now, span, rel) : null };
+};
+const late = []; for (let n = Math.min(...REL.map((r) => r.on)); n <= dayN(TODAY); n++) late.push(n + 1 - toldOn(n));
+
+// the last clause on one made-up ocean: every step inside a gap is a step without flow
+const emptied = (C, gaps, cut, steps) => {
+  const x = C.slice(1).map((c, k) => (gaps.some(([a, z]) => k >= a && k < z) ? 0 : c - C[k])), L = W.mean * (1 - cut / 100) + 1e-9; let s = 0;
+  for (let k = 0; k < x.length; k++) { s += x[k]; if (k >= steps) s -= x[k - steps]; if (k >= Math.max(R.length, steps - 1) && s / steps <= L + 1e-9) return W.start_year + (k + 1) / 73; }
+  return Infinity;
+};
+
 // the two sides, played again here from the words of the page: who pays stops the count just before the terms are met,
 // unless silence is a yes; who waits stops it on the first day, if silence is a yes; a third party stops when its money ends
 const play = (v, hold, quiet, until) => {
@@ -45,21 +69,43 @@ const play = (v, hold, quiet, until) => {
 ok(FOUND.missing.length === 0, "a quotation is missing in found.json");
 const quoted = D.statements.flatMap((s) => [...Object.values(s.fields), s.aside]).filter((f) => f && f.q).length + D.extra.length;
 ok(FOUND.quotes.length === quoted, `found.json holds ${FOUND.quotes.length} of ${quoted} quotations`);
+ok(FOUND4.missing.length === 0 && FOUND4.quotes.length === D4.extra.length && FOUND4.fields.agree_with_the_register === RELEASES.length && RELEASES.length === 14, "found4.json: a quotation or a release is missing");
+
+// the figures on lateness, reckoned a second time
+const LT = W.late, span10 = W.spans[SAFE[1]].steps, six = 100 * (1 - 6 / W.mean);
+ok(late.length === LT.days && Math.min(...late) === LT.least && Math.max(...late) === LT.most && Math.round(late.reduce((a, b) => a + b, 0) / late.length) === LT.mean && late.at(-1) === LT.now, `lateness ${late.length} ${Math.min(...late)} ${Math.max(...late)} ${late.at(-1)}`);
+for (const q of LT.terms) { const m = quietly(q.cut, q.steps); ok(m.met === q.met && m.days === q.days && m.first === (q.first || "") && m.due === q.due && (q.low == null || (near(m.low[0], q.low, 0.006) && dateOf(m.low[1]) === q.low_on)), `${q.cut}/${q.steps}: ${JSON.stringify(m)} against ${JSON.stringify(q)}`); }
+ok(LT.unread_days === dayN("2024-11-30") + 1 - R.length * 5 && LT.last_day === "30 November 2024", "the days that were not read");
+ok(W.late_grid.rows.every((r) => [[LT.least, 9], [LT.mean, 10], [LT.most, 11]].every(([d, k]) => { const a = W.late_grid.lags.filter((g) => g * 365 <= d).length - 1; return r.false[k] >= r.false[a] && r.false[k] <= r.false[a + 1]; })), "the real lateness lies between two columns");
+{ const k = W.cuts.indexOf(SAFE[0]), g = W.late_grid.rows.find((r) => r.cut === SAFE[0] && r.steps === span10); ok(g.false[0] === W.grid.weak.false[k][SAFE[1]] && g.wait[0] === Math.round(W.grid.weak.wait[k][SAFE[1]]), `told at once ${g.false[0]} ${g.wait[0]}, section IV ${W.grid.weak.false[k][SAFE[1]]} ${W.grid.weak.wait[k][SAFE[1]]}`); }
+const last = W.late_grid.rows.find((r) => near(r.cut, six, 1e-6) && r.steps === span10);
+ok([9, 10, 11].every((k) => last.false[k] === 0), "6 Sv over ten years: none, not even at the greatest lateness so far");
 
 const browser = await chromium.launch();
-await Promise.all([1100, 390].map(async (width) => {
+const only = process.argv.indexOf("--width");
+await Promise.all((only > 0 ? [+process.argv[only + 1]] : [1100, 390]).map(async (width) => {
   const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const errors = [], outside = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("request", (q) => { if (!q.url().startsWith("file:")) outside.push(q.url()); });
-  await page.goto(url);
+  await page.goto(url); await page.evaluate((d) => SBD.today(d), TODAY);
   ok(!outside.length, `${width}: asks another host: ${outside}`);
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   ok(sw <= width + 1, `${width}: horizontal overflow ${sw}`);
 
-  // the opening: the line most often named, over the shortest span
+  // the opening: the terms this work ends on, and the date they give
   const open = await page.evaluate(() => ({ v: document.getElementById("verdict").textContent, c: document.querySelector(".clause").textContent }));
-  ok(open.v.includes("26 December 2009") && open.c.includes("6.0 Sv") && open.c.includes("ten days") && open.c.includes("17.0 Sv") && open.c.includes("a third party while its money lasts, until 2109") && open.c.includes("nothing is said"), `${width}: opening ${open.v}`);
+  const mine = quietly(six, span10), live = () => page.textContent("[data-live=due]");
+  ok(open.v.includes(mine.due) && open.v.includes(`${LT.now} days ago`) && open.v.includes("30 November 2024") && mine.met === 0 && await live() === mine.due, `${width}: opening ${open.v}, reckoned ${mine.due}`);
+  ok(open.c.includes("6.0 Sv") && open.c.includes("ten years") && open.c.includes("17.0 Sv") && open.c.includes("the side that pays. Every day that nobody has counted in public shall be deemed a day without flow.") && !open.c.includes("If the counting stops"), `${width}: opening ${open.c}`);
+  ok((await page.$$eval("#rec .stamp text", (t) => t.map((e) => e.textContent))).join() === `DEEMED COLLAPSED,${mine.due}`, `${width}: the stamp`);
+  // the last clause held against the count's own record, on other terms: what the page says and what is reckoned here
+  for (const [c, s] of [[SAFE[0], SAFE[1]], [15, 6], [15, 7], [30, 7], [six, 8], [six, 0], [100, 7], [six, 10], [115, 7], [130, 0]]) {
+    const n = W.spans[s].steps, m = quietly(c, n), g = await page.evaluate(([c, s]) => { SBD.set(c, s, 2109, "pays", "zero"); const v = document.getElementById("verdict"); return { ...v.dataset, t: v.textContent }; }, [c, s]), at = `${width} silent ${c.toFixed(1)}/${n}`;
+    ok(g.due === m.due && +g.late === m.met && +g.days === m.days, `${at}: ${JSON.stringify(g)}, reckoned ${JSON.stringify(m)}`);
+    ok(!m.due ? g.t.includes("they are never met") : g.met ? g.t.includes("The water has already met") : m.met ? g.t.includes(`${String(m.met).replace(/\B(?=(\d{3})+$)/g, ",")} of the`) : g.t.includes(m.due), `${at}: ${g.t}`);
+  }
+  ok(await live() === mine.due, `${width}: the date in the essay moved with the terms`);
 
   // the hundred and hundred oceans the browser dealt are the ones build.py dealt
   const on = await page.evaluate(() => SBD.onsets.map((t) => +t.toFixed(1)));
@@ -83,7 +129,15 @@ await Promise.all([1100, 390].map(async (width) => {
     ok(got.ta.startsWith(String(q.none_coming)) && got.ta.includes("o collapse is coming"), `${at}: text ${got.ta}`);
     for (const n of [q.before, q.after, q.not]) if (n) ok(new RegExp(`(^|\\D)${n}(is|are)`).test(got.tb), `${at}: ${n} not in ${got.tb}`);
     ok(got.same === !q.same, `${at}: the box on silence`);
-    ok(got.cl.includes({ third: q.until === 2200 ? "a third party that is paid to the end" : `a third party while its money lasts, until ${q.until}`, pays: "the side that pays", waits: "the side that waits" }[q.hold]) && got.cl.includes({ nil: "nothing is said", no: "deemed not to have", yes: "stops, it shall be deemed to have collapsed, until somebody has counted again for as long as these terms ask." }[q.quiet]), `${at}: clause ${got.cl}`);
+    ok(got.cl.includes({ third: q.until === 2200 ? "a third party that is paid to the end" : `a third party while its money lasts, until ${q.until}`, pays: "the side that pays", waits: "the side that waits" }[q.hold]) && got.cl.includes({ nil: "nothing is said", no: "deemed not to have", yes: "stops, it shall be deemed to have collapsed, until somebody has counted again for as long as these terms ask.", zero: ". Every day that nobody has counted in public shall be deemed a day without flow." }[q.quiet]), `${at}: clause ${got.cl}`);
+    if (q.quiet === "zero") { // the last clause, on every tenth ocean of both kinds, with the steps emptied here
+      const n = q.steps, stop = q.hold === "pays" || q.until >= 2200 && q.hold === "third" ? null : Math.floor(((q.hold === "third" ? q.until : 2024.25) - W.start_year) * 73 + 1e-9);
+      if (n <= 1460) for (const i of [0, 45, 90]) for (const coming of [false, true]) {
+        const [C, v] = await page.evaluate(([coming, i]) => [SBD.ocean(coming, i), SBD.outcomes()[coming ? "b" : "a"][i]], [coming, i]), m = emptied(C, stop === null ? [] : [[stop, C.length]], q.cut, n);
+        ok(m <= 2200 ? near(m, v, 0.001) : v === null || v > 2200, `${at}: ocean ${i} ${coming}: ${v}, emptied here ${m}`);
+      }
+      continue;
+    }
     // the same verdicts, with the two sides played by the rule above
     const vs = await page.evaluate(() => { const v = SBD.verdicts(), m = (q) => (q === Infinity ? 1e9 : q); return { a: v.a.map(m), b: v.b.map(m) }; });
     const mine = ["a", "b"].map((k) => vs[k].map((v) => play(v, q.hold, q.quiet, q.until)));
@@ -123,7 +177,7 @@ await Promise.all([1100, 390].map(async (width) => {
   ok(sl[0] === want.met.first && +sl[1] === want.none_coming, `${width}: sliders give ${sl}`);
 
   // who holds the count: the two groups of choices
-  for (const [k, v, t] of [["hold", "waits", "the side that waits for the money"], ["quiet", "yes", "it shall be deemed to have collapsed"], ["hold", "third", "a third party"], ["quiet", "no", "it shall be deemed not to have collapsed"]]) {
+  for (const [k, v, t] of [["hold", "waits", "the side that waits for the money"], ["quiet", "yes", "it shall be deemed to have collapsed"], ["hold", "third", "a third party"], ["quiet", "no", "it shall be deemed not to have collapsed"], ["quiet", "zero", "Every day that nobody has counted in public shall be deemed a day without flow"]]) {
     await page.check(`input[name=${k}][value=${v}]`, { force: true });
     ok((await page.textContent(`#o-${k}`)).startsWith(t), `${width}: ${k} ${v} does not reach the clause`);
   }
@@ -159,7 +213,27 @@ await Promise.all([1100, 390].map(async (width) => {
     ok(+g.deemed === q.begins.deemed_days && +g.blind === q.begins.blind_days && +g.calm === q.none_coming.deemed_days && +g.calmBlind === q.none_coming.blind_days, `${at}: ${JSON.stringify(g)}`);
     ok(g.say.includes(long(q.hold === "pays" ? q.begins.deemed_days : q.none_coming.deemed_days)), `${at}: says ${g.say}`);
     // by the words of the page: a pause costs its own length and, under the new wording, the whole span on top
+    if (q.word === "zero") { ok(q.hold === "pays" ? g.say.includes("gain nothing") && q.begins.deemed_days > 0.99 * W.tried.find((x) => x.hold === "pays" && x.word === "whole").begins.deemed_days : true, `${at}: what five days gain`); continue; }
     if (q.hold === "third") ok(q.none_coming.deemed_days === 365 * (q.pause + (q.word === "whole" ? 10 : 0)), `${at}: the price of a pause`);
+  }
+
+  // a pause under the last clause: free up to four years, as the text says, and not beyond
+  const free = await page.evaluate(() => [4, 5].map((n) => { SBD.pause(n); return +document.querySelector(".try[data-h=third][data-w=zero]").dataset.calm; }));
+  ok(free[0] === 0 && free[1] > 0, `${width}: a pause of 4 and of 5 years costs ${free}`);
+
+  // how late the count may come: every square of the figure, and what a press sets
+  const lt = await page.$$eval("#lateness .cell", (g) => g.map((e) => ({ c: +e.dataset.cut, n: +e.dataset.steps, t: [...e.querySelectorAll("[data-late]")].map((x) => x.textContent) })));
+  ok(lt.length === W.late_grid.rows.length && W.late_grid.rows.every((r, i) => lt[i].c === r.cut && lt[i].n === r.steps && lt[i].t.every((t, j) => t === String(r.false[j] >= 1 ? Math.round(r.false[j]) : r.wait[j]))), `${width}: the figure on lateness`);
+  await page.evaluate(() => document.querySelectorAll("#lateness .cell")[0].dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  ok(await page.evaluate(() => document.body.dataset.at) === `${SAFE.join("|")}|2109|pays|zero`, `${width}: a press on the figure on lateness`);
+
+  // signing under the last clause: who holds the count may stop it and take it up again; the days between are without flow
+  for (const [hold, side, coming, i, stopAt, again] of [["pays", "pays", true, 40, null, null], ["pays", "pays", true, 40, 2050, 2053], ["pays", "pays", false, 12, 2040, 2041], ["pays", "pays", false, 12, 2040, null], ["pays", "waits", true, 7, null, null], ["third", "waits", false, 30, null, null], ["waits", "pays", false, 30, null, null], ["waits", "waits", true, 60, 2060, 2075]]) {
+    const g = await page.evaluate(([cut, hold, side, coming, i, stopAt, again]) => { SBD.set(cut, 7, 2109, hold, "zero"); SBD.sign({ side, coming, i, stopAt, again, instant: true }); const t = document.getElementById("told"); return { ...t.dataset, text: t.textContent, C: SBD.ocean(coming, i) }; }, [six, hold, side, coming, i, stopAt, again]);
+    const k = (y) => Math.floor((y - W.start_year) * 73 + 1e-9), end = g.C.length, gaps = hold === side ? (stopAt ? [[k(stopAt), again ? k(again) : end]] : []) : hold === "third" ? [[k(2109), end]] : hold === "waits" ? [[k(2024.25), end]] : [];
+    const want = emptied(g.C, gaps, six, span10), at = `${width} sign zero ${hold} ${side} ${coming} ${stopAt || ""}-${again || ""}`;
+    ok(want <= 2200 ? near(+g.v, want, 0.001) : g.v === "", `${at}: verdict ${g.v}, reckoned ${want}`);
+    ok(want <= 2200 ? g.text.includes(`Deemed collapsed in ${Math.floor(want)}`) && (g.by === "terms") === g.text.includes("The terms were met") : g.text.includes("Never deemed collapsed"), `${at}: ${g.text}`);
   }
 
   // signing: every holder and silence, both sides, oceans of both kinds; told once by the page and once by the rule above
@@ -181,6 +255,24 @@ await Promise.all([1100, 390].map(async (width) => {
   await page.waitForTimeout(600); ok(!(await page.isHidden("#halt")) && (await page.isHidden("#sign")), `${width}: no button to stop the count`);
   await page.click("#halt"); ok((await page.textContent("#told")).includes("You stopped the count in 20") && !(await page.isHidden("#sign")), `${width}: stopping the count`);
   ok((await page.$$eval("#led li", (l) => l.length)) === 5 && (await page.textContent("#tally")).startsWith("Signed "), `${width}: the list of signings`);
+
+  // the same under the last clause: the button stops the count, then takes it up again, and the signing runs on
+  await page.evaluate((c) => { SBD.set(c, 7, 2109, "pays", "zero"); SBD.sign({ side: "pays", coming: true, i: 80 }); }, six);
+  await page.waitForTimeout(500); await page.click("#halt"); ok((await page.textContent("#halt")) === "Count again" && !(await page.isHidden("#halt")), `${width}: stopping under the last clause`);
+  await page.waitForTimeout(900); await page.click("#halt"); const gp = await page.evaluate(() => SBD.counted().gaps); ok((await page.textContent("#halt")) === "Stop the count" && gp.length === 1 && gp[0][1] < 14308, `${width}: counting again, ${JSON.stringify(gp)}`);
+
+  // asking the register: somebody has, nobody has, no answer
+  await page.evaluate((c) => SBD.set(c, 7, 2109, "pays", "zero"), six);
+  const answer = (extra) => JSON.stringify({ data: [...extra, ...RELEASES].map((r) => ({ attributes: { doi: r.doi, titles: [{ title: `RAPID-MOCHA-WBTS${r.v ? ` (${r.v})` : ""}.` }], dates: [{ date: `2004-04-01/${r.to}`, dateType: "Collected" }], registered: `${r.on}T09:00:00.000Z` } })) });
+  let body = answer([]), status = 200; const asked = [];
+  await page.route("https://api.datacite.org/**", (r) => { asked.push(r.request().url()); return r.fulfill({ status, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body }); });
+  const press = async () => { await page.click("#ask"); await page.waitForFunction(() => !document.getElementById("ask").disabled); return page.textContent("#asked"); };
+  let said = await press(); ok(said.includes("Nobody has. 14 releases are registered.") && said.includes("v2024-2") && said.includes("30 November 2024") && await live() === mine.due, `${width}: asked, ${said}`);
+  status = 500; said = await press(); ok(said.startsWith("DataCite did not answer") && await live() === mine.due, `${width}: no answer, ${said}`);
+  const more = { doi: "10.5285/not-a-release", v: "v2026", to: "2026-02-10", on: "2026-12-20" }; status = 200; body = answer([more]); said = await press();
+  const moved = quietly(six, span10, [...REL, { on: dayN(more.on), end: dayN(more.to) + 1 }]).due;
+  ok(said.includes("Somebody has.") && said.includes("10 February 2026") && moved !== mine.due && await live() === moved && (await page.textContent("#verdict")).includes(moved), `${width}: somebody has counted, ${said} ${await live()} against ${moved}`);
+  ok(asked.length === 3 && asked.every((u) => u.startsWith("https://api.datacite.org/dois?query=")) && outside.length === 3, `${width}: outside requests ${outside}`);
 
   // the forms: a blank where the data has none, a word where it has one, and the sums
   for (const s of D.statements) {
@@ -207,22 +299,22 @@ await Promise.all([1100, 390].map(async (width) => {
   const exp = { forty_year_first: W.facts.forty_year_first, last_day: W.facts.last_day, mean: W.mean, ysd: W.ysd, low_by: W.facts.wind_2009.low_by.toFixed(1), wind_by: W.facts.wind_2009.wind_by, yearly_carry_over: W.facts.yearly_carry_over,
     stops: `${W.facts.stops.map((q) => `${q.from.split(" ")[0]} to ${q.to} (${q.wind_by} of ${q.low_by} Sv)`).join(", ").replace(/, (?=[^,]*$)/, " and ")}` };
   for (const k of new Set([...Object.keys(F), ...Object.keys(exp)])) ok(F[k] === String(exp[k]), `${width}: figure ${k} shows ${F[k]}, data ${exp[k]}`);
+  for (const [p, v] of await page.$$eval("[data-n]:not(b)", (e) => e.map((v) => [v.dataset.n, v.textContent]))) if (p.includes(".")) ok(v.replace(",", "") === pathOf(p), `${width}: ${p} shows ${v}`);
   const P = await page.$$eval("[data-p]:not(button)", (e) => e.map((v) => [v.dataset.p, v.textContent]));
   ok(P.length > 20, `${width}: ${P.length} figures read from the data`);
   for (const [p, v] of P) ok(v === pathOf(p) && v !== "undefined", `${width}: ${p} shows ${v}, data ${pathOf(p)}`);
   // what the text says around those figures
-  ok(W.found.quotes === FOUND.quotes.length && Object.values(W.grid.level.false).flat().length === 286 && ["level", "weak"].every((w) => W.red[w] === W.grid[w].false.flat().filter((v) => v >= 1).length), "the count of red squares");
+  ok(W.found.quotes === FOUND.quotes.length + FOUND4.quotes.length && Object.values(W.grid.level.false).flat().length === 286 && ["level", "weak"].every((w) => W.red[w] === W.grid[w].false.flat().filter((v) => v >= 1).length), "the count of red squares");
   ok(W.terms.safe.top.false === 100 && W.terms.six_ten.weak.false === 0 && W.quick.weak.some((q) => q.cut === SAFE[0] && q.steps === W.model.safe.steps && q.wait === W.best.weak) && W.terms.was.level.wait === W.best.level, "the terms the text calls quickest");
   ok((await page.textContent("#which button[data-w=safe]")) === TERMS && (await page.$$eval("#pre .lab", (l) => l.map((e) => e.textContent))).some((x) => x.includes(TERMS)), `${width}: the terms on the buttons`);
   ok(W.facts.christmas_mean > -0.05 && W.facts.christmas_mean < 0.05, "Christmas 2009 did not average nothing");
 
-  const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#rec text, #plane text, #life text")].map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
+  const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#rec text, #plane text, #life text, #lateness text")].map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
   ok(small >= 9.5, `${width}: figure text at ${small.toFixed(1)} px`);
   ok(errors.length === 0, `${width}: page errors ${errors.join("; ")}`);
   if (shot && width === 1100) {
-    await page.evaluate(() => { SBD.set(45, 7, 2027, "third", "yes"); SBD.pause(5); document.getElementById("now").style.display = "none"; });
-    await page.setViewportSize({ width: 1100, height: 2180 });
-    await page.evaluate(() => scrollTo(0, document.getElementById("nine").getBoundingClientRect().top + scrollY - 330));
+    await page.reload(); await page.evaluate((d) => { SBD.today(d); document.getElementById("now").style.display = "none"; }, TODAY);
+    await page.setViewportSize({ width: 1100, height: 1300 }); await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: path.resolve(shot) });
   }
 }));

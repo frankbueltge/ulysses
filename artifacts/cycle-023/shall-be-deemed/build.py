@@ -4,7 +4,7 @@ oceans made up from it.
 
 Usage: python3 build.py <moc_transports.nc>
 The array's file is not committed; its sha256 is asserted. Writes data/work.json and data/data.js (the same
-content, for the page). The page deals its own hundred-and-hundred oceans in the browser from the same rule and
+content, for the page). data/releases.json holds the days on which the record was told. The page deals its own hundred-and-hundred oceans in the browser from the same rule and
 the same generator; this script deals them too (page_check) so that check_page.mjs can compare the two.
 """
 import datetime as dt, hashlib, json, sys
@@ -248,10 +248,29 @@ def page(world, n=100):
 HOLD, QUIET = ("third", "pays", "waits"), ("nil", "no", "yes")
 
 
-def outcome(v, hold, quiet, until):
+def hushed(x, cut, n, stop):
+    """The year in which the terms are met if every step from `stop` on is a step without flow (state 4), or inf."""
+    c = np.concatenate([[0.0], np.cumsum(np.concatenate([rec, x]))]); e = np.arange(max(len(rec) + 1, n), len(c))
+    h = (c[np.minimum(e, stop)] - c[e - n]) / n <= MEAN * (1 - cut / 100) + 1e-9
+    return START + float(e[h.argmax()]) / PY if h.any() else np.inf
+
+
+step_of = lambda year: int(np.floor((year - START) * PY + 1e-9))
+
+
+def outcome(v, hold, quiet, until, x=None, terms=None):
     """v: the year in which the terms are first met if somebody counts to 2200, or inf. Returns the year of the
-    verdict (or inf), what brings it, and the year in which the count stops (or inf)."""
+    verdict (or inf), what brings it, and the year in which the count stops (or inf). quiet = "zero" is the clause this
+    work ends on: a day that is not counted is a day without flow. Then the side that pays gains nothing by stopping."""
     inf = np.inf
+    if quiet == "zero":
+        if hold == "pays" or (hold == "third" and until >= END):
+            return v, "terms" if v <= END else None, inf
+        stop = until if hold == "third" else NOW
+        if v <= stop:
+            return v, "terms", stop
+        q = hushed(x, *terms, step_of(stop))
+        return q, "silence" if q <= END else None, stop
     if hold == "third" and until < END:
         return (v, "terms", until) if v <= until else (until, "silence", until) if quiet == "yes" else (inf, None, until)
     if hold == "pays" and quiet != "yes":
@@ -287,7 +306,9 @@ SETTINGS = [(*s, "third", "nil", "weak") for s in SETTINGS] + [(*OLD, w) for w i
     (*SAFE, 2027, "third", "yes", "weak"), (*SAFE, 2109, "third", "no", "weak"), (*SAFE, 2109, "pays", "nil", "weak"),
     (*SAFE, 2109, "pays", "yes", "weak"), (*SAFE, 2109, "pays", "yes", "both"), (cut_of(6), 2, 2109, "pays", "no", "level"),
     (*SAFE, 2109, "waits", "yes", "weak"), (*SAFE, 2109, "waits", "no", "weak"), (100, 2, 2109, "waits", "nil", "both"),
-    (*SAFE, 2200, "third", "yes", "weak"), (*SAFE, 2200, "third", "nil", "level")]
+    (*SAFE, 2200, "third", "yes", "weak"), (*SAFE, 2200, "third", "nil", "level"),
+    (cut_of(6), 730, 2109, "pays", "zero", "weak"), (cut_of(6), 730, 2027, "third", "zero", "weak"), (cut_of(6), 730, 2109, "third", "zero", "both"),
+    (*SAFE, 2027, "third", "zero", "weak"), (*SAFE, 2109, "waits", "zero", "level"), (*SAFE, 2200, "third", "zero", "weak")]
 
 
 def readouts():
@@ -295,7 +316,7 @@ def readouts():
     for cut, n, until, hold, quiet, world in SETTINGS:
         flat, fall, t0 = page(world)
         A, B = verdicts(flat, [cut], [n])[:, 0, 0], verdicts(fall, [cut], [n])[:, 0, 0]
-        A, B = (np.array([outcome(v, hold, quiet, until)[0] for v in V]) for V in (A, B))
+        A, B = (np.array([outcome(v, hold, quiet, until, x, (cut, n))[0] for v, x in zip(V, os)]) for V, os in ((A, flat), (B, fall)))
         a, b = A <= END, B <= END
         w = np.where(b & (B >= t0), B - t0, np.nan)
         out.append({"cut": cut, "steps": n, "until": until, "hold": hold, "quiet": quiet, "world": world, "none_coming": int(a.sum()), "before": int((b & (B < t0)).sum()),
@@ -309,6 +330,8 @@ def readouts():
 # Two ways to stop are tried under it and under its mended wording: the side that pays holds the count and drops it for one
 # step, five days, whenever the terms are about to be met; a third party's money ends in 2027 and comes back after a pause.
 # A mean needs its whole span counted anew, because a clause that says nothing of gaps cannot be read across one.
+# State 4 adds the wording this work ends on (word = "zero"): there is a mean across every gap, because a step that nobody
+# counted is a step without flow, and the verdict stands for as long as that mean stands at the line or below it.
 STOP = int(round((2027 - START) * PY))
 
 
@@ -323,6 +346,19 @@ def again(x, cut, n, hold, word, pause):
         e = max(lo + n, len(rec) + 1); h = low[e:]
         return e + int(h.argmax()) if h.any() else None
     out = []
+    if word == "zero":
+        gap = [STOP, STOP + pause * PY] if hold == "third" else None
+        if gap is None and (v := first(0)) is not None:
+            gap = [v - 1, v]                               # the step that would have met the terms is not counted
+        x0 = np.diff(c)
+        if gap:
+            x0[gap[0]:gap[1]] = 0
+        c0 = np.concatenate([[0.0], np.cumsum(x0)]); e = np.arange(max(n, len(rec) + 1), K + 1)
+        hit = (c0[e] - c0[e - n]) / n <= L
+        for a, b in zip(*(np.where(np.diff(np.concatenate([[0], hit.astype(int), [0]])) == s)[0] for s in (1, -1))):
+            cut_in = [q for q in (e[0] + a, e[0] + b) if gap] and gap[0] < e[0] + b and gap[1] > e[0] + a - n
+            out.append([int(e[0] + a), int(e[0] + b), "silence" if cut_in else "terms"])
+        return [[a, min(b, K), w] for a, b, w in out if a < K]
 
     def pause_from(a, b):
         out.append([a, b if word == "again" else b + n, "silence"])
@@ -345,7 +381,7 @@ def tried():
     """Both wordings, both ways to stop, on the page's oceans: how long the verdict stands, and how long nobody can say."""
     flat, fall, _ = page("weak"); out = []
     for hold, pause in [("pays", 0), ("third", 1), ("third", 5), ("third", 40)]:
-        for word in ("again", "whole"):
+        for word in ("again", "whole", "zero"):
             s = {}
             for name, os in (("none_coming", flat), ("begins", fall)):
                 sp = [again(x, *SAFE, hold, word, pause) for x in os]
@@ -353,6 +389,90 @@ def tried():
                 s[name] = {"deemed_days": add(("silence", "terms")), "blind_days": add(("blind",)), "never": sum(not q for q in sp)}
             out.append({"hold": hold, "pause": pause, "word": word, **s})
     return out
+
+
+# 5. the count's own record (state 4). What the public could read on a given day is the newest release registered by then.
+# A day it does not cover is a day without flow. The newest release (v2024-2) was not opened here: the days it adds, from
+# 28 March to 30 November 2024, stand in at the record's mean, and the lowest and the highest such spell of the record give
+# the bounds.
+REL = json.loads((HERE / "data/releases.json").read_text())
+nday = lambda iso: (dt.date.fromisoformat(iso) - D0).days
+RELS = sorted((nday(q["on"]), nday(q["to"]) + 1) for q in REL["releases"])
+FIRST_REL, LAST_TOLD = RELS[0][0], max(e for _, e in RELS)
+READ_ON = nday(REL["read_on"])
+
+
+def told(n):
+    """How many days of the record the public could read on day n."""
+    return max(e for on, e in RELS if on <= n)
+
+
+def cum_days(fill):
+    x = np.repeat(rec, P)
+    return np.concatenate([[0.0], np.cumsum(np.concatenate([x, np.full(LAST_TOLD - len(x), fill)]))])
+
+
+def public_mean(c, n, span):
+    """The mean over the `span` days that end with day n, as the public could reckon it that day."""
+    hi, lo = min(n + 1, told(n)), n + 1 - span
+    return (c[hi] - c[lo]) / span if hi > lo else 0.0
+
+
+def due(cut, steps, fill=None):
+    """Held against the count's own record: on how many days since the first release its lateness alone met the terms, how
+    low the public mean stood, and the day on which the terms are met if nobody counts another day in public."""
+    c, span, L = cum_days(MEAN if fill is None else fill), steps * P, MEAN * (1 - cut / 100) + 1e-9
+    n0 = max(FIRST_REL, span - 1); past = [public_mean(c, n, span) for n in range(n0, READ_ON + 1)]
+    n = max(n0, READ_ON)
+    while public_mean(c, n, span) > L:
+        n += 1
+    low = int(np.argmin(past)) if past else None
+    first = next((i for i, v in enumerate(past) if v <= L), None)
+    iso = lambda k: fmt(D0 + dt.timedelta(int(k)))
+    return {"cut": cut, "steps": steps, "days": len(past), "met": int(sum(v <= L for v in past)), "first": None if first is None else iso(n0 + first),
+            "low": None if low is None else round(past[low], 2), "low_on": None if low is None else iso(n0 + low), "now": round(past[-1], 2) if past else None, "due": iso(n)}
+
+
+NUM = {14: "Fourteen"}
+
+
+def lateness():
+    late = [n - told(n) + 1 for n in range(FIRST_REL, READ_ON + 1)]           # days since the newest day one could read
+    m = (LAST_TOLD - len(rec) * P) // P; spell = run(rec, m)
+    when = lambda i: fmt(D0 + dt.timedelta(FIRST_REL + int(i)))
+    six = (cut_of(6), 730)
+    return {"since": when(0), "days": len(late), "least": min(late), "least_on": when(np.argmin(late)), "most": max(late), "most_on": when(np.argmax(late)),
+            "mean": round(float(np.mean(late))), "now": late[-1], "releases": NUM[len(RELS)], "days_said": f"{len(late):,}", "last_day": fmt(D0 + dt.timedelta(LAST_TOLD - 1)), "unread_days": LAST_TOLD - len(rec) * P,
+            "early": due(*six, float(spell.min()))["due"], "late": due(*six, float(spell.max()))["due"], "patience_years": round(six[1] / PY * six[0] / 100, 1),
+            "ridge_loss": round(float(rec[(nday("2009-11-01")) // P:(nday("2010-12-22")) // P + 1].sum()) / 730, 1),
+            "terms": [due(c, n) for c, n in (six, SAFE, WAS, (cut_of(6), 2), (15, 730), (30, 730), (45, 1460), (cut_of(6), 1460), (cut_of(6), 2920), (100, 2))]}
+
+
+LAGS = [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4]                                     # years by which the count is told late
+
+
+def late_grid(world, terms, share=None):
+    """The clause this work ends on, on a thousand and a thousand oceans that are counted to the end and told late."""
+    r, rr = mulberry(SEED), mulberry(SEED + 1)
+    flat = [deal(r, rr, False, world, share=share)[0] for _ in range(N)]
+    fall = [deal(r, rr, True, world, share=share) for _ in range(N)]; t0 = np.array([t for _, t in fall])
+    rows = []
+    real = [round(v / P) for v in (LATE["least"], LATE["mean"], LATE["most"])]
+    gs = [int(round(l * PY)) for l in LAGS] + real
+    for cut, n in terms:
+        L = MEAN * (1 - cut / 100) + 1e-9
+
+        def when(x):
+            c = np.concatenate([[0.0], np.cumsum(np.concatenate([rec, x]))]); out = []
+            for g in gs:
+                e = np.arange(max(len(rec) + 1 + g, n), len(c)); h = (c[e - g] - c[e - n]) / n <= L
+                out.append(START + float(e[h.argmax()]) / PY if h.any() else np.inf)
+            return out
+        A, B = np.array([when(x) for x in flat]), np.array([when(x) for x, _ in fall])
+        w = np.median(np.where(np.isfinite(B), B - t0[:, None], np.inf), axis=0)
+        f = (A <= HI).mean(0) * 100
+        rows.append({"cut": cut, "steps": n, "false": [round(float(v), 1) for v in f], "wait": [None if not np.isfinite(v) else round(float(v)) for v in w]})
+    return {"lags": LAGS, "real": real, "rows": rows}
 
 
 def stops():
@@ -382,11 +502,13 @@ def one(job):
     return name, experiment(how)
 
 
+LATE = lateness()
 JOBS = [(w, {"world": w}) for w in WORLDS] + [("kept", {"world": "weak", "keep": .5}), ("top", {"world": "weak", "share": .55})]
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
-        res = dict(pool.map(one, JOBS))
+        grid = pool.submit(late_grid, "weak", [(45, 730), (55, 730), (cut_of(6), 730), (50, 1460)]); top = pool.submit(late_grid, "weak", [(cut_of(6), 730)], .55)
+        res = dict(pool.map(one, JOBS)); grid = {**grid.result(), "top": top.result()["rows"][0]}
     at = lambda g, terms, what: float(res[g][what][(CUTS + [cut_of(6)]).index(terms[0]), steps.index(terms[1])])
     SIX = (cut_of(6), 730)
     quick = {}
@@ -416,6 +538,7 @@ if __name__ == "__main__":
         "cuts": CUTS, "grid": {w: {"false": clean(res[w]["false"][:-1]), "wait": clean(res[w]["wait"][:-1], 2)} for w in WORLDS},
         "red": {w: int((res[w]["false"][:-1] >= 1).sum()) for w in WORLDS},
         "terms": terms, "best": best, "quick": quick, "silence": {w: res[w]["silence"] for w in res}, "tried": tried(),
+        "releases": REL, "late": LATE, "late_grid": grid,
         "facts": {
             "days_below_zero": int((dmoc < 0).sum()), "days_below_6": int((dmoc < 6).sum()), "days_below_5": int((dmoc < 5).sum()),
             "lowest_day": round(float(dmoc.min()), 1), "lowest_day_on": fmt(D0 + dt.timedelta(int(dmoc.argmin()))),
@@ -435,8 +558,11 @@ if __name__ == "__main__":
         W["blanks"] = {k: sum(1 for s in rows if s["fields"][k]) for k in W["forms"]["blanks_order"]}
         W["blanks"]["one"] = {k: sum(1 for s in rows if (s["fields"][k] or {}).get("one")) for k in W["forms"]["blanks_order"]}
         W["blanks"]["n"] = len(rows)
+        later = json.loads((HERE / "data/decl4.json").read_text())  # what state 4 added: the rule on empty hours, the register, the ship
+        W["forms"]["docs"] |= later["docs"]
+        W["forms"]["extra"] += later["extra"]
     if (HERE / "data/found.json").exists():
-        W["found"] = {"quotes": len(json.loads((HERE / "data/found.json").read_text())["quotes"])}
+        W["found"] = {"quotes": sum(len(json.loads((HERE / f"data/{f}.json").read_text())["quotes"]) for f in ("found", "found4"))}
     (HERE / "data/work.json").write_text(json.dumps(W, ensure_ascii=False, separators=(",", ":")))
     (HERE / "data/data.js").write_text("window.WORK=" + json.dumps(W, ensure_ascii=False, separators=(",", ":")) + ";\n")
     # what the page and the records assert

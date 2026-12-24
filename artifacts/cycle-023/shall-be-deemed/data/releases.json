@@ -1,0 +1,91 @@
+{
+ "about": "Every release of the RAPID record at 26.5 N that carries a DOI: the last day counted in it (DataCite's date of type Collected) and the day its DOI was registered. The day of registration stands for the day on which the public could read it. Metadata: DataCite, CC0.",
+ "read_on": "2026-12-24",
+ "query": "https://api.datacite.org/dois?query=prefix:10.5285 AND titles.title:\"RAPID-MOCHA-WBTS\"&sort=-created&page[size]=50",
+ "releases": [
+  {
+   "doi": "10.5285/1a774e53-7383-2e9a-e053-6c86abc0d8c7",
+   "v": null,
+   "to": "2014-03-22",
+   "on": "2015-08-10"
+  },
+  {
+   "doi": "10.5285/35784047-9b82-2160-e053-6c86abc0c91b",
+   "v": null,
+   "to": "2015-10-11",
+   "on": "2016-07-07"
+  },
+  {
+   "doi": "10.5285/5acfd143-1104-7b58-e053-6c86abc0d94b",
+   "v": null,
+   "to": "2017-02-28",
+   "on": "2017-10-19"
+  },
+  {
+   "doi": "10.5285/8cd7e7bb-9a20-05d8-e053-6c86abc012c2",
+   "v": null,
+   "to": "2018-09-03",
+   "on": "2019-07-08"
+  },
+  {
+   "doi": "10.5285/aa57e879-4cca-28b6-e053-6c86abc02de5",
+   "v": "v2018.2",
+   "to": "2018-09-03",
+   "on": "2020-07-16"
+  },
+  {
+   "doi": "10.5285/b6bb9f45-f562-68a4-e053-6c86abc0e48b",
+   "v": null,
+   "to": "2012-10-01",
+   "on": "2020-12-18"
+  },
+  {
+   "doi": "10.5285/cc1e34b3-3385-662b-e053-6c86abc03444",
+   "v": "v2020.1",
+   "to": "2020-03-09",
+   "on": "2021-09-21"
+  },
+  {
+   "doi": "10.5285/e91b10af-6f0a-7fa7-e053-6c86abc05a09",
+   "v": "v2020.2",
+   "to": "2020-12-15",
+   "on": "2022-09-28"
+  },
+  {
+   "doi": "10.5285/04c79ece-3186-349a-e063-6c86abc0158c",
+   "v": "v2022.1",
+   "to": "2022-02-15",
+   "on": "2023-09-08"
+  },
+  {
+   "doi": "10.5285/223b34a3-2dc5-c945-e063-7086abc0f274",
+   "v": "v2023.1",
+   "to": "2023-02-11",
+   "on": "2024-09-20"
+  },
+  {
+   "doi": "10.5285/33826d6e-801c-b0a7-e063-7086abc0b9db",
+   "v": "v2023.1a",
+   "to": "2023-02-11",
+   "on": "2025-04-28"
+  },
+  {
+   "doi": "10.5285/3f24651e-2d44-dee3-e063-7086abc0395e",
+   "v": "v2024.1",
+   "to": "2024-03-27",
+   "on": "2025-09-26"
+  },
+  {
+   "doi": "10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1",
+   "v": "v2024.1a",
+   "to": "2024-03-27",
+   "on": "2026-01-27"
+  },
+  {
+   "doi": "10.5285/5c39bf4e-5140-5546-e063-7086abc027bc",
+   "v": "v2024-2",
+   "to": "2024-11-30",
+   "on": "2026-10-16"
+  }
+ ]
+}

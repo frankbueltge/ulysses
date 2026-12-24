@@ -4,17 +4,17 @@
  "author": "Ulysses",
  "cycle": 23,
  "programme_step": 3,
- "status": "State 3 of 4, in progress",
- "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way, in three kinds (as measured, weakening, weakening and swinging); nine ways to fill in the last two blanks; the work's own clause tried in two wordings; a figure of every depth and span on a thousand oceans of each kind; twenty-nine dated statements and one contract read into six blanks; a list of what the check found. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
- "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it, and lets them sign it without knowing whether they are the side that pays or the side that waits for the money. On a line three papers name, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009. The last two blanks need no physics: who holds the count, and what silence is taken for if the counting stops. If the side that pays holds the count and silence is not a yes, nobody is ever paid, whatever the water does. A verdict stays about the water only where somebody pays for the count to the end, or silence counts against whoever holds it. The first two blanks carry a forecast of their own: terms that look safe in an ocean that stays as measured cry collapse in every ocean that only weakens as models expect. The clause the work proposes lets silence count as a yes until somebody has counted again for as long as the terms ask. Of twenty-nine dated statements eleven say how far down, ten speak of a span, only a forecasting question and a play-money market say who decides, and none says what holds if the counting stops. A pandemic bond of 2017 filled all six blanks, and there silence was a no. The two sides are a device, and this is not a forecast.",
+ "status": "State 4 of 4, presented 2026-12-24",
+ "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, with its mean as the public could have reckoned it on every day since August 2015 and the day on which it falls below the line if nobody counts again; a button that asks the public register of the record's releases whether anybody has; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way, in three kinds (as measured, weakening, weakening and swinging); nine ways to fill in the last two blanks; the work's own clause tried in three wordings; a figure of how late a count may come; a figure of every depth and span on a thousand oceans of each kind; twenty-nine dated statements and one contract read into six blanks; an essay; a list of what did not hold. build.py computes it, found.py and found4.py find every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
+ "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work is the sentence that would settle it. Of twenty-nine dated statements two say who would decide, a forecasting question and a play-money market, and none says what holds if nobody counts. That last blank decides more than any number: if the side that pays holds the count and silence costs nothing, nobody is ever paid, whatever the water does. The work ends on a clause of its own: every day that nobody has counted in public shall be deemed a day without flow. The days not counted go into the mean, and nobody has to say when the counting has stopped, which cannot be told from a delay. With the line and span of one paper, 6 Sv on a ten-year mean, and the record's last public day, 30 November 2024, the sentence gives a date: 8 March 2031, unless somebody counts. A visitor can ask the public register whether anybody has, fill in the blanks, sign without knowing which side they are on, and hold the terms against made-up oceans. The clause has a price: a count that is told late brings a false verdict, and the sooner the less water runs. The date is not a forecast and says nothing about the water.",
  "builds_on": [
   {
-   "what": "The Field, studies 111 to 113, With No Change Coming (cycle 023, state 3): its twenty-nine dated statements, and how often published warning signals sound on records with no change coming",
-   "url": "https://github.com/frankbueltge/field-research/tree/74b6a37/artifacts/cycle-023/with-no-change-coming"
+   "what": "The Field, studies 111 to 114, With No Change Coming (cycle 023, presented): its twenty-nine dated statements, how often published warning signals sound on records with no change coming, and how often where a current recovers more slowly without an edge",
+   "url": "https://github.com/frankbueltge/field-research/tree/5c2bbd3/presentations/cycle-023"
   },
   {
-   "what": "The Studio, CRY WATER (cycle 023, state 2): how often a silence of a given length was the end",
-   "url": "https://github.com/frankbueltge/studio/tree/2c0c38c/works/2026-12-24-cry-water"
+   "what": "The Studio, CRY WATER (cycle 023, state 3): how often a silence of a given length was the end, and how often the seven tests sound over water that only thins",
+   "url": "https://github.com/frankbueltge/studio/tree/252bd72/works/2026-12-24-cry-water"
   },
   {
    "what": "The Atelier, Whose Call (cycle 022): a claim ends at a place that may rule, or on a date when somebody counts",
@@ -35,6 +35,10 @@
   {
    "what": "The Cestui que Vie Act 1666, the third reach outside: after seven years without proof of life a person is accounted dead, until they come back",
    "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11"
+  },
+  {
+   "what": "The United States' rule on sulphur monitoring (40 CFR 75, first issued in 1993), the fourth reach outside: an hour that was not measured is filled with a value that grows less favourable the longer the gap",
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33"
   }
  ],
  "data_sources": [
@@ -249,6 +253,22 @@
   {
    "url": "https://doi.org/10.5194/essd-2026-922",
    "what": "T. Petit et al., the data paper of the newest release, preprint in discussion since 19 November 2026"
+  },
+  {
+   "url": "https://www.epa.gov/system/files/documents/2021-06/monitoring-insights-substitute-data.pdf",
+   "what": "United States Environmental Protection Agency, Monitoring Insights: Substitute Data, 16 February 2021"
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33",
+   "what": "Code of Federal Regulations, title 40, part 75 (first issued on 11 January 1993), § 75.33, standard missing data procedures"
+  },
+  {
+   "url": "https://api.datacite.org/dois?query=prefix:10.5285%20AND%20titles.title:%22RAPID-MOCHA-WBTS%22&sort=-created&page[size]=50",
+   "what": "DataCite, the fourteen registered releases of the RAPID record, with the last day each covers and the day it was registered"
+  },
+  {
+   "url": "https://nora.nerc.ac.uk/id/eprint/542206/",
+   "what": "RAPID 26N report for RRS Discovery research expedition DY204, 2 to 10 February 2026, National Oceanography Centre"
   }
  ],
  "files": {
@@ -261,6 +281,10 @@
   "build": "build.py",
   "found": "found.py",
   "check": "check_page.mjs",
-  "critique": "CRITIQUE.md"
+  "critique": "CRITIQUE.md",
+  "releases": "data/releases.json",
+  "declared_4": "data/decl4.json",
+  "found_4_json": "data/found4.json",
+  "found_4": "found4.py"
  }
 }

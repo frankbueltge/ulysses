@@ -1,0 +1,76 @@
+{
+ "read_on": "2026-12-24",
+ "docs": {
+  "EPA21": {
+   "kind": "pdf",
+   "url": "https://www.epa.gov/system/files/documents/2021-06/monitoring-insights-substitute-data.pdf",
+   "sha256": "cbaad62c2082e27ab8b7232325f57134e3579f5df4bce32247f9f780a9574567",
+   "bytes": 147686
+  },
+  "CFR75": {
+   "kind": "html",
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33",
+   "sha256": "fa31d995a0b0c51b469944a73f74d29b418e9a8871f624a9855857e4a916b0e8",
+   "bytes": 1267908
+  },
+  "DC26": {
+   "kind": "json",
+   "url": "https://api.datacite.org/dois?query=prefix:10.5285%20AND%20titles.title:%22RAPID-MOCHA-WBTS%22&sort=-created&page[size]=50",
+   "sha256": "c459a8deebb781e348fb66e0c08c20deccbcf5b0707a1fb668163519d319b10b",
+   "bytes": 74888
+  },
+  "DY204": {
+   "kind": "html",
+   "url": "https://nora.nerc.ac.uk/id/eprint/542206/",
+   "sha256": "54630f4754cc71ee8855f83e3f648d7b99463604a05d31f0e5054c85f3d13465",
+   "bytes": 47624
+  }
+ },
+ "quotes": [
+  {
+   "where": "sulphur_longer",
+   "doc": "EPA21",
+   "q": "The longer or more frequent the missing or invalid data, the more conservative (i.e., likely to overestimate emissions) the substitute data algorithm becomes."
+  },
+  {
+   "where": "sulphur_incentive",
+   "doc": "EPA21",
+   "q": "have an incentive to minimize the amount of missing or invalid emission data"
+  },
+  {
+   "where": "sulphur_share",
+   "doc": "EPA21",
+   "q": "in years 2015-2019, 0.6% of operating hours reported to EPA had missing or invalid data"
+  },
+  {
+   "where": "sulphur_short",
+   "doc": "CFR75",
+   "q": "substitute the average of the hourly SO2 concentrations recorded by an SO2 pollutant concentration monitor for the hour before and the hour after the missing data period"
+  },
+  {
+   "where": "sulphur_fifth",
+   "doc": "CFR75",
+   "q": "If the monitor data availability is less than 80.0 percent, the owner or operator shall substitute for that hour of the missing data period the maximum potential SO2 concentration"
+  },
+  {
+   "where": "sulphur_1993",
+   "doc": "CFR75",
+   "q": "58 FR 3701, Jan. 11, 1993"
+  },
+  {
+   "where": "ship",
+   "doc": "DY204",
+   "q": "was to refurbish the Eastern Boundary of the RAPID 26°N array of moorings"
+  },
+  {
+   "where": "ship_when",
+   "doc": "DY204",
+   "q": "started in Santa Cruz de Tenerife on 2nd February 2026 and ended on 10th February 2026"
+  }
+ ],
+ "missing": [],
+ "fields": {
+  "releases": 14,
+  "agree_with_the_register": 14
+ }
+}

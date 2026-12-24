@@ -1,0 +1,19 @@
+{
+ "read_on": "2026-12-24",
+ "docs": {
+  "EPA21": {"file": "epa.pdf", "kind": "pdf", "url": "https://www.epa.gov/system/files/documents/2021-06/monitoring-insights-substitute-data.pdf", "what": "United States Environmental Protection Agency, Monitoring Insights: Substitute Data, 16 February 2021"},
+  "CFR75": {"file": "p75.xml", "kind": "html", "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33", "what": "Code of Federal Regulations, title 40, part 75 (first issued on 11 January 1993), § 75.33, standard missing data procedures"},
+  "DC26": {"file": "dc2.json", "kind": "json", "url": "https://api.datacite.org/dois?query=prefix:10.5285%20AND%20titles.title:%22RAPID-MOCHA-WBTS%22&sort=-created&page[size]=50", "what": "DataCite, the fourteen registered releases of the RAPID record, with the last day each covers and the day it was registered"},
+  "DY204": {"file": "nora542206.html", "kind": "html", "url": "https://nora.nerc.ac.uk/id/eprint/542206/", "what": "RAPID 26N report for RRS Discovery research expedition DY204, 2 to 10 February 2026, National Oceanography Centre"}
+ },
+ "extra": [
+  {"id": "sulphur_longer", "doc": "EPA21", "q": "The longer or more frequent the missing or invalid data, the more conservative (i.e., likely to overestimate emissions) the substitute data algorithm becomes."},
+  {"id": "sulphur_incentive", "doc": "EPA21", "q": "have an incentive to minimize the amount of missing or invalid emission data"},
+  {"id": "sulphur_share", "doc": "EPA21", "q": "in years 2015-2019, 0.6% of operating hours reported to EPA had missing or invalid data"},
+  {"id": "sulphur_short", "doc": "CFR75", "q": "substitute the average of the hourly SO2 concentrations recorded by an SO2 pollutant concentration monitor for the hour before and the hour after the missing data period"},
+  {"id": "sulphur_fifth", "doc": "CFR75", "q": "If the monitor data availability is less than 80.0 percent, the owner or operator shall substitute for that hour of the missing data period the maximum potential SO2 concentration"},
+  {"id": "sulphur_1993", "doc": "CFR75", "q": "58 FR 3701, Jan. 11, 1993"},
+  {"id": "ship", "doc": "DY204", "q": "was to refurbish the Eastern Boundary of the RAPID 26°N array of moorings"},
+  {"id": "ship_when", "doc": "DY204", "q": "started in Santa Cruz de Tenerife on 2nd February 2026 and ended on 10th February 2026"}
+ ]
+}

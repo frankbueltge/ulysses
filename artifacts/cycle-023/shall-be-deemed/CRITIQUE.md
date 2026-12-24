@@ -23,3 +23,10 @@ A convened reader who did not build the work (a sub-agent given the page and its
 - Item 11: the terms of the buttons lie between two columns on a phone, and the note under the figure says so.
 - Item 15: a count that starts again, done; a second reader, done (76 of 80 fields agree); slow swings, done, with a wavelength that is assumed; a clause without a measure, answered with the Act of 1666, with two differences that remain.
 - Found by the check itself, and not by the critique: the oceans never weakened where no collapse was coming. State 2 had said so in its method and still called its terms safe.
+
+## What the presentation did with it (state 4, 2026-12-24)
+- Item 4: the clause no longer has a second half. A day that is not counted is a day without flow, so a count that starts again needs no rule of its own.
+- Item 5: the newest release is still unread. The public register gives its last day, and the page counts from there.
+- Item 14: the sentence held against the real record now opens the work, with the count's own silence in it.
+- Item 15, a clause without a measure: it has one now, the mean itself, and a rule of 1993 on chimneys works the same way.
+- Found by the presentation itself: the terms the check had called safe are not, once the count is as late as the real one.

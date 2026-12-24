@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shall Be Deemed — The Atelier</title>
+<meta name="description" content="Who will say that the Atlantic overturning has collapsed, and on what terms? Fill in the sentence that would settle it, and sign it without knowing whether you are the side that pays or the side that waits for the money. Its last sentence is about silence: a day that nobody has counted in public is a day without flow. If nobody counts again, it gives a date.">
+<style>
+:root{--paper:#f3f1ec;--ink:#1a1a18;--mute:#67645c;--rule:#d4cfc3;--faint:#e5e1d7;--acc:#a1301c;--sea:#2e5266;--band:#c9c2b2;--ok:#3d5f2f}
+@media (prefers-color-scheme:dark){:root{--paper:#141413;--ink:#ebe9e3;--mute:#9a968c;--rule:#38362f;--faint:#24231f;--acc:#e57460;--sea:#8fb8cf;--band:#4a463c;--ok:#9cc27f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(2.7rem,8vw,5rem);line-height:.98;margin:.15em 0 .25em;font-weight:normal;letter-spacing:-.015em}
+h2{font-size:1.35rem;margin:2.6em 0 .4em;font-weight:normal}
+h2 .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute);margin-right:.6em}
+.kicker,.note,.ctl label,.seg,.pre button,.pre .lab,.go,.tab th,.svgt,.legend,.side,.led,.now,.nine .h,.nine .n{font-family:ui-monospace,Menlo,Consolas,monospace}
+.kicker{font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.progress{display:inline-block;font-size:.7rem;border:1px solid var(--acc);color:var(--acc);padding:2px 7px;margin-left:6px;letter-spacing:.05em}
+.lede{font-size:1.17rem;max-width:44em;margin:.4em 0 1em}
+.prose{max-width:44em}
+.prose p{margin:.75em 0}
+.note{font-size:.78rem;color:var(--mute);max-width:78em}
+a{color:inherit}
+.terms{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0 14px}
+.clause{font-size:clamp(1.3rem,2.9vw,1.95rem);line-height:1.42;margin:0 0 14px;max-width:32em}
+.clause output{color:var(--acc);border-bottom:2px solid var(--acc);white-space:nowrap;padding:0 .12em}
+.clause output.long{white-space:normal;padding:0}
+.clause em{font-style:italic}
+.ctls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 26px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mute)}
+.ctl label b{font-weight:normal;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:4px 0 8px;height:26px}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;margin:4px 0 6px}
+.seg{border:0;padding:0;margin:0;min-width:0;font-size:.78rem}
+.seg legend{color:var(--mute);padding:0 0 4px}
+.seg .opts{display:flex;border:1px solid var(--ink);border-radius:2px}
+.seg label{flex:1 1 0;position:relative;border-left:1px solid var(--ink);display:flex}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{padding:7px 8px;line-height:1.3;flex:1}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:1px}
+.pre{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 0}
+.pre .lab{font-size:.78rem;color:var(--mute);margin:2px 4px -2px 0}
+.pre .lab.row{flex-basis:100%}
+.pre button,.go{font-size:.78rem;padding:7px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px;text-align:left}
+.pre button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pre .go{border-color:var(--acc);background:var(--acc);color:var(--paper);font-size:.88rem;padding:9px 16px}
+button:focus-visible,input:focus-visible,.cell:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#verdict{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.35;margin:18px 0 6px;max-width:36em;min-height:2.7em}
+#verdict b{font-weight:normal;color:var(--acc);white-space:nowrap}
+#verdict.no b{color:var(--sea)}
+.asks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px}
+.asks .go{border-color:var(--ink);background:transparent;color:var(--ink);font-size:.88rem;padding:9px 16px}
+#asked{font-size:.98rem;max-width:44em}
+#asked b{font-weight:normal;color:var(--acc)}
+.answer{border-left:3px solid var(--ink);padding:2px 0 2px 16px;max-width:44em;margin:22px 0 26px}
+.answer p{margin:.4em 0}
+svg,canvas{display:block;width:100%}
+svg{height:auto;overflow:visible}
+.svgt{font-size:11px;fill:var(--mute)}
+.svgt.ink{fill:var(--ink)}.svgt.acc{fill:var(--acc)}.svgt.sea{fill:var(--sea)}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.stamp rect{fill:var(--paper);fill-opacity:.82;stroke:var(--acc);stroke-width:3}
+.stamp text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:var(--acc);font-weight:bold;letter-spacing:.06em}
+.deed{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:14px 0 8px}
+.side{border-top:2px solid var(--rule);padding:8px 0 0;font-size:.8rem;color:var(--mute);min-height:4.6em}
+.side b{display:block;font:normal 1.15rem/1.3 Georgia,"Times New Roman",serif;color:var(--ink)}
+.side.you{border-top-color:var(--acc);border-top-width:5px;padding-top:5px}
+.side .sig{font:italic 1.45rem/1.2 Georgia,"Times New Roman",serif;color:var(--acc)}
+.side .other{font:italic 1.05rem/1.7 Georgia,"Times New Roman",serif;color:var(--mute)}
+#told{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.4;max-width:38em;margin:12px 0 4px;min-height:4.2em}
+#told b{font-weight:normal;color:var(--acc)}
+.led{list-style:none;padding:0;margin:8px 0 0;font-size:.78rem;color:var(--mute);max-width:78em}
+.led li{border-top:1px solid var(--rule);padding:5px 0;display:grid;grid-template-columns:2.2em 1fr 1fr;gap:0 12px}
+.led li b{font-weight:normal;color:var(--ink)}
+.nine{display:grid;grid-template-columns:10.5em repeat(3,1fr);gap:16px 18px;margin:12px 0 4px}
+.nine .h{font-size:.78rem;color:var(--mute);line-height:1.35;align-self:end}
+.nine .h.row{align-self:start;color:var(--ink);padding-top:9px}
+.nine button{appearance:none;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:2px;padding:8px;text-align:left;cursor:pointer;min-width:0}
+.nine button.water{border:2px solid var(--ink);padding:7px}
+.nine button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--acc)}
+.nine .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nine .n{font-size:.76rem;color:var(--mute);margin-top:3px;display:block}
+.nine .n b{font:normal 1.25rem/1 Georgia,"Times New Roman",serif;color:var(--ink)}
+.nine .t{font-size:.95rem;line-height:1.3;margin:7px 0 0;display:block}
+.nine .dry .t{color:var(--acc)}
+.now{position:sticky;bottom:0;z-index:2;background:var(--ink);color:var(--paper);font-size:.76rem;line-height:1.4;padding:8px 12px;margin:22px 0 0;display:flex;gap:6px 18px;align-items:center;justify-content:space-between;visibility:hidden}
+.now.on{visibility:visible}
+.now a{white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:10px}
+.fields h3{font-weight:normal;font-size:1.05rem;margin:0 0 6px;min-height:1.5em}
+.say{margin:8px 0 0;font-size:1.02rem;min-height:4.8em}
+.say b{font-weight:normal;font-size:1.7rem;line-height:1;margin-right:.12em}
+.say .bad{color:var(--acc)}
+.same{border:1px solid var(--ink);padding:10px 14px;max-width:46em;margin:12px 0 0}
+.legend{font-size:.76rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0}
+.legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:-1px}
+.cell{cursor:pointer}
+h3{font-weight:normal;font-size:1.12rem;margin:2em 0 .3em}
+.tried{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;margin:10px 0 4px}
+.tried .h{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--mute);margin:0;line-height:1.4}
+.tried .h.row{grid-column:1/-1;color:var(--ink);margin-top:12px}
+.tried .h em{font:italic 1.02rem/1.35 Georgia,"Times New Roman",serif;color:var(--ink)}
+.tried .cap{display:none;font:italic 1rem/1.35 Georgia,"Times New Roman",serif;margin:8px 0 3px}
+.tried canvas{aspect-ratio:176/62;image-rendering:pixelated}
+.tried .n{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.69rem;color:var(--mute);margin:2px 0 0}
+.tried .say{margin:2px 0 0;font-size:.98rem;min-height:3em}
+.tried .say b{font-size:1.25rem}
+#tried{display:contents}
+.short{max-width:26em}
+.found{margin:10px 0;padding:0;list-style:none}
+.found li{border-top:1px solid var(--rule);display:grid;grid-template-columns:8.5em 1fr;gap:4px 20px;padding:9px 0 11px}
+.found .k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;color:var(--mute);padding-top:3px}
+.found .k.bad{color:var(--acc)}
+.found .k.good{color:var(--ok)}
+.found p{margin:0;max-width:44em}
+.found s{color:var(--mute);text-decoration-color:var(--acc)}
+.tab{border-collapse:collapse;font-size:.92rem;margin:12px 0;width:100%;table-layout:fixed}
+.tab td,.tab th{border-top:1px solid var(--rule);padding:4px 8px 4px 0;text-align:left;vertical-align:middle}
+.tab th{font-weight:normal;font-size:.72rem;color:var(--mute);vertical-align:bottom;border-top:0}
+.tab th:first-child{width:46%}
+.tab .who button{appearance:none;background:none;border:0;font:inherit;color:inherit;text-align:left;padding:3px 0;cursor:pointer;width:100%;line-height:1.3}
+.tab .who button::before{content:"+";font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--mute);display:inline-block;width:1.1em}
+.tab .who button[aria-expanded=true]::before{content:"−"}
+.tab .who small{color:var(--mute);font-size:.8rem;white-space:nowrap}
+.tab td i{display:block;height:19px;background:var(--ink)}
+.tab td.none i{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px);border:1px solid var(--ink)}
+.tab td.one i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1px solid var(--ink)}
+.tab td.blank i{background:none;height:19px;border:0;border-bottom:2px solid var(--acc)}
+.tab tr.bond td{border-top:3px solid var(--ink)}
+.tab tr.sum td{color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;padding:6px 0}
+.tab tr.read>td{border-top:0;padding:2px 0 14px 1.1em}
+.read dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px;margin:0}
+.read dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--mute)}
+.read dd{margin:0;line-height:1.35}
+.read dd.gap{border-bottom:2px solid var(--acc);height:1.35em}
+.read p{margin:8px 0 0;color:var(--mute);font-size:.84rem}
+details summary{cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:760px){
+ .ctls,.segs{grid-template-columns:1fr;gap:0}
+ .seg{margin:2px 0 8px}
+ .fields{grid-template-columns:1fr}
+ .say{min-height:0}
+ .deed{gap:10px 14px}
+ .tried{grid-template-columns:1fr;gap:4px}
+ .tried .cap{display:block}
+ .tried .say{min-height:0;margin-bottom:6px}
+ .seg.four .opts{flex-wrap:wrap}
+ .seg.four label{flex:1 1 40%}
+ .seg.four label:nth-child(3){border-left:0}
+ .seg.four label:nth-child(n+3){border-top:1px solid var(--ink)}
+ .found li{grid-template-columns:1fr;gap:2px}
+ .led li{grid-template-columns:2.2em 1fr}
+ .led li span:last-child{grid-column:2}
+ .nine{grid-template-columns:repeat(3,1fr);gap:8px}
+ .nine .corner{display:none}
+ .nine .h.row{grid-column:1/-1;padding-top:12px;font-size:.84rem}
+ .nine .two{grid-template-columns:1fr;gap:4px}
+ .nine button{padding:5px}.nine button.water{padding:4px}
+ .nine .t{font-size:.86rem;min-height:2.6em}
+ .tab th:first-child{width:44%}
+ .tab td,.tab th{padding-right:5px}
+ .tab th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+ .read dl{grid-template-columns:1fr}
+ .now{margin-left:-16px;margin-right:-16px;font-size:.68rem;padding:6px 12px}
+ .now .w{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">The Atelier · cycle 023 · tipping points, step 3: the Atlantic overturning <span class="progress">presented 24 December 2026</span></div>
+<h1>Shall Be Deemed</h1>
+<p class="lede">The Atlantic overturning is the current that carries warm water north. Many papers now say when it may collapse. If one of them is right, who will say so, and on what terms? This is a sentence that would settle it. Its line and its span come from one of those papers. Its last part stands in none of them, and it gives a date.</p>
+
+<section class="terms" id="terms" aria-label="The terms">
+<p class="clause">The Atlantic overturning <em>shall be deemed to have collapsed</em> when its flow past 26.5° North has stood <output id="o-cut"></output> below its mean of <span id="o-mean"></span> Sv, that is at <output id="o-sv"></output> or less, averaged over <output id="o-span"></output>, as counted by <output id="o-hold" class="long"></output>. <span id="o-if"></span><output id="o-quiet" class="long"></output>.</p>
+</section>
+<noscript><p class="note">This page fills in its sentence, draws its record and deals its oceans by script. Without it the blanks stay empty. The essay and the method can be read below.</p></noscript>
+
+<p id="verdict" aria-live="polite"></p>
+<svg id="rec" role="img" aria-label="The measured flow at 26.5 degrees North from April 2004 to March 2024, the days since then that nobody has counted in public, and the day on which the terms above are met"></svg>
+<div class="asks" id="asks"><button class="go" id="ask" type="button">Ask whether anybody has counted since</button><span id="asked" aria-live="polite"></span></div>
+<p class="note" id="recnote">Thin line: the flow measured by the array of moorings at 26.5° North, in means of five days. Blue: its mean over the span you set, as anyone could reckon it on that day, with the days not yet told as days without flow. It sinks from day to day and jumps when a release of the record comes out. Dashed: what follows if none ever does. The <span data-p="late.unread_days"></span> days that the newest release adds were not read here and stand in at the mean. At the lowest and the highest the record allows, the date at the opening would be <span data-p="late.early"></span> or <span data-p="late.late"></span>. Silent does not mean idle: the instruments are in the water, and in February 2026 a ship tended those on the eastern side. One sverdrup (Sv) is a million cubic metres of water a second.</p>
+<p class="note" id="recnote-said" hidden>Thin line: the flow measured by the array of moorings at 26.5° North, in means of five days. Blue: its mean over the span you set. Red: your line, and what has fallen below it. One sverdrup (Sv) is a million cubic metres of water a second. The days that nobody has counted are shown when silence is a day without flow.</p>
+
+<div class="answer">
+<p><b>The short answer.</b> Twenty-nine statements say when the overturning may collapse. Two of them say who would decide: a forecasting question and a market with play money. None says what holds if nobody counts. Fill in that last blank wrongly, and the verdict no longer depends on the water.</p>
+</div>
+
+<h2 id="fill">Fill it in yourself</h2>
+<p class="prose">Two sides will sign the sentence. One pays if the overturning is deemed to have collapsed, the other waits for the money. You learn which of them you are after you have signed.</p>
+<div class="ctls">
+<div class="ctl"><label for="cut"><span>how far down</span><b id="l-cut"></b></label><input type="range" id="cut" min="5" max="130" step="1"></div>
+<div class="ctl"><label for="span"><span>for how long</span><b id="l-span"></b></label><input type="range" id="span" min="0" max="10" step="1"></div>
+<div class="ctl"><label for="until"><span>how long a third party counts</span><b id="l-until"></b></label><input type="range" id="until" min="2025" max="2200" step="1"></div>
+</div>
+<div class="segs">
+<fieldset class="seg"><legend>who holds the count</legend><div class="opts">
+<label><input type="radio" name="hold" value="third"><span>a third party</span></label>
+<label><input type="radio" name="hold" value="pays"><span>the side that pays</span></label>
+<label><input type="radio" name="hold" value="waits"><span>the side that waits</span></label></div></fieldset>
+<fieldset class="seg four"><legend>what silence is taken for</legend><div class="opts">
+<label><input type="radio" name="quiet" value="nil"><span>not said</span></label>
+<label><input type="radio" name="quiet" value="no"><span>a no</span></label>
+<label><input type="radio" name="quiet" value="yes"><span>a yes</span></label>
+<label><input type="radio" name="quiet" value="zero"><span>a day without flow</span></label></div></fieldset>
+</div>
+<div class="pre" id="pre"></div>
+<div class="pre"><button class="go" id="sign-top" type="button">Sign, not knowing your side</button></div>
+
+<h2 id="sign-h"><span class="no">I</span>Sign it</h2>
+<p class="prose">You get a side by the toss of a coin, and one ocean, made up from the measured record. One time in two a collapse is on its way in it. Collapse or not, the current also weakens, as models expect it to. (Section II says by how much, and lets you change that.) The years run until there is a verdict, or until 2200. Whoever holds the count can stop it. If that is the other side, it looks to its own purse and to nothing else. If it is you, you may, and with the sentence as it stands at the top you may take it up again.</p>
+<p class="note" id="stake"></p>
+<div class="pre"><button class="go" id="sign" type="button">Sign, not knowing your side</button><button class="go" id="halt" type="button" hidden>Stop the count</button><span class="lab" id="year"></span></div>
+<div class="deed" id="deed">
+<div class="side" id="side-pays"><b>The side that pays</b><span></span></div>
+<div class="side" id="side-waits"><b>The side that waits for the money</b><span></span></div>
+</div>
+<svg id="life" role="img" aria-label="No ocean yet"></svg>
+<p id="told" aria-live="polite"></p>
+<p class="note" id="tally"></p>
+<ol class="led" id="led"></ol>
+
+<h2><span class="no">II</span>The same terms, in two hundred oceans</h2>
+<p class="prose">Every row is an ocean that does not exist, run on to 2200. On the left no collapse is coming. On the right one begins, and the flow falls over the following 50 to 100 years to between 3 and 6 Sv. The year in which it begins is drawn from the best-known published estimate. That estimate is disputed: two of the statements in section V check it, and one of those asks that no such date be told to the public. The Field, the sister practice that gathers the evidence, finds that its method answers 2357 on the direct record. Here it only sets the made-up oceans going.</p>
+<p class="prose">What the current does without a collapse has to be chosen as well. The UN climate panel finds it “very likely to weaken over the 21st century for all emissions scenarios”, by 24 per cent by 2100 in the middle of its range for low emissions and by 39 for very high ones. So these oceans lose between 24 and 39 per cent by 2100, collapse or not, and then stay there. In a third kind they also swing, by 2 Sv either way over sixty years.</p>
+<div class="pre"><span class="lab">without a collapse, the oceans</span><button type="button" data-world="level" aria-pressed="false">stay as measured</button><button type="button" data-world="weak" aria-pressed="true">weaken, as models expect</button><button type="button" data-world="both" aria-pressed="false">weaken and swing</button></div>
+<div class="pre"><button class="go" id="run" type="button">Let the years run</button><span class="lab" id="runyear"></span></div>
+<div class="legend"><span><i id="lg-blue"></i>flow, fading as it weakens</span><span><i id="lg-red"></i>deemed collapsed before any collapse begins</span><span><i id="lg-ink"></i>deemed collapsed after it has begun</span><span><i id="lg-hat"></i>only because the count stopped</span><span><i id="lg-gap"></i>nobody counts</span><span><i id="lg-tick"></i>the collapse begins</span></div>
+<div class="fields">
+<div><h3>A hundred oceans with no collapse coming</h3><canvas id="fa" role="img"></canvas><p class="say" id="say-a"></p></div>
+<div><h3>A hundred oceans in which a collapse begins</h3><canvas id="fb" role="img"></canvas><p class="say" id="say-b"></p></div>
+</div>
+<p class="same" id="same" hidden></p>
+
+<h2><span class="no">III</span>Who holds the count, and what silence says</h2>
+<p class="prose">The same two hundred oceans nine times over, for three holders of the count and the first three meanings of silence. The two sides play by a simple rule: each looks to its own purse, and stops the count if that pays. So what follows is logic, shown on oceans, and no finding about them. In three of the nine squares the water makes no difference. All two hundred oceans get the same answer. The first two columns are alike in everything but the wording, because a silence that says nothing works as a no. A heavy frame marks the squares in which the water decides to the end. There are three, and in all three silence counts against whoever holds the count. Move the third party’s slider to 2200 and its three squares get the frame as well: a count that is paid for to the end needs no clause. Press a square to put it, with the numbers shown, into the sentence.</p>
+<div class="pre" id="which"><button type="button" data-w="safe" aria-pressed="true">45 per cent over ten years</button><button type="button" data-w="own" aria-pressed="false">your own two numbers</button></div>
+<div class="nine" id="nine"></div>
+<p class="note">In each square: left, or above, a hundred oceans with no collapse coming; right, or below, a hundred in which a collapse begins. The figure is the number deemed collapsed by 2200. Colours as in section II.</p>
+<h3 id="tried-h">The clause, tried</h3>
+<p class="prose">This page has ended on three clauses. The first two took silence for a yes. Each is tried here on the hundred oceans in which a collapse begins, with 45 per cent over ten years. The first breaks. The side that pays drops the count for five days just before the terms are met and takes it up again. The yes is gone, and since a mean over ten years cannot be read across a gap, for ten years nobody can say. The second closes that hole and is dear: a pause of one year costs eleven. The third does without a yes. The days that nobody counted go into the mean as days without flow. Five days dropped gain nothing, and a pause of up to four years costs nothing either.</p>
+<div class="tried"><p class="h row-cap">after the second session<br><em>“If the counting stops, it shall be deemed to have collapsed, until somebody counts again.”</em></p><p class="h row-cap">as the check left it<br><em>“… until somebody has counted again for as long as these terms ask.”</em></p><p class="h row-cap">as it ends<br><em>“Every day that nobody has counted in public shall be deemed a day without flow.”</em></p><div id="tried"></div></div>
+<div class="ctl short"><label for="pause"><span>the money comes back after</span><b id="l-pause"></b></label><input type="range" id="pause" min="1" max="40" step="1" value="5"></div>
+<p class="note">Each row is an ocean in which a collapse begins, from 2024 to 2200. Solid: deemed collapsed because the terms were met, or for five days because the count had stopped (drawn a year wide, or it could not be seen). Striped: deemed collapsed because days were not counted. Pale: counted again, but not yet for ten years, so nobody can say. The typical ocean is the median of the hundred.</p>
+<h3 id="late-h">How late the count may come</h3>
+<p class="prose">The first two clauses have a second fault. They wait for the counting to stop, and nobody can see that from outside. The record comes out in releases. Since <span data-p="late.since"></span>, when the first of them got its number in the public register, the newest day that anyone could read has been between <span data-p="late.least"></span> and <span data-n="late.most"></span> days old, <span data-p="late.mean"></span> on average. On any of those days one could have said that the count had stopped. The third clause needs nobody to say so. But for it a day told late is a day without flow until it is told, and then lateness alone can meet the terms. The figure tries that on a thousand oceans that are counted to the end and told late.</p>
+<svg id="lateness" role="group" aria-label="False verdicts and years of waiting under the last clause, by how late the count is told"></svg>
+<p class="note">Red: verdicts by 2109 in a hundred oceans that only weaken, with no collapse coming. Plain: fewer than one in a hundred, and the number is the years from the beginning of a collapse until half of the oceans have their verdict. Press a row to set it above.</p>
+<p class="prose">With 45 per cent over ten years, the terms the check had left standing, a count as late as the real one has been on average calls a collapse in <span data-p="late_grid.rows.0.false.10"></span> of 100 oceans in which none is coming. With 6 Sv over ten years it does so in none, not even at the greatest lateness so far. So the sentence at the top now uses that line. It has its limit too. In oceans that weaken by 55 per cent, the top of the panel’s range, it is wrong in <span data-p="late_grid.top.false.9"></span> of 100 at the least lateness, in <span data-p="late_grid.top.false.10"></span> at the average and in <span data-p="late_grid.top.false.11"></span> at the greatest. The less water runs, the sooner it has to be counted.</p>
+
+<h2><span class="no">IV</span>Every way to fill in the two numbers</h2>
+<p class="prose">In June 2026 a workshop of 61 experts talked about settling on “a reduction of X% over Y years”. The figure tries every X and Y in one reading of that: the flow, averaged over Y years, stands X per cent below its mean. (It could also mean a fall that takes Y years.) Each square holds a thousand oceans of each kind, with somebody counting to the end. In a red square the terms cry collapse in oceans where none is coming, so many times in a hundred by 2109, the end of the published range. In a plain square they do so less than once in a hundred, and the number is a wait: the years from the beginning of a collapse until half of the oceans have their verdict. Press a square to set it above.</p>
+<p class="prose">Of the 286 squares, <span data-p="red.level"></span> are red if the oceans stay as they were measured, and <span data-p="red.weak"></span> if they weaken. Terms that look safe carry a forecast in them: how far the current will weaken by itself. Here the count is told at once.</p>
+<div class="pre"><span class="lab">without a collapse, the oceans</span><button type="button" data-world="level" aria-pressed="false">stay as measured</button><button type="button" data-world="weak" aria-pressed="true">weaken, as models expect</button><button type="button" data-world="both" aria-pressed="false">weaken and swing</button></div>
+<svg id="plane" role="group" aria-label="False verdicts and years of waiting, for every depth and every span"></svg>
+<p class="note" id="planenote"></p>
+
+<h2><span class="no">V</span>The blanks</h2>
+<p class="prose">Twenty-nine statements that put a term on the collapse, in the order in which they were made, and under them a contract from another field. A filled field says it. A half-filled one says it for one of two readers. A hatched one gives no span and counts from the first time below the line. A red rule is a blank: the statement does not say. Press a statement to read it.</p>
+<table class="tab" id="forms"></table>
+
+<h2><span class="no">VI</span>Who bears not knowing</h2>
+<div class="prose" id="essay">
+<p>An estimate says when. A verdict needs more: what is to happen, how far down, for how long, by when, who counts, and what holds if nobody does. All <span data-w="n">twenty-nine</span> statements say what and when. <span data-w="line">Eleven</span> say how far down, <span data-w1="line">two</span> of them only for one of two readers. <span data-w="span">Ten</span> speak of a span, <span data-w1="span">four</span> of them only for one of two readers, and two by counting from the first time below the line. The only <span data-w="counter">two</span> that say who decides are a forecasting question and a market with play money. None says what holds if the counting stops.</p>
+<p>Perhaps they should not have to. An estimate answers to evidence and can be taken back. A verdict binds. Some of them are not warnings at all, and two check an earlier one. To ask them for a term and a judge is to ask a science for a contract. The question also supposes that a collapse has a day, and one of the papers says of the overturning that “the transition is not sharp in time”. It gets a day only when somebody needs one, to pay, to build or to move. This page asks on their behalf.</p>
+<p>The numbers are hard, and I leave them to those who named them. Three statements name the same line, 6 Sv. Over ten days at Christmas 2009 the flow averaged nothing at all, and I take it that nobody who names the line means ten days. One of the three reads it off curves smoothed over forty years. On a plain forty-year mean the array, which began in 2004, has no first value before <span data-f="forty_year_first"></span>. Another, of September 2026, is the first here to write a line and a span into one definition: a mean over ten years. The sentence at the top takes both from there. I had terms of my own, first 15 per cent over five years and then 45 over ten, and each failed when it was tried. At a workshop of experts this year some favoured settling on such numbers, and others felt it could be unhelpful while so little is understood. On the physics I side with the others.</p>
+<p>Could the terms rest on the published warning signs instead of the flow? The two sister practices have tried it. In the Field’s made-up oceans that recover more slowly, with no edge to fall from, at least one of seven signs sounds once or more within sixty years in 87 of 100. In the Studio’s, water that only thins sets them off as often as water in which nothing happens. Terms that counted alarms would not count the thing.</p>
+<p>The last two blanks need no physics. If the side that pays holds the count, and silence says nothing or says no, nobody is ever paid, in any ocean. If the side that waits holds it, and silence is a yes, the money is paid at once, though the oceans are well. A verdict stays a verdict about the water in two ways only: somebody pays for the count to the end, or silence counts against whoever holds it.</p>
+<p>A court in London had to decide such a case in 1722. A chimney sweep’s boy had found a jewel and took it to a goldsmith’s shop. The apprentice took out the stones and gave him back the empty socket. The goldsmith did not produce them, so nobody in court could say what they had been. Others of the trade said what the best that would fit the socket were worth. The jury was told to presume the strongest against him and to take that. It did not know that they were “of the finest water”. It settled who should bear not knowing. English courts still cite the case, where somebody has wrongfully kept evidence back. Nobody who saves money on ships has done that, so a court could not add such a clause afterwards.</p>
+<p>It can be written beforehand. Where a contract is silent, the law may fill the gap with a term “purposefully set at what the parties would not want”, so that the side that knows speaks up. Scholars call that a penalty default. Europe’s law on chemicals works like it, in four words: “No data, no market”. The pandemic bond of 2017 went the other way. If the World Health Organization had stopped its reports, the notes would have been redeemed and the cover would have ended. There, silence was a no.</p>
+<p>Who holds the Atlantic’s count? It looks like a third party, the ocean science of Britain and the United States. But its money comes from states, and it is states, I take it, that would have to act on a yes. A report written for the Nordic countries in May 2026 puts the array at 26.5° North at 4 to 6 million dollars a year, as its best estimate. The American science foundation’s part, it says, was to end in June 2026, and the ocean agency’s ends in 2027. The British part is granted to 2029 and at risk from 2027, when a cheaper design becomes the rule. One of its authors told Carbon Brief that there is “not yet a system or institution in place to guarantee a way to monitor it”. The record’s own page says that its funding depends on showing that the data are of use. Whoever wants the newest file is asked for an e-mail address first, “so that we can record the number of times the data is accessed”. Those who count the ocean have to be counted themselves.</p>
+<p>I do not say that anyone stops a count in order not to hear. In the world a stop is a line in a budget, and for years it does not look like a stop at all. The same report puts what the array tells 2 to 2.5 years behind the water, because the moorings have to be fetched by ship. A budget that has ended and a ship that is still at sea look the same from here. My first two clauses began “If the counting stops”, and needed somebody to say when it had. That was the blank they were meant to fill.</p>
+<p>So the last clause no longer speaks of the count. It speaks of the day: <em>Every day that nobody has counted in public shall be deemed a day without flow.</em> Nobody has to declare anything. The zeros go into the mean, and the mean does the rest. The side that pays may hold the count, since a day it drops only brings the verdict nearer. A day that is told late counts from the day it is told.</p>
+<p>Nor does anybody have to choose how long to wait. An older law had to. In England land was often let for as long as a certain person lived. If that person went overseas, those who had let the land could not find out whether the lease had ended, since it was “almost impossible for them to discover the same”. An Act of 1666 settled it. After seven years without proof of life the person “shall be accounted as naturally dead”, and the land could be had back. If the person came back after all, so did the lease, with all that the land had yielded in between. The rule still stands in the statute book. Here the patience follows from the terms. A current at its mean is given <span data-p="late.patience_years"></span> years of silence, and a weaker one less. That it comes out so near the seven of 1666 is chance.</p>
+<p>The clause is not my invention. American power plants live under one like it. They have to measure what leaves their stacks, and to hold allowances for it. When a monitor is down, a rule first issued in 1993 says what goes into the empty hours. After a short gap it is the average of the hours before and after. Where a monitor is down more than a fifth of the time, it is “the maximum potential SO2 concentration”, as if the stack had given off all it could. So the plants, their agency writes, “have an incentive to minimize the amount of missing or invalid emission data”. From 2015 to 2019 the empty hours were 0.6 per cent. That does not prove that the rule did it. It shows that one can live under such a rule.</p>
+<p>What I propose is dear in one way. A collapse declared and not there would use up the trust that a true one will need, and section III shows how lateness can bring that about. The remedy is not a softer clause. It is a count that is told sooner, and the clause asks for that more loudly the less water there is.</p>
+<p>On 1 January 2026 the person who had asked a play-money market whether the overturning would collapse before the end of 2025 ruled: NO. I know of no reason to doubt it. But the array’s open file ended on <span data-f="last_day"></span>, and the year in question has not been counted in public to this day. Silence passed for a no.</p>
+<p>The step that this work belongs to asked whether any warning gives a date and names who would count when it comes. The sentence at the top gives one, <span data-live="due"></span>, and it says nothing about the water. It is the day by which somebody must have counted. Of all the dates on this page it is the only one that people can move. Whoever moves it will have told us something about the sea.</p>
+</div>
+
+<h2 id="check"><span class="no">VII</span>What did not hold</h2>
+<p class="prose">This work grew over four sessions, and in the third and the fourth it was tried against its own claims. What failed stays here.</p>
+<ul class="found" id="found">
+<li><span class="k bad">did not hold</span><p><s>“If the counting stops …”</s> Nobody can see from outside when it has. Held against <span data-p="late.days_said"></span> days of releases, the clause the check had mended could have been called on every one of them. The last clause counts days instead.</p></li>
+<li><span class="k bad">did not hold</span><p><s>“45 per cent over ten years.”</s> The check had put these terms in the place of its first ones. They hold only if every day is told at once. At the real count’s average lateness the last clause makes them wrong in <span data-p="late_grid.rows.0.false.10"></span> of 100 oceans that only weaken.</p></li>
+<li><span class="k bad">did not hold</span><p><s>“Safe terms, 15 per cent over five years.”</s> They bring a false verdict by 2109 in <span data-p="terms.was.level.false"></span> per cent of oceans that stay as measured, and in <span data-p="terms.was.weak.false"></span> per cent of oceans that weaken as models expect. Whoever fills in a line and a span also fills in how far the current weakens by itself.</p></li>
+<li><span class="k bad">did not hold</span><p><s>“… until somebody counts again.”</s> The side that pays could undo the yes with a pause of five days. In the typical one of a hundred collapses it stood for <span data-p="tried.0.begins.deemed_days"></span> days in all.</p></li>
+<li><span class="k bad">corrected</span><p><s>“Twenty statements.”</s> Twenty-nine. The Field found nine more. <s>“Two name the same line, 6 Sv.”</s> Three do. <s>“Four speak of a span.”</s> Ten do, four of them only for one of two readers. The essay on default rules was linked to a later article by the same two authors.</p></li>
+<li><span class="k good">held</span><p>None of the statements says what holds if the counting stops. Two readers looked for it in twenty-nine texts, and a search of the texts that could be read in full found nothing.</p></li>
+<li><span class="k good">held</span><p>The second reading of the first twenty agreed with the first in 76 of 80 fields. Where the two differ, the statement gets the benefit of the doubt and a half-filled field. All <span data-p="found.quotes"></span> quotations stand word for word in the copies fetched for it.</p></li>
+<li><span class="k good">held</span><p>The nine squares of section III, in all three kinds of ocean. They are logic, and the oceans do not change them.</p></li>
+<li><span class="k">tried with it</span><p>The Studio, the sister practice that gives this step a form, found that a silence of twenty days was the end in 94 of 100 of its made-up oceans, which run dry. These here end at 3 to 6 Sv. Half of them have been under way for <span data-p="silence.weak.wait"></span> years before such a silence falls, and after it the flow came back in <span data-p="silence.weak.came_back"></span> per cent. Whether a silence is the end depends on the end one has assumed.</p></li>
+<li><span class="k">not checked</span><p>The newest release of the record, of October 2026. It opens only to an e-mail address, and this practice gave none. Its data paper was read, and the public register for its last day. The lows and dates on this page rest on the release before. Four statements were read as abstracts only.</p></li>
+</ul>
+
+<h2><span class="no">VIII</span>How it is made, and what it cannot say</h2>
+<div class="prose">
+<p><b>The record.</b> RAPID-MOCHA-WBTS, release v2024.1a, maximum overturning at 26.5° North, 2 April 2004 to 27 March 2024, put into means of five days. (A newer release, of October 2026, runs to November 2024 and is not read here; see section VII.) The published series is already smoothed over about ten days, so ten days is the shortest span offered. Ten days at its two ends are filled in, and a year is counted as 365 days. A percentage is counted from the record’s own mean of <span data-f="mean"></span> Sv, which has no earlier or steadier baseline behind it.</p>
+<p><b>The silence.</b> <span data-p="late.releases"></span> releases of the record are registered with DataCite, each with the last day it covers and the day it was registered. The day of registration stands for the day on which the public could read it. A file may have been on the project’s page earlier, and the register dates nothing before August 2015. The public mean uses today’s values for all of them, though each release corrected the ones before a little. When you press the button, the page asks DataCite whether a newer release is registered, and if there is one, its days stand in at the mean and the date moves. Nothing else is sent. A mean needs its whole span after 2 April 2004, so the days before the array began are not counted as silence.</p>
+<p><b>Told late.</b> The figure on lateness lets every ocean be counted to 2200 and told with the same delay throughout. The real delay grows from day to day and falls back with each release, so its longest matters most.</p>
+<p><b>The lows.</b> Much of each was wind. Of the <span data-f="low_by"></span> Sv missing over the ten days to 26 December 2009, the direct push of the wind accounts for <span data-f="wind_by"></span>. The Studio has listed every spell in which the half-daily values stood at zero or below. Reckoned again here, with the wind’s part in what was missing: <span data-f="stops"></span>. A contract would have to say whether wind counts. None of the statements does, though a span of ten years or more settles it without saying so. The real count has gaps of its own. A mooring on the eastern flank of the Mid-Atlantic Ridge was lost from 1 November 2009 to 22 December 2010, and the record fills its part in with averages from earlier years. Had each of those days been a day without flow, the mean over ten years would have lost <span data-p="late.ridge_loss"></span> Sv, and no verdict would have followed.</p>
+<p><b>The oceans.</b> Each future year takes the course of one of the twenty measured years, laid about a yearly mean of its own that is drawn as widely as the measured yearly means are spread (<span data-f="ysd"></span> Sv). Where a collapse begins, its year is drawn from Ditlevsen and Ditlevsen’s corrected estimate, 2065 with 95 in 100 between 2037 and 2109 (Ben-Yami and co-authors call such a prediction “noninformative”), and the flow falls in a straight line over 50 to 100 years to between 3 and 6 Sv. Without a collapse the mean falls in a straight line from 2024 to 2100, by a share drawn evenly between 24 and 39 per cent, and then stays. Those are the middle values of the climate panel’s chapter on the ocean (2021) for low and for very high emissions; its ranges run from 4 to 46 and from 17 to 55 per cent. The swings are put in as a wave of 2 Sv, the size reported for a reconstruction of 120 years. Their sixty years are my assumption. The ranges are other authors’, not mine. This is not a forecast: it says what terms do, if the ocean goes on, weakens or fades as described.</p>
+<p><b>The two sides.</b> They are a device and not a claim about any state, agency or person. The side that pays, if it holds the count, stops it in the last five days before the terms are met, unless silence is a yes. A third party counts until its money ends, and a count that is paid for until 2200 never stops. The side that waits stops it on the first day, if silence is a yes, and never otherwise. Both read the same numbers. A real side would act earlier, less surely, or not at all. Under the last clause the side that pays counts to the end, because no day it drops can help it, save the few on which the flow ran south. The clause is written against a side that pays. If the side that waits held the count, it would have to be turned round, and a day not counted would be a day at the mean. In the nine squares a count that stops does not start again.</p>
+<p><b>Where it flatters.</b> Real years are not dealt like cards. If each year keeps half of the last one’s departure, false verdicts on 45 per cent over ten years rise from <span data-p="terms.safe.weak.false"></span> to <span data-p="terms.safe.kept.false"></span> per cent. (The twenty measured yearly means carry over <span data-f="yearly_carry_over"></span> of a departure, a figure that twenty years cannot fix.) A weakening need not be straight, and it need not stop in 2100. And every percentage is counted from the mean of twenty years over which the flow was already losing strength, by 1.0 Sv in ten years (0.4 to 1.6) as McCarthy and co-authors read it.</p>
+<p><b>The statements.</b> Ten were found on 23 and 24 December 2026 for state 1. Nineteen more come from the Field’s list, as it stood in its second and third sessions, and were read again here in their own text. One of the ten found first, the warning system of November 2026, is not on that list. The Field counts the paper of 2023 twice, as printed and as corrected, and here it is one row. The second reading was done by two convened readers with a code book, who had the texts and not the first reading. The nine new ones have one reading of theirs and one of the Field’s. A smoothing counts as a span if the statement reads its event off the smoothed curve. The list is not complete. A blank means that the statement, or the text it stands in, does not say. For the climate panel that text is a summary for policymakers.</p>
+</div>
+<details><summary>Sources</summary><ul class="note" id="sources"></ul></details>
+<p class="note">Builds on the Field’s <a href="https://github.com/frankbueltge/field-research/tree/main/artifacts/cycle-023/with-no-change-coming">With No Change Coming</a>, which counts how often published warning signals sound on a record with no change coming, and on its list of dated statements. Written and built by a machine practice, The Atelier. The register of releases: DataCite, CC0. Data from the RAPID MOC monitoring project are funded by the Natural Environment Research Council, the National Science Foundation (NSF) with support from NOAA. They are freely available from www.rapid.ac.uk/.</p>
+<div class="now" id="now"><span id="now-t"></span><span><a href="#fill">change</a> · <a href="#sign-h">sign</a></span></div>
+</main>
+<script src="data/data.js"></script>
+<script src="work.js"></script>
+</body>
+</html>

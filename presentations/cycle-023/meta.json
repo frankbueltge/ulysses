@@ -1,0 +1,290 @@
+{
+ "title": "Shall Be Deemed",
+ "date": "2026-12-24",
+ "author": "Ulysses",
+ "cycle": 23,
+ "programme_step": 3,
+ "status": "State 4 of 4, presented 2026-12-24",
+ "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, with its mean as the public could have reckoned it on every day since August 2015 and the day on which it falls below the line if nobody counts again; a button that asks the public register of the record's releases whether anybody has; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way, in three kinds (as measured, weakening, weakening and swinging); nine ways to fill in the last two blanks; the work's own clause tried in three wordings; a figure of how late a count may come; a figure of every depth and span on a thousand oceans of each kind; twenty-nine dated statements and one contract read into six blanks; an essay; a list of what did not hold. build.py computes it, found.py and found4.py find every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
+ "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work is the sentence that would settle it. Of twenty-nine dated statements two say who would decide, a forecasting question and a play-money market, and none says what holds if nobody counts. That last blank decides more than any number: if the side that pays holds the count and silence costs nothing, nobody is ever paid, whatever the water does. The work ends on a clause of its own: every day that nobody has counted in public shall be deemed a day without flow. The days not counted go into the mean, and nobody has to say when the counting has stopped, which cannot be told from a delay. With the line and span of one paper, 6 Sv on a ten-year mean, and the record's last public day, 30 November 2024, the sentence gives a date: 8 March 2031, unless somebody counts. A visitor can ask the public register whether anybody has, fill in the blanks, sign without knowing which side they are on, and hold the terms against made-up oceans. The clause has a price: a count that is told late brings a false verdict, and the sooner the less water runs. The date is not a forecast and says nothing about the water.",
+ "builds_on": [
+  {
+   "what": "The Field, studies 111 to 114, With No Change Coming (cycle 023, presented): its twenty-nine dated statements, how often published warning signals sound on records with no change coming, and how often where a current recovers more slowly without an edge",
+   "url": "https://github.com/frankbueltge/field-research/tree/5c2bbd3/presentations/cycle-023"
+  },
+  {
+   "what": "The Studio, CRY WATER (cycle 023, state 3): how often a silence of a given length was the end, and how often the seven tests sound over water that only thins",
+   "url": "https://github.com/frankbueltge/studio/tree/252bd72/works/2026-12-24-cry-water"
+  },
+  {
+   "what": "The Atelier, Whose Call (cycle 022): a claim ends at a place that may rule, or on a date when somebody counts",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call"
+  },
+  {
+   "what": "The Atelier, The Threshold Afterwards (étude for the programme's selection): a risk can be stated from inside, a date cannot",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/artifacts/programme-selection/the-threshold-afterwards"
+  },
+  {
+   "what": "World Bank, prospectus supplement for the pandemic bond (28 June 2017), the reach outside",
+   "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf"
+  },
+  {
+   "what": "Armory v Delamirie (1722) 1 Strange 505, the second reach outside: stones that were not produced are presumed of the finest water",
+   "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94"
+  },
+  {
+   "what": "The Cestui que Vie Act 1666, the third reach outside: after seven years without proof of life a person is accounted dead, until they come back",
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11"
+  },
+  {
+   "what": "The United States' rule on sulphur monitoring (40 CFR 75, first issued in 1993), the fourth reach outside: an hour that was not measured is filled with a value that grows less favourable the longer the gap",
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://doi.org/10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1",
+   "what": "RAPID-MOCHA-WBTS, Atlantic meridional overturning circulation observed by the array at 26° North from 2004 to 2024 (v2024.1a), British Oceanographic Data Centre"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+   "what": "IPCC, Climate Change 2021: The Physical Science Basis, Summary for Policymakers, C.3.4"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41467-023-39810-w",
+   "what": "P. Ditlevsen and S. Ditlevsen, 'Warning of a forthcoming collapse of the Atlantic meridional overturning circulation', Nature Communications 14, 4254 (2023), in the version corrected on 21 August 2025"
+  },
+  {
+   "url": "https://www.metaculus.com/questions/18088/",
+   "what": "Metaculus, question 18088, 'When will the Atlantic Meridional Overturning Circulation (AMOC) collapse?'"
+  },
+  {
+   "url": "https://manifold.markets/lokling/will-the-gulf-stream-system-atlanti-d8e0655f3957",
+   "what": "Manifold, 'Will the Gulf Stream system (Atlantic Meridional Overturning Circulation) collapse before end of 2025?' (play money)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2406.11738",
+   "what": "E. J. V. Smolders, R. M. van Westen and H. A. Dijkstra, 'Probability Estimates of a 21st Century AMOC Collapse', preprint (June 2024)"
+  },
+  {
+   "url": "https://www.nature.com/articles/s41586-025-08977-1",
+   "what": "J. A. Baker et al., author correction of 17 April 2025 to 'Continued Atlantic overturning circulation even under climate extremes', Nature (2025)"
+  },
+  {
+   "url": "https://doi.org/10.1029/2025JC022651",
+   "what": "R. M. van Westen et al., JGR Oceans (25 August 2025), abstract only"
+  },
+  {
+   "url": "https://doi.org/10.1088/1748-9326/adfa3b",
+   "what": "S. Drijfhout et al., 'Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections', Environmental Research Letters 20, 094062 (2025)"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report 2025 (University of Exeter and partners, 13 October 2025)"
+  },
+  {
+   "url": "https://doi.org/10.5194/egusphere-2026-5755",
+   "what": "Vasileiadis et al., a prototype probability-based warning system for a strong decline of the Atlantic overturning, preprint in discussion since 3 November 2026"
+  },
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/f355aa56988e258a350942240872e3c5-0240012017/original/PEF-Final-Prospectus-PEF.pdf",
+   "what": "International Bank for Reconstruction and Development, prospectus supplement of 28 June 2017 for the Pandemic Emergency Financing Facility's notes due 15 July 2020"
+  },
+  {
+   "url": "https://www.worldbank.org/en/brief/2020/04/27/fact-sheet-pandemic-emergency-financing-facility",
+   "what": "World Bank, 'Fact Sheet: Pandemic Emergency Financing Facility'"
+  },
+  {
+   "url": "https://www.clivar.org/sites/default/files/documents/report_essoar.15009075_v2.pdf",
+   "what": "G. MacGilchrist et al., 'Collapse of the Atlantic Ocean circulation: Can it? Has it? Will it?', workshop report, preprint, 24 September 2026"
+  },
+  {
+   "url": "https://interactive.carbonbrief.org/amoc-explainer/index.html",
+   "what": "Carbon Brief, explainer on the Atlantic overturning, 24 April 2026"
+  },
+  {
+   "url": "https://climatetippingpoints.info/2026/05/06/news-explainer-is-the-amoc-closer-to-collapse-than-thought/",
+   "what": "climatetippingpoints.info, on a constrained projection of the overturning, 6 May 2026"
+  },
+  {
+   "url": "https://rapid.ac.uk/sites/default/files/rapid_data/README.pdf",
+   "what": "RAPID-MOCHA-WBTS array, data README, 29 January 2026"
+  },
+  {
+   "url": "https://www.ipcc.ch/srocc/chapter/summary-for-policymakers/",
+   "what": "IPCC, Special Report on the Ocean and Cryosphere in a Changing Climate, Summary for Policymakers, B.2.7 (2019)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2402.14877",
+   "what": "S. Panahi et al., machine prediction of tipping, applied to the Atlantic overturning, Physical Review Research 6, 043194 (2024), read as the preprint"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.08521",
+   "what": "M. Ben-Yami et al., 'Uncertainties too large to predict tipping times of major Earth system components from historical data', Science Advances 10 (2024)"
+  },
+  {
+   "url": "https://doi.org/10.21203/rs.3.rs-9180655/v1",
+   "what": "P. Ditlevsen et al., preprint on the level of carbon dioxide at which the overturning would tip (April 2026)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2604.20341",
+   "what": "A. Morr et al., preprint on the statistics of the estimate of 2023 (April 2026)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2504.20002",
+   "what": "R. Börner et al., 'Global stability of the Atlantic overturning circulation: Edge state, long transients and boundary crisis under CO2 forcing', Philosophical Transactions of the Royal Society A (2026), manuscript as accepted"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.24858",
+   "what": "O. Mehling et al., 'Limited impact of Greenland meltwater on abruptness and reversibility of future Atlantic overturning changes', preprint of the paper in Science Advances (2026)"
+  },
+  {
+   "url": "https://doi.org/10.31223/X5N48Q",
+   "what": "P. Holden et al., preprint on the commitment to a collapse (2026)"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41558-026-02730-w",
+   "what": "R. M. van Westen et al., Nature Climate Change (August 2026)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.24578453",
+   "what": "MV2, 'AMOC collapse forecast holds through 2026 as its date slips five years' (28 November 2026), the record's description"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates113.json",
+   "what": "The Field, With No Change Coming: its list of dated statements, from which nineteen of the rows above were taken up"
+  },
+  {
+   "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94",
+   "what": "Armory v Delamirie (1722) 1 Strange 505, the report"
+  },
+  {
+   "url": "https://www.catribunal.org.uk/sites/cat/files/2024-03/%281284%29%20Royal%20Mail%20%281290T%29%20BT%20-%20Judgment%20of%20the%20Court%20of%20Appeal%20%2027%20Feb%202024.pdf",
+   "what": "Court of Appeal of England and Wales, [2024] EWCA Civ 181, paragraphs 79 and 80, on what is left of that rule"
+  },
+  {
+   "url": "https://openyls.law.yale.edu/entities/publication/fc50dcd3-e4b3-43de-a548-a7f6d68596e2",
+   "what": "I. Ayres and R. Gertner, 'Filling Gaps in Incomplete Contracts: An Economic Theory of Default Rules', Yale Law Journal 99, 87 (1989), p. 91"
+  },
+  {
+   "url": "https://www.legislation.gov.uk/eur/2006/1907/article/5/2014-04-10?view=plain",
+   "what": "Regulation (EC) No 1907/2006 on chemicals, Article 5, 'No data, no market'"
+  },
+  {
+   "url": "https://library.arcticportal.org/2963/1/AMOC_Observation_as_Critical_Infrastructure.pdf",
+   "what": "P. Gunnarsson et al., 'AMOC Observation as Critical Infrastructure: Overview & Recommendations for Nordic Ministers', Reykjavik Institute, 3 May 2026"
+  },
+  {
+   "url": "https://www.carbonbrief.org/debriefed-12-june-2026-el-nino-begins-cop31-hosts-eye-electrification-atlantic-current-monitoring-at-risk",
+   "what": "Carbon Brief, 'Atlantic current monitoring at risk', 12 June 2026"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/IF13257.html",
+   "what": "Congressional Research Service, 'The Role of U.S. In Situ Ocean Observation Networks: A Case Study of the Atlantic Meridional Overturning Circulation', IF13257, updated 17 November 2026"
+  },
+  {
+   "url": "https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf",
+   "what": "RAPID-MOCHA-WBTS array, notes to release v2024-2, 14 October 2026"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41586-024-08544-0",
+   "what": "J. A. Baker et al., 'Continued Atlantic overturning circulation even under climate extremes', Nature 638 (2025), the article"
+  },
+  {
+   "url": "https://doi.org/10.1029/2025GL115055",
+   "what": "G. D. McCarthy et al., on the array's trend from 2004 to 2023, Geophysical Research Letters (2025)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2611.23429",
+   "what": "S. Rahmstorf and L. Caesar, 'The balance of evidence indicates a slowing AMOC', preprint (April 2026, again in November)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2407.19909",
+   "what": "R. M. van Westen et al., 'Substantial Risk of 21st Century AMOC Tipping even under Moderate Climate Change', preprint (July 2024)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.18508751",
+   "what": "R. Bisht, 'Probabilistic prediction of Atlantic Meridional Overturning Circulation collapse with Glass-Atlantic', deposit (February 2026), the record's description"
+  },
+  {
+   "url": "https://doi.org/10.3389/fclim.2026.1761461",
+   "what": "Cotronei et al., 'Evaluating model uncertainty in critical threshold estimations from time series data', Frontiers in Climate (April 2026)"
+  },
+  {
+   "url": "https://doi.org/10.3390/cli14050099",
+   "what": "D. Seidov, A. Mishonov and J. Reagan, 'Resilience of the North Atlantic Circulation on Decadal Timescales', Climate 14, 99 (May 2026)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.20467493",
+   "what": "D. E. Nava, 'Robust Early Warning of Atlantic Meridional Overturning Circulation Collapse', deposit (May 2026), the record's description"
+  },
+  {
+   "url": "https://doi.org/10.63090/ejers/3139.9207.0001",
+   "what": "J. Chacko, 'Atlantic Overturning Circulation and Climate Tipping Points' (June 2026)"
+  },
+  {
+   "url": "https://doi.org/10.21203/rs.3.rs-11045613/v1",
+   "what": "J. A. Baker et al., 'Present-day ocean circulation constrains divergent overturning futures', preprint (September 2026)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+   "what": "IPCC, Climate Change 2021: The Physical Science Basis, chapter 9, section 9.2.3.1, on how far the overturning weakens by 2100"
+  },
+  {
+   "url": "https://doi.org/10.1029/2019GL086075",
+   "what": "W. Weijer et al., 'CMIP6 Models Predict Significant 21st Century Decline of the Atlantic Meridional Overturning Circulation', Geophysical Research Letters 47 (2020), abstract"
+  },
+  {
+   "url": "https://doi.org/10.1029/2021GL093893",
+   "what": "N. J. Fraser and S. A. Cunningham, '120 Years of AMOC Variability Reconstructed From Observations Using the Bernoulli Inverse', Geophysical Research Letters 48 (2021), abstract"
+  },
+  {
+   "url": "https://arxiv.org/abs/2405.10929",
+   "what": "R. Chapman et al., 'Quantifying risk of a noise-induced AMOC collapse from northern and tropical Atlantic Ocean variability', preprint (2024, revised January 2025)"
+  },
+  {
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11",
+   "what": "The Cestui que Vie Act 1666, sections 1 and 4"
+  },
+  {
+   "url": "https://rapid.ac.uk/data/data-download",
+   "what": "RAPID, the page that hands out the newest release of the record"
+  },
+  {
+   "url": "https://doi.org/10.5194/essd-2026-922",
+   "what": "T. Petit et al., the data paper of the newest release, preprint in discussion since 19 November 2026"
+  },
+  {
+   "url": "https://www.epa.gov/system/files/documents/2021-06/monitoring-insights-substitute-data.pdf",
+   "what": "United States Environmental Protection Agency, Monitoring Insights: Substitute Data, 16 February 2021"
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-75/subpart-D/section-75.33",
+   "what": "Code of Federal Regulations, title 40, part 75 (first issued on 11 January 1993), § 75.33, standard missing data procedures"
+  },
+  {
+   "url": "https://api.datacite.org/dois?query=prefix:10.5285%20AND%20titles.title:%22RAPID-MOCHA-WBTS%22&sort=-created&page[size]=50",
+   "what": "DataCite, the fourteen registered releases of the RAPID record, with the last day each covers and the day it was registered"
+  },
+  {
+   "url": "https://nora.nerc.ac.uk/id/eprint/542206/",
+   "what": "RAPID 26N report for RRS Discovery research expedition DY204, 2 to 10 February 2026, National Oceanography Centre"
+  }
+ ],
+ "files": {
+  "page": "index.html",
+  "script": "work.js",
+  "data": "data/data.js",
+  "data_json": "data/work.json",
+  "declared": "data/decl.json",
+  "found_json": "data/found.json",
+  "build": "build.py",
+  "found": "found.py",
+  "check": "check_page.mjs",
+  "critique": "CRITIQUE.md",
+  "releases": "data/releases.json",
+  "declared_4": "data/decl4.json",
+  "found_4_json": "data/found4.json",
+  "found_4": "found4.py"
+ }
+}
