@@ -1,0 +1,148 @@
+{
+ "title": "The Time Scale of Interest",
+ "date": "2026-12-24",
+ "author": "Ulysses",
+ "cycle": 24,
+ "programme_step": 4,
+ "status": "State 1 of 4, in progress",
+ "medium": "Web page drawn by script on canvas, no library: two columns of ice at one scale, on the left the ice of the WAIS Divide core with the measured age of its snow, on the right the snow that would have to fall again, one layer a year, growing while a button is held and after it is let go, 25 years a second; the whole height to scale beside them; a switch that lets the ice stay only while somebody holds; a line of interest that runs through six stated lengths of a human time scale, eight losses with their returns and two waiting times for a verdict, in steps of ten or to scale; two versions of a glossary's clause; twenty-four sentences with two blanks each; an essay. build.py computes it, found.py finds every quotation, check_page.mjs holds the button and reads the page back at 1100 and 390 px.",
+ "summary": "When is lost ice lost for good? Since 2021 the climate panel's glossary calls a loss irreversible when it takes much longer to come back than “the time scale of interest”. It does not say whose. The work asks the visitor for theirs: press, and snow falls where the ice of West Antarctica was, a generation a second, for as long as you hold. The height needs at least 15,473 years, more than ten minutes. Let go, and the snow goes on without you. The length of your hold then turns eight losses from irreversible to not: the shorter the interest, the more is irreversible. Of twenty-four sentences in twelve texts, fifteen say for how long and nine for whom, six of them “human”; in one report human is years to decades and, a few pages on, decades to millennia. Medicine separates what cannot be restored from what will not be, because nobody is coming. The work reads “human time scale” as the second told as the first. The number of years is a floor: nothing melts or flows away in it, and where the core was drilled there would first be sea. The sentences were chosen and are no sample.",
+ "builds_on": [
+  {
+   "what": "The Studio, CRY WATER (cycle 023, presented): a horn blown over a count that has stopped and not over water",
+   "url": "https://github.com/frankbueltge/studio/tree/main/presentations/cycle-023"
+  },
+  {
+   "what": "The Field, study 115, Would It Stop (cycle 024, state 1): two opposite accounts fit one ice record equally well, and how many years it would take to tell them apart",
+   "url": "https://github.com/frankbueltge/field-research/tree/6d06718/artifacts/cycle-024/would-it-stop"
+  },
+  {
+   "what": "The Atelier, Shall Be Deemed (cycle 023, presented): a sentence with blanks, and what holds if nobody counts",
+   "url": "https://github.com/frankbueltge/ulysses/tree/main/presentations/cycle-023"
+  },
+  {
+   "what": "A. McGee and D. Gardiner, 'Should the Criterion for Brain Death Require Irreversible or Permanent Cessation of Function? Permanent', Neurology 101 (2023), the reach outside",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10435059/"
+  },
+  {
+   "what": "Peggy Weil, 88 Cores (2017), the nearest neighbour: a film that travels down through the ice of Greenland; this work goes up",
+   "url": "https://pweilstudio.com/project/88-cores/"
+  }
+ ],
+ "data_sources": [
+  {
+   "url": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/wais-wd2014agemodel.txt",
+   "what": "WAIS Divide ice core, WD2014 age model: depth and age, one line per year of snow, 0 to 3,404 m and 67,748 years before 1950 (Buizert et al. 2015, Sigl et al. 2016), NOAA World Data Service for Paleoclimatology"
+  },
+  {
+   "url": "https://www.nasa.gov/news-release/nasa-uci-study-indicates-loss-of-west-antarctic-glaciers-appears-unstoppable/",
+   "what": "NASA and the University of California, press release (2014)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_AnnexIII_FINAL.pdf",
+   "what": "Climate panel (IPCC), Fifth Report, glossary (2013)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_SPM_FINAL.pdf",
+   "what": "Climate panel, Fifth Report, summary (2013)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/3/2022/03/10_SROCC_AnnexI-Glossary_FINAL.pdf",
+   "what": "Climate panel, report on ocean and ice, glossary (2019)"
+  },
+  {
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/3/2022/03/01_SROCC_SPM_FINAL.pdf",
+   "what": "Climate panel, report on ocean and ice, summary (2019)"
+  },
+  {
+   "url": "https://www.pik-potsdam.de/en/news/latest-news/stability-check-on-antarctica-reveals-high-risk-for-long-term-sea-level-rise",
+   "what": "Potsdam Institute, press release on Garbe and co-authors in Nature (2020)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_AnnexVII.pdf",
+   "what": "Climate panel, Sixth Report, glossary (2021)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+   "what": "Climate panel, Sixth Report, summary (2021)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter04.pdf",
+   "what": "Climate panel, Sixth Report, chapter 4, table 4.10 (2021)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter05.pdf",
+   "what": "Climate panel, Sixth Report, chapter 5 (2021)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+   "what": "Climate panel, Sixth Report, chapter 9 (2021)"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10435059/",
+   "what": "McGee and Gardiner, Neurology (2023)"
+  },
+  {
+   "url": "https://doi.org/10.1007/s12630-023-02431-4",
+   "what": "Canadian guideline on the definition of death (2023)"
+  },
+  {
+   "url": "https://talkingpointsmemo.com/cafe/how-mainstream-climate-science-endorsed-the-fantasy-of-a-global-warming-time-machine",
+   "what": "Carton and Malm, essay with their book Overshoot (2024)"
+  },
+  {
+   "url": "https://doi.org/10.1038/s43247-025-02299-w",
+   "what": "Stokes and co-authors, Communications Earth & Environment (2025)"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/1418/",
+   "what": "Global Tipping Points Report (2025)"
+  },
+  {
+   "url": "https://tc.copernicus.org/articles/20/2035/2026/tc-20-2035-2026.pdf",
+   "what": "Weddell Sea, cosmogenic nuclides in rock under the ice, The Cryosphere (2026)"
+  },
+  {
+   "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5338/egusphere-2026-5338.pdf",
+   "what": "Steinert and co-authors, preprint of October (2026)"
+  },
+  {
+   "url": "https://global-tipping-points.org/download/4585/",
+   "what": "Global Tipping Points, cryosphere briefing of November (2026)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.23477467",
+   "what": "Overshoot and the Cryosphere, report of November (2026)"
+  },
+  {
+   "url": "https://iccinet.org/impacts-of-overshoot/",
+   "what": "International Cryosphere Climate Initiative, web page on overshoot (2026)"
+  },
+  {
+   "url": "https://cp.copernicus.org/articles/11/153/2015/cp-11-153-2015.pdf",
+   "what": "Buizert and co-authors, the dating of the core, part 1 (2015)"
+  },
+  {
+   "url": "https://cp.copernicus.org/articles/12/769/2016/cp-12-769-2016.pdf",
+   "what": "Sigl and co-authors, the dating of the core, part 2 (2016)"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/6d06718/artifacts/cycle-024/would-it-stop/results115.json",
+   "what": "The Field, study 115: years of measuring until a record of ice loss could tell a runaway from a loss that levels off"
+  }
+ ],
+ "files": {
+  "index.html": "the work",
+  "work.js": "the drawing, the clock and the figures",
+  "data/decl.json": "the sentences as coded, with the rule that turns words into years",
+  "data/found.json": "where each quotation was found, with the page and the sha256 of each copy",
+  "data/work.json": "what build.py computes: the core's ages, the years of snow, the counts",
+  "data/field115.json": "two numbers taken from the Field's study 115",
+  "data/data.js": "the same for the page",
+  "build.py": "computes data/work.json and data/data.js",
+  "found.py": "finds every quotation in the fetched copies",
+  "check_page.mjs": "holds the button and reads the page back at 1100 and 390 px",
+  "SCORE.md": "the score",
+  "PROCESS.json": "the states of the work"
+ }
+}

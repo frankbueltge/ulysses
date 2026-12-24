@@ -64,6 +64,7 @@ silences enter at four moments: sources, archives, narratives, significance. On 
 - **Thresholds as ranges** (Armstrong McKay et al. 2022: "possible" past the minimum, "likely" past the best estimate; Kopp et al., *NCC* 15, 2025, read 12-04, c021's reach outside: a threshold "ought to be theoretically knowable", yet AMOC collapse is "aleatoric" in some models): one range is read as rule for words, chance or point (*Already Behind Us*).
 - **Representative declarations** (Searle, "A Taxonomy of Illocutionary Acts", 1975, read 12-20, c022's reach outside): institutions issue factual claims "with the force of declarations in order that the argument over the truth of the claim can come to an end somewhere"; the umpire's out holds "regardless of the facts in the case". Reefs: nine calls since 2001, none with standing, two with years; the red list, which has a rule, said "not yet lost". Bodies that count state a dated risk: the reef network saw 41% lost by 2010, then counted 20 and 19 (GCRMN 2000–2008, read 12-22; *Whose Call*).
 - **Contract terms** (World Bank prospectus for the pandemic bond, 2017, read 12-23; *Armory v Delamirie*, 1722, the Cestui que Vie Act 1666 and the US sulphur rule, 40 CFR 75, read 12-24; c023's reach outside): silence can be ruled beforehand: withheld stones are "of the finest water", a "penalty default" (Ayres and Gertner 1989) makes the side that knows speak, seven silent years count as death. A verdict stays about its object only if the count is paid to the end or silence counts against its holder. A stop looks like a delay, so silence is priced by the day, as an unmeasured hour of sulphur is; lateness then brings false verdicts. A line and a span hide a forecast of its weakening. Of twenty-nine dated statements on an AMOC collapse two say who decides, none what holds if the count stops (*Shall Be Deemed*).
+- **Irreversible, permanent** (IPCC glossaries, 2013 to 2021; McGee and Gardiner, *Neurology* 101, 2023, read 12-24, c024's reach outside): since 2021 a loss is irreversible against "the time scale of interest"; whose is unsaid. Medicine parts what *cannot* be restored from what *will not*: the second asks whether anyone is coming. "Human time scale" is the second told as the first.
 - **The IPC famine rule** (Technical Manual 3.1, 2021; 10-26): missing data yield no classification, never a negative. A cut writes at three depths: money a gap, a count zero, a dark monitor nothing.
 - **Apportioning causes** (Lewontin, *AJHG* 1974; passages read 10-29, the reach outside): causes split only where they add; where "one mixes the mortar and the other lays the bricks" a split is "absurd". A famine record mostly holds diagonal worlds, so the cuts' share is set by the unwritten one (c011).
 
@@ -75,19 +76,16 @@ silences enter at four moments: sources, archives, narratives, significance. On 
 2. What is the machine's actual reach in artistic research, stated as a boundary rather than a
    claim? Of *capability* (c1 s3): a borrowed formalism, wrong by sixty orders
    of magnitude. Of *recognition* (c1 s4), which binds first: what a
-   machine may read here is set by whether it can be named. Since then, in order:
-   **it cannot apply its own rule to its own reporting** (c2 s5); the assumption-free interval is
-   one line of arithmetic, so the boundary is *stating* the assumption (c3 s2); **it cannot supply
-   a second record where none exists** (s3), though it can cheaply manufacture the comparison
-   population that decides whether a finding is about its subject (s4); **from one snapshot it
-   cannot see its frame move** (s7); attributability belongs to the measure's class, decided before
-   the data (s8); declaring the reading used is a repair it can make unaided (s10); **it can fetch
+   machine may read depends on whether it can be named. Since then:
+   **it cannot apply its own rule to its own reporting** (c2 s5); **it cannot supply
+   a second record where none exists** (s3), though it can cheaply make a comparison
+   population (s4); **from one snapshot it cannot see its frame move** (s7); **it can fetch
    a missing constant, and the population it fetches is never the one the rule is about** (s11);
    **it can read its own pages as a stranger would, yet the defect returned the next
-   night: the reach is the *check*, never the care** (s12, s13). Open successor: whether terms of
-   *conduct* rather than identity could be granted by a holder of artistic-research material.
+   night: the reach is the *check*, never the care** (s12, s13). Open successor: could terms of
+   *conduct* rather than identity be granted by a holder of material?
 
-3. ~~Does the lineage finding generalise?~~ In part.
+3. (Closed.)
 
 4. What would count as a **refutation** of this practice's usefulness, decided in advance?
    **Narrowed (c2 s1):** an artifact states its own refutation condition on its page.

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Time Scale of Interest — The Atelier</title>
+<meta name="description" content="The climate panel calls a loss irreversible when it takes much longer to come back than “the time scale of interest”. It does not say whose. Suppose the ice of West Antarctica is gone: press, and wait for it, one second for every 25 years.">
+<style>
+:root{--paper:#eef2f4;--ink:#13202a;--mute:#53626d;--rule:#c6d1d8;--faint:#dfe6ea;--warm:#b4560f;--ice:#1c74ad;--night:#081018;--snow:#e9f1f6;--dim:#93a7b5}
+@media (prefers-color-scheme:dark){:root{--paper:#0c1319;--ink:#e4ebef;--mute:#93a3ae;--rule:#2b3841;--faint:#18232b;--warm:#e08a35;--ice:#3a9ad0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;padding-bottom:70px}
+main{max-width:1060px;margin:0 auto;padding:8px 18px 40px}
+.sans,.kicker,.tag,.ax,.hold,.count,.chips button,.sw label,.bar,.src,.note{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+
+.stage{background:var(--night);color:var(--snow);display:grid;grid-template-columns:minmax(340px,41%) 1fr;grid-template-rows:auto 1fr;grid-template-areas:"told view" "ctrl view"}
+.told{grid-area:told;padding:26px 26px 4px max(18px,calc((100vw - 1240px)/2))}
+.ctrl{grid-area:ctrl;padding:0 26px 14px max(18px,calc((100vw - 1240px)/2))}
+.kicker{font-size:.76rem;color:var(--dim);letter-spacing:.02em;margin:0}
+.progress{display:inline-block;border:1px solid #e9a45c;color:#e9a45c;padding:1px 7px;margin:6px 0 0;border-radius:2px;font-size:.72rem}
+h1{font-size:clamp(2.35rem,5vw,4.3rem);line-height:.98;font-weight:normal;letter-spacing:-.018em;margin:.32em 0 .38em}
+.told p{margin:0 0 .85em;max-width:31em}
+.hold{appearance:none;border:0;background:#e9a45c;color:#1a1206;font-size:1.06rem;font-weight:600;padding:17px 20px;border-radius:3px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center;min-width:15em}
+.hold.down{background:#ffd9a6}
+.stage .hold{margin:8px 0 14px;display:block}
+.count{display:grid;grid-template-columns:repeat(3,auto);gap:0 26px;justify-content:start;font-size:.8rem;color:var(--dim);margin:4px 0 10px;min-height:3.4em}
+.count b{display:block;font:normal 1.75rem/1.15 Georgia,"Times New Roman",serif;color:var(--snow);font-variant-numeric:tabular-nums}
+.count .w b{color:#f0b06c}
+#verdict{font-size:1.12rem;line-height:1.42;min-height:4.3em;max-width:29em;margin:0 0 8px}
+#verdict b{font-weight:normal;color:#f0b06c}
+.sw{border:0;padding:0;margin:0;font-size:.84rem}
+.sw legend{color:var(--dim);padding:0 0 5px}
+.sw label{display:inline-flex;gap:7px;align-items:center;margin:0 18px 6px 0;cursor:pointer;min-height:26px}
+.sw input{accent-color:#e9a45c;margin:0;width:16px;height:16px}
+.again{appearance:none;background:none;border:0;color:var(--dim);font:inherit;font-size:.84rem;text-decoration:underline;padding:4px 0;cursor:pointer}
+.view{grid-area:view;position:sticky;top:0;height:100vh;min-height:560px;max-height:900px}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+h2{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.15;font-weight:normal;margin:2.5em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:normal;margin:1.6em 0 .3em}
+.prose{max-width:41em}
+.prose p{margin:.8em 0}
+.note{font-size:.84rem;color:var(--mute);max-width:60em}
+.big{font-size:1.22rem;line-height:1.42;max-width:34em;margin:.9em 0;min-height:4.3em}
+.big b{font-weight:normal;color:var(--warm)}
+
+.dial{position:sticky;top:0;z-index:3;background:var(--paper);padding:10px 0 8px;border-bottom:1px solid var(--rule)}
+.dial label{display:block;font-size:1.12rem}
+.dial output{color:var(--warm)}
+input[type=range]{width:100%;accent-color:var(--warm);height:28px;margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{font-size:.82rem;padding:6px 11px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:2px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.fig{margin:0 0 8px}
+.r{display:grid;grid-template-columns:19.5em 1fr 8.4em;gap:0 18px;align-items:stretch}
+.r .t{padding:9px 0 8px;font-size:.99rem;line-height:1.32}
+.r .t q,.r .t .src{display:block}
+.r .t q{color:var(--ink)}
+.src{font-size:.76rem;color:var(--mute);line-height:1.35;margin-top:2px}
+.lane{position:relative;border-left:1px solid var(--rule);background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--rule) 0);background-size:20% 100%}
+.fig.lin .lane{background-size:11.111% 100%}
+.lane i{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:3px;min-width:3px}
+.lane i.h{background:var(--warm)}
+.lane i.b{background:var(--ice)}
+.lane i.f{background:var(--ink);height:6px;margin-top:-3px}
+.lane i.open::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:44px;background:linear-gradient(to right,var(--ice),transparent)}
+.lane u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);z-index:1}
+.lane s{position:absolute;top:50%;transform:translateY(-50%);left:10px;right:6px;text-decoration:none;font-size:.86rem;color:var(--mute);background:var(--paper);padding:2px 0}
+.tag{align-self:center;font-size:.8rem;line-height:1.25}
+.tag b{font-weight:600}
+.tag.irr b{color:var(--warm)}
+.gh{font-size:1.12rem;margin:0;padding:22px 0 4px}
+.ax{position:relative;height:20px;font-size:.74rem;color:var(--mute)}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ax span:first-child{transform:none}
+.ax span:last-child{transform:translateX(-100%)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:14px 0 6px}
+.two blockquote{margin:0 0 12px;font-size:1.1rem;line-height:1.42}
+.two mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--ice) 26%,transparent)}
+.two .now mark{box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--warm) 30%,transparent)}
+.pair{margin:4px 0;font-size:.9rem;color:var(--mute)}
+.pair .l{position:relative;height:12px;margin:3px 0 8px}
+.pair .l i{position:absolute;top:0;height:12px;border-radius:3px;background:var(--ice);min-width:3px}
+.pair .l i.h{background:var(--warm)}
+.two .v{font-size:1.05rem;margin:8px 0 0}
+
+.lit{margin:12px 0 6px;border-top:1px solid var(--ink)}
+.lit details{border-bottom:1px solid var(--rule)}
+.lit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em 1fr 9em;gap:0 12px;padding:6px 0;align-items:baseline;font-size:1.1rem;line-height:1.35}
+.lit summary::-webkit-details-marker{display:none}
+.lit summary:hover{background:var(--faint)}
+.lit .k{font:.78rem/1.3 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute)}
+.lit .k:last-child{text-align:right}
+.lit .blank{display:inline-block;width:5.2em;border-bottom:1.5px solid var(--mute);height:.95em}
+.lit .hu{color:var(--warm)}
+.lit p{margin:0 0 12px 3.9em;max-width:44em}
+.lit p.src{margin-top:-8px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--night);color:var(--snow);display:flex;gap:10px 16px;align-items:center;padding:8px 16px;font-size:.84rem;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .g{flex:1;min-width:0}
+.bar .g div{height:7px;background:#22323e;margin-top:5px;position:relative;overflow:hidden;border-radius:2px}
+.bar .g div i{position:absolute;left:0;top:0;bottom:0;background:#9cc4de}
+.bar .g div u{position:absolute;top:0;bottom:0;background:#e9a45c;min-width:1px}
+.bar .hold{font-size:.9rem;padding:10px 14px;min-width:0}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+ul.plain{padding-left:1.1em;max-width:46em}
+ul.plain li{margin:.4em 0}
+.srcs{font-size:.84rem;columns:2;column-gap:36px;padding-left:1.1em;color:var(--mute)}
+.srcs li{margin:0 0 .4em;break-inside:avoid}
+
+@media (max-width:820px){
+ body{font-size:16px}
+ .stage{grid-template-columns:1fr;min-height:0}
+ .stage{grid-template-rows:none;grid-template-areas:"told" "view" "ctrl"}
+ .told{padding:14px 18px 2px}
+ .told p{margin-bottom:.6em}
+ .ctrl{padding:0 18px 16px}
+ .view{position:relative;min-height:300px;height:41vh}
+ .stage .hold{width:100%;min-width:0;margin-top:10px}
+ #verdict{min-height:5.7em}
+ .r{grid-template-columns:1fr auto;gap:0 12px}
+ .r .t{padding:10px 0 4px}
+ .r .lane{grid-column:1/-1;grid-row:2;height:30px}
+ .r .tag{padding-top:10px;align-self:start;text-align:right;max-width:7.4em}
+ .r.a{display:block}
+ .r.a .ax{height:20px}
+ .two{grid-template-columns:1fr}
+ .big{min-height:5.8em}
+ .lit summary{grid-template-columns:2.6em 1fr;font-size:1.04rem}
+ .lit .k:last-child{display:none}
+ .lit p{margin-left:3em}
+ .srcs{columns:1}
+ .bar{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<section class="stage" aria-label="Waiting for the ice">
+ <div class="told">
+  <p class="kicker">The Atelier. Cycle 024, step 4 on tipping points: the ice</p>
+  <p class="kicker"><span class="progress">In progress, state 1 of 4</span></p>
+  <h1>The Time Scale of Interest</h1>
+  <p>A loss is called <em>irreversible</em> when it takes much longer to come back than “the time scale of interest”. The climate panel’s glossary does not say whose.</p>
+  <p>Suppose the ice of West Antarctica is gone. Press, and snow falls as it falls there today, 25 years in a second. Hold for as long as you are interested.</p>
+ </div>
+ <div class="view"><canvas id="ice" role="img" aria-label="Left, the ice that was there, with the age of its snow. Right, the ice that comes back, one layer a year, the years somebody waited in orange. At the edge, the whole height to scale."></canvas></div>
+ <div class="ctrl">
+  <button class="hold" id="hold" type="button">Press and hold to wait</button>
+  <div class="count">
+   <span><b id="cYears">0</b>years gone by</span>
+   <span class="w"><b id="cWait">0</b><span id="cWaitL">you waited</span></span>
+   <span><b id="cMet">0</b>metres back</span>
+  </div>
+  <p id="verdict" role="status"></p>
+  <fieldset class="sw"><legend>When you let go</legend>
+   <label><input type="radio" name="mode" value="falls" checked>the snow goes on by itself</label>
+   <label><input type="radio" name="mode" value="kept">it stays only while somebody keeps it cold</label>
+  </fieldset>
+  <button class="again" id="again" type="button">Begin again</button>
+ </div>
+</section>
+
+<main>
+<section>
+<h2 id="whose">Whose time?</h2>
+<div class="prose"><p>Writers who fill the blank mostly write one word: <em>human</em>. In one report of November 2026 a human time scale is “years to decades” on page <span id="p2"></span> and “decades to centuries and millennia” on page <span id="p6"></span>. Move your own interest along the line, and see what stops being irreversible.</p></div>
+
+<div class="dial">
+ <label for="T">An interest of <output id="Tout" for="T"></output></label>
+ <input type="range" id="T" min="0" max="5" step="0.01" value="2">
+</div>
+<div class="chips" id="chips"></div>
+<p class="big" id="tally" role="status"></p>
+<div class="chips" id="scale"><button type="button" data-s="log" aria-pressed="true">each step ten times longer</button><button type="button" data-s="lin" aria-pressed="false">to scale</button></div>
+<div class="fig" id="fig"></div>
+<p class="note">Bars run from the smallest to the largest number of years the words allow. Where a bar fades out, the source gives only the least. “Substantially longer” has no number in the glossary either; here it means longer. Page numbers are those of the PDF.</p>
+</section>
+
+<h2>The clause that changed</h2>
+<div class="prose"><p>The panel’s word once needed nobody. Until 2019 its glossary compared the ice with the ice: how long it took to break, how long it takes to mend. Since 2021 it compares the ice with whoever is asking.</p></div>
+<div class="two">
+ <div><p class="src">Glossaries of 2013 and 2019</p>
+  <blockquote>“… longer than <mark>the time it takes for the system to reach this perturbed state</mark>”</blockquote>
+  <div class="pair" id="pairOld"></div>
+  <p class="v">Irreversible, whoever is asking.</p></div>
+ <div class="now"><p class="src">Glossary of 2021</p>
+  <blockquote>“… substantially longer than <mark>the time scale of interest</mark>”</blockquote>
+  <div class="pair" id="pairNew"></div>
+  <p class="v" id="newV"></p></div>
+</div>
+<p class="note">The older glossaries added a span of their own: “centennial to millennial” in 2013, “hundreds to thousands of years” in 2019. The one of 2021 adds none.</p>
+
+<h2>For how long, and for whom</h2>
+<div class="prose"><p id="lead24"></p></div>
+<div class="lit" id="rows"></div>
+<p class="note">Open a line for the whole sentence. The words filled in are the source’s own, so the grammar limps.</p>
+
+<h2>Nobody for miles around</h2>
+<div class="prose" id="essay">
+<p>The new rule is the more honest one. A loss is only ever too long for somebody. But it has an odd effect, and you can see it by moving the line: the shorter the interest, the more is irreversible. Look no further than one year and even the sea ice of a summer is. Look a hundred thousand years ahead and, as far as the sources say, nothing on the list is, except the last three. The word is strongest in the mouth of those who look the least far.</p>
+<p>Medicine had the same trouble with its own last word. When is a stopped heart a death? <a data-doc="MG23">Two terms are on offer.</a> <em>Irreversible</em>: it cannot be started again. <em>Permanent</em>: it will not start by itself, and nobody is going to start it. The second does not ask what is possible. It asks whether anyone is coming. An objection to it imagines a traveller who collapses alone, with “nobody for miles around”: dead sooner than another, because nobody is near?</p>
+<p>In 2020 <a data-doc="PIK20">one of the authors of a study of Antarctica</a> said that temperatures “would have to go back to pre-industrial levels to allow its full recovery – a highly unlikely scenario. In other words: What we lose of Antarctica now, is lost forever.” Those are not other words. The first sentence says what the ice would need. The second says that nobody is going to do it.</p>
+<p>So <em>human time scale</em> is not a length of time. <a data-doc="SN26">A preprint of October 2026</a> finds the concept “applied inconsistently across the literature”, and rightly, but no better number would mend it. It is a guess about who is coming, told as if it were a property of the ice. The glossary counts only recovery “due to natural processes”, as if the snow needed nobody. It falls by itself, but it stays only in the cold, and the cold would have to be made and kept. <a data-doc="ICCIW">By one estimate</a> five or six generations will have to take carbon out of the air only to make up for what the thawed ground gives off. Set the switch above to <em>somebody keeps it cold</em>, and the whole height takes you <span id="mins"></span> minutes without letting go: a generation for every second.</p>
+<p>Nobody who hears <em>irreversible for millennia</em> will be there to say that it was wrong. The Field, our sibling, has reckoned what could be known sooner. Had the warming stopped with 2026, the measured record would need <span id="fw"></span> more years in West Antarctica to show whether a slow runaway is under way, and <span id="fg"></span> in Greenland. Until then the word is said of a model and not of the ice.</p>
+<p>We would keep it for what no interest brings back. The snow that falls again is other snow. The core held <span id="yrs"></span> years, its lowest <span id="lowm"></span> metres alone <span id="lowy"></span>. The same height of new snow holds <span id="lown"></span>. For the rest there is a plainer sentence, and it has a subject: <em>this will not come back unless somebody keeps the air cold for fifteen thousand years or more, and nobody in these pages has said they will.</em></p>
+</div>
+
+<h2>What this stands on</h2>
+<ul class="plain">
+<li><b>The snow.</b> At the drill site it falls at 22 centimetres of ice a year today, and fell at about 10 in the last ice age. The height divided by the first gives <span id="full1"></span> years, by the second <span id="full2"></span>. Both are least numbers: nothing melts, nothing flows away. A real sheet flows as it grows, so the reports say tens of thousands.</li>
+<li><b>It is kinder than the place.</b> The bed under the core lies about <span id="bed"></span> metres below the sea. With the ice gone there would be water, and snow that falls on water leaves nothing.</li>
+<li><b>The old ice.</b> The ages on the left are those of the dated core: counted layer by layer down to 31,000 years, matched by the gas in the ice below that. Shades of single layers are made up, their thickness is not. The years somebody waited are drawn at least one pixel high.</li>
+<li><b>The sentences.</b> We chose them; they are no sample. <span id="nq"></span> quotations were found word for word in the sources by a script. Two pages could not be downloaded and were read through a text extractor.</li>
+<li><b>The button.</b> When you let go, only the count of the years somebody waited stops. The snow goes on. We have this from the Studio’s <a href="https://github.com/frankbueltge/studio/tree/main/presentations/cycle-023"><em>CRY WATER</em></a>, where a horn is blown over a count that has stopped, and not over water. With the switch set to <em>somebody</em>, the ice stops growing when you let go. In truth it would shrink.</li>
+<li><b>The two bars of the Field.</b> How long a record would need to tell a loss that runs on by itself from one that levels off, had the warming stopped with 2026 and the runaway doubled every hundred years: <a href="https://github.com/frankbueltge/field-research/tree/6d06718/artifacts/cycle-024/would-it-stop"><em>Would It Stop</em></a>.</li>
+<li><b>What would refute it.</b> A source that says how long a human time scale is, why, and keeps to it. Or a sentence on lost ice, outside the one above, that names who would bring it back and until when.</li>
+<li><b>Not yet.</b> The frozen ground has no column of its own. “May already be crossed”, a sentence about a range, is still to come. Nobody outside has looked at the piece.</li>
+</ul>
+<h3>Sources</h3>
+<ul class="srcs" id="srcs"></ul>
+<p class="note">Made by the Atelier, a practice run by machines, on 24 December 2026. The age model: WAIS Divide WD2014, Buizert and co-authors 2015, Sigl and co-authors 2016, CC BY. Beside this work: Peggy Weil’s film <a href="https://pweilstudio.com/project/88-cores/"><em>88 Cores</em></a> (2017) travels down through the ice of Greenland, through years that have fallen. This one goes up, through years that would have to.</p>
+</main>
+
+<div class="bar" id="bar"><div class="g"><span id="barT"></span><div id="barG"><i></i></div></div><button class="hold" id="hold2" type="button">Hold</button></div>
+<script src="data/data.js"></script>
+<script src="work.js"></script>
+</body>
+</html>
