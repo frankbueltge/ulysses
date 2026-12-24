@@ -21,25 +21,29 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const yearMean = Array.from({ length: YEARS }, (_, y) => { let s = 0; for (let i = 0; i < PY; i++) s += REC[y * PY + i]; return s / PY; });
-  const { T0, LO, HI, FALL, WEAK } = W.model;
+  const { T0, LO, HI, FALL, WEAK, WEAKEN, WEAK_BY, SWING, PERIOD } = W.model, NOW = S0 + YEARS, NEVER = Infinity;
   const normal = (r) => { const u = r(), v = r(); return Math.sqrt(-2 * Math.log(1 - u)) * Math.cos(2 * Math.PI * v); };
   const onset = (r) => { for (;;) { const z = normal(r), t = T0 + z * (z > 0 ? (HI - T0) / 1.96 : (T0 - LO) / 1.96); if (t > 2024.25) return t; } };
   const base = new Float64Array(N0 + 1);
   for (let i = 0; i < N0; i++) base[i + 1] = base[i] + REC[i];
 
-  function deal(r, falls) {
+  /* what the flow does apart from a collapse: it stays as measured, it weakens, or it weakens and swings. The draws have a
+     generator of their own (rr), so that the same two hundred oceans are dealt in every world */
+  function deal(r, rr, falls, world) {
+    const u = rr(), ph = rr(), share = world === "level" ? 0 : WEAKEN[0] + u * (WEAKEN[1] - WEAKEN[0]), T = (i) => NOW + (i + 0.5) / PY;
+    const slow = (t) => -MEAN * share * Math.min(1, Math.max(0, (t - NOW) / (WEAK_BY - NOW))) + (world === "both" ? SWING * Math.sin(2 * Math.PI * ((t - NOW) / PERIOD + ph)) : 0);
     const x = new Float64Array(FY * PY);
     for (let y = 0; y < FY; y++) {
       const k = Math.floor(r() * YEARS), z = normal(r), c = MEAN + W.ysd * z - yearMean[k];
-      for (let i = 0; i < PY; i++) x[y * PY + i] = c + REC[k * PY + i];
+      for (let i = 0; i < PY; i++) x[y * PY + i] = c + REC[k * PY + i] + slow(T(y * PY + i));
     }
     let t0 = null;
     if (falls) {
       t0 = onset(r);
       const dur = FALL[0] + r() * (FALL[1] - FALL[0]), end = WEAK[0] + r() * (WEAK[1] - WEAK[0]);
       for (let i = 0; i < x.length; i++) {
-        const q = (S0 + YEARS + (i + 0.5) / PY - t0) / dur;
-        x[i] -= (MEAN - end) * Math.min(1, Math.max(0, q));
+        const q = Math.min(1, Math.max(0, (T(i) - t0) / dur));
+        if (q) x[i] -= (MEAN + slow(T(i)) - end) * q;
       }
     }
     const C = new Float64Array(N0 + x.length + 1);
@@ -47,9 +51,15 @@
     for (let i = 0; i < x.length; i++) C[N0 + i + 1] = C[N0 + i] + x[i];
     return { C, t0 };
   }
-  const r = mulberry(W.model.seed);
-  const FLAT = Array.from({ length: M }, () => deal(r, false));
-  const FALLS = Array.from({ length: M }, () => deal(r, true)).sort((a, b) => a.t0 - b.t0);
+  const dealt200 = {};
+  function oceans(world) {
+    if (!dealt200[world]) {
+      const r = mulberry(W.model.seed), rr = mulberry(W.model.seed + 1), flat = Array.from({ length: M }, () => deal(r, rr, false, world));
+      dealt200[world] = [flat, Array.from({ length: M }, () => deal(r, rr, true, world)).sort((a, b) => a.t0 - b.t0)];
+    }
+    return dealt200[world];
+  }
+  let [FLAT, FALLS] = oceans("weak");
 
   /* the year in which the terms are first met after the record ends, or Infinity */
   function verdict(C, L, n) {
@@ -70,7 +80,6 @@
     return { k, times, low, at, back };
   }
   /* who holds the count and what silence is taken for: the year of the verdict, what brings it, the year the count stops */
-  const NOW = S0 + YEARS, NEVER = Infinity;
   function outcome(v, hold, quiet, until) {
     if (hold === "third" && until < END) return v <= until ? { v, by: "terms", stop: until } : quiet === "yes" ? { v: until, by: "silence", stop: until } : { v: NEVER, by: null, stop: until };
     if (hold === "pays" && quiet !== "yes") return { v: NEVER, by: null, stop: v };
@@ -79,15 +88,17 @@
   }
 
   /* ---- state ---- */
-  const S = { cut: cutOf(6), span: 0, until: HI, hold: "third", quiet: "nil", T: END };
+  const S = { cut: cutOf(6), span: 0, until: HI, hold: "third", quiet: "nil", world: "weak", T: END };
   const spanOf = () => W.spans[S.span];
-  const FIVE = W.spans.findIndex((q) => q.name === "five years"), SAFE = { cut: 15, span: FIVE };
+  const spanAt = (n) => W.spans.findIndex((q) => q.steps === n), of = (q) => ({ cut: q.cut, span: spanAt(q.steps) }), SAFE = of(W.model.safe), WAS = of(W.model.was);
   const PRE = [
     { id: "six", t: "6 Sv, for how long not said", cut: cutOf(6), span: 0 },
     { id: "five", t: "5 Sv, for how long not said", cut: cutOf(5), span: 0 },
+    { id: "ten", t: "6 Sv on a ten-year mean", cut: cutOf(6), span: SAFE.span },
     { id: "forty", t: "6 Sv on a forty-year mean", cut: cutOf(6), span: 10 },
     { id: "eighty", t: "80 per cent down", cut: 80, span: 0 },
     { id: "stopped", t: "stopped", cut: 100, span: 0 },
+    { id: "was", t: "15 per cent over five years", ...WAS },
     { id: "safe", t: "a third party counts until 2109", ...SAFE },
     { id: "funds", t: "the count stops in 2027", ...SAFE, until: 2027 },
     { id: "due", t: "the count stops in 2027, and silence is a yes", ...SAFE, until: 2027, quiet: "yes" },
@@ -212,7 +223,7 @@
     const pa = $("say-a"), pb = $("say-b"), same = $("same"), sa = sil(O.a), sb = sil(O.b), ca = cut(O.a), cb = cut(O.b), they = (n) => (n === 1 ? "is" : "are");
     const only = (n, of) => (n ? ` ${n === of ? (n === 1 ? "It is so" : "All of them") : `${n} of them`} only because the count stopped.` : "");
     const hush = (n) => (S.hold === "pays" && n ? ` In ${n} the side that pays has stopped the count just before the terms were met.` : "");
-    pa.innerHTML = (A.before ? `<b class="bad">${A.before}</b>of 100 are deemed collapsed by ${y}, and nothing is coming.` : `<b>0</b>of 100 are deemed collapsed by ${y}. Nothing is coming in any of them.`) + only(sa, A.before) + hush(ca);
+    pa.innerHTML = (A.before ? `<b class="bad">${A.before}</b>of 100 are deemed collapsed by ${y}, and no collapse is coming.` : `<b>0</b>of 100 are deemed collapsed by ${y}. No collapse is coming in any of them.`) + only(sa, A.before) + hush(ca);
     pb.innerHTML = (B.before ? `<b class="bad">${B.before}</b>${they(B.before)} deemed collapsed before ${B.before === 1 ? "its" : "their"} collapse begins. ` : "") +
       (B.after ? `<b>${B.after}</b>${they(B.after)} deemed collapsed after it has begun, half of them within ${Math.max(1, Math.round(B.wait))} year${Math.round(B.wait) > 1 ? "s" : ""}. ` : "") +
       (B.not ? `<b>${B.not}</b>${they(B.not)} not deemed collapsed by ${y}.` : "") + only(sb, B.before + B.after) + hush(cb);
@@ -224,7 +235,7 @@
       : S.hold === "third" ? `Up to ${S.until} the two fields say the same thing: nothing. In all hundred oceans on the right a collapse begins, sooner or later. A count that has stopped says nothing, and nothing is easily taken for a no.`
         : S.hold === "pays" && S.quiet !== "yes" ? `Nobody is ever paid, in any of the two hundred, whatever the water does. The water still shows in one place, and that is where the side that pays has stopped the count: in ${ca} of the oceans on the left and in ${cb} of those on the right.`
           : "These terms are never met, in any of the two hundred.";
-    $("fa").setAttribute("aria-label", `A hundred made-up oceans with nothing coming, 2024 to 2200: ${A.before} deemed collapsed by ${y}`);
+    $("fa").setAttribute("aria-label", `A hundred made-up oceans with no collapse coming, 2024 to 2200: ${A.before} deemed collapsed by ${y}`);
     $("fb").setAttribute("aria-label", `A hundred made-up oceans in which a collapse begins: ${B.before} deemed collapsed before it begins, ${B.after} after, ${B.not} not by ${y}`);
   }
 
@@ -233,7 +244,7 @@
     const L = lineOf(S.cut), sp = spanOf().name, R = V.rec, v = $("verdict"), third = S.hold === "third";
     $("o-cut").textContent = $("l-cut").textContent = pc(S.cut); $("o-sv").textContent = `${sv(L)} Sv`;
     $("o-span").textContent = $("l-span").textContent = sp; $("l-until").textContent = third ? `until ${S.until}` : "it does not count";
-    $("o-hold").textContent = holdWords(S); $("o-quiet").textContent = quietWords[S.quiet];
+    $("o-hold").textContent = holdWords(S); $("o-quiet").textContent = quietWords[S.quiet] + (S.quiet === "yes" ? ", until somebody has counted again for as long as these terms ask" : "");
     $("o-mean").textContent = MEAN.toFixed(1); $("until").disabled = !third;
     v.className = R.k >= 0 ? "yes" : "no";
     if (R.long) v.innerHTML = `Held against the record, <b>nobody can say yet</b>. A mean over ${sp} needs ${sp} of counting, and the array began in April 2004. The first possible day is ${R.first}.`;
@@ -245,7 +256,7 @@
     $("cut").value = Math.round(S.cut); $("span").value = S.span; $("until").value = S.until;
     for (const k of ["hold", "quiet"]) for (const i of document.getElementsByName(k)) i.checked = i.value === S[k];
     const a = O.a.filter((o) => o.v <= END).length, b = O.b.filter((o) => o.v > END).length, st = $("stake");
-    st.textContent = `What these terms do in the two hundred oceans of section II. The side that pays has to pay in ${a} of the 100 oceans where nothing is coming. The side that waits gets no money in ${b} of the 100 where a collapse begins.`;
+    st.textContent = `What these terms do in the two hundred oceans of section II. The side that pays has to pay in ${a} of the 100 oceans where no collapse is coming. The side that waits gets no money in ${b} of the 100 where a collapse begins.`;
     Object.assign(st.dataset, { a, b });
     $("now-t").innerHTML = `<span class="w">Your terms: </span>${brief(S)}`;
   }
@@ -309,7 +320,7 @@
     const how = yes ? (r.by === "terms" ? `Deemed collapsed in <b>${Y}</b>. The terms were met.` : `Deemed collapsed in <b>${Y}</b>, because ${q.hold === "third" ? "the money ended and the count stopped" : mine ? "you stopped the count" : "the other side stopped the count at once"}.`)
       : r.stop <= END ? `${lead} ${q.hold === "third" ? `The money ended in ${Math.floor(r.stop)}, and the count with it.` : mine ? `You stopped the count in ${Math.floor(r.stop)}.` : `The other side stopped the count in ${Math.floor(r.stop)}, a few days before the terms were met.`}`
         : "<b>Never</b> deemed collapsed, though somebody counted to 2200.";
-    const truth = t0 ? (yes ? (late ? `A collapse had begun in ${Math.floor(t0)}, ${yrs(r.v - t0)} before.` : `A collapse did begin, in ${Math.floor(t0)}, ${yrs(t0 - r.v)} after the verdict.`) : t0 < END ? `A collapse began in ${Math.floor(t0)}, and ${r.stop <= END ? "nobody was ever told" : "by 2200 the terms had not been met"}.` : "A collapse begins after 2200.") : "Nothing was coming.";
+    const truth = t0 ? (yes ? (late ? `A collapse had begun in ${Math.floor(t0)}, ${yrs(r.v - t0)} before.` : `A collapse did begin, in ${Math.floor(t0)}, ${yrs(t0 - r.v)} after the verdict.`) : t0 < END ? `A collapse began in ${Math.floor(t0)}, and ${r.stop <= END ? "nobody was ever told" : "by 2200 the terms had not been met"}.` : "A collapse begins after 2200.") : "No collapse was coming.";
     const purse = side === "pays" ? (yes ? (late ? "You paid, for a collapse that was there." : "You paid for a collapse that was not there.") : "You kept the money.")
       : yes ? (late ? "You were paid, for a collapse that was there." : "You were paid for a collapse that was not there.") : t0 ? "You were left with nothing." : "You got nothing.";
     const else_ = !yes && t0 && d.v <= END ? ` Had somebody gone on counting, you would have ${side === "pays" ? "paid" : "been paid"} in ${Math.floor(d.v)}.` : "";
@@ -359,7 +370,7 @@
   }
 
   /* ---- nine ways to fill in the last two blanks ---- */
-  const HOLDS = ["third", "pays", "waits"], QUIETS = ["nil", "no", "yes"], SV = reckon(SAFE.cut, SAFE.span); let which = "safe", yearly = null;
+  const HOLDS = ["third", "pays", "waits"], QUIETS = ["nil", "no", "yes"], WORLDS = { level: "stay as measured", weak: "weaken, as models expect", both: "weaken and swing" }; let SV = reckon(SAFE.cut, SAFE.span), which = "safe", yearly = null;
   function mini(cv, oceans, os, t0s) {
     if (!yearly) yearly = new Map();
     let ym = yearly.get(oceans); if (!ym) { ym = new Float32Array(M * FY); oceans.forEach((o, i) => { for (let y = 0; y < FY; y++) ym[i * FY + y] = (o.C[N0 + (y + 1) * PY] - o.C[N0 + y * PY]) / PY; }); yearly.set(oceans, ym); }
@@ -389,7 +400,7 @@
       const cut = h === "third" && !paid, wrong = [...o.a, ...o.b].filter((v, i) => v.by === "terms" && (i < M || v.v < T0S[i - M])).length;
       const tx = dry && never && !(h === "waits" && k === "yes") ? "the terms are never met" : dry ? "the water makes no difference" : cut ? `the water until ${S.until}, then ${{ nil: "silence", no: "a no", yes: "a yes" }[k]}` : wrong >= M ? "the water decides, mostly misread" : "the water decides";
       b.querySelector(".t").textContent = tx; b.classList.toggle("dry", dry); b.classList.toggle("water", !dry && !cut); b.dataset.misread = wrong;
-      Object.assign(b.dataset, { a, b: z, same: dry }); b.setAttribute("aria-label", `${PARTY[h]} counts, silence ${{ nil: "not said", no: "a no", yes: "a yes" }[k]}: ${a} of 100 deemed collapsed where nothing is coming, ${z} of 100 where a collapse begins; ${tx}`);
+      Object.assign(b.dataset, { a, b: z, same: dry }); b.setAttribute("aria-label", `${PARTY[h]} counts, silence ${{ nil: "not said", no: "a no", yes: "a yes" }[k]}: ${a} of 100 deemed collapsed where no collapse is coming, ${z} of 100 where a collapse begins; ${tx}`);
       const own = which !== "safe" || (Math.abs(S.cut - SAFE.cut) < 1e-6 && S.span === SAFE.span); b.setAttribute("aria-pressed", String(own && S.hold === h && S.quiet === k));
     }
     for (const b of document.querySelectorAll("#which button")) b.setAttribute("aria-pressed", String(b.dataset.w === which));
@@ -407,7 +418,7 @@
       const y = t + ch * b;
       el("text", { x: l - 6, y: y + ch / 2 + 4, "text-anchor": "end", class: "svgt" }, s, short(sp.name));
       cuts.forEach(([c, a], j) => {
-        const f = W.grid.false[a][b], wt = W.grid.wait[a][b], bad = f >= 1, fr = W.frontier[b], did = fr.lowest !== null && fr.cut >= c;
+        const f = W.grid[S.world].false[a][b], wt = W.grid[S.world].wait[a][b], bad = f >= 1, fr = W.frontier[b], did = fr.lowest !== null && fr.cut >= c;
         const g = el("g", { class: "cell", tabindex: j === 0 && b === 0 ? 0 : -1, role: "button", "data-c": c, "data-s": b, "aria-label": `${c} per cent over ${sp.name}: ${bad ? `false in ${Math.round(f)} of 100` : wt == null ? "no verdict by 2200 in half of the oceans" : `safe, ${Math.round(wt)} years after the beginning`}${did ? "; the record has already met it" : ""}` }, cells);
         el("rect", { x: l + cw * j + 0.5, y: y + 0.5, width: cw - 1, height: ch - 1, fill: bad ? acc : css("--faint"), "fill-opacity": bad ? 0.18 + 0.82 * f / 100 : 1 }, g);
         el("text", { x: l + cw * (j + 0.5), y: y + ch / 2 + 4, "text-anchor": "middle", "font-size": fs, "font-family": "ui-monospace,Menlo,Consolas,monospace", fill: bad ? (f > 45 ? paper : ink) : ink, stroke: bad ? mix(paper, acc, 0.18 + 0.82 * f / 100) : css("--faint"), "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke", "data-of": `${c}|${b}` }, nums, bad ? Math.round(f) : wt == null ? "–" : Math.round(wt));
@@ -428,9 +439,10 @@
       el("text", { x: X(c) + side * 3, y: t - (narrow && i % 2 ? 26 : 14), "text-anchor": side < 0 ? "end" : side > 0 ? "start" : "middle", class: "svgt ink" }, s, name);
     });
     el("circle", { cx: X(cutOf(6)), cy: t + ch * W.spans.length, r: 5.5, fill: ink, "pointer-events": "none" }, s);
+    el("circle", { cx: X(cutOf(6)), cy: t + ch * (SAFE.span + 1), r: 4.5, fill: ink, stroke: css("--faint"), "stroke-width": 1.5, "pointer-events": "none" }, s);
     el("g", { id: "you", "pointer-events": "none" }, s);
     s.dataset.geo = JSON.stringify({ l, t, cw, ch, c0, step });
-    $("planenote").textContent = "Dashed: the lines others have named. They run the whole height of the figure, because they do not say for how long. The dot at the foot of the first is the paper that reads 6 Sv off curves smoothed over forty years. A dark corner: the measured record has met these terms already. A dash in place of a number: in at least half the oceans there is no verdict by 2200. The frame is where your terms stand." + (innerWidth < 760 ? " The 15 per cent of the buttons lies between the first two columns." : "");
+    $("planenote").textContent = "Dashed: the lines others have named. They run the whole height of the figure, because most who name them do not say for how long. Two dots on the first are two that do: a mean of ten years, and curves smoothed over forty. A dark corner: the measured record has met these terms already. A dash in place of a number: in at least half the oceans there is no verdict by 2200. The frame is where your terms stand." + (narrow ? " Every second depth is shown; the 45 per cent of the buttons lies between two columns." : "");
   }
   function you() {
     const g = $("you"); if (!g) return; g.replaceChildren();
@@ -443,23 +455,72 @@
   const SHORT = { what: "what", line: "how far down", span: "how long", term: "by when", counter: "who counts", stops: "if it stops" };
   function forms() {
     const F = W.forms, t = $("forms"), order = F.blanks_order, esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    const kind = (f) => (!f ? "blank" : f.v.startsWith("no span") ? "none" : "on"), said = { blank: "blank", none: "no span, the first time counts", on: "filled in" };
+    const kind = (f) => (!f ? "blank" : f.one ? "one" : f.v.startsWith("no span") ? "none" : "on"), said = { blank: "blank", one: "filled in for one of two readers", none: "no span, the first time counts", on: "filled in" };
     const row = (s) => `<tr data-id="${s.id}"${s.kind === "comparison" ? ' class="bond"' : ""}><td class="who"><button type="button" aria-expanded="false">${esc(s.who)} <small>${esc(s.said)}</small></button></td>${order.map((k) => `<td data-k="${k}" class="${kind(s.fields[k])}"><i role="img" aria-label="${SHORT[k]}: ${said[kind(s.fields[k])]}"></i></td>`).join("")}</tr>` +
-      `<tr class="read" data-for="${s.id}" hidden><td colspan="7"><dl>${order.map((k) => `<div><dt>${F.blanks[k]}</dt><dd data-r="${k}"${s.fields[k] ? "" : ' class="gap"'}>${s.fields[k] ? esc(s.fields[k].v) : '<span class="sr">not said</span>'}</dd></div>`).join("")}</dl><p>${s.aside ? `${esc(s.aside.v)}. ` : ""}<a href="${F.docs[s.doc].url}">source</a></p></td></tr>`;
+      `<tr class="read" data-for="${s.id}" hidden><td colspan="7"><dl>${order.map((k) => `<div><dt>${F.blanks[k]}</dt><dd data-r="${k}"${s.fields[k] ? "" : ' class="gap"'}>${s.fields[k] ? esc(s.fields[k].v) : '<span class="sr">not said</span>'}${s.fields[k] && s.fields[k].one ? "<small> (one of two readers)</small>" : ""}</dd></div>`).join("")}</dl><p>${s.aside ? `${esc(s.aside.v)}. ` : ""}<a href="${F.docs[s.doc].url}">source</a></p></td></tr>`;
     t.innerHTML = `<thead><tr><th></th>${order.map((k) => `<th><span>${SHORT[k]}</span></th>`).join("")}</tr></thead><tbody>` + F.statements.filter((s) => s.kind !== "comparison").map(row).join("") +
       `<tr class="sum"><td>filled in, of ${W.blanks.n}</td>${order.map((k) => `<td data-sum="${k}">${W.blanks[k]}</td>`).join("")}</tr>` + F.statements.filter((s) => s.kind === "comparison").map(row).join("") + "</tbody>";
     const open = (id) => { for (const r of t.querySelectorAll("tr[data-id]")) { const on = r.dataset.id === id && r.querySelector("button").getAttribute("aria-expanded") !== "true"; r.querySelector("button").setAttribute("aria-expanded", String(on)); t.querySelector(`tr[data-for="${r.dataset.id}"]`).hidden = !on; } };
     for (const r of t.querySelectorAll("tr[data-id]")) r.addEventListener("click", () => open(r.dataset.id));
-    open("DR25");
+    open("BA26");
     const src = Object.values(F.docs).map((d) => `<li><a href="${d.url}">${esc(d.what)}</a></li>`);
     src.unshift('<li><a href="https://doi.org/10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1">RAPID-MOCHA-WBTS, Atlantic meridional overturning circulation observed by the array at 26° North from 2004 to 2024 (v2024.1a)</a></li>');
     $("sources").innerHTML = src.join("");
   }
   function facts() {
-    const a = W.cuts.indexOf(SAFE.cut), day = (t) => t.replace(/ [A-Z].*/, ""), sp = W.facts.stops.map((q) => `${day(q.from)} to ${q.to} (${q.wind_by} of ${q.low_by} Sv)`);
-    const F = { ...W.facts, mean: MEAN, ysd: W.ysd, low_by: W.facts.wind_2009.low_by.toFixed(1), wind_by: W.facts.wind_2009.wind_by, stops: `${sp.slice(0, -1).join(", ")} and ${sp.at(-1)}`,
-      alt_q: "15 per cent over five years", alt_a: Math.round(W.grid.false[a][FIVE]), alt_b: Math.round(W.alt.kept.false[a][FIVE]) };
+    const day = (t) => t.replace(/ [A-Z].*/, ""), sp = W.facts.stops.map((q) => `${day(q.from)} to ${q.to} (${q.wind_by} of ${q.low_by} Sv)`);
+    const F = { ...W.facts, mean: MEAN, ysd: W.ysd, low_by: W.facts.wind_2009.low_by.toFixed(1), wind_by: W.facts.wind_2009.wind_by, stops: `${sp.slice(0, -1).join(", ")} and ${sp.at(-1)}` };
     for (const e of document.querySelectorAll("[data-f]")) e.textContent = F[e.dataset.f];
+    /* a figure in the text that is read straight from the data: data-p is its path */
+    for (const e of document.querySelectorAll("[data-p]:not(button)")) e.textContent = e.dataset.p.split(".").reduce((o, k) => o[k], W);
+  }
+
+  /* ---- a count that starts again (the check of state 3) ---- */
+  const STOP = W.model.stop, WHOLE = { again: false, whole: true };
+  /* the spells of one ocean, as in build.py: [from, to, what] in steps; what = silence, terms or blind */
+  function again(o, q, hold, word, pause) {
+    const C = o.C, n = W.spans[q.span].steps, K = C.length - 1, lim = (lineOf(q.cut) + 1e-9) * n, out = [];
+    const first = (lo) => { for (let e = Math.max(lo + n, N0 + 1); e <= K; e++) if (C[e] - C[e - n] <= lim) return e; return null; };
+    const rest = (a, b) => { out.push([a, WHOLE[word] ? b + n : b, "silence"]); if (!WHOLE[word]) out.push([b, b + n, "blind"]); };
+    let lo = 0, v = first(0);
+    if (hold === "third") { if (v === null || v > STOP) { lo = STOP + pause * PY; rest(STOP, lo); v = first(lo); } if (v !== null) out.push([v, K, "terms"]); }
+    else while (v !== null) { lo = v + 1; rest(v, lo); v = first(lo); }
+    return out.filter(([a]) => a < K).map(([a, b, w]) => [a, Math.min(b, K), w]);
+  }
+  const total = (sp, kinds) => { const d = sp.map((s) => s.reduce((m, [a, b, w]) => m + (kinds.includes(w) ? b - a : 0), 0)).sort((a, b) => a - b), h = d.length >> 1; return P * (d.length % 2 ? d[h] : (d[h - 1] + d[h]) / 2); };
+  const TRY = { pause: 5 }, long = (d) => (d < 730 ? `${Math.round(d)} days` : `${Math.round(d / 365)} years`);
+  function tryBuild() {
+    $("tried").innerHTML = ["pays", "third"].map((h) => `<p class="h row" data-h="${h}"></p>` + ["again", "whole"].map((w) => `<div class="try" data-h="${h}" data-w="${w}"><canvas role="img"></canvas><p class="n"><span>2024</span><span>2200</span></p><p class="say"></p></div>`).join("")).join("");
+    $("pause").addEventListener("input", (e) => { TRY.pause = +e.target.value; tryDraw("third"); });
+  }
+  function tryDraw(only) {
+    const [flat, falls] = oceans("weak");
+    $("l-pause").textContent = `${TRY.pause} year${TRY.pause > 1 ? "s" : ""}`;
+    $("tried").querySelector('.row[data-h="pays"]').textContent = "The side that pays holds the count, and drops it for five days whenever the terms are about to be met";
+    $("tried").querySelector('.row[data-h="third"]').textContent = `A third party’s money ends in 2027 and comes back after ${TRY.pause} year${TRY.pause > 1 ? "s" : ""}`;
+    const ink = hex(css("--ink")), red = hex(css("--acc")), lo = hex(css("--paper")), band = hex(css("--band")), hi = hex(css("--sea"));
+    for (const box of $("tried").querySelectorAll(".try")) {
+      const { h, w } = box.dataset; if (only && h !== only) continue;
+      const sp = falls.map((o) => again(o, SAFE, h, w, TRY.pause)), calm = flat.map((o) => again(o, SAFE, h, w, TRY.pause)), cv = box.firstElementChild;
+      cv.width = FY; cv.height = M; const g = cv.getContext("2d"), im = g.createImageData(FY, M);
+      falls.forEach((o, i) => { for (let y = 0; y < FY; y++) {
+        const a = N0 + y * PY, z = a + PY, j = (i * FY + y) * 4, m = (o.C[z] - o.C[a]) / PY, q = Math.pow(Math.min(1, Math.max(0, (m - 3) / 17)), 1.15);
+        let c = [0, 1, 2].map((k) => lo[k] + (hi[k] - lo[k]) * q), best = 0;
+        for (const [s, e, what] of sp[i]) {
+          const part = Math.min(e, z) - Math.max(s, a); if (part <= 0) continue;
+          const true_ = S0 + Math.max(s, a) / PY >= o.t0, solid = true_ ? ink : red, flash = what === "silence" && e - s < PY;
+          if (flash) { c = solid; best = PY + 1; } else if (part > best) { best = part; c = what === "terms" ? solid : what === "silence" ? ((y + i) % 5 < 2 ? lo : solid) : (y + i) % 4 < 1 ? band : lo; }
+        }
+        for (let k = 0; k < 3; k++) im.data[j + k] = c[k]; im.data[j + 3] = 255;
+      } });
+      g.putImageData(im, 0, 0);
+      const f = { deemed: total(sp, ["silence", "terms"]), blind: total(sp, ["blind"]) }, c = { deemed: total(calm, ["silence", "terms"]), blind: total(calm, ["blind"]) }, say = box.querySelector(".say");
+      Object.assign(box.dataset, { deemed: f.deemed, blind: f.blind, calm: c.deemed, calmBlind: c.blind });
+      say.innerHTML = h === "pays"
+        ? `Up to 2200 the verdict stands for <b>${long(f.deemed)}</b> in all in the typical ocean here. ` + (f.blind ? `For ${long(f.blind)} nobody can say.` : "The five days gain nothing.")
+        : `Where no collapse is coming, the overturning is deemed collapsed for <b>${long(c.deemed)}</b>` + (c.blind ? `, and for the ${long(c.blind)} after that nobody can say.` : ", until a whole span has been counted again.");
+      cv.setAttribute("aria-label", say.textContent);
+    }
   }
 
   /* ---- moving ---- */
@@ -477,19 +538,28 @@
     const tick = (now) => { const q = Math.min(1, (now - t0) / 1100); S.T = S0 + YEARS * q; drawRecord(); if (q < 1) raf = requestAnimationFrame(tick); else { S.T = END; drawRecord(); } };
     raf = requestAnimationFrame(tick);
   }
-  function layout() { GA = strips($("fa"), FLAT); GB = strips($("fb"), FALLS); plane(); change(true); drawLife(); }
+  function layout() { GA = strips($("fa"), FLAT); GB = strips($("fb"), FALLS); plane(); change(true); drawLife(); tryDraw(); }
+  /* the same oceans in another world: sections I to IV follow, the clause tried in III stays with the weakening ones */
+  function world(w) {
+    S.world = w; [FLAT, FALLS] = oceans(w); SV = reckon(SAFE.cut, SAFE.span);
+    for (const b of document.querySelectorAll("[data-world]")) b.setAttribute("aria-pressed", String(b.dataset.world === w));
+    for (const e of document.querySelectorAll(".inworld")) e.textContent = WORLDS[w];
+    GA = strips($("fa"), FLAT); GB = strips($("fb"), FALLS); plane(); change(true);
+  }
 
   const pre = $("pre");
-  for (const p of PRE) { if (p.id === "safe") { const q = document.createElement("span"); q.className = "lab row"; q.textContent = "safe terms, 15 per cent over five years, and a holder for the count"; pre.append(q); }
+  const ROWS = { was: "as this page had it, and called it safe, until it was checked", safe: "terms that a mere weakening hardly ever meets, 45 per cent over ten years, and a holder for the count" };
+  for (const p of PRE) { if (ROWS[p.id]) { const q = document.createElement("span"); q.className = "lab row"; q.textContent = ROWS[p.id]; pre.append(q); }
     const b = document.createElement("button"); b.type = "button"; b.dataset.p = p.id; b.textContent = p.t; b.addEventListener("click", () => { Object.assign(S, { cut: p.cut, span: p.span, hold: p.hold || "third", quiet: p.quiet || "nil", until: p.until || (p.id === "safe" || S.until === 2027 ? HI : S.until) }); change(true); sweepRecord(); }); pre.append(b); }
   for (const k of ["cut", "span", "until"]) $(k).addEventListener("input", (e) => { S[k] = +e.target.value; change(true); });
   for (const k of ["hold", "quiet"]) for (const i of document.getElementsByName(k)) i.addEventListener("change", () => { S[k] = i.value; change(true); });
   for (const b of document.querySelectorAll("#which button")) b.addEventListener("click", () => { which = b.dataset.w; nine(); });
+  for (const b of document.querySelectorAll("[data-world]")) b.addEventListener("click", () => world(b.dataset.world));
   $("run").addEventListener("click", run); $("sign").addEventListener("click", () => sign()); $("sign-top").addEventListener("click", () => { $("sign-h").scrollIntoView({ behavior: still ? "auto" : "smooth" }); sign({ later: 700 }); }); $("halt").addEventListener("click", () => D.deal.halt(Math.max(NOW, D.deal.T)));
   const legend = () => { for (const [id, v] of [["lg-blue", `linear-gradient(90deg,${css("--sea")},${css("--paper")})`], ["lg-red", css("--acc")], ["lg-ink", css("--ink")], ["lg-hat", `repeating-linear-gradient(135deg,${css("--acc")} 0 3px,${css("--paper")} 3px 5px)`], ["lg-gap", `repeating-linear-gradient(135deg,${css("--band")} 0 1px,${css("--paper")} 1px 6px)`], ["lg-tick", css("--ink")]]) { const i = $(id); i.style.background = v; if (id === "lg-tick") i.style.width = "3px"; if (id === "lg-blue" || id === "lg-gap") i.style.outline = `1px solid ${css("--rule")}`; } };
-  forms(); facts(); legend(); nineBuild(); cards(); layout();
+  forms(); facts(); legend(); nineBuild(); tryBuild(); cards(); layout(); world(S.world);
   new IntersectionObserver(([e]) => $("now").classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe($("terms"));
   let ww = innerWidth; addEventListener("resize", () => { if (innerWidth !== ww) { ww = innerWidth; layout(); } });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { legend(); layout(); });
-  window.SBD = { set(cut, span, until, hold = "third", quiet = "nil") { Object.assign(S, { cut, span, until, hold, quiet }); change(true); }, sign, onsets: T0S, verdicts: () => V, which(w) { which = w; nine(); } };
+  window.SBD = { set(cut, span, until, hold = "third", quiet = "nil") { Object.assign(S, { cut, span, until, hold, quiet }); change(true); }, sign, onsets: T0S, verdicts: () => V, world, pause(n) { TRY.pause = n; $("pause").value = n; tryDraw(); }, which(w) { which = w; nine(); } };
 })();

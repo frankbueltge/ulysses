@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-23 and 2026-12-24",
+ "read_on": "2026-12-23 and 2026-12-24; every copy fetched a second time and read again on 2026-12-24 for state 3",
  "docs": {
   "SPM": {
    "kind": "pdf",
@@ -34,7 +34,7 @@
   "BA25": {
    "kind": "html",
    "url": "https://www.nature.com/articles/s41586-025-08977-1",
-   "sha256": "d30943c8500a1effd3029e90a18af19b65c5590f2e9ea1b632f9b36bf46afa9c",
+   "sha256": "44f22ce8733e691351247e325fd41224c0e2c1faa702d628da93eb19af42fcdd",
    "bytes": 222129
   },
   "VW25": {
@@ -46,8 +46,8 @@
   "DR25": {
    "kind": "pdf",
    "url": "https://doi.org/10.1088/1748-9326/adfa3b",
-   "sha256": "e6bf5c75c1c767bcad93aa21401576c8d84da1623aa269cb293973be16bfbe18",
-   "bytes": 4567907
+   "sha256": "4ee67439999741a7ce46b4780b9cd86b84332133742bf647f53edbec01a65d2d",
+   "bytes": 4567906
   },
   "GTP25": {
    "kind": "pdf",
@@ -88,8 +88,8 @@
   "CTI26": {
    "kind": "html",
    "url": "https://climatetippingpoints.info/2026/05/06/news-explainer-is-the-amoc-closer-to-collapse-than-thought/",
-   "sha256": "e6c0940ea1ee72674adc72e9b75adf7ed0764b737db4e5024b5ee09d24ab19a2",
-   "bytes": 161995
+   "sha256": "34853a2f64913c958a6639ea706c14f8774ddcae3565c62d69acdc4a730e054f",
+   "bytes": 168214
   },
   "RAPID": {
    "kind": "pdf",
@@ -100,8 +100,8 @@
   "SROCC": {
    "kind": "pdf",
    "url": "https://www.ipcc.ch/srocc/chapter/summary-for-policymakers/",
-   "sha256": "74266354fea22282964442f03d74c14ed5e7131826e421dbb4987489f57e7058",
-   "bytes": 5807267
+   "sha256": "3aaedf9b8559e10abe3e4c9f1b2fd886c747d63650264738224b84db7b4b7479",
+   "bytes": 3167932
   },
   "PAN24": {
    "kind": "pdf",
@@ -148,26 +148,26 @@
   "VW26": {
    "kind": "html",
    "url": "https://doi.org/10.1038/s41558-026-02730-w",
-   "sha256": "f954ece4e526d3b10a4217a7c8a7946ddfef542bc04e658d318d03a81aca39cd",
-   "bytes": 568285
+   "sha256": "5849f1f0ad5cfc63b83ac2c9f22a41c0c85a3f17660d434667aed6add7094274",
+   "bytes": 568284
   },
   "MV26": {
    "kind": "json",
    "url": "https://doi.org/10.5281/zenodo.24578453",
-   "sha256": "7b9327afedeaab42b0ec51bfb521925cc678075c08b227cb208223af5e6cc450",
-   "bytes": 4459
+   "sha256": "ee20354465d0ae5423587b0ec327897825761bf125ced27183b068970843718f",
+   "bytes": 6497
   },
   "FIELD": {
    "kind": "json",
-   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates112.json",
-   "sha256": "8f3c8030d4bd152c2890bd427ba25c5ae703ee65692dfe42d01b5b9ead20bf16",
-   "bytes": 18440
+   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates113.json",
+   "sha256": "512425e8da0d732862b7a35348773218ff88e9a9d8e875ba003bce30a8d33db8",
+   "bytes": 28257
   },
   "ARMORY": {
    "kind": "html",
    "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94",
-   "sha256": "1a1651a3b684470abb33e7d94308341db0a329f7f4d6ca1157d298120dccda44",
-   "bytes": 67121
+   "sha256": "b2d6d9917c10c010a0811d7c1af0c16f3baba0ea58507ad266a8729d9e604156",
+   "bytes": 67123
   },
   "EWCA24": {
    "kind": "pdf",
@@ -177,9 +177,9 @@
   },
   "AG89": {
    "kind": "pdf",
-   "url": "https://openyls.law.yale.edu/entities/publication/7740c440-abfc-47da-a68a-4c7f9be216d9",
-   "sha256": "13ab05c8d1c9190f556c4ec9824a80275e2ba828bc138b522100cfe24c44f2f1",
-   "bytes": 3086830
+   "url": "https://openyls.law.yale.edu/entities/publication/fc50dcd3-e4b3-43de-a548-a7f6d68596e2",
+   "sha256": "3cc86347b8ccc7f1038697d6849d4c69c8cc358ead09f0b604bcf32614a2022f",
+   "bytes": 3100745
   },
   "REACH": {
    "kind": "html",
@@ -196,7 +196,7 @@
   "CB0612": {
    "kind": "html",
    "url": "https://www.carbonbrief.org/debriefed-12-june-2026-el-nino-begins-cop31-hosts-eye-electrification-atlantic-current-monitoring-at-risk",
-   "sha256": "34368b8ac193d86adea452b8a295cea0b42984c9f3f5837939e9ae3762e2c7dc",
+   "sha256": "972cf1b1d2011189190c1601d99ad0ea0eeba1978452ca53d2f7c0303e127566",
    "bytes": 78379
   },
   "CRS26": {
@@ -210,6 +210,108 @@
    "url": "https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf",
    "sha256": "dbb4474a49f4b7e6017ad9137d7a6d0543dd7b9a90afbb1c56a61cd9ecbf3bfb",
    "bytes": 152413
+  },
+  "BA25A": {
+   "kind": "html",
+   "url": "https://doi.org/10.1038/s41586-024-08544-0",
+   "sha256": "fd45d6f4c0f6f6f9d03a9d2e69da6f34d2c46d3ffbc1048079a7020420d0020b",
+   "bytes": 475939
+  },
+  "MC25": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.1029/2025GL115055",
+   "sha256": "537908107cad07d35d70f60f30d2bcb1452449490ce0cf7c02e80ca94cffd330",
+   "bytes": 1470741
+  },
+  "RC26": {
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2611.23429",
+   "sha256": "5a5bb2a29d81c1522156b45093dc38519bfabfc752dc3e4f5b99abf83227d459",
+   "bytes": 1076535
+  },
+  "VW24": {
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2407.19909",
+   "sha256": "cd4447e588e419734d492d717f0afe612653102f54fd826bf25b2576afe43fd0",
+   "bytes": 25316510
+  },
+  "BI26": {
+   "kind": "json",
+   "url": "https://doi.org/10.5281/zenodo.18508751",
+   "sha256": "2a2242b1224d1c4bdafe7e57406f3dd7d89a0b6e77db20f79043a7d60124ac75",
+   "bytes": 7821
+  },
+  "CO26": {
+   "kind": "html",
+   "url": "https://doi.org/10.3389/fclim.2026.1761461",
+   "sha256": "934cf7a650dfabd77ecbbe8e97a95766d8923ce690271d0684039a8d6f62fd04",
+   "bytes": 998288
+  },
+  "SE26": {
+   "kind": "html",
+   "url": "https://doi.org/10.3390/cli14050099",
+   "sha256": "a9bf280504c71bef890bd8eeffeff0f8416601d67a4349b24d824de047c4d971",
+   "bytes": 542310
+  },
+  "NA26": {
+   "kind": "json",
+   "url": "https://doi.org/10.5281/zenodo.20467493",
+   "sha256": "081ca8eb9e673c544c499ea6487625d4c3fca026c934b98e9d968214220074c3",
+   "bytes": 9395
+  },
+  "CH26": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.63090/ejers/3139.9207.0001",
+   "sha256": "3eb757a94f69f9320e2ce767ae8c4e404ae222a4b6290d9437dbaa80b469511c",
+   "bytes": 394727
+  },
+  "BA26": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.21203/rs.3.rs-11045613/v1",
+   "sha256": "8f80ba28d992be926c9ad76a367694da7c80d846a43a69849bd7351b01c730fc",
+   "bytes": 2098942
+  },
+  "AR6": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+   "sha256": "610dc22ad6485389b6fe6ecfd90e54a30bf056e6266dfb96ea4e9103a5f98708",
+   "bytes": 34815048
+  },
+  "WE20": {
+   "kind": "json",
+   "url": "https://doi.org/10.1029/2019GL086075",
+   "sha256": "8fc578354c36c2fa680b10cadbc12303e2d3cfa1dc20847b40a0c4abb53d2418",
+   "bytes": 45858
+  },
+  "FC21": {
+   "kind": "json",
+   "url": "https://doi.org/10.1029/2021GL093893",
+   "sha256": "8e2aaa0e09b8ac8d86f7f60a48b2c134514c041753b3f0f203fdfe9571004c25",
+   "bytes": 10141
+  },
+  "NOISE": {
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2405.10929",
+   "sha256": "a7bcd2f395b0193dcfbd0a771bacebe76415fa675d2957f6b91fc76afc6aa4cb",
+   "bytes": 977973
+  },
+  "CQV": {
+   "kind": "html",
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11",
+   "sha256": "4eb33fb25d7b4457310ba7fe990d86eb1efcc3ba051f5265bb29dbb6003ee686",
+   "bytes": 18589
+  },
+  "FORM": {
+   "kind": "html",
+   "url": "https://rapid.ac.uk/data/data-download",
+   "sha256": "d22df3af634160e6059d6e7e94b0b1b0a65f44eba343069b0f3afba4c0e7966a",
+   "bytes": 48526
+  },
+  "ESSD": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.5194/essd-2026-922",
+   "sha256": "e2b0152a2d70f653bf4e154211718e98687b31a4090146848b1e2572b5b14c17",
+   "bytes": 5101168
   }
  },
  "quotes": [
@@ -279,6 +381,11 @@
    "q": "The range of possible collapse time"
   },
   {
+   "where": "PAN24 line",
+   "doc": "PAN24",
+   "q": "A potential halt of the circulation would signify a collapse of the AMOC"
+  },
+  {
    "where": "PAN24 term",
    "doc": "PAN24",
    "q": "is from year 2040 to year 2066, with the median around year 2053"
@@ -292,6 +399,21 @@
    "where": "SM24 term",
    "doc": "SM24",
    "q": "The collapse time is estimated between 2037-2064 (10-90% CI) with a mean of 2050"
+  },
+  {
+   "where": "VW24 what",
+   "doc": "VW24",
+   "q": "The tipping time is determined where the Bsurf multi-model mean switches sign"
+  },
+  {
+   "where": "VW24 span",
+   "doc": "VW24",
+   "q": "smoothed through a 11-year running mean"
+  },
+  {
+   "where": "VW24 term",
+   "doc": "VW24",
+   "q": "more likely than not (≥ 50%) to tip within the 21st century"
   },
   {
    "where": "BY24 what",
@@ -319,9 +441,34 @@
    "q": "defined here as weakening to below 6 Sv"
   },
   {
+   "where": "BA25 span",
+   "doc": "BA25A",
+   "q": "over the 20-year period centred on 90 years into the 4xCO2 and u03_hos experiments"
+  },
+  {
    "where": "BA25 term",
    "doc": "BA25",
    "q": "a twenty-first century AMOC collapse (defined here as weakening to below 6 Sv) is unlikely"
+  },
+  {
+   "where": "MC25 what",
+   "doc": "MC25",
+   "q": "not consistent with a collapse in the mid‐21st century"
+  },
+  {
+   "where": "MC25 span",
+   "doc": "MC25",
+   "q": "we use a Loess polynomial fit over 5 years to define the low frequency AMOC"
+  },
+  {
+   "where": "MC25 term",
+   "doc": "MC25",
+   "q": "not consistent with a collapse in the mid‐21st century"
+  },
+  {
+   "where": "MC25 aside",
+   "doc": "MC25",
+   "q": "RAPID would detect it by the end of the decade"
   },
   {
    "where": "VW25 what",
@@ -369,9 +516,24 @@
    "q": "This is in part due to the absence of clearly designated responsible actors"
   },
   {
+   "where": "BI26 what",
+   "doc": "BI26",
+   "q": "collapse probability before 2050 under SSP5-8.5"
+  },
+  {
+   "where": "BI26 term",
+   "doc": "BI26",
+   "q": "collapse probability before 2050 under SSP5-8.5"
+  },
+  {
    "where": "BO26 what",
    "doc": "BO26",
    "q": "The abrupt decline starts after 2100"
+  },
+  {
+   "where": "BO26 line",
+   "doc": "BO26",
+   "q": "first drops below 3 Sv"
   },
   {
    "where": "BO26 term",
@@ -404,6 +566,51 @@
    "q": "Claims of a specific time frame of collapse should therefore not be communicated to the public or policymakers"
   },
   {
+   "where": "CO26 what",
+   "doc": "CO26",
+   "q": "the transition is irreversible and occurs around the year 2057"
+  },
+  {
+   "where": "CO26 term",
+   "doc": "CO26",
+   "q": "If E tends to infinity, the estimated critical threshold is the year 2148."
+  },
+  {
+   "where": "RC26 what",
+   "doc": "RC26",
+   "q": "likely already past its tipping point and on the way to shutdown"
+  },
+  {
+   "where": "RC26 line",
+   "doc": "RC26",
+   "q": "close to the threshold where AMOC is likely already past its tipping point"
+  },
+  {
+   "where": "RC26 term",
+   "doc": "RC26",
+   "q": "at this rate the AMOC could decline from its average ~17 Sv during the past two decades down to ~10 Sv by 2100"
+  },
+  {
+   "where": "SE26 what",
+   "doc": "SE26",
+   "q": "such a collapse is unlikely to occur"
+  },
+  {
+   "where": "SE26 term",
+   "doc": "SE26",
+   "q": "Although it cannot be entirely ruled out that the AMOC may reach its tipping point within this century"
+  },
+  {
+   "where": "NA26 what",
+   "doc": "NA26",
+   "q": "pointing to an impending physical collapse around the year 2041"
+  },
+  {
+   "where": "NA26 term",
+   "doc": "NA26",
+   "q": "around the year 2041"
+  },
+  {
    "where": "ME26 what",
    "doc": "ME26",
    "q": "modeled long-term AMOC changes are neither abrupt nor irreversible"
@@ -412,6 +619,11 @@
    "where": "ME26 line",
    "doc": "ME26",
    "q": "on the threshold of being classified as “collapsed” using typical threshold definitions (e.g., 80% weakening compared to the pre-industrial AMOC strength"
+  },
+  {
+   "where": "ME26 span",
+   "doc": "ME26",
+   "q": "10-year running mean of ensemble means"
   },
   {
    "where": "ME26 term",
@@ -439,6 +651,26 @@
    "q": "Collapse years range from 2065 to 2205"
   },
   {
+   "where": "CH26 what",
+   "doc": "CH26",
+   "q": "crossing the tipping point by 2100 under unmitigated emissions"
+  },
+  {
+   "where": "CH26 line",
+   "doc": "CH26",
+   "q": "defined as AMOC strength below 2 Sv"
+  },
+  {
+   "where": "CH26 span",
+   "doc": "CH26",
+   "q": "smoothed with a 10-year running mean for visualization and trend estimation"
+  },
+  {
+   "where": "CH26 term",
+   "doc": "CH26",
+   "q": "Two of three analyzed models indicate a high risk of crossing the tipping point by 2100"
+  },
+  {
    "where": "VW26 what",
    "doc": "VW26",
    "q": "Here, the AMOC collapse onset is defined as the timepoint"
@@ -457,6 +689,26 @@
    "where": "VW26 aside",
    "doc": "VW26",
    "q": "as the transition is not sharp in time"
+  },
+  {
+   "where": "BA26 what",
+   "doc": "BA26",
+   "q": "Extreme AMOC weakening is defined as"
+  },
+  {
+   "where": "BA26 line",
+   "doc": "BA26",
+   "q": "at 26°N and below 500 m depth"
+  },
+  {
+   "where": "BA26 span",
+   "doc": "BA26",
+   "q": "decadal-mean"
+  },
+  {
+   "where": "BA26 term",
+   "doc": "BA26",
+   "q": "extreme weakening is unlikely under moderate emissions, even beyond 2100"
   },
   {
    "where": "PR26 what",
@@ -777,6 +1029,81 @@
    "where": "rapid26_five",
    "doc": "RAPID26",
    "q": "except for the AMOC transport in depth coordinates, which is also derived at 5-day resolution"
+  },
+  {
+   "where": "weaken_range",
+   "doc": "AR6",
+   "q": "Projected AMOC decline by 2100 ranges from 24 [4 to 46] % in SSP1-2.6 to 39 [17-55] % in SSP5-8.5"
+  },
+  {
+   "where": "weaken_likely",
+   "doc": "SPM",
+   "q": "very likely to weaken over the 21st century for all emissions scenarios"
+  },
+  {
+   "where": "weaken_models",
+   "doc": "WE20",
+   "q": "the AMOC might decline between 6 and 8 Sv (34–45%) by 2100"
+  },
+  {
+   "where": "slope",
+   "doc": "MC25",
+   "q": "AMOC weakening of 1.0 [0.4– 1.6] Sv per decade from 2004 to 2023"
+  },
+  {
+   "where": "swing_slow",
+   "doc": "FC21",
+   "q": "AMOC varies on a multidecadal timescale"
+  },
+  {
+   "where": "swing_size",
+   "doc": "NOISE",
+   "q": "historical observations of ∼ 2 Sv (Fraser & Cunningham, 2021)"
+  },
+  {
+   "where": "cqv_dead",
+   "doc": "CQV",
+   "q": "shall be accounted as naturally dead"
+  },
+  {
+   "where": "cqv_seven",
+   "doc": "CQV",
+   "q": "by the space of seaven yeares together and noe sufficient and evident proofe be made of the lives"
+  },
+  {
+   "where": "cqv_why",
+   "doc": "CQV",
+   "q": "when it is almost impossible for them to discover the same"
+  },
+  {
+   "where": "cqv_return",
+   "doc": "CQV",
+   "q": "shall returne againe from beyond the Seas"
+  },
+  {
+   "where": "cqv_profits",
+   "doc": "CQV",
+   "q": "recover for damages the full Proffitts"
+  },
+  {
+   "where": "ridge_lost",
+   "doc": "RAPID",
+   "q": "The mooring on the eastern flank of the MAR was lost for the period 1st November 2009 to the 22nd December 2010. This time period was also replaced with a climatology"
+  },
+  {
+   "where": "form_count",
+   "doc": "FORM",
+   "q": "so that we can record the number of times the data is accessed"
+  },
+  {
+   "where": "essd_trend",
+   "doc": "ESSD",
+   "q": "the linear trend in the AMOC strength is -0.7 ± 0.6 Sv/decade"
+  },
+  {
+   "where": "essd_monthly",
+   "doc": "ESSD",
+   "q": "are now only provided at monthly timesc"
   }
  ],
  "missing": [],
@@ -849,6 +1176,38 @@
    "who rules": 0,
    "if the count ends": 0
   },
-  "note": "Each text is searched in two extractions, so a hit counts twice. The hits in GTP25 are the word 'adjudicating' in the title of a cited article on climate cases."
+  "VW24": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "BA25A": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "MC25": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "CO26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "RC26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "SE26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "CH26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "BA26": {
+   "who rules": 0,
+   "if the count ends": 0
+  },
+  "note": "Each text is searched in two extractions, so a hit counts twice or more. The hits in GTP25 are the word 'adjudicating' in the title of a cited article on climate cases."
  }
 }

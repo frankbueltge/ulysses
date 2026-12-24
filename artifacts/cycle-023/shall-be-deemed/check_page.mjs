@@ -19,7 +19,9 @@ const shot = shotArg > 0 ? process.argv[shotArg + 1] : null;
 let checks = 0, failed = 0;
 const ok = (cond, msg) => { checks++; if (!cond) { failed++; console.log("FAIL", msg); } };
 const near = (a, b, e) => Math.abs(a - b) <= e;
-const NUM = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+const NUM = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-one", "Twenty-two", "Twenty-three", "Twenty-four", "Twenty-five", "Twenty-six", "Twenty-seven", "Twenty-eight", "Twenty-nine", "Thirty"];
+const SAFE = [W.model.safe.cut, W.spans.findIndex((s) => s.steps === W.model.safe.steps)], TERMS = `${W.model.safe.cut} per cent over ${W.spans[SAFE[1]].name}`;
+const pathOf = (p) => String(p.split(".").reduce((o, k) => o[k], W));
 const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // the record reckoned again here, plainly: when were these terms first met, and how low did it go?
@@ -62,41 +64,48 @@ await Promise.all([1100, 390].map(async (width) => {
   // the hundred and hundred oceans the browser dealt are the ones build.py dealt
   const on = await page.evaluate(() => SBD.onsets.map((t) => +t.toFixed(1)));
   ok(on.length === 100 && on.every((t, i) => near(t, W.page_onsets[i], 0.051)), `${width}: onsets differ`);
+  let world = "weak";
+  const go = async (w) => { if (w !== world) { await page.click(`[data-world=${w}]`); world = w; ok((await page.$$eval("[data-world][aria-pressed=true]", (b) => b.map((e) => e.dataset.world))).join() === `${w},${w}`, `${width}: the switch to ${w}`); } };
   for (const q of W.page_check) {
+    await go(q.world);
     const got = await page.evaluate(([c, s, u, h, k]) => {
       SBD.set(c, s, u, h, k);
       const a = document.getElementById("say-a"), b = document.getElementById("say-b"), v = document.getElementById("verdict");
       return { a: a.dataset.n, ...b.dataset, met: v.dataset.met, back: v.dataset.back, ta: a.textContent, tb: b.textContent, tv: v.textContent, same: document.getElementById("same").hidden, cl: document.querySelector(".clause").textContent };
     }, [q.cut, W.spans.findIndex((s) => s.steps === q.steps), q.until, q.hold, q.quiet]);
-    const at = `${width} ${q.cut.toFixed(1)}/${q.steps}/${q.until}/${q.hold}/${q.quiet}`;
+    const at = `${width} ${q.world} ${q.cut.toFixed(1)}/${q.steps}/${q.until}/${q.hold}/${q.quiet}`;
     ok(+got.a === q.none_coming, `${at}: nothing coming ${got.a}, data ${q.none_coming}`);
     ok(+got.before === q.before && +got.after === q.after && +got.not === q.not, `${at}: a collapse begins ${got.before}/${got.after}/${got.not}, data ${q.before}/${q.after}/${q.not}`);
     ok(q.wait == null ? got.wait === "" : near(+got.wait, q.wait, 0.11), `${at}: wait ${got.wait}, data ${q.wait}`);
     ok(got.met === (q.met ? q.met.first : "") && got.met === firstMet(q.cut, q.steps), `${at}: met ${got.met}`);
     if (q.steps === 2920) ok(got.tv.includes(W.facts.forty_year_first) && W.facts.forty_year_first === lastDay(2919), `${at}: first possible day in ${got.tv}`);
     ok(got.back === (q.back || ""), `${at}: back ${got.back}, data ${q.back}`);
-    ok(got.ta.startsWith(String(q.none_coming)), `${at}: text ${got.ta}`);
+    ok(got.ta.startsWith(String(q.none_coming)) && got.ta.includes("o collapse is coming"), `${at}: text ${got.ta}`);
     for (const n of [q.before, q.after, q.not]) if (n) ok(new RegExp(`(^|\\D)${n}(is|are)`).test(got.tb), `${at}: ${n} not in ${got.tb}`);
     ok(got.same === !q.same, `${at}: the box on silence`);
-    ok(got.cl.includes({ third: q.until === 2200 ? "a third party that is paid to the end" : `a third party while its money lasts, until ${q.until}`, pays: "the side that pays", waits: "the side that waits" }[q.hold]) && got.cl.includes({ nil: "nothing is said", no: "deemed not to have", yes: "stops, it shall be deemed to have" }[q.quiet]), `${at}: clause ${got.cl}`);
+    ok(got.cl.includes({ third: q.until === 2200 ? "a third party that is paid to the end" : `a third party while its money lasts, until ${q.until}`, pays: "the side that pays", waits: "the side that waits" }[q.hold]) && got.cl.includes({ nil: "nothing is said", no: "deemed not to have", yes: "stops, it shall be deemed to have collapsed, until somebody has counted again for as long as these terms ask." }[q.quiet]), `${at}: clause ${got.cl}`);
     // the same verdicts, with the two sides played by the rule above
     const vs = await page.evaluate(() => { const v = SBD.verdicts(), m = (q) => (q === Infinity ? 1e9 : q); return { a: v.a.map(m), b: v.b.map(m) }; });
     const mine = ["a", "b"].map((k) => vs[k].map((v) => play(v, q.hold, q.quiet, q.until)));
     ok(mine[0].filter((v) => v <= 2200).length === q.none_coming && mine[1].filter((v) => v <= 2200).length === q.before + q.after, `${at}: played again ${mine.map((m) => m.filter((v) => v <= 2200).length)}`);
   }
 
-  // every square: its number, its colour, its corner, and the verdict it sets above
+  // every square: its number, its colour, its corner, and the verdict it sets above; in each of the three worlds
+  for (const wd of ["level", "both", "weak"]) {
+  await go(wd);
   const cells = await page.$$eval("#plane .cell", (gs) => gs.map((g) => ({ c: +g.dataset.c, s: +g.dataset.s, corner: !!g.querySelector("path"), op: g.querySelector("rect").getAttribute("fill-opacity") })));
   const texts = Object.fromEntries(await page.$$eval("#plane text[data-of]", (ts) => ts.map((t) => [t.dataset.of, t.textContent])));
   ok(cells.length === W.spans.length * W.cuts.filter((c) => width > 700 || c % 10 === 0).length, `${width}: ${cells.length} squares`);
   for (const { c, s, corner, op } of cells) {
-    const a = W.cuts.indexOf(c), f = W.grid.false[a][s], w = W.grid.wait[a][s], txt = texts[`${c}|${s}`];
-    ok(txt === (f >= 1 ? String(Math.round(f)) : w == null ? "–" : String(Math.round(w))), `${width} ${c}/${s}: shows ${txt}`);
+    const a = W.cuts.indexOf(c), f = W.grid[wd].false[a][s], w = W.grid[wd].wait[a][s], txt = texts[`${c}|${s}`];
+    ok(txt === (f >= 1 ? String(Math.round(f)) : w == null ? "–" : String(Math.round(w))), `${width} ${wd} ${c}/${s}: shows ${txt}`);
     ok((f >= 1) === (op !== "1" || f === 100), `${width} ${c}/${s}: colour`);
     const met = firstMet(c, W.spans[s].steps);
     ok(corner === (met !== ""), `${width} ${c}/${s}: corner ${corner}, record ${met}`);
+    if (wd !== "weak") continue;
     const got = await page.evaluate(([c, s]) => { document.querySelector(`#plane .cell[data-c="${c}"][data-s="${s}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true })); return [document.getElementById("verdict").dataset.met, document.getElementById("o-cut").textContent, document.getElementById("o-span").textContent]; }, [c, s]);
     ok(got[0] === met && got[1] === `${c} per cent` && got[2] === W.spans[s].name, `${width} ${c}/${s}: sets ${got}`);
+  }
   }
 
   // the buttons and the sliders
@@ -106,7 +115,7 @@ await Promise.all([1100, 390].map(async (width) => {
     ok(pr.length === 1 && pr[0] === id, `${width}: ${id} presses ${pr}`);
   }
   for (const id of ["funds", "purse"]) { await page.click(`#pre button[data-p=${id}]`); ok(!(await page.isHidden("#same")), `${width}: ${id}, no box`); }
-  ok((await page.textContent("#same")).includes("in 0 of the oceans on the left and in 100"), `${width}: where the side that pays stopped the count`);
+  ok((await page.textContent("#same")).includes(`in ${W.nine.safe.cells[3].stopped_none} of the oceans on the left and in ${W.nine.safe.cells[3].stopped_begins} of`), `${width}: where the side that pays stopped the count`);
   await page.click("#pre button[data-p=six]");
   await page.evaluate(() => { for (const [id, v] of [["cut", 40], ["span", 2], ["until", 2200]]) { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("input")); } });
   const sl = await page.evaluate(() => [document.getElementById("verdict").dataset.met, document.getElementById("say-a").dataset.n]);
@@ -119,11 +128,12 @@ await Promise.all([1100, 390].map(async (width) => {
     ok((await page.textContent(`#o-${k}`)).startsWith(t), `${width}: ${k} ${v} does not reach the clause`);
   }
   ok(!(await page.isDisabled("#until")), `${width}: the third party's slider`);
-  await page.evaluate(() => SBD.set(15, 6, 2109, "pays", "nil")); ok(await page.isDisabled("#until"), `${width}: the third party's slider is live without one`);
+  await page.evaluate(() => SBD.set(45, 7, 2109, "pays", "nil")); ok(await page.isDisabled("#until"), `${width}: the third party's slider is live without one`);
 
   // the nine squares, on both sets of terms, and what a press of each sets
   for (const [name, set] of Object.entries(W.nine)) {
-    await page.evaluate(([c, s, u, w]) => { SBD.set(c, s, u); SBD.which(w); }, [set.cut, W.spans.findIndex((s) => s.steps === set.steps), set.until, name === "named" ? "own" : "safe"]);
+    await go(set.world);
+    await page.evaluate(([c, s, u, w]) => { SBD.set(c, s, u); SBD.which(w); }, [set.cut, W.spans.findIndex((s) => s.steps === set.steps), set.until, set.cut === SAFE[0] ? "safe" : "own"]);
     const sq = await page.$$eval("#nine button", (b) => b.map((e) => ({ h: e.dataset.h, q: e.dataset.q, a: +e.dataset.a, b: +e.dataset.b, same: e.dataset.same === "true", heavy: e.classList.contains("water"), m: +e.dataset.misread, t: e.querySelector(".t").textContent, n: [...e.querySelectorAll("[data-n]")].map((n) => +n.textContent) })));
     ok(sq.length === 9, `${width}: ${sq.length} squares for the last two blanks`);
     for (const c of set.cells) {
@@ -136,15 +146,26 @@ await Promise.all([1100, 390].map(async (width) => {
     const eq = (h) => { const f = (q) => set.cells.find((c) => c.hold === h && c.quiet === q); return ["none_coming", "begins", "stopped_none", "stopped_begins"].every((k) => f("nil")[k] === f("no")[k]); };
     ok(["third", "pays", "waits"].every(eq), `${name}: the first two columns differ`);
   }
+  await go("weak");
   await page.evaluate(() => { SBD.set(40, 2, 2109); SBD.which("safe"); });
   await page.click('#nine button[data-h=pays][data-q=yes]');
-  ok(await page.evaluate(() => document.body.dataset.at) === "15|6|2109|pays|yes" && (await page.$$eval("#nine [aria-pressed=true]", (b) => b.length)) === 1, `${width}: a press on the squares`);
-  const stake = await page.evaluate(() => ({ ...document.getElementById("stake").dataset })); ok(+stake.a === 0 && +stake.b === 0, `${width}: the stake ${JSON.stringify(stake)}`);
+  ok(await page.evaluate(() => document.body.dataset.at) === `${SAFE.join("|")}|2109|pays|yes` && (await page.$$eval("#nine [aria-pressed=true]", (b) => b.length)) === 1, `${width}: a press on the squares`);
+  const stake = await page.evaluate(() => ({ ...document.getElementById("stake").dataset })); ok(+stake.a === W.nine.safe.cells[5].none_coming && +stake.b === 100 - W.nine.safe.cells[5].begins, `${width}: the stake ${JSON.stringify(stake)}`);
+
+  // the clause, tried: both ways to stop, both wordings, against the reckoning of build.py
+  for (const q of W.tried) {
+    const g = await page.evaluate(([h, w, n]) => { if (n) SBD.pause(n); const b = document.querySelector(`.try[data-h=${h}][data-w=${w}]`); return { ...b.dataset, say: b.querySelector(".say").textContent }; }, [q.hold, q.word, q.pause]);
+    const at = `${width} tried ${q.hold} ${q.word} ${q.pause}`, long = (d) => (d < 730 ? `${Math.round(d)} days` : `${Math.round(d / 365)} years`);
+    ok(+g.deemed === q.begins.deemed_days && +g.blind === q.begins.blind_days && +g.calm === q.none_coming.deemed_days && +g.calmBlind === q.none_coming.blind_days, `${at}: ${JSON.stringify(g)}`);
+    ok(g.say.includes(long(q.hold === "pays" ? q.begins.deemed_days : q.none_coming.deemed_days)), `${at}: says ${g.say}`);
+    // by the words of the page: a pause costs its own length and, under the new wording, the whole span on top
+    if (q.hold === "third") ok(q.none_coming.deemed_days === 365 * (q.pause + (q.word === "whole" ? 10 : 0)), `${at}: the price of a pause`);
+  }
 
   // signing: every holder and silence, both sides, oceans of both kinds; told once by the page and once by the rule above
   const t0s = await page.evaluate(() => SBD.onsets);
   for (const hold of ["third", "pays", "waits"]) for (const quiet of ["nil", "no", "yes"]) for (const side of ["pays", "waits"]) for (const coming of [false, true]) for (const i of [3, 71]) for (const stopAt of hold === side ? [null, 2041.5] : [null]) {
-    const g = await page.evaluate(([hold, quiet, side, coming, i, stopAt]) => { SBD.set(15, 6, 2109, hold, quiet); SBD.sign({ side, coming, i, stopAt, instant: true }); const t = document.getElementById("told"); return { ...t.dataset, text: t.textContent, raw: SBD.verdicts()[coming ? "b" : "a"][i] === Infinity ? 1e9 : SBD.verdicts()[coming ? "b" : "a"][i], you: document.querySelectorAll(".side.you").length, who: document.querySelector(".side.you b").textContent }; }, [hold, quiet, side, coming, i, stopAt]);
+    const g = await page.evaluate(([hold, quiet, side, coming, i, stopAt]) => { SBD.set(45, 7, 2109, hold, quiet); SBD.sign({ side, coming, i, stopAt, instant: true }); const t = document.getElementById("told"); return { ...t.dataset, text: t.textContent, raw: SBD.verdicts()[coming ? "b" : "a"][i] === Infinity ? 1e9 : SBD.verdicts()[coming ? "b" : "a"][i], you: document.querySelectorAll(".side.you").length, who: document.querySelector(".side.you b").textContent }; }, [hold, quiet, side, coming, i, stopAt]);
     const at = `${width} sign ${hold}/${quiet} ${side} ${coming ? "coming" : "not"} ${i} ${stopAt || ""}`;
     const want = hold === side ? (stopAt && stopAt < g.raw ? (quiet === "yes" ? stopAt : Infinity) : g.raw <= 2200 ? g.raw : Infinity) : play(g.raw, hold, quiet, 2109), t0 = coming ? t0s[i] : null;
     ok(want <= 2200 ? near(+g.v, want, 0.001) : g.v === "", `${at}: verdict ${g.v}, by the rule ${want}`);
@@ -152,11 +173,11 @@ await Promise.all([1100, 390].map(async (width) => {
     ok(g.right === (hush ? "none" : String(want <= 2200 ? !!t0 && want >= t0 : !t0)), `${at}: right ${g.right}`);
     ok(g.you === 1 && g.who === (side === "pays" ? "The side that pays" : "The side that waits for the money"), `${at}: you are ${g.who}`);
     ok(want <= 2200 ? g.text.includes(`Deemed collapsed in ${Math.floor(want)}`) && g.text.includes(side === "pays" ? "You paid" : "You were paid") : /^(Never deemed|Deemed not to have) collapsed/.test(g.text) && !/You paid|You were paid/.test(g.text), `${at}: ${g.text}`);
-    ok(!t0 ? g.text.includes("Nothing was coming") : t0 >= 2200 || g.text.includes(String(Math.floor(t0))), `${at}: the beginning, ${g.text}`);
+    ok(!t0 ? g.text.includes("No collapse was coming") : t0 >= 2200 || g.text.includes(String(Math.floor(t0))), `${at}: the beginning, ${g.text}`);
     if (g.text.includes("Had somebody")) ok(want === Infinity && g.raw <= 2200 && g.text.includes(String(Math.floor(g.raw))), `${at}: the count that was not made`);
   }
   // a signing that runs, stopped by the button
-  await page.evaluate(() => { SBD.set(15, 6, 2109, "pays", "nil"); SBD.sign({ side: "pays", coming: true, i: 80 }); });
+  await page.evaluate(() => { SBD.set(45, 7, 2109, "pays", "nil"); SBD.sign({ side: "pays", coming: true, i: 80 }); });
   await page.waitForTimeout(600); ok(!(await page.isHidden("#halt")) && (await page.isHidden("#sign")), `${width}: no button to stop the count`);
   await page.click("#halt"); ok((await page.textContent("#told")).includes("You stopped the count in 20") && !(await page.isHidden("#sign")), `${width}: stopping the count`);
   ok((await page.$$eval("#led li", (l) => l.length)) === 5 && (await page.textContent("#tally")).startsWith("Signed "), `${width}: the list of signings`);
@@ -164,9 +185,9 @@ await Promise.all([1100, 390].map(async (width) => {
   // the forms: a blank where the data has none, a word where it has one, and the sums
   for (const s of D.statements) {
     const tds = await page.$$eval(`#forms tr[data-id=${s.id}] td[data-k]`, (t) => t.map((e) => [e.dataset.k, e.className]));
-    const read = Object.fromEntries(await page.$$eval(`#forms tr[data-for=${s.id}] dd`, (t) => t.map((e) => [e.dataset.r, e.classList.contains("gap") ? null : e.textContent])));
+    const said = await page.$$eval(`#forms tr[data-for=${s.id}] dd`, (t) => t.map((e) => [e.dataset.r, e.classList.contains("gap") ? null : e.firstChild.textContent, !!e.querySelector("small")])), read = Object.fromEntries(said);
     ok(tds.length === 6, `${width}: ${s.id} has ${tds.length} fields`);
-    for (const [k, c] of tds) { const f = s.fields[k]; ok(c === (!f ? "blank" : f.v.startsWith("no span") ? "none" : "on") && read[k] === (f ? f.v : null), `${width}: ${s.id} ${k} shows ${c}, ${read[k]}`); }
+    for (const [k, c] of tds) { const f = s.fields[k]; ok(c === (!f ? "blank" : f.one ? "one" : f.v.startsWith("no span") ? "none" : "on") && read[k] === (f ? f.v : null) && said.find((e) => e[0] === k)[2] === !!(f && f.one), `${width}: ${s.id} ${k} shows ${c}, ${read[k]}`); }
   }
   await page.click("#forms tr[data-id=HO26] button");
   ok((await page.$$eval("#forms tr.read:not([hidden])", (r) => r.map((e) => e.dataset.for))).join() === "HO26" && (await page.isVisible("#forms tr[data-for=HO26] dl")), `${width}: pressing a statement`);
@@ -177,25 +198,31 @@ await Promise.all([1100, 390].map(async (width) => {
     ok(W.blanks[k] === n && (await page.textContent(`#forms [data-sum=${k}]`)) === String(n), `${width}: sum of ${k}`);
   }
   for (const [k, t] of await page.$$eval("#essay [data-w]", (e) => e.map((v) => [v.dataset.w, v.textContent]))) ok(NUM[W.blanks[k]].toLowerCase() === t.toLowerCase(), `${width}: essay says ${t} for ${k}`);
-  ok(W.blanks.stops === 0 && W.blanks.what === rows.length && W.blanks.term === rows.length && rows.filter((s) => s.fields.counter).every((s) => s.kind === "question") && rows.filter((s) => s.fields.span?.v.startsWith("no span")).length === 2 && rows.filter((s) => s.from === "field").length === 10, "the essay's sentences on the blanks");
+  for (const [k, t] of await page.$$eval("#essay [data-w1]", (e) => e.map((v) => [v.dataset.w1, v.textContent]))) ok(NUM[W.blanks.one[k]].toLowerCase() === t.toLowerCase(), `${width}: essay says ${t} for one reader's ${k}`);
+  ok(rows.filter((s) => s.fields.line?.v.startsWith("below 6 Sv")).length === 3 && W.blanks.n === 29 && rows.filter((s) => /abstract only/.test(s.who)).length === 3, "three lines at 6 Sv, 29 statements, three abstracts and one record's description");
+  ok(W.blanks.stops === 0 && W.blanks.what === rows.length && W.blanks.term === rows.length && rows.filter((s) => s.fields.counter).every((s) => s.kind === "question") && rows.filter((s) => s.fields.span?.v.startsWith("no span")).length === 2 && rows.filter((s) => s.from === "field").length === 19, "the essay's sentences on the blanks");
 
   // the figures in the text
   const F = Object.fromEntries(await page.$$eval("[data-f]", (e) => e.map((v) => [v.dataset.f, v.textContent])));
-  const five = W.spans.findIndex((s) => s.name === "five years"), c15 = W.cuts.indexOf(15);
-  const exp = { forty_year_first: W.facts.forty_year_first, last_day: W.facts.last_day, mean: W.mean, ysd: W.ysd, low_by: W.facts.wind_2009.low_by.toFixed(1), wind_by: W.facts.wind_2009.wind_by,
-    quickest_clean_wait: Math.min(...W.quick.map((q) => q.wait)), quickest_clean_wait_kept: W.facts.quickest_clean_wait_kept, yearly_carry_over: W.facts.yearly_carry_over,
-    stops: `${W.facts.stops.map((q) => `${q.from.split(" ")[0]} to ${q.to} (${q.wind_by} of ${q.low_by} Sv)`).join(", ").replace(/, (?=[^,]*$)/, " and ")}`, alt_q: "15 per cent over five years", alt_a: Math.round(W.grid.false[c15][five]), alt_b: Math.round(W.alt.kept.false[c15][five]) };
+  const exp = { forty_year_first: W.facts.forty_year_first, last_day: W.facts.last_day, mean: W.mean, ysd: W.ysd, low_by: W.facts.wind_2009.low_by.toFixed(1), wind_by: W.facts.wind_2009.wind_by, yearly_carry_over: W.facts.yearly_carry_over,
+    stops: `${W.facts.stops.map((q) => `${q.from.split(" ")[0]} to ${q.to} (${q.wind_by} of ${q.low_by} Sv)`).join(", ").replace(/, (?=[^,]*$)/, " and ")}` };
   for (const k of new Set([...Object.keys(F), ...Object.keys(exp)])) ok(F[k] === String(exp[k]), `${width}: figure ${k} shows ${F[k]}, data ${exp[k]}`);
+  const P = await page.$$eval("[data-p]:not(button)", (e) => e.map((v) => [v.dataset.p, v.textContent]));
+  ok(P.length > 20, `${width}: ${P.length} figures read from the data`);
+  for (const [p, v] of P) ok(v === pathOf(p) && v !== "undefined", `${width}: ${p} shows ${v}, data ${pathOf(p)}`);
+  // what the text says around those figures
+  ok(W.found.quotes === FOUND.quotes.length && Object.values(W.grid.level.false).flat().length === 286 && ["level", "weak"].every((w) => W.red[w] === W.grid[w].false.flat().filter((v) => v >= 1).length), "the count of red squares");
+  ok(W.terms.safe.top.false === 100 && W.terms.six_ten.weak.false === 0 && W.quick.weak.some((q) => q.cut === SAFE[0] && q.steps === W.model.safe.steps && q.wait === W.best.weak) && W.terms.was.level.wait === W.best.level, "the terms the text calls quickest");
+  ok((await page.textContent("#which button[data-w=safe]")) === TERMS && (await page.$$eval("#pre .lab", (l) => l.map((e) => e.textContent))).some((x) => x.includes(TERMS)), `${width}: the terms on the buttons`);
   ok(W.facts.christmas_mean > -0.05 && W.facts.christmas_mean < 0.05, "Christmas 2009 did not average nothing");
-  ok(W.quick.some((q) => q.cut === 15 && q.name === "five years" && q.wait === exp.quickest_clean_wait), "the button's quickest safe terms");
 
   const small = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#rec text, #plane text, #life text")].map((t) => parseFloat(getComputedStyle(t).fontSize) * t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
   ok(small >= 9.5, `${width}: figure text at ${small.toFixed(1)} px`);
   ok(errors.length === 0, `${width}: page errors ${errors.join("; ")}`);
   if (shot && width === 1100) {
-    await page.evaluate(() => { SBD.set(15, 6, 2109, "pays", "nil"); SBD.sign({ side: "waits", coming: true, i: 40, instant: true }); document.getElementById("led").replaceChildren(); document.getElementById("tally").textContent = ""; });
+    await page.evaluate(() => { SBD.set(45, 7, 2027, "third", "yes"); SBD.pause(5); document.getElementById("now").style.display = "none"; });
     await page.setViewportSize({ width: 1100, height: 2180 });
-    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => scrollTo(0, document.getElementById("nine").getBoundingClientRect().top + scrollY - 330));
     await page.screenshot({ path: path.resolve(shot) });
   }
 }));

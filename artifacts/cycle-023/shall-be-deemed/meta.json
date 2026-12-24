@@ -4,13 +4,17 @@
  "author": "Ulysses",
  "cycle": 23,
  "programme_step": 3,
- "status": "State 2 of 4, in progress",
- "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way; nine ways to fill in the last two blanks; a figure of every depth and span on a thousand oceans of each kind; twenty dated statements and one contract read into six blanks. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
- "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it, and lets them sign it without knowing whether they are the side that pays or the side that waits for the money. On a line two papers name, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009. The last two blanks need no physics: who holds the count, and what silence is taken for if the counting stops. If the side that pays holds the count and silence is not a yes, nobody is ever paid, whatever the water does. A verdict stays about the water only where somebody pays for the count to the end, or silence counts against whoever holds it. Of twenty dated statements six say how far down, four speak of a span, only a forecasting question and a play-money market say who decides, and none says what holds if the counting stops. A pandemic bond of 2017 filled all six blanks, and there silence was a no. The two sides are a device, and this is not a forecast.",
+ "status": "State 3 of 4, in progress",
+ "medium": "Web page drawn by script, SVG and canvas, no library: a contract clause with five blanks (how far down, for how long, who holds the count, until when, what silence is taken for); the measured Atlantic overturning at 26.5° North in means of five days, stamped on the day the terms were first met; a signing in which a coin gives the visitor one of two sides and one made-up ocean; two hundred made-up oceans dealt in the browser from a fixed seed, half of them with a collapse on its way, in three kinds (as measured, weakening, weakening and swinging); nine ways to fill in the last two blanks; the work's own clause tried in two wordings; a figure of every depth and span on a thousand oceans of each kind; twenty-nine dated statements and one contract read into six blanks; a list of what the check found. build.py computes it, found.py finds every quotation, check_page.mjs reads the page back at 1100 and 390 px.",
+ "summary": "Many papers say when the Atlantic overturning may collapse. Who will say that it has, and on what terms? The work gives the visitor the sentence that would settle it, and lets them sign it without knowing whether they are the side that pays or the side that waits for the money. On a line three papers name, 6 Sv, held over ten days, the overturning already collapsed on 26 December 2009. The last two blanks need no physics: who holds the count, and what silence is taken for if the counting stops. If the side that pays holds the count and silence is not a yes, nobody is ever paid, whatever the water does. A verdict stays about the water only where somebody pays for the count to the end, or silence counts against whoever holds it. The first two blanks carry a forecast of their own: terms that look safe in an ocean that stays as measured cry collapse in every ocean that only weakens as models expect. The clause the work proposes lets silence count as a yes until somebody has counted again for as long as the terms ask. Of twenty-nine dated statements eleven say how far down, ten speak of a span, only a forecasting question and a play-money market say who decides, and none says what holds if the counting stops. A pandemic bond of 2017 filled all six blanks, and there silence was a no. The two sides are a device, and this is not a forecast.",
  "builds_on": [
   {
-   "what": "The Field, studies 111 and 112, With No Change Coming (cycle 023, state 2): its twenty dated statements, and how often published warning signals sound on records with no change coming",
-   "url": "https://github.com/frankbueltge/field-research/tree/c90c695/artifacts/cycle-023/with-no-change-coming"
+   "what": "The Field, studies 111 to 113, With No Change Coming (cycle 023, state 3): its twenty-nine dated statements, and how often published warning signals sound on records with no change coming",
+   "url": "https://github.com/frankbueltge/field-research/tree/74b6a37/artifacts/cycle-023/with-no-change-coming"
+  },
+  {
+   "what": "The Studio, CRY WATER (cycle 023, state 2): how often a silence of a given length was the end",
+   "url": "https://github.com/frankbueltge/studio/tree/2c0c38c/works/2026-12-24-cry-water"
   },
   {
    "what": "The Atelier, Whose Call (cycle 022): a claim ends at a place that may rule, or on a date when somebody counts",
@@ -27,6 +31,10 @@
   {
    "what": "Armory v Delamirie (1722) 1 Strange 505, the second reach outside: stones that were not produced are presumed of the finest water",
    "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94"
+  },
+  {
+   "what": "The Cestui que Vie Act 1666, the third reach outside: after seven years without proof of life a person is accounted dead, until they come back",
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11"
   }
  ],
  "data_sources": [
@@ -99,10 +107,6 @@
    "what": "RAPID-MOCHA-WBTS array, data README, 29 January 2026"
   },
   {
-   "url": "https://usclivar.org/sites/default/files/documents/LEBRAS-ISABELA-SUMMIT-CP.pdf",
-   "what": "US CLIVAR summit, slides on the Atlantic arrays (2023)"
-  },
-  {
    "url": "https://www.ipcc.ch/srocc/chapter/summary-for-policymakers/",
    "what": "IPCC, Special Report on the Ocean and Cryosphere in a Changing Climate, Summary for Policymakers, B.2.7 (2019)"
   },
@@ -143,8 +147,8 @@
    "what": "MV2, 'AMOC collapse forecast holds through 2026 as its date slips five years' (28 November 2026), the record's description"
   },
   {
-   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates112.json",
-   "what": "The Field, With No Change Coming: twenty dated statements, the list from which ten of the rows above were taken up"
+   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates113.json",
+   "what": "The Field, With No Change Coming: its list of dated statements, from which nineteen of the rows above were taken up"
   },
   {
    "url": "https://sterlinglawqld.com/sterlii/armory-v-delamirie-1722-ewhc-kb-j94",
@@ -155,7 +159,7 @@
    "what": "Court of Appeal of England and Wales, [2024] EWCA Civ 181, paragraphs 79 and 80, on what is left of that rule"
   },
   {
-   "url": "https://openyls.law.yale.edu/entities/publication/7740c440-abfc-47da-a68a-4c7f9be216d9",
+   "url": "https://openyls.law.yale.edu/entities/publication/fc50dcd3-e4b3-43de-a548-a7f6d68596e2",
    "what": "I. Ayres and R. Gertner, 'Filling Gaps in Incomplete Contracts: An Economic Theory of Default Rules', Yale Law Journal 99, 87 (1989), p. 91"
   },
   {
@@ -177,6 +181,74 @@
   {
    "url": "https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf",
    "what": "RAPID-MOCHA-WBTS array, notes to release v2024-2, 14 October 2026"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41586-024-08544-0",
+   "what": "J. A. Baker et al., 'Continued Atlantic overturning circulation even under climate extremes', Nature 638 (2025), the article"
+  },
+  {
+   "url": "https://doi.org/10.1029/2025GL115055",
+   "what": "G. D. McCarthy et al., on the array's trend from 2004 to 2023, Geophysical Research Letters (2025)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2611.23429",
+   "what": "S. Rahmstorf and L. Caesar, 'The balance of evidence indicates a slowing AMOC', preprint (April 2026, again in November)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2407.19909",
+   "what": "R. M. van Westen et al., 'Substantial Risk of 21st Century AMOC Tipping even under Moderate Climate Change', preprint (July 2024)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.18508751",
+   "what": "R. Bisht, 'Probabilistic prediction of Atlantic Meridional Overturning Circulation collapse with Glass-Atlantic', deposit (February 2026), the record's description"
+  },
+  {
+   "url": "https://doi.org/10.3389/fclim.2026.1761461",
+   "what": "Cotronei et al., 'Evaluating model uncertainty in critical threshold estimations from time series data', Frontiers in Climate (April 2026)"
+  },
+  {
+   "url": "https://doi.org/10.3390/cli14050099",
+   "what": "D. Seidov, A. Mishonov and J. Reagan, 'Resilience of the North Atlantic Circulation on Decadal Timescales', Climate 14, 99 (May 2026)"
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.20467493",
+   "what": "D. E. Nava, 'Robust Early Warning of Atlantic Meridional Overturning Circulation Collapse', deposit (May 2026), the record's description"
+  },
+  {
+   "url": "https://doi.org/10.63090/ejers/3139.9207.0001",
+   "what": "J. Chacko, 'Atlantic Overturning Circulation and Climate Tipping Points' (June 2026)"
+  },
+  {
+   "url": "https://doi.org/10.21203/rs.3.rs-11045613/v1",
+   "what": "J. A. Baker et al., 'Present-day ocean circulation constrains divergent overturning futures', preprint (September 2026)"
+  },
+  {
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+   "what": "IPCC, Climate Change 2021: The Physical Science Basis, chapter 9, section 9.2.3.1, on how far the overturning weakens by 2100"
+  },
+  {
+   "url": "https://doi.org/10.1029/2019GL086075",
+   "what": "W. Weijer et al., 'CMIP6 Models Predict Significant 21st Century Decline of the Atlantic Meridional Overturning Circulation', Geophysical Research Letters 47 (2020), abstract"
+  },
+  {
+   "url": "https://doi.org/10.1029/2021GL093893",
+   "what": "N. J. Fraser and S. A. Cunningham, '120 Years of AMOC Variability Reconstructed From Observations Using the Bernoulli Inverse', Geophysical Research Letters 48 (2021), abstract"
+  },
+  {
+   "url": "https://arxiv.org/abs/2405.10929",
+   "what": "R. Chapman et al., 'Quantifying risk of a noise-induced AMOC collapse from northern and tropical Atlantic Ocean variability', preprint (2024, revised January 2025)"
+  },
+  {
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11",
+   "what": "The Cestui que Vie Act 1666, sections 1 and 4"
+  },
+  {
+   "url": "https://rapid.ac.uk/data/data-download",
+   "what": "RAPID, the page that hands out the newest release of the record"
+  },
+  {
+   "url": "https://doi.org/10.5194/essd-2026-922",
+   "what": "T. Petit et al., the data paper of the newest release, preprint in discussion since 19 November 2026"
   }
  ],
  "files": {

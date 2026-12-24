@@ -8,6 +8,7 @@ content, for the page). The page deals its own hundred-and-hundred oceans in the
 the same generator; this script deals them too (page_check) so that check_page.mjs can compare the two.
 """
 import datetime as dt, hashlib, json, sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 
@@ -124,24 +125,40 @@ def normal(r):
     return np.sqrt(-2 * np.log(1 - u)) * np.cos(2 * np.pi * v)
 
 
-def deal(r, falls, keep=0.0, plain=False):
+# what the flow does where no collapse is coming (state 3; until then every ocean stayed as measured)
+WORLDS = ("level", "weak", "both")                     # stays as measured; weakens; weakens and swings
+WEAKEN, WEAK_BY = (.24, .39), 2100                     # IPCC AR6 WG1 ch. 9: 24 % (SSP1-2.6) to 39 % (SSP5-8.5) by 2100
+SWING, PERIOD = 2, 60                                  # Sv either way (Chapman et al., on Fraser and Cunningham); the years are assumed
+NOW = START + YEARS_REC
+T = NOW + (np.arange(FY * PY) + 0.5) / PY              # the middle of every step to come
+
+
+def slow(rr, world, share=None):
+    """The slow course of one ocean, to be added to its mean. It has a generator of its own, so that the same ocean,
+    with the same years and the same collapse, is dealt in every world."""
+    u, v = rr(), rr()
+    if world == "level":
+        return np.zeros(len(T))
+    s = WEAKEN[0] + u * (WEAKEN[1] - WEAKEN[0]) if share is None else share
+    down = -MEAN * s * np.clip((T - NOW) / (WEAK_BY - NOW), 0, 1)
+    return down + SWING * np.sin(2 * np.pi * ((T - NOW) / PERIOD + v)) if world == "both" else down
+
+
+def deal(r, rr, falls, world="weak", keep=0.0, share=None):
     """One ocean, April 2024 to April 2200. Every year takes the course of one of the measured twenty about a mean
-    of its own, drawn as wide as the measured yearly means are spread (YSD). keep: how much of a year's offset the
-    next one keeps. plain: the measured years as they were, offsets and all, in a new order."""
-    x, o = np.empty((FY, PY)), 0.0
+    of its own, drawn as wide as the measured yearly means are spread (YSD), and the whole follows the slow course of
+    its world. keep: how much of a year's offset the next one keeps. share: the weakening, the same for all."""
+    x, o, lv = np.empty((FY, PY)), 0.0, slow(rr, world, share)
     for y in range(FY):
         k = int(r() * YEARS_REC)
-        if plain:
-            x[y] = REC[k]; continue
         z = normal(r)
         o = z if y == 0 else keep * o + np.sqrt(1 - keep * keep) * z
         x[y] = MEAN + YSD * o + SHAPE[k]
-    x = x.reshape(-1)
+    x = x.reshape(-1) + lv
     if not falls:
         return x, None
     t0 = onset(r); dur = FALL[0] + r() * (FALL[1] - FALL[0]); end = WEAK[0] + r() * (WEAK[1] - WEAK[0])
-    t = START + YEARS_REC + (np.arange(len(x)) + 0.5) / PY
-    return x - (MEAN - end) * np.clip((t - t0) / dur, 0, 1), t0
+    return x - (MEAN + lv - end) * np.clip((T - t0) / dur, 0, 1), t0
 
 
 def verdicts(oceans, cuts, spans):
@@ -162,18 +179,33 @@ def verdicts(oceans, cuts, spans):
 
 CUTS = list(range(5, 135, 5))
 steps = [n for n, _ in SPANS]
-N = 1000
+N, SEED = 1000, 23
 
 
-def experiment(seed, **how):
-    r = mulberry(seed)
-    flat = [deal(r, False, **how)[0] for _ in range(N)]
-    fall = [deal(r, True, **how) for _ in range(N)]
+def unbroken(x, k):
+    """The year in which the five-day means have stood at zero or below k times running, or inf."""
+    c = np.concatenate([[0], np.cumsum(x <= 0)]); h = c[k:] - c[:-k] == k
+    return NOW + (int(h.argmax()) + k) / PY if h.any() else np.inf
+
+
+def experiment(how):
+    """A thousand oceans without a collapse and a thousand with one, under one way of dealing."""
+    r, rr = mulberry(SEED), mulberry(SEED + 1)
+    flat = [deal(r, rr, False, **how)[0] for _ in range(N)]
+    fall = [deal(r, rr, True, **how) for _ in range(N)]
     t0 = np.array([t for _, t in fall])
-    return verdicts(flat, CUTS, steps), verdicts([x for x, _ in fall], CUTS, steps), t0
+    cuts = CUTS + [cut_of(6)]
+    f, _, wait, never = table(verdicts(flat, cuts, steps), verdicts([x for x, _ in fall], cuts, steps), t0, HI)
+    # the Studio's test for the end, a silence of twenty days, on these oceans: false alarms, wait, and whether the flow came back
+    k = 4; ends = np.array([unbroken(x, k) for x, _ in fall]); some = np.isfinite(ends)
+    back = np.mean([(x[int(round((e - NOW) * PY)):] > 0).any() for (x, _), e in zip(fall, ends) if np.isfinite(e)])
+    silence = {"days": k * P, "false": round(float(100 * np.mean([unbroken(x, k) <= HI for x in flat])), 1),
+               "ever": round(float(100 * some.mean()), 1), "wait": round(float(np.median(ends - t0))), "came_back": round(float(100 * back), 1)}
+    return {"false": f, "wait": wait, "never": never, "silence": silence}
 
 
 def table(A, B, t0, until):
+    """Shares of a hundred: false verdicts by `until`, verdicts before the beginning, none by `until`; and the wait."""
     f = (A <= until).mean(0) * 100
     early = (B < t0[:, None, None]).mean(0) * 100
     good = (B >= t0[:, None, None]) & (B <= END)
@@ -197,18 +229,22 @@ def back(cut, n):
     return fmt(last_day(g["k"] + h[0])) if len(h) else None
 
 
-def page(seed=23, n=100):
+PAGES = {}
+
+
+def page(world, n=100):
     """The hundred and hundred the page deals, in its order."""
-    r = mulberry(seed)
-    flat = [deal(r, False)[0] for _ in range(n)]
-    fall = [deal(r, True) for _ in range(n)]
-    return flat, [x for x, _ in fall], np.array([t for _, t in fall])
+    if world not in PAGES:
+        r, rr = mulberry(SEED), mulberry(SEED + 1)
+        flat = [deal(r, rr, False, world)[0] for _ in range(n)]
+        fall = [deal(r, rr, True, world) for _ in range(n)]
+        PAGES[world] = flat, [x for x, _ in fall], np.array([t for _, t in fall])
+    return PAGES[world]
 
 
 # 3. who holds the count, and what silence is deemed to say. Each side is taken to look to its own purse and nothing else:
 # the side that pays stops the count just before the terms are met, unless silence is a yes; the side that waits stops it
 # at once, if silence is a yes; a third party counts while its money lasts, and if that is until END its count never stops.
-NOW = START + YEARS_REC
 HOLD, QUIET = ("third", "pays", "waits"), ("nil", "no", "yes")
 
 
@@ -225,9 +261,9 @@ def outcome(v, hold, quiet, until):
     return v, "terms" if v <= END else None, inf
 
 
-def nine(cut, n, until):
+def nine(cut, n, until, world):
     """Every holder against every meaning of silence, on the hundred and hundred oceans of the page."""
-    flat, fall, t0 = page()
+    flat, fall, t0 = page(world)
     A, B = verdicts(flat, [cut], [n])[:, 0, 0], verdicts(fall, [cut], [n])[:, 0, 0]
     out = []
     for h in HOLD:
@@ -239,31 +275,84 @@ def nine(cut, n, until):
                         "misread": n_of(o[1] == "terms" for o in a) + n_of(o[1] == "terms" and o[0] < t for o, t in zip(b, t0)),
                         "stopped_none": n_of(o[2] <= END < o[0] for o in a), "stopped_begins": n_of(o[2] <= END < o[0] for o in b),
                         "same": len({float(o[0]) for o in a + b}) == 1})
-    return {"cut": cut, "steps": n, "until": until, "cells": out}
+    return {"cut": cut, "steps": n, "until": until, "world": world, "cells": out}
 
 
-SETTINGS = [(cut_of(6), 2, 2109), (cut_of(6), 6, 2109), (cut_of(6), 18, 2109), (cut_of(6), 2920, 2109), (cut_of(5), 2, 2109),
-            (cut_of(5), 73, 2150), (100, 2, 2109), (30, 73, 2109), (25, 73, 2109), (20, 365, 2109), (15, 730, 2060),
-            (cut_of(6), 2, 2027), (40, 18, 2200), (10, 146, 2045)]
-SETTINGS = [(*s, "third", "nil") for s in SETTINGS] + [
-    (15, 365, 2027, "third", "yes"), (15, 365, 2109, "third", "no"), (15, 365, 2109, "pays", "nil"), (15, 365, 2109, "pays", "yes"),
-    (cut_of(6), 2, 2109, "pays", "no"), (15, 365, 2109, "waits", "yes"), (15, 365, 2109, "waits", "no"), (100, 2, 2109, "waits", "nil"),
-    (15, 365, 2200, "third", "yes"), (15, 365, 2200, "third", "nil")]
+SAFE = (45, 730)                                       # the quickest terms that mere weakening does not meet (asserted below)
+WAS = (15, 365)                                        # what states 1 and 2 called safe
+OLD, TEN = (*WAS, 2109, "third", "nil"), (*SAFE, 2109, "third", "nil")
+SETTINGS = [(cut_of(6), 2, 2109), (cut_of(6), 6, 2109), (cut_of(6), 18, 2109), (cut_of(6), 730, 2109), (cut_of(6), 2920, 2109),
+            (cut_of(5), 2, 2109), (100, 2, 2109), (30, 73, 2109), (15, 730, 2060), (cut_of(6), 2, 2027), (40, 18, 2200), (10, 146, 2045)]
+SETTINGS = [(*s, "third", "nil", "weak") for s in SETTINGS] + [(*OLD, w) for w in WORLDS] + [(*TEN, w) for w in WORLDS] + [
+    (*SAFE, 2027, "third", "yes", "weak"), (*SAFE, 2109, "third", "no", "weak"), (*SAFE, 2109, "pays", "nil", "weak"),
+    (*SAFE, 2109, "pays", "yes", "weak"), (*SAFE, 2109, "pays", "yes", "both"), (cut_of(6), 2, 2109, "pays", "no", "level"),
+    (*SAFE, 2109, "waits", "yes", "weak"), (*SAFE, 2109, "waits", "no", "weak"), (100, 2, 2109, "waits", "nil", "both"),
+    (*SAFE, 2200, "third", "yes", "weak"), (*SAFE, 2200, "third", "nil", "level")]
 
 
 def readouts():
-    flat, fall, t0 = page()
     out = []
-    for cut, n, until, hold, quiet in SETTINGS:
+    for cut, n, until, hold, quiet, world in SETTINGS:
+        flat, fall, t0 = page(world)
         A, B = verdicts(flat, [cut], [n])[:, 0, 0], verdicts(fall, [cut], [n])[:, 0, 0]
         A, B = (np.array([outcome(v, hold, quiet, until)[0] for v in V]) for V in (A, B))
         a, b = A <= END, B <= END
         w = np.where(b & (B >= t0), B - t0, np.nan)
-        out.append({"cut": cut, "steps": n, "until": until, "hold": hold, "quiet": quiet, "none_coming": int(a.sum()), "before": int((b & (B < t0)).sum()),
+        out.append({"cut": cut, "steps": n, "until": until, "hold": hold, "quiet": quiet, "world": world, "none_coming": int(a.sum()), "before": int((b & (B < t0)).sum()),
                     "after": int((b & (B >= t0)).sum()), "not": int((~b).sum()), "begun_not": int((~b & (t0 <= (until if hold == "third" else END))).sum()),
                     "wait": None if np.isnan(w).all() else round(float(np.nanmedian(w)), 1), "met": met(cut, n), "back": back(cut, n),
                     "same": len({float(v) for v in A} | {float(v) for v in B}) == 1})
     return out, [round(float(t), 1) for t in np.sort(t0)]
+
+
+# 4. a count that starts again (state 3). The clause of state 2 let silence count as a yes "until somebody counts again".
+# Two ways to stop are tried under it and under its mended wording: the side that pays holds the count and drops it for one
+# step, five days, whenever the terms are about to be met; a third party's money ends in 2027 and comes back after a pause.
+# A mean needs its whole span counted anew, because a clause that says nothing of gaps cannot be read across one.
+STOP = int(round((2027 - START) * PY))
+
+
+def again(x, cut, n, hold, word, pause):
+    """The spells of one ocean, in steps since April 2004: [from, to, what], what = silence (deemed collapsed because the
+    count stopped), terms (deemed collapsed because they were met) or blind (counted again, but not yet for a whole span)."""
+    c = np.concatenate([[0.0], np.cumsum(np.concatenate([rec, x]))]); K = len(c) - 1; L = MEAN * (1 - cut / 100) + 1e-9
+    m = np.full(K + 1, np.inf); m[n:] = (c[n:] - c[:-n]) / n
+    low = m <= L
+
+    def first(lo):
+        e = max(lo + n, len(rec) + 1); h = low[e:]
+        return e + int(h.argmax()) if h.any() else None
+    out = []
+
+    def pause_from(a, b):
+        out.append([a, b if word == "again" else b + n, "silence"])
+        if word == "again":
+            out.append([b, b + n, "blind"])
+    if hold == "third":
+        v, lo = first(0), 0
+        if v is None or v > STOP:
+            lo = STOP + pause * PY; pause_from(STOP, lo); v = first(lo)
+        if v is not None:
+            out.append([v, K, "terms"])
+    else:
+        lo = 0
+        while (v := first(lo)) is not None:
+            lo = v + 1; pause_from(v, lo)
+    return [[a, min(b, K), w] for a, b, w in out if a < K]
+
+
+def tried():
+    """Both wordings, both ways to stop, on the page's oceans: how long the verdict stands, and how long nobody can say."""
+    flat, fall, _ = page("weak"); out = []
+    for hold, pause in [("pays", 0), ("third", 1), ("third", 5), ("third", 40)]:
+        for word in ("again", "whole"):
+            s = {}
+            for name, os in (("none_coming", flat), ("begins", fall)):
+                sp = [again(x, *SAFE, hold, word, pause) for x in os]
+                add = lambda kinds: float(np.median([sum(b - a for a, b, w in q if w in kinds) for q in sp])) * P
+                s[name] = {"deemed_days": add(("silence", "terms")), "blind_days": add(("blind",)), "never": sum(not q for q in sp)}
+            out.append({"hold": hold, "pause": pause, "word": word, **s})
+    return out
 
 
 def stops():
@@ -288,24 +377,32 @@ def wind_share(k, n):
 
 clean = lambda g, d=1: [[None if not np.isfinite(v) else round(float(v), d) for v in row] for row in g]
 
+def one(job):
+    name, how = job
+    return name, experiment(how)
+
+
+JOBS = [(w, {"world": w}) for w in WORLDS] + [("kept", {"world": "weak", "keep": .5}), ("top", {"world": "weak", "share": .55})]
+
 if __name__ == "__main__":
-    A, B, t0 = experiment(23)
-    f, early, wait, never = table(A, B, t0, HI)
-    alt = {}
-    for name, how in (("kept", {"keep": .5}), ("as_measured", {"plain": True})):
-        A2, B2, t2 = experiment(23, **how)
-        g = table(A2, B2, t2, HI)
-        alt[name] = {"false": clean(g[0]), "wait": clean(g[2])}
-    # the quickest terms, per span, that bring a false verdict by 2109 in fewer than one ocean in a hundred
-    quick = []
-    for b, (n, name) in enumerate(SPANS):
-        ok = [a for a in range(len(CUTS)) if f[a, b] < 1]
-        if ok:
-            a = ok[0]
-            quick.append({"steps": n, "name": name, "cut": CUTS[a], "false": round(float(f[a, b]), 1),
-                          "wait": None if np.isnan(wait[a, b]) else round(float(wait[a, b]))})
-    k = np.array([[np.nan if v is None else v for v in row] for row in alt["kept"]["false"]])
-    kw = [next((alt["kept"]["wait"][a][b] for a in range(len(CUTS)) if k[a, b] < 1), None) for b in range(len(SPANS))]
+    with ProcessPoolExecutor(4) as pool:
+        res = dict(pool.map(one, JOBS))
+    at = lambda g, terms, what: float(res[g][what][(CUTS + [cut_of(6)]).index(terms[0]), steps.index(terms[1])])
+    SIX = (cut_of(6), 730)
+    quick = {}
+    for w in res:
+        # the quickest terms, per span, that bring a false verdict by 2109 in fewer than one ocean in a hundred
+        f, wait, quick[w] = res[w]["false"], res[w]["wait"], []
+        for b, (n, name) in enumerate(SPANS):
+            ok = [a for a in range(len(CUTS)) if f[a, b] < 1]
+            if ok:
+                quick[w].append({"steps": n, "name": name, "cut": CUTS[ok[0]], "false": round(float(f[ok[0], b]), 1),
+                                 "wait": None if np.isnan(wait[ok[0], b]) else round(float(wait[ok[0], b]))})
+    best = {w: min(q["wait"] for q in quick[w] if q["wait"] is not None) for w in quick}
+    assert any((q["cut"], q["steps"]) == SAFE and q["wait"] == best["weak"] for q in quick["weak"]), quick["weak"]
+    assert any((q["cut"], q["steps"]) == WAS and q["wait"] == best["level"] for q in quick["level"]), quick["level"]
+    terms = {name: {w: {"false": round(at(w, tm, "false"), 1), "wait": round(at(w, tm, "wait"))} for w in res}
+             for name, tm in (("was", WAS), ("safe", SAFE), ("six_ten", SIX))}
     dy = YM - YM.mean()
     ro, onsets = readouts()
     dmoc = moc
@@ -314,20 +411,21 @@ if __name__ == "__main__":
         "sha256": SHA, "steps_per_year": PY, "step_days": P, "start": D0.isoformat(), "start_year": START, "missing_days": missing,
         "mean": MEAN, "ysd": YSD, "record": [float(v) for v in rec],
         "spans": [{"steps": n, "name": name} for n, name in SPANS], "frontier": frontier, "lines": lines,
-        "model": {"T0": T0, "LO": LO, "HI": HI, "FALL": FALL, "WEAK": WEAK, "END": END, "seed": 23, "N": N},
-        "cuts": CUTS, "grid": {"false": clean(f), "wait": clean(wait, 2), "never": clean(never)}, "alt": alt, "quick": quick,
+        "model": {"T0": T0, "LO": LO, "HI": HI, "FALL": FALL, "WEAK": WEAK, "END": END, "seed": SEED, "N": N,
+                  "WEAKEN": WEAKEN, "WEAK_BY": WEAK_BY, "SWING": SWING, "PERIOD": PERIOD, "safe": {"cut": SAFE[0], "steps": SAFE[1]}, "was": {"cut": WAS[0], "steps": WAS[1]}, "stop": STOP},
+        "cuts": CUTS, "grid": {w: {"false": clean(res[w]["false"][:-1]), "wait": clean(res[w]["wait"][:-1], 2)} for w in WORLDS},
+        "red": {w: int((res[w]["false"][:-1] >= 1).sum()) for w in WORLDS},
+        "terms": terms, "best": best, "quick": quick, "silence": {w: res[w]["silence"] for w in res}, "tried": tried(),
         "facts": {
             "days_below_zero": int((dmoc < 0).sum()), "days_below_6": int((dmoc < 6).sum()), "days_below_5": int((dmoc < 5).sum()),
             "lowest_day": round(float(dmoc.min()), 1), "lowest_day_on": fmt(D0 + dt.timedelta(int(dmoc.argmin()))),
             "first_day_below_5": fmt(D0 + dt.timedelta(int(np.argmax(dmoc < 5)))),
             "days": len(dmoc), "last_day": fmt(D0 + dt.timedelta(len(dmoc) - 1)),
-            "quickest_clean_wait": min(q["wait"] for q in quick if q["wait"] is not None),
-            "quickest_clean_wait_kept": round(min(v for v in kw if v is not None)),
             "yearly_carry_over": round(float((dy[1:] * dy[:-1]).sum() / (dy * dy).sum()), 2),
             "forty_year_first": fmt(D0 + dt.timedelta(2920 * P - 1)),
             "wind_2009": wind_share(met(cut_of(6), 2)["k"], 2), "wind_30": wind_share(int(run(rec, 6).argmin()) + 5, 6),
             "stops": stops(), "christmas_mean": round(float(rec[met(cut_of(6), 2)["k"] - 1:met(cut_of(6), 2)["k"] + 1].mean()), 2)},
-        "page_check": ro, "page_onsets": onsets, "nine": {"safe": nine(15, 365, HI), "named": nine(cut_of(6), 2, HI), "paid": nine(15, 365, END)},
+        "page_check": ro, "page_onsets": onsets, "nine": {"safe": nine(*SAFE, HI, "weak"), "named": nine(cut_of(6), 2, HI, "weak"), "paid": nine(*SAFE, END, "weak"), "level": nine(*WAS, HI, "level"), "both": nine(*SAFE, HI, "both")},
     }
     (HERE / "data").mkdir(exist_ok=True)
     decl = HERE / "data/decl.json"
@@ -335,7 +433,10 @@ if __name__ == "__main__":
         W["forms"] = json.loads(decl.read_text())
         rows = [s for s in W["forms"]["statements"] if s["kind"] != "comparison"]
         W["blanks"] = {k: sum(1 for s in rows if s["fields"][k]) for k in W["forms"]["blanks_order"]}
+        W["blanks"]["one"] = {k: sum(1 for s in rows if (s["fields"][k] or {}).get("one")) for k in W["forms"]["blanks_order"]}
         W["blanks"]["n"] = len(rows)
+    if (HERE / "data/found.json").exists():
+        W["found"] = {"quotes": len(json.loads((HERE / "data/found.json").read_text())["quotes"])}
     (HERE / "data/work.json").write_text(json.dumps(W, ensure_ascii=False, separators=(",", ":")))
     (HERE / "data/data.js").write_text("window.WORK=" + json.dumps(W, ensure_ascii=False, separators=(",", ":")) + ";\n")
     # what the page and the records assert
@@ -349,4 +450,5 @@ if __name__ == "__main__":
         assert all(c[k]["same"] for k in (("pays", "nil"), ("pays", "no"), ("waits", "yes")))
         assert not any(c[k]["same"] for k in (("pays", "yes"), ("waits", "nil"), ("waits", "no")))
     print(json.dumps({k: W[k] for k in ("mean", "facts", "nine")}, ensure_ascii=False))
+    print(json.dumps({k: W[k] for k in ("terms", "best", "silence", "tried")}))
     print({k: W.get("blanks", {}).get(k) for k in (W.get("blanks") or {})})

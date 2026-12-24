@@ -15,3 +15,11 @@ A convened reader who did not build the work (a sub-agent given the page and its
 13. What holds: the ruling of the market, the bond's clause, the moorings, the workshop, the days at Christmas 2009, the Field's 23 of 100. A search found none of the twenty that says what holds if the counting stops.
 14. Not to be lost: the sentence held against the real record, and the empty last column.
 15. For the check: a count that starts again; the twenty coded by a second reader; the newer release; slow swings; whether a clause without a measure, unlike the socket of 1722, can be defended at all.
+
+## What the check did with it (state 3, 2026-12-24)
+- Item 4: tried. The clause as written let the side that pays undo a yes with a pause of five days. It now asks for a whole span of counting.
+- Item 5: the newer release stands behind a form that asks for an e-mail address; not opened. Its data paper was read.
+- Item 7: one more sentence, not a paragraph: terms carry a forecast of how far the current weakens by itself.
+- Item 11: the terms of the buttons lie between two columns on a phone, and the note under the figure says so.
+- Item 15: a count that starts again, done; a second reader, done (76 of 80 fields agree); slow swings, done, with a wavelength that is assumed; a clause without a measure, answered with the Act of 1666, with two differences that remain.
+- Found by the check itself, and not by the critique: the oceans never weakened where no collapse was coming. State 2 had said so in its method and still called its terms safe.

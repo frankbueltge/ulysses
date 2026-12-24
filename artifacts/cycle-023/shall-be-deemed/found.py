@@ -7,6 +7,7 @@ each copy. A quotation must stand in its copy word for word, after whitespace, l
 PDF's line-end hyphens are normalised. Two terms are read from fields and not from sentences and are checked here.
 """
 import datetime as dt, hashlib, html, json, re, subprocess, sys, unicodedata
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,12 +43,12 @@ def walk(o):
         yield o
 
 
+with ProcessPoolExecutor(4) as pool:
+    text = dict(zip(D["docs"], pool.map(text_of, D["docs"].values())))
 out = {"read_on": D["read_on"], "docs": {}, "quotes": [], "missing": []}
-text = {}
 for k, d in D["docs"].items():
     b = (SRC / d["file"]).read_bytes()
     out["docs"][k] = {"kind": d["kind"], "url": d["url"], "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)}
-    text[k] = text_of(d)
 
 
 def check(doc, q, where):
@@ -58,7 +59,7 @@ def check(doc, q, where):
 for s in D["statements"]:
     for k, f in s["fields"].items():
         if f and f["q"]:
-            check(s["doc"], f["q"], f"{s['id']} {k}")
+            check(f.get("doc", s["doc"]), f["q"], f"{s['id']} {k}")
     if s.get("aside") and s["aside"]["q"]:
         check(s["doc"], s["aside"]["q"], f"{s['id']} aside")
 for e in D["extra"]:
@@ -74,8 +75,8 @@ out["fields"] = {"MET_last_date": last.date().isoformat(), "MET_status": q["stat
 # searched for and not there: any word that says who would rule, or what holds if the array ends
 SEARCH = {"who rules": r"calculation agent|who (?:will|would|should) (?:decide|declare|rule)|shall be deemed|adjudicat|arbiter",
           "if the count ends": r"(?:if|should|when) (?:the )?(?:RAPID|array|observations?|monitoring|moorings?)[^.]{0,60}(?:stop|end|cease|discontinu)"}
-out["searched"] = {k: {n: len(re.findall(p, text[k], re.I)) for n, p in SEARCH.items()} for k in ("SPM", "DD23", "SM24", "DR25", "GTP25", "PR26", "SROCC", "PAN24", "BY24", "DD26", "MO26", "BO26", "ME26", "HO26", "VW26")}
-out["searched"]["note"] = ("Each text is searched in two extractions, so a hit counts twice. The hits in GTP25 are the word 'adjudicating' "
+out["searched"] = {k: {n: len(re.findall(p, text[k], re.I)) for n, p in SEARCH.items()} for k in ("SPM", "DD23", "SM24", "DR25", "GTP25", "PR26", "SROCC", "PAN24", "BY24", "DD26", "MO26", "BO26", "ME26", "HO26", "VW26", "VW24", "BA25A", "MC25", "CO26", "RC26", "SE26", "CH26", "BA26")}
+out["searched"]["note"] = ("Each text is searched in two extractions, so a hit counts twice or more. The hits in GTP25 are the word 'adjudicating' "
                            "in the title of a cited article on climate cases.")
 
 (HERE / "data/found.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

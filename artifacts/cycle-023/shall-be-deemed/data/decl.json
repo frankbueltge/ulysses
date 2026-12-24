@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-23 and 2026-12-24",
+ "read_on": "2026-12-23 and 2026-12-24; every copy fetched a second time and read again on 2026-12-24 for state 3",
  "blanks_order": [
   "what",
   "line",
@@ -106,7 +106,7 @@
     },
     "span": null,
     "term": {
-     "v": "any date to 1 January 2096, or later",
+     "v": "any date to 31 December 2095, or later",
      "q": null
     },
     "counter": {
@@ -136,7 +136,8 @@
     },
     "counter": {
      "v": "whoever asked the question",
-     "q": null
+     "q": null,
+     "one": true
     },
     "stops": null
    }
@@ -154,7 +155,11 @@
      "v": "a collapse",
      "q": "The range of possible collapse time"
     },
-    "line": null,
+    "line": {
+     "v": "a halt, as its introduction has it",
+     "q": "A potential halt of the circulation would signify a collapse of the AMOC",
+     "one": true
+    },
     "span": null,
     "term": {
      "v": "2053; all runs between 2040 and 2066",
@@ -181,6 +186,32 @@
     "term": {
      "v": "2050 on average; 80 in 100 between 2037 and 2064",
      "q": "The collapse time is estimated between 2037-2064 (10-90% CI) with a mean of 2050"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
+   "id": "VW24",
+   "kind": "estimate",
+   "who": "Van Westen and co-authors, preprint",
+   "date": "2024-07",
+   "said": "July 2024",
+   "doc": "VW24",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a collapse begins, when the heat and salt budget of the sea surface changes sign",
+     "q": "The tipping time is determined where the Bsurf multi-model mean switches sign"
+    },
+    "line": null,
+    "span": {
+     "v": "an eleven-year running mean, of that budget",
+     "q": "smoothed through a 11-year running mean"
+    },
+    "term": {
+     "v": "in this century, after 2050; “more likely than not” on middle emissions",
+     "q": "more likely than not (≥ 50%) to tip within the 21st century"
     },
     "counter": null,
     "stops": null
@@ -229,13 +260,49 @@
      "v": "below 6 Sv",
      "q": "defined here as weakening to below 6 Sv"
     },
-    "span": null,
+    "span": {
+     "v": "a mean over twenty years, of the state its models end in",
+     "q": "over the 20-year period centred on 90 years into the 4xCO2 and u03_hos experiments",
+     "one": true,
+     "doc": "BA25A"
+    },
     "term": {
      "v": "in this century “unlikely”",
      "q": "a twenty-first century AMOC collapse (defined here as weakening to below 6 Sv) is unlikely"
     },
     "counter": null,
     "stops": null
+   }
+  },
+  {
+   "id": "MC25",
+   "kind": "estimate",
+   "who": "McCarthy and co-authors, Geophysical Research Letters",
+   "date": "2025-03",
+   "said": "March 2025",
+   "doc": "MC25",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a collapse",
+     "q": "not consistent with a collapse in the mid‐21st century"
+    },
+    "line": null,
+    "span": {
+     "v": "a five-year fit, for the trend it reads",
+     "q": "we use a Loess polynomial fit over 5 years to define the low frequency AMOC",
+     "one": true
+    },
+    "term": {
+     "v": "not by the middle of the century, if the measured slope goes on",
+     "q": "not consistent with a collapse in the mid‐21st century"
+    },
+    "counter": null,
+    "stops": null
+   },
+   "aside": {
+    "v": "names an instrument that would see a fast collapse, and takes for granted that it goes on: “RAPID would detect it by the end of the decade”",
+    "q": "RAPID would detect it by the end of the decade"
    }
   },
   {
@@ -315,6 +382,29 @@
    }
   },
   {
+   "id": "BI26",
+   "kind": "estimate",
+   "who": "Bisht, a deposit (abstract only)",
+   "date": "2026-02",
+   "said": "February 2026",
+   "doc": "BI26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a collapse",
+     "q": "collapse probability before 2050 under SSP5-8.5"
+    },
+    "line": null,
+    "span": null,
+    "term": {
+     "v": "54 in 100 before 2050, on the highest emissions",
+     "q": "collapse probability before 2050 under SSP5-8.5"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
    "id": "BO26",
    "kind": "estimate",
    "who": "Börner and co-authors, Philosophical Transactions A",
@@ -327,7 +417,11 @@
      "v": "an abrupt decline",
      "q": "The abrupt decline starts after 2100"
     },
-    "line": null,
+    "line": {
+     "v": "below 3 Sv at 46 to 66° North, where it times the fall",
+     "q": "first drops below 3 Sv",
+     "one": true
+    },
     "span": null,
     "term": {
      "v": "starts after 2100 and happens within a century, on raised emissions",
@@ -392,6 +486,101 @@
    }
   },
   {
+   "id": "CO26",
+   "kind": "estimate",
+   "who": "Cotronei and co-authors, Frontiers in Climate",
+   "date": "2026-04",
+   "said": "April 2026",
+   "doc": "CO26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a transition, when a fitted curve reaches its end",
+     "q": "the transition is irreversible and occurs around the year 2057"
+    },
+    "line": null,
+    "span": null,
+    "term": {
+     "v": "2057, 2088 or 2148, by the exponent assumed",
+     "q": "If E tends to infinity, the estimated critical threshold is the year 2148."
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
+   "id": "RC26",
+   "kind": "estimate",
+   "who": "Rahmstorf and Caesar, preprint",
+   "date": "2026-04",
+   "said": "April 2026, again in November",
+   "doc": "RC26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a tipping",
+     "q": "likely already past its tipping point and on the way to shutdown"
+    },
+    "line": {
+     "v": "about 10 Sv, as close to the threshold",
+     "q": "close to the threshold where AMOC is likely already past its tipping point"
+    },
+    "span": null,
+    "term": {
+     "v": "around 2100, at the measured rate",
+     "q": "at this rate the AMOC could decline from its average ~17 Sv during the past two decades down to ~10 Sv by 2100"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
+   "id": "SE26",
+   "kind": "estimate",
+   "who": "Seidov, Mishonov and Reagan, Climate",
+   "date": "2026-05",
+   "said": "May 2026",
+   "doc": "SE26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a collapse",
+     "q": "such a collapse is unlikely to occur"
+    },
+    "line": null,
+    "span": null,
+    "term": {
+     "v": "unlikely in this century",
+     "q": "Although it cannot be entirely ruled out that the AMOC may reach its tipping point within this century"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
+   "id": "NA26",
+   "kind": "estimate",
+   "who": "Nava, a deposit (abstract only)",
+   "date": "2026-05",
+   "said": "May 2026",
+   "doc": "NA26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a “physical collapse”",
+     "q": "pointing to an impending physical collapse around the year 2041"
+    },
+    "line": null,
+    "span": null,
+    "term": {
+     "v": "2041, give or take 15 years",
+     "q": "around the year 2041"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
    "id": "ME26",
    "kind": "estimate",
    "who": "Mehling and co-authors, Science Advances",
@@ -408,7 +597,11 @@
      "v": "80 per cent below its strength before industry, as one typical line",
      "q": "on the threshold of being classified as “collapsed” using typical threshold definitions (e.g., 80% weakening compared to the pre-industrial AMOC strength"
     },
-    "span": null,
+    "span": {
+     "v": "a ten-year running mean, in its curves",
+     "q": "10-year running mean of ensemble means",
+     "one": true
+    },
     "term": {
      "v": "not by 2300",
      "q": "we assess the long-term AMOC response until 2300"
@@ -451,6 +644,36 @@
    }
   },
   {
+   "id": "CH26",
+   "kind": "estimate",
+   "who": "Chacko, on three climate models",
+   "date": "2026-06",
+   "said": "June 2026",
+   "doc": "CH26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "a tipping, and an “outright collapse”",
+     "q": "crossing the tipping point by 2100 under unmitigated emissions"
+    },
+    "line": {
+     "v": "below 2 Sv, for the outright collapse",
+     "q": "defined as AMOC strength below 2 Sv"
+    },
+    "span": {
+     "v": "a ten-year running mean, to show its curves",
+     "q": "smoothed with a 10-year running mean for visualization and trend estimation",
+     "one": true
+    },
+    "term": {
+     "v": "by 2100, a high risk in two of three models",
+     "q": "Two of three analyzed models indicate a high risk of crossing the tipping point by 2100"
+    },
+    "counter": null,
+    "stops": null
+   }
+  },
+  {
    "id": "VW26",
    "kind": "estimate",
    "who": "Van Westen and co-authors, Nature Climate Change",
@@ -478,6 +701,39 @@
    "aside": {
     "v": "says why the flow will not do: “the transition is not sharp in time”",
     "q": "as the transition is not sharp in time"
+   }
+  },
+  {
+   "id": "BA26",
+   "kind": "estimate",
+   "who": "Baker and co-authors, preprint",
+   "date": "2026-09",
+   "said": "September 2026",
+   "doc": "BA26",
+   "from": "field",
+   "fields": {
+    "what": {
+     "v": "an “extreme weakening”",
+     "q": "Extreme AMOC weakening is defined as"
+    },
+    "line": {
+     "v": "below 6 Sv, at 26° North and below 500 metres",
+     "q": "at 26°N and below 500 m depth"
+    },
+    "span": {
+     "v": "a mean over ten years",
+     "q": "decadal-mean"
+    },
+    "term": {
+     "v": "unlikely on moderate emissions, even beyond 2100",
+     "q": "extreme weakening is unlikely under moderate emissions, even beyond 2100"
+    },
+    "counter": null,
+    "stops": null
+   },
+   "aside": {
+    "v": "the first on this list to write the line and the span into one definition",
+    "q": null
    }
   },
   {
@@ -845,6 +1101,81 @@
    "id": "rapid26_five",
    "doc": "RAPID26",
    "q": "except for the AMOC transport in depth coordinates, which is also derived at 5-day resolution"
+  },
+  {
+   "id": "weaken_range",
+   "doc": "AR6",
+   "q": "Projected AMOC decline by 2100 ranges from 24 [4 to 46] % in SSP1-2.6 to 39 [17-55] % in SSP5-8.5"
+  },
+  {
+   "id": "weaken_likely",
+   "doc": "SPM",
+   "q": "very likely to weaken over the 21st century for all emissions scenarios"
+  },
+  {
+   "id": "weaken_models",
+   "doc": "WE20",
+   "q": "the AMOC might decline between 6 and 8 Sv (34–45%) by 2100"
+  },
+  {
+   "id": "slope",
+   "doc": "MC25",
+   "q": "AMOC weakening of 1.0 [0.4– 1.6] Sv per decade from 2004 to 2023"
+  },
+  {
+   "id": "swing_slow",
+   "doc": "FC21",
+   "q": "AMOC varies on a multidecadal timescale"
+  },
+  {
+   "id": "swing_size",
+   "doc": "NOISE",
+   "q": "historical observations of ∼ 2 Sv (Fraser & Cunningham, 2021)"
+  },
+  {
+   "id": "cqv_dead",
+   "doc": "CQV",
+   "q": "shall be accounted as naturally dead"
+  },
+  {
+   "id": "cqv_seven",
+   "doc": "CQV",
+   "q": "by the space of seaven yeares together and noe sufficient and evident proofe be made of the lives"
+  },
+  {
+   "id": "cqv_why",
+   "doc": "CQV",
+   "q": "when it is almost impossible for them to discover the same"
+  },
+  {
+   "id": "cqv_return",
+   "doc": "CQV",
+   "q": "shall returne againe from beyond the Seas"
+  },
+  {
+   "id": "cqv_profits",
+   "doc": "CQV",
+   "q": "recover for damages the full Proffitts"
+  },
+  {
+   "id": "ridge_lost",
+   "doc": "RAPID",
+   "q": "The mooring on the eastern flank of the MAR was lost for the period 1st November 2009 to the 22nd December 2010. This time period was also replaced with a climatology"
+  },
+  {
+   "id": "form_count",
+   "doc": "FORM",
+   "q": "so that we can record the number of times the data is accessed"
+  },
+  {
+   "id": "essd_trend",
+   "doc": "ESSD",
+   "q": "the linear trend in the AMOC strength is -0.7 ± 0.6 Sv/decade"
+  },
+  {
+   "id": "essd_monthly",
+   "doc": "ESSD",
+   "q": "are now only provided at monthly timesc"
   }
  ],
  "docs": {
@@ -1005,10 +1336,10 @@
    "what": "MV2, 'AMOC collapse forecast holds through 2026 as its date slips five years' (28 November 2026), the record's description"
   },
   "FIELD": {
-   "file": "dates112.json",
+   "file": "dates113.json",
    "kind": "json",
-   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates112.json",
-   "what": "The Field, With No Change Coming: twenty dated statements, the list from which ten of the rows above were taken up"
+   "url": "https://github.com/frankbueltge/field-research/blob/main/artifacts/cycle-023/with-no-change-coming/dates113.json",
+   "what": "The Field, With No Change Coming: its list of dated statements, from which nineteen of the rows above were taken up"
   },
   "ARMORY": {
    "file": "armory.html",
@@ -1025,7 +1356,7 @@
   "AG89": {
    "file": "ayres.pdf",
    "kind": "pdf",
-   "url": "https://openyls.law.yale.edu/entities/publication/7740c440-abfc-47da-a68a-4c7f9be216d9",
+   "url": "https://openyls.law.yale.edu/entities/publication/fc50dcd3-e4b3-43de-a548-a7f6d68596e2",
    "what": "I. Ayres and R. Gertner, 'Filling Gaps in Incomplete Contracts: An Economic Theory of Default Rules', Yale Law Journal 99, 87 (1989), p. 91"
   },
   "REACH": {
@@ -1057,6 +1388,108 @@
    "kind": "pdf",
    "url": "https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf",
    "what": "RAPID-MOCHA-WBTS array, notes to release v2024-2, 14 October 2026"
+  },
+  "BA25A": {
+   "file": "baker25.html",
+   "kind": "html",
+   "url": "https://doi.org/10.1038/s41586-024-08544-0",
+   "what": "J. A. Baker et al., 'Continued Atlantic overturning circulation even under climate extremes', Nature 638 (2025), the article"
+  },
+  "MC25": {
+   "file": "mccarthy.pdf",
+   "kind": "pdf",
+   "url": "https://doi.org/10.1029/2025GL115055",
+   "what": "G. D. McCarthy et al., on the array's trend from 2004 to 2023, Geophysical Research Letters (2025)"
+  },
+  "RC26": {
+   "file": "rahm26.pdf",
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2611.23429",
+   "what": "S. Rahmstorf and L. Caesar, 'The balance of evidence indicates a slowing AMOC', preprint (April 2026, again in November)"
+  },
+  "VW24": {
+   "file": "vw24.pdf",
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2407.19909",
+   "what": "R. M. van Westen et al., 'Substantial Risk of 21st Century AMOC Tipping even under Moderate Climate Change', preprint (July 2024)"
+  },
+  "BI26": {
+   "file": "bi26.json",
+   "kind": "json",
+   "url": "https://doi.org/10.5281/zenodo.18508751",
+   "what": "R. Bisht, 'Probabilistic prediction of Atlantic Meridional Overturning Circulation collapse with Glass-Atlantic', deposit (February 2026), the record's description"
+  },
+  "CO26": {
+   "file": "co26.html",
+   "kind": "html",
+   "url": "https://doi.org/10.3389/fclim.2026.1761461",
+   "what": "Cotronei et al., 'Evaluating model uncertainty in critical threshold estimations from time series data', Frontiers in Climate (April 2026)"
+  },
+  "SE26": {
+   "file": "se26.html",
+   "kind": "html",
+   "url": "https://doi.org/10.3390/cli14050099",
+   "what": "D. Seidov, A. Mishonov and J. Reagan, 'Resilience of the North Atlantic Circulation on Decadal Timescales', Climate 14, 99 (May 2026)"
+  },
+  "NA26": {
+   "file": "na26.json",
+   "kind": "json",
+   "url": "https://doi.org/10.5281/zenodo.20467493",
+   "what": "D. E. Nava, 'Robust Early Warning of Atlantic Meridional Overturning Circulation Collapse', deposit (May 2026), the record's description"
+  },
+  "CH26": {
+   "file": "ch26.pdf",
+   "kind": "pdf",
+   "url": "https://doi.org/10.63090/ejers/3139.9207.0001",
+   "what": "J. Chacko, 'Atlantic Overturning Circulation and Climate Tipping Points' (June 2026)"
+  },
+  "BA26": {
+   "file": "ba26.pdf",
+   "kind": "pdf",
+   "url": "https://doi.org/10.21203/rs.3.rs-11045613/v1",
+   "what": "J. A. Baker et al., 'Present-day ocean circulation constrains divergent overturning futures', preprint (September 2026)"
+  },
+  "AR6": {
+   "file": "ar6ch9.pdf",
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+   "what": "IPCC, Climate Change 2021: The Physical Science Basis, chapter 9, section 9.2.3.1, on how far the overturning weakens by 2100"
+  },
+  "WE20": {
+   "file": "weijer.json",
+   "kind": "json",
+   "url": "https://doi.org/10.1029/2019GL086075",
+   "what": "W. Weijer et al., 'CMIP6 Models Predict Significant 21st Century Decline of the Atlantic Meridional Overturning Circulation', Geophysical Research Letters 47 (2020), abstract"
+  },
+  "FC21": {
+   "file": "fraser.json",
+   "kind": "json",
+   "url": "https://doi.org/10.1029/2021GL093893",
+   "what": "N. J. Fraser and S. A. Cunningham, '120 Years of AMOC Variability Reconstructed From Observations Using the Bernoulli Inverse', Geophysical Research Letters 48 (2021), abstract"
+  },
+  "NOISE": {
+   "file": "vwnoise.pdf",
+   "kind": "pdf",
+   "url": "https://arxiv.org/abs/2405.10929",
+   "what": "R. Chapman et al., 'Quantifying risk of a noise-induced AMOC collapse from northern and tropical Atlantic Ocean variability', preprint (2024, revised January 2025)"
+  },
+  "CQV": {
+   "file": "cqv.html",
+   "kind": "html",
+   "url": "https://www.legislation.gov.uk/aep/Cha2/18-19/11",
+   "what": "The Cestui que Vie Act 1666, sections 1 and 4"
+  },
+  "FORM": {
+   "file": "data-download",
+   "kind": "html",
+   "url": "https://rapid.ac.uk/data/data-download",
+   "what": "RAPID, the page that hands out the newest release of the record"
+  },
+  "ESSD": {
+   "file": "essd922.pdf",
+   "kind": "pdf",
+   "url": "https://doi.org/10.5194/essd-2026-922",
+   "what": "T. Petit et al., the data paper of the newest release, preprint in discussion since 19 November 2026"
   }
  }
 }
