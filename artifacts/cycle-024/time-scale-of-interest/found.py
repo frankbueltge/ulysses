@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The Time Scale of Interest: find every quotation of data/decl.json in the copies fetched for this state.
+"""The Time Scale of Interest: find every quotation of data/decl.json in the copies fetched for the first state, and
+with the word 2 those of data/decl2.json in the copies fetched for the second.
 
-Usage: python3 -I found.py <dir with the fetched copies>
-The copies are third-party documents and are not committed. data/found.json records, for each quotation, the page of
+Usage: python3 -I found.py <dir with the fetched copies> [2]
+The copies are third-party documents and are not committed. data/found.json (found2.json) records, for each quotation, the page of
 the PDF it stands on, and for each copy its size and sha256. A quotation must stand in its copy word for word, after
 white space, ligatures, quote marks, dashes and a PDF's line-end hyphens are normalised. Two documents refuse a direct
 download and were read through a text extractor; for these the copy holds the passages read (kind "excerpt").
@@ -13,7 +14,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/src")
-D = json.loads((HERE / "data/decl.json").read_text())
+N = sys.argv[2] if len(sys.argv) > 2 else ""
+D = json.loads((HERE / f"data/decl{N}.json").read_text())
 
 
 def norm(s):
@@ -59,14 +61,14 @@ def check(doc, q, where, near=None, printed=None):
 
 
 for group in ("human", "back", "forgood", "said", "extra"):
-    for e in D[group]:
+    for e in D.get(group, []):
         if e.get("doc"):
             hit = check(e["doc"], e["q"], e["id"], printed=e.get("printed"))
             for k in ("years", "whom"):
                 if group == "said" and e[k]:
                     check(e["doc"], e[k]["q"], f"{e['id']} {k}", near=hit)
 
-(HERE / "data/found.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+(HERE / f"data/found{N}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 print(len(out["quotes"]), "found,", len(out["missing"]), "missing")
 for m in out["missing"]:
     print("  missing", m["where"], m["doc"], m["q"])

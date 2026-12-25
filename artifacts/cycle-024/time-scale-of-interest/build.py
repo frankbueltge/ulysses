@@ -4,8 +4,11 @@
 Usage: python3 -I build.py <the core's age model, wais-wd2014agemodel.txt>
 From the age model of the WAIS Divide core (one line per year of snow: depth, age) it takes the age of the ice at every
 second metre of the lowest 400 above the bottom of the core and at every tenth above that. From two figures of the
-paper that dates the core it reckons how many years of snow would fill the core's length again. It counts the
-sentences. It writes data/work.json, and data/data.js for the page.
+paper that dates the core it reckons how many years of snow would fill the core's length again. For the frozen ground
+it takes the frost from a drained lake in Canada and reckons, from the best pace at which the bank grew, how long its
+height would take. For "may already be crossed" it reckons how long the
+warming, at today's pace, stays inside a range. It counts the sentences. It writes data/work.json, and data/data.js for
+the page.
 """
 import json, math, sys
 from pathlib import Path
@@ -13,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / "data/decl.json").read_text())
 FOUND = json.loads((HERE / "data/found.json").read_text())
+D2, FOUND2 = (json.loads((HERE / f"data/{n}2.json").read_text()) for n in ("decl", "found"))
 FIELD = json.loads((HERE / "data/field115.json").read_text())
 
 rows = []
@@ -49,8 +53,27 @@ for (h0, a0), (h1, a1) in zip(profile, profile[1:]):
         true = age_at(h0 + k * (h1 - h0))
         worst = max(worst, abs(a0 + k * (a1 - a0) - true) / true) if true > 200 else worst
 full, full_cold = LEN / SNOW, LEN / SNOW_COLD
+
+# the bank of Sobo-Sise (Wetterich and co-authors 2020) and the ground under the drained lake Illisarvik, all quoted in
+# decl2.json: five to six metres of frost from above after two winters (Burgess and co-authors 1982), frost from above and
+# from below nearly met after five years, below zero to 32 metres within a decade (O'Neill 2011), the bed half a
+# centimetre a year higher over twenty years (Mackay and Burn 2002). Between these points the page draws lines: from
+# above with the square root of time through the second winter, from below with the square root until the fifth year.
+BANK, GREW, FROST2, BOWL, SHUT, RISE = 24.2, 0.001, 5.5, 32, 10, (0.005, 20)
+top = FROST2 / math.sqrt(2)                                # metres in the first year, from above
+ground = {
+    "bank_m": BANK, "grew": GREW, "rise": RISE, "frost": round(top, 3), "below": round(BOWL - top * math.sqrt(SHUT), 3), "met": 5, "shut": SHUT, "lake_m": BOWL,
+    "years_full": round(RISE[1] + (BANK - RISE[0] * RISE[1]) / GREW), "years_was": 52000,
+    "ages": [[0, 52000], [16.95, 36000], [16.95, 29000], [20.95, 20000], [20.95, 17000], [22.45, 15000], [22.45, 7000], [BANK, 0]],
+}
+# a warming of 1.37 degrees in 2025, 0.27 (0.2 to 0.4) more every ten years (Forster and co-authors 2026)
+AT, PACE, YEAR = 1.37, (0.27, 0.4, 0.2), 2025
+leave = lambda top: [math.floor(YEAR + (top - AT) / p * 10) for p in PACE]
+may = {"now": AT, "year": YEAR, "pace": PACE[0], "sheets": [
+    {"what": "West Antarctica", "range": [1, 3], "careful": 0.5, "until": leave(3)},
+    {"what": "Greenland", "range": [0.8, 3.4], "central": 1.5, "until": leave(3.4)}]}
 said = D["said"]
-page = {q["where"]: q.get("page") for q in FOUND["quotes"]}
+page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"]}
 W = {
     "core": {"length_m": LEN, "oldest_years_before_1950": OLDEST, "years": round(OLDEST - rows[0][1] + 1), "profile": profile,
              "bed_m": round(SURFACE - LEN - UNDRILLED, 3), "worst_age_error": round(worst, 4)},
@@ -66,14 +89,14 @@ W = {
         "loses": sum(1 for s in said if s["whom"] and s["whom"].get("loses")),
         "panel21": sum(1 for s in said if D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
         "panel21_years": sum(1 for s in said if s["years"] and D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
-        "quotes": len(FOUND["quotes"]),
+        "quotes": len(FOUND["quotes"]) + len(FOUND2["quotes"]),
     },
-    "human_span": [min(h["years"][0] for h in D["human"][1:]), max(h["years"][1] for h in D["human"][1:])],
-    "field": FIELD,
+    "field": FIELD, "ground": ground, "may": may,
 }
-assert not FOUND["missing"], FOUND["missing"]
+assert not FOUND["missing"] + FOUND2["missing"], FOUND["missing"] + FOUND2["missing"]
 (HERE / "data/work.json").write_text(json.dumps(W, indent=1, ensure_ascii=False) + "\n")
-DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in D["docs"].items()}
-P = {"W": W, "D": {k: D[k] for k in ("human", "back", "forgood", "said")}, "docs": DOCS, "page": page}
+DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in {**D["docs"], **D2["docs"]}.items()}
+back = sorted(D["back"] + D2["back"], key=lambda b: b["years"])
+P = {"W": W, "D": {**{k: D[k] for k in ("human", "forgood", "said")}, "back": back}, "docs": DOCS, "page": page}
 (HERE / "data/data.js").write_text("window.TSI=" + json.dumps(P, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print(json.dumps({k: v for k, v in W.items() if k != "core"}, indent=1), W["core"]["length_m"], W["core"]["years"], W["core"]["bed_m"], len(profile))

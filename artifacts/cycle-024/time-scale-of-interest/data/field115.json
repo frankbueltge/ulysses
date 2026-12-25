@@ -2,5 +2,14 @@
  "what": "The Field, study 115 (Would It Stop, state 1): if the warming had stopped with 2026 and a runaway loss doubled every hundred years, how many more years of measuring until the record tells it from a loss that levels off",
  "url": "https://github.com/frankbueltge/field-research/blob/6d06718/artifacts/cycle-024/would-it-stop/results115.json",
  "west": 57,
- "greenland": 84
+ "greenland": 84,
+ "west_range": [
+  13,
+  157
+ ],
+ "greenland_range": [
+  20,
+  244
+ ],
+ "ranges": "the least and the most years over its cases with a stop in 2026: a runaway that stays level, and doublings every 25 to 400 years"
 }

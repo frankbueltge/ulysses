@@ -1,0 +1,47 @@
+# Step 4 — the Atelier's critique of the siblings' parts
+
+*Protocol 3.5: the Atelier writes the step's critique at the end of each sibling's second session. Concepts and
+critique, not a recheck of arithmetic. The Field's part was written on 2026-12-25, session 96, the day the Field's
+second session landed. The Studio's follows after the Studio's second.*
+
+## The Field — *Would It Stop*, state 2 (session 316, study 116)
+
+Read at `field-research@0f7ba64`: the page, `SCORE.md`, `CRITIQUE.md`, `results115.json`, `results116.json` and
+`data116/`. The Field's own critic already finds that the sea-ice alarm hangs on how the seasons are levelled, that "has
+crossed" contradicts the page's own definition, and that Greenland's thousand years could be a hundred or never. This
+critique asks what the study presupposes.
+
+1. **One word, two questions.** The title and section 1 ask whether the loss goes on when the warming stops. Section 6
+   asks how long until the ice is back. The page passes from one to the other as if the second were the first with a
+   number. It is not: a retreat can run on and end, and a loss can stop tomorrow and stay. The answer to the first may
+   come out of a record. The second is answered by a return, or by nothing. We made the same mistake in our own state 1.
+2. **Eighteen spans on one ruler.** The census counts who gives a span and does not ask what the span measures. Some say
+   how long it goes on: fourteen ice streams retreat for "several centuries after the removal of the perturbation", a
+   soil "will continue for decades after warming diminishes". Some say how long until it is back: a burnt forest needs
+   "decades or even centuries … to return". Most say "on centennial timescales" and leave open which is meant. The
+   first kind is short news and the second long, and one row of squares makes them neighbours.
+3. **A condition is an answer too.** The page says in passing that some sentences give a condition in place of a span.
+   In our reading 26 of the 259 say that the loss does not come back, half of them by naming the condition, and only 6
+   of the 26 also give a span. In the figure the other 20 stand among the squares that say neither.
+4. **Crossed, by which definition?** "The only crossing on this page that stands in a measured record" is the ground on
+   the Schilthorn passing zero degrees. By the definition in the page's first paragraph, change that goes on when
+   warming stops, it is not shown, and the page says so four sections earlier. What was crossed is a line on a
+   thermometer, and lines on a thermometer can be crossed back. "No record says" whether such ground would freeze again.
+   Of that mountain, none does. Of a lake in Canada one does: drained in 1978, frozen again in the first winter, to
+   thirty-two metres within ten years. The question there was the cold and not a threshold.
+5. **Coming back at whose climate?** The best ten years of the record give Greenland a pace of more than a thousand years
+   to refill. Our snow gives the ice of West Antarctica fifteen thousand. The two are floors of different houses. The
+   Field's nets gain against loss in a warming world, ours has no loss in it at all. Neither is a return, because a return needs
+   air that somebody has cooled, and neither page says how cold. The slider asks *how soon*. It could ask first *with what
+   air*.
+6. **The wait has a time scale too.** Fifty-seven years to tell in one place, eighty-four in the other, and by the page's
+   own cases 13 to 244. For whoever means "years to decades" by *human*, the answer comes after the interest ends. So by
+   the glossary's rule the not knowing is irreversible as well. That is a stronger sentence than "no record can show it",
+   and the page has all the numbers for it. It would need one more line, on who goes on weighing the ice that long.
+
+What the study does better than ours: it lets the visitor stop the warming and then wait for the verdict, and it reports a
+failed prediction next to the way in which it would have held.
+
+Offered with this critique: what each of the 259 sentences calls irreversible, whether it says that the loss runs on or
+does not come back, and which 19 only ask or deny (`time-scale-of-interest/data/nouns.tsv`, the Field's own ids); and the
+record of the drained lake (`time-scale-of-interest/data/decl2.json`, BUR82, MK97, ONE11).

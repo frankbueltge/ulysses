@@ -27,12 +27,12 @@
   "SI16": {"file": "sigl.pdf", "kind": "pdf", "name": "Sigl and co-authors, the dating of the core, part 2", "year": 2016, "url": "https://cp.copernicus.org/articles/12/769/2016/cp-12-769-2016.pdf"}
  },
  "human": [
-  {"id": "h1", "doc": "CM24", "say": "the relevant horizon for climate politics", "years": [1, 19], "read": "shorter than decades", "q": "Those that are might take decades to undo, well beyond the relevant horizon for climate politics."},
-  {"id": "h2", "doc": "ICCI26", "say": "human timescales (years to decades)", "years": [2, 90], "q": "on human timescales (years to decades)"},
-  {"id": "h3", "doc": "SN26", "say": "‘human timescales’ of around one century", "years": [100, 100], "q": "often set to \"human timescales\" of around one century"},
-  {"id": "h4", "doc": "AR69", "say": "the decades or centuries for which modern society is able to plan", "years": [20, 900], "q": "the decades or centuries for which modern society is able to plan"},
-  {"id": "h5", "doc": "GTP25", "say": "policy-relevant timescales of decades to centuries", "years": [20, 900], "q": "irreversible on policy-relevant timescales of decades to centuries"},
-  {"id": "h6", "doc": "ICCI26", "say": "human timescales, ranging from decades to centuries and millennia", "years": [20, 9000], "q": "Impacts irreversible on human timescales, ranging from decades to centuries and millennia"}
+  {"id": "h2", "doc": "ICCI26", "of": "human", "say": "human timescales (years to decades)", "years": [2, 90], "q": "on human timescales (years to decades)"},
+  {"id": "h3", "doc": "SN26", "of": "human", "say": "‘human timescales’ of around one century", "years": [100, 100], "q": "often set to \"human timescales\" of around one century"},
+  {"id": "h6", "doc": "ICCI26", "of": "human", "say": "impacts irreversible on human timescales, ranging from decades to centuries and millennia", "years": [20, 9000], "q": "Impacts irreversible on human timescales, ranging from decades to centuries and millennia"},
+  {"id": "h1", "doc": "CM24", "of": "politics", "say": "the relevant horizon for climate politics", "years": [1, 19], "read": "shorter than decades", "q": "Those that are might take decades to undo, well beyond the relevant horizon for climate politics."},
+  {"id": "h5", "doc": "GTP25", "of": "policy", "say": "policy-relevant timescales of decades to centuries", "years": [20, 900], "q": "irreversible on policy-relevant timescales of decades to centuries"},
+  {"id": "h4", "doc": "AR69", "of": "modern society", "say": "the decades or centuries for which modern society is able to plan", "years": [20, 900], "q": "the decades or centuries for which modern society is able to plan"}
  ],
  "back": [
   {"id": "b1", "doc": "AR64", "what": "The sea ice of an Arctic summer", "years": [2, 90], "open": false, "say": "reversible within years to decades", "q": "Reversible within years to decades"},

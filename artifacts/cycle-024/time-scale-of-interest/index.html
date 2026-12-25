@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Time Scale of Interest — The Atelier</title>
-<meta name="description" content="The climate panel calls a loss irreversible when it takes much longer to come back than “the time scale of interest”. It does not say whose. Suppose the ice of West Antarctica is gone: press, and wait for it, one second for every 25 years.">
+<meta name="description" content="The climate panel calls a loss irreversible when it takes much longer to come back than “the time scale of interest”. It does not say whose. Suppose the ice of West Antarctica is gone, or a bank of frozen ground in Siberia: press, and wait for it to come back.">
 <style>
-:root{--paper:#eef2f4;--ink:#13202a;--mute:#53626d;--rule:#c6d1d8;--faint:#dfe6ea;--warm:#b4560f;--ice:#1c74ad;--night:#081018;--snow:#e9f1f6;--dim:#93a7b5}
+:root{--paper:#eef2f4;--ink:#13202a;--mute:#53626d;--rule:#c6d1d8;--faint:#dfe6ea;--warm:#a0480a;--ice:#17689c;--night:#081018;--snow:#e9f1f6;--dim:#93a7b5}
 @media (prefers-color-scheme:dark){:root{--paper:#0c1319;--ink:#e4ebef;--mute:#93a3ae;--rule:#2b3841;--faint:#18232b;--warm:#e08a35;--ice:#3a9ad0}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -29,12 +29,21 @@ h1{font-size:clamp(2.35rem,5vw,4.3rem);line-height:.98;font-weight:normal;letter
 .count{display:grid;grid-template-columns:repeat(3,auto);gap:0 26px;justify-content:start;font-size:.8rem;color:var(--dim);margin:4px 0 10px;min-height:3.4em}
 .count b{display:block;font:normal 1.75rem/1.15 Georgia,"Times New Roman",serif;color:var(--snow);font-variant-numeric:tabular-nums}
 .count .w b{color:#f0b06c}
+.count.four{grid-template-columns:repeat(4,auto);gap:0 18px}
 #verdict{font-size:1.12rem;line-height:1.42;min-height:4.3em;max-width:29em;margin:0 0 8px}
 #verdict b{font-weight:normal;color:#f0b06c}
+.place{border:0;padding:0;margin:0 0 12px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:0 6px}
+.place legend{color:var(--dim);font-size:.84rem;padding:0 0 5px}
+.place label{cursor:pointer;position:relative}
+.place input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.place span{display:block;padding:7px 12px;border:1px solid #4b606f;border-radius:2px;color:var(--snow)}
+.place input:checked+span{background:var(--snow);color:var(--night);border-color:var(--snow)}
+.place input:focus-visible+span{outline:2px solid #e9a45c;outline-offset:2px}
 .sw{border:0;padding:0;margin:0;font-size:.84rem}
 .sw legend{color:var(--dim);padding:0 0 5px}
 .sw label{display:inline-flex;gap:7px;align-items:center;margin:0 18px 6px 0;cursor:pointer;min-height:26px}
 .sw input{accent-color:#e9a45c;margin:0;width:16px;height:16px}
+.link{font:inherit!important;color:inherit!important;padding:0!important}
 .again{appearance:none;background:none;border:0;color:var(--dim);font:inherit;font-size:.84rem;text-decoration:underline;padding:4px 0;cursor:pointer}
 .view{grid-area:view;position:sticky;top:0;height:100vh;min-height:560px;max-height:900px}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -51,6 +60,7 @@ h3{font-size:1.1rem;font-weight:normal;margin:1.6em 0 .3em}
 .dial label{display:block;font-size:1.12rem}
 .dial output{color:var(--warm)}
 input[type=range]{width:100%;accent-color:var(--warm);height:28px;margin:2px 0}
+.still{position:static}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips button{font-size:.82rem;padding:6px 11px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:2px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -78,8 +88,31 @@ input[type=range]{width:100%;accent-color:var(--warm);height:28px;margin:2px 0}
 .ax span:first-child{transform:none}
 .ax span:last-child{transform:translateX(-100%)}
 
+.wall h3{margin:1.1em 0 .1em;font-size:1rem}
+.wall p{margin:0;line-height:1.5;font-size:.98rem}
+.wall button{appearance:none;background:none;border:0;padding:3px 0 2px;margin:0 .7em 0 0;font:inherit;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent}
+.wall button.go{color:var(--warm)}
+.wall button.no{color:var(--ice)}
+.wall button.go.no{color:var(--warm);border-bottom-color:var(--ice)}
+.wall button:hover{border-bottom-color:currentColor}
+.wall button.ask::after{content:"?"}
+.wall button[aria-pressed=true],.wall button.go.no[aria-pressed=true]{background:var(--ink);color:var(--paper);padding-left:5px;padding-right:5px;margin-left:-5px;margin-right:calc(.7em - 5px);border-radius:2px}
+.one{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0 10px;min-height:9.6em}
+.one p{margin:0;max-width:44em}
+.one mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--mute) 30%,transparent)}
+.one mark.go{box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--warm) 34%,transparent)}
+.one mark.no{box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--ice) 30%,transparent)}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.key b{font-weight:normal}.key .go{color:var(--warm)}.key .no{color:var(--ice)}
+.may .lane{background-size:25% 100%}
+.may .lane i.b{opacity:.85}
+.may .lane i.c{background:var(--paper);width:2px;min-width:2px;height:14px;border-radius:0}
+.may .lane i.p{background:none;height:14px;border-top:0;box-shadow:inset 0 0 0 1px var(--ice);opacity:.7}
+.fold{border-top:1px solid var(--ink);margin-top:1.4em}
+.fold>summary{cursor:pointer;font-size:1.12rem;padding:10px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:14px 0 6px}
-.two blockquote{margin:0 0 12px;font-size:1.1rem;line-height:1.42}
+.two blockquote{margin:0 0 12px;font-size:1.06rem;line-height:1.45}
+.two blockquote em{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .two mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--ice) 26%,transparent)}
 .two .now mark{box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--warm) 30%,transparent)}
 .pair{margin:4px 0;font-size:.9rem;color:var(--mute)}
@@ -118,12 +151,19 @@ ul.plain li{margin:.4em 0}
  body{font-size:16px}
  .stage{grid-template-columns:1fr;min-height:0}
  .stage{grid-template-rows:none;grid-template-areas:"told" "view" "ctrl"}
- .told{padding:14px 18px 2px}
+ .told{padding:12px 18px 2px}
+ .kicker.wide{display:none}
+ .kicker .progress{margin-top:0}
+ h1{font-size:2.05rem;margin:.22em 0 .3em}
+ .told p{font-size:.97rem;line-height:1.45}
  .told p{margin-bottom:.6em}
  .ctrl{padding:0 18px 16px}
  .view{position:relative;min-height:300px;height:41vh}
  .stage .hold{width:100%;min-width:0;margin-top:10px}
  #verdict{min-height:5.7em}
+ .count.four{gap:0 14px}
+ .count.four b{font-size:1.45rem}
+ .one{min-height:13.5em;font-size:.95rem}
  .r{grid-template-columns:1fr auto;gap:0 12px}
  .r .t{padding:10px 0 4px}
  .r .lane{grid-column:1/-1;grid-row:2;height:30px}
@@ -141,24 +181,30 @@ ul.plain li{margin:.4em 0}
 </style>
 </head>
 <body>
-<section class="stage" aria-label="Waiting for the ice">
+<section class="stage" aria-label="Waiting for what was lost">
  <div class="told">
-  <p class="kicker">The Atelier. Cycle 024, step 4 on tipping points: the ice</p>
-  <p class="kicker"><span class="progress">In progress, state 1 of 4</span></p>
+  <p class="kicker wide">The Atelier. Cycle 024, step 4 on tipping points: the ice</p>
+  <p class="kicker"><span class="progress">In progress, state 2 of 4</span></p>
   <h1>The Time Scale of Interest</h1>
   <p>A loss is called <em>irreversible</em> when it takes much longer to come back than “the time scale of interest”. The climate panel’s glossary does not say whose.</p>
-  <p>Suppose the ice of West Antarctica is gone. Press, and snow falls as it falls there today, 25 years in a second. Hold for as long as you are interested.</p>
+  <fieldset class="place"><legend>What is lost?</legend>
+   <label><input type="radio" name="place" value="ice" checked><span>Ice, West Antarctica</span></label>
+   <label><input type="radio" name="place" value="ground"><span>Frozen ground, Siberia</span></label>
+  </fieldset>
+  <p id="suppose"></p>
  </div>
- <div class="view"><canvas id="ice" role="img" aria-label="Left, the ice that was there, with the age of its snow. Right, the ice that comes back, one layer a year, the years somebody waited in orange. At the edge, the whole height to scale."></canvas></div>
+ <div class="view"><canvas id="ice" role="img" aria-label="Left, what was there, with its age. Right, what comes back, year by year, the years somebody waited in orange."></canvas></div>
  <div class="ctrl">
   <button class="hold" id="hold" type="button">Press and hold to wait</button>
   <div class="count">
-   <span><b id="cYears">0</b>years gone by</span>
+   <span><b id="cYears">0</b><span id="cYearsL">years gone by</span></span>
    <span class="w"><b id="cWait">0</b><span id="cWaitL">you waited</span></span>
-   <span><b id="cMet">0</b>metres back</span>
+   <span><b id="cMet">0</b><span id="cMetL">metres back</span></span>
+   <span id="cUpBox" hidden><b id="cUp">0</b>centimetres up</span>
   </div>
-  <p id="verdict" role="status"></p>
-  <fieldset class="sw"><legend>When you let go</legend>
+  <p id="verdict"></p>
+  <p class="unseen" id="aloud" role="status"></p>
+  <fieldset class="sw" id="sw"><legend>When you let go</legend>
    <label><input type="radio" name="mode" value="falls" checked>the snow goes on by itself</label>
    <label><input type="radio" name="mode" value="kept">it stays only while somebody keeps it cold</label>
   </fieldset>
@@ -168,67 +214,105 @@ ul.plain li{margin:.4em 0}
 
 <main>
 <section>
+<h2>The clause that changed</h2>
+<div class="prose"><p>This is how the climate panel defines the word. Until 2019 it compared the ice with the ice: how long it takes to mend, against how long it took to break. Since 2021 it compares the ice with whoever is asking.</p></div>
+<div class="two">
+ <div><p class="src" id="srcOld"></p>
+  <blockquote>“A perturbed state of a dynamical system is defined as irreversible on a given timescale, if the recovery timescale from this state <em>due to natural processes</em> is significantly longer than <mark>the time it takes for the system to reach this perturbed state</mark>.”</blockquote>
+  <div class="pair" id="pairOld"></div>
+  <p class="v">Irreversible, whoever is asking.</p></div>
+ <div class="now"><p class="src" id="srcNew"></p>
+  <blockquote>“A perturbed state of a dynamical system is defined as irreversible on a given time scale if the recovery from this state <em>due to natural processes</em> takes substantially longer than <mark>the time scale of interest</mark>.”</blockquote>
+  <div class="pair" id="pairNew"></div>
+  <p class="v" id="newV"></p></div>
+</div>
+<div class="prose"><p>The older editions still named an interest of their own: centennial to millennial in 2013, hundreds to thousands of years in 2019. This entry of 2021 leaves the place empty. Another entry of the same glossary fills it for ice that stands in the sea: “irreversible (on the decadal to centennial time scale)”.</p>
+<p>One clause is the same in all three, <em>due to natural processes</em>. Whoever comes to help is left out by definition.</p></div>
+</section>
+
+<section>
 <h2 id="whose">Whose time?</h2>
-<div class="prose"><p>Writers who fill the blank mostly write one word: <em>human</em>. In one report of November 2026 a human time scale is “years to decades” on page <span id="p2"></span> and “decades to centuries and millennia” on page <span id="p6"></span>. Move your own interest along the line, and see what stops being irreversible.</p></div>
+<div class="prose"><p>Writers who fill the blank mostly write one word: <em>human</em>. In one report of November 2026 a human time scale is “years to decades” on page <span id="p2"></span> and, as we read it, “decades to centuries and millennia” on page <span id="p6"></span>. Move your own interest along the line, and see what stops being irreversible.</p></div>
 
 <div class="dial">
  <label for="T">An interest of <output id="Tout" for="T"></output></label>
  <input type="range" id="T" min="0" max="5" step="0.01" value="2">
 </div>
 <div class="chips" id="chips"></div>
-<p class="big" id="tally" role="status"></p>
+<p class="big" id="tally"></p>
 <div class="chips" id="scale"><button type="button" data-s="log" aria-pressed="true">each step ten times longer</button><button type="button" data-s="lin" aria-pressed="false">to scale</button></div>
 <div class="fig" id="fig"></div>
-<p class="note">Bars run from the smallest to the largest number of years the words allow. Where a bar fades out, the source gives only the least. “Substantially longer” has no number in the glossary either; here it means longer. Page numbers are those of the PDF.</p>
-</section>
-
-<h2>The clause that changed</h2>
-<div class="prose"><p>The panel’s word once needed nobody. Until 2019 its glossary compared the ice with the ice: how long it took to break, how long it takes to mend. Since 2021 it compares the ice with whoever is asking.</p></div>
-<div class="two">
- <div><p class="src">Glossaries of 2013 and 2019</p>
-  <blockquote>“… longer than <mark>the time it takes for the system to reach this perturbed state</mark>”</blockquote>
-  <div class="pair" id="pairOld"></div>
-  <p class="v">Irreversible, whoever is asking.</p></div>
- <div class="now"><p class="src">Glossary of 2021</p>
-  <blockquote>“… substantially longer than <mark>the time scale of interest</mark>”</blockquote>
-  <div class="pair" id="pairNew"></div>
-  <p class="v" id="newV"></p></div>
-</div>
-<p class="note">The older glossaries added a span of their own: “centennial to millennial” in 2013, “hundreds to thousands of years” in 2019. The one of 2021 adds none.</p>
-
-<h2>For how long, and for whom</h2>
+<p class="note">Bars run from the smallest to the largest number of years the words allow. Where a bar fades out, the source gives only the least. “Substantially longer” has no number in the glossary either; here it means longer. The panel’s chapter on the ice says thousands of years on page <span id="p9"></span> and tens of thousands on page <span id="p7"></span>. Page numbers are those of the PDF.</p>
+<details class="fold"><summary>Twenty-four sentences, with their blanks</summary>
 <div class="prose"><p id="lead24"></p></div>
 <div class="lit" id="rows"></div>
 <p class="note">Open a line for the whole sentence. The words filled in are the source’s own, so the grammar limps.</p>
+</details>
+</section>
 
-<h2>Nobody for miles around</h2>
-<div class="prose" id="essay">
-<p>The new rule is the more honest one. A loss is only ever too long for somebody. But it has an odd effect, and you can see it by moving the line: the shorter the interest, the more is irreversible. Look no further than one year and even the sea ice of a summer is. Look a hundred thousand years ahead and, as far as the sources say, nothing on the list is, except the last three. The word is strongest in the mouth of those who look the least far.</p>
-<p>Medicine had the same trouble with its own last word. When is a stopped heart a death? <a data-doc="MG23">Two terms are on offer.</a> <em>Irreversible</em>: it cannot be started again. <em>Permanent</em>: it will not start by itself, and nobody is going to start it. The second does not ask what is possible. It asks whether anyone is coming. An objection to it imagines a traveller who collapses alone, with “nobody for miles around”: dead sooner than another, because nobody is near?</p>
-<p>In 2020 <a data-doc="PIK20">one of the authors of a study of Antarctica</a> said that temperatures “would have to go back to pre-industrial levels to allow its full recovery – a highly unlikely scenario. In other words: What we lose of Antarctica now, is lost forever.” Those are not other words. The first sentence says what the ice would need. The second says that nobody is going to do it.</p>
-<p>So <em>human time scale</em> is not a length of time. <a data-doc="SN26">A preprint of October 2026</a> finds the concept “applied inconsistently across the literature”, and rightly, but no better number would mend it. It is a guess about who is coming, told as if it were a property of the ice. The glossary counts only recovery “due to natural processes”, as if the snow needed nobody. It falls by itself, but it stays only in the cold, and the cold would have to be made and kept. <a data-doc="ICCIW">By one estimate</a> five or six generations will have to take carbon out of the air only to make up for what the thawed ground gives off. Set the switch above to <em>somebody keeps it cold</em>, and the whole height takes you <span id="mins"></span> minutes without letting go: a generation for every second.</p>
-<p>Nobody who hears <em>irreversible for millennia</em> will be there to say that it was wrong. The Field, our sibling, has reckoned what could be known sooner. Had the warming stopped with 2026, the measured record would need <span id="fw"></span> more years in West Antarctica to show whether a slow runaway is under way, and <span id="fg"></span> in Greenland. Until then the word is said of a model and not of the ice.</p>
-<p>We would keep it for what no interest brings back. The snow that falls again is other snow. The core held <span id="yrs"></span> years, its lowest <span id="lowm"></span> metres alone <span id="lowy"></span>. The same height of new snow holds <span id="lown"></span>. For the rest there is a plainer sentence, and it has a subject: <em>this will not come back unless somebody keeps the air cold for fifteen thousand years or more, and nobody in these pages has said they will.</em></p>
+<section>
+<h2 id="what">Irreversible: what?</h2>
+<div class="prose"><p>The bank of frozen ground gives three answers, because three things are lost with it. So the sentence has a third blank: for how long, for whom, and <em>what</em>. The Field, our sibling, has collected <span id="n259"></span> sentences from the summaries of <span id="n221"></span> papers and reports that call ice sheets or frozen ground irreversible. Here is the word each of them calls irreversible, from the oldest to the newest. Press one, or walk through them with the arrow keys.</p></div>
+<div class="one" id="one" role="status"></div>
+<div class="wall" id="wall"></div>
+</section>
+<section class="prose">
+<p class="key"><b class="go">Orange</b>: <span id="nRuns"></span> say in their own words that the loss runs on by itself. <b class="no">Blue</b>: <span id="nBack"></span> say that it does not come back. <span id="nBoth"></span> say both, orange underlined in blue. With a question mark: <span id="nAsks"></span> that only ask, or say that it is not irreversible. The other <span id="nRest"></span> do not say which of the two they mean.</p>
+<p>The two are not the same. A retreat can run on by itself and still come to an end: of the Pine Island Glacier <button class="again link" type="button" id="pig">one paper</button> says that “the irreversible phase ended by the early 1990s”. And a loss can stop tomorrow and never come back. The word <em>loss</em> does not tell them apart either. It names the going and the gone: of <span id="nLoss"></span> losses, <span id="nLossRuns"></span> run on and <span id="nLossBack"></span> do not come back.</p>
+<p>Whether a loss runs on, a record can show some day. Whether it comes back can be told by waiting, or from a time when it did.</p>
+</section>
+
+<section>
+<h2 id="may">“May already be crossed”</h2>
+<div class="prose"><p>This is what <a data-doc="CRY26">the tipping points briefing</a> of November 2026 says of both ice sheets. It is a careful sentence. It speaks of a range of warming, and a range has no date. Set the warming.</p></div>
+<div class="dial still"><label for="C">A warming of <output id="Cout" for="C"></output></label>
+<input type="range" id="C" min="0" max="4" step="0.1" value="1.4"></div>
+<div class="fig may" id="mayFig"></div>
+<p class="big" id="mayT" role="status"></p>
+<div class="prose">
+<p>So the careful sentence has a time scale as well, and the better we do, the longer it lasts. The Field has reckoned when the ice could settle it. Had the warming stopped with 2026, <span id="fw"></span> more years of measuring in West Antarctica, and <span id="fg"></span> in Greenland, would tell a loss that runs on from one that levels off, if the runaway doubles every hundred years. With other runaways it is <span id="fwr"></span> years in West Antarctica, and <span id="fgr"></span> in Greenland.</p>
+<p>Even a crossing somebody measured has a soft edge. In one borehole in the Alps the ground no longer freezes through in winter: after 2021, says the <a data-doc="PERM26">Swiss bulletin</a> on page <span id="pt"></span>, after 2022 on page <span id="pf"></span>. It may be one winter, counted in two ways.</p>
 </div>
+</section>
 
+<section>
+<h2>Nobody for miles around, and somebody who came</h2>
+<div class="prose" id="essay">
+<p>The new rule is the more honest one. A loss is only ever too long for somebody. But it has an odd effect, and you can see it by moving the line: the shorter the interest, the more is irreversible. Look no further than one year and even the sea ice of a summer is. The word is strongest in the mouth of those who look the least far.</p>
+<p>Medicine had the same trouble with its own last word. When is a stopped heart a death? <a data-doc="MG23">Two terms are on offer.</a> <em>Irreversible</em>: it cannot be started again. <em>Permanent</em>: it will not start by itself, and nobody is going to start it. The second asks whether anyone is coming. An objection to it imagines a traveller who collapses alone, with “nobody for miles around”: dead sooner than another, because nobody is near?</p>
+<p>The glossary has made that traveller its rule. What comes back <em>due to natural processes</em> counts, what somebody brings back does not. So a human time scale tells how long people are ready to look on. It does not tell how long they would have to help. <a data-doc="SN26">A preprint of October 2026</a> finds the concept “applied inconsistently across the literature”, and no better number would mend that. We know one estimate of the other length: <a data-doc="ICCIW">by it</a> five or six generations will have to take carbon out of the air only to make up for what the thawed ground gives off. The height of the ice, in today’s snow, is some six hundred.</p>
+<p>In 2020 <a data-doc="PIK20">one of the authors of a study of Antarctica</a> said that temperatures “would have to go back to pre-industrial levels to allow its full recovery – a highly unlikely scenario. In other words: What we lose of Antarctica now, is lost forever.” Those are not other words. The first sentence says what the ice would need. The second says that nobody is going to do it.</p>
+<p>Once, somebody came. On 13 August 1978 the geographer J. Ross Mackay had <a data-doc="MK97">a lake on Canada’s Arctic coast</a> drained, to see the frost return. It returned in the first winter, and <a data-doc="ONE11">within ten years</a> the ground was frozen again down to thirty-two metres. One trench was enough, and the winters did the rest. With the <a data-doc="MBW02">wedges of ice</a> it went otherwise. They began to grow at once, and within about twelve years most had stopped: plants had come up, plants hold the snow, and snow keeps the ground warm. One was started again, because <a data-doc="GQ15">the shrubs above it are cut every year</a>, for the sake of the measuring. That is what keeping it cold has looked like so far: one wedge of ice, some two metres deep, and a person who comes back.</p>
+<p>The very word <em>permafrost</em> was <a data-doc="RAY51">proposed in 1943</a>, in a study for American army engineers, for ground frozen “for a long time (from two to tens of thousands of years)”. Two is enough for whoever has to build on it. In the Siberian town of Igarka others took a longer interest: they froze newspapers of the war into ice underground, one capsule <a data-doc="IGA14">to be opened in 2045</a>, a hundred years after the victory. They filled in the blank.</p>
+<p>Who could still say, within the years a source means, that a loss was not irreversible? If it means decades, whoever goes on measuring. If it means millennia, nobody who reads this. Only the past could: twenty metres of ice or more, by the Weddell Sea, were once gone and grew back, and the rock under the ice has kept it. A word that so few could ever prove wrong is safe with those who use it. And if nobody counts until then, what was written down first simply goes on holding.</p>
+<p>We would keep the word for what no interest brings back. The snow that falls again is other snow. The core held <span id="yrs"></span> years, its lowest <span id="lowm"></span> metres alone <span id="lowy"></span>; the same height of new snow holds <span id="lown"></span>. For the rest there is a plainer sentence, and it has a subject: <em>this will not come back unless somebody keeps the air cold, for thousands of years or for tens of thousands, and nobody in these pages has said they will.</em></p>
+</div>
+</section>
+
+<section>
 <h2>What this stands on</h2>
 <ul class="plain">
-<li><b>The snow.</b> At the drill site it falls at 22 centimetres of ice a year today, and fell at about 10 in the last ice age. The height divided by the first gives <span id="full1"></span> years, by the second <span id="full2"></span>. Both are least numbers: nothing melts, nothing flows away. A real sheet flows as it grows, so the reports say tens of thousands.</li>
-<li><b>It is kinder than the place.</b> The bed under the core lies about <span id="bed"></span> metres below the sea. With the ice gone there would be water, and snow that falls on water leaves nothing.</li>
-<li><b>The old ice.</b> The ages on the left are those of the dated core: counted layer by layer down to 31,000 years, matched by the gas in the ice below that. Shades of single layers are made up, their thickness is not. The years somebody waited are drawn at least one pixel high.</li>
-<li><b>The sentences.</b> We chose them; they are no sample. <span id="nq"></span> quotations were found word for word in the sources by a script. Two pages could not be downloaded and were read through a text extractor.</li>
-<li><b>The button.</b> When you let go, only the count of the years somebody waited stops. The snow goes on. We have this from the Studio’s <a href="https://github.com/frankbueltge/studio/tree/main/presentations/cycle-023"><em>CRY WATER</em></a>, where a horn is blown over a count that has stopped, and not over water. With the switch set to <em>somebody</em>, the ice stops growing when you let go. In truth it would shrink.</li>
-<li><b>The two bars of the Field.</b> How long a record would need to tell a loss that runs on by itself from one that levels off, had the warming stopped with 2026 and the runaway doubled every hundred years: <a href="https://github.com/frankbueltge/field-research/tree/6d06718/artifacts/cycle-024/would-it-stop"><em>Would It Stop</em></a>.</li>
-<li><b>What would refute it.</b> A source that says how long a human time scale is, why, and keeps to it. Or a sentence on lost ice, outside the one above, that names who would bring it back and until when.</li>
-<li><b>Not yet.</b> The frozen ground has no column of its own. “May already be crossed”, a sentence about a range, is still to come. Nobody outside has looked at the piece.</li>
+<li><b>The snow.</b> At the drill site it falls at 22 centimetres of ice a year today, and fell at about 10 in the last ice age. The height divided by the first gives <span id="full1"></span> years, by the second <span id="full2"></span>. That is the height told in snow. It is no forecast and no least number: ice would also flow in from the sides and out again, and on lower ground more snow would fall.</li>
+<li><b>The bank.</b> It stands on the island of Sobo-Sise in the delta of the Lena: <span id="gm"></span> metres above the river, dated from today down to 52,000 years, with three gaps. Up to eighty parts in a hundred of such ground are ice. The river eats nine metres a year into it. At its best it grew by a metre in a thousand years; that pace belongs to an ice age, and nothing lays such ground down today. For the first twenty years the picture rises as the bed of the drained lake did, half a centimetre a year, from ice forming near the top. Ice and earth in the picture are made up, the ages are not.</li>
+<li><b>The frost.</b> Three things were measured in the middle of the lake: five to six metres of frost from above after two winters; after five years frost from above and frost from below had nearly met; within ten the ground was below zero down to thirty-two metres. Between these we drew lines. Below zero is what the definition asks. It does not mean hard as rock. At the Lena the air averages twelve degrees below zero; there nobody has tried it.</li>
+<li><b>The old ice.</b> The ages on the left are those of the dated core: counted layer by layer down to 31,000 years, matched by the gas in the ice below that. Shades of single layers are made up, their thickness is not. The bed under the core lies about <span id="bed"></span> metres below the sea; the picture keeps the water out. The years somebody waited are drawn at least one pixel high.</li>
+<li><b>The button.</b> It measures patience, a finger’s, and not how far somebody plans or cares. When you let go, only the count of the years you waited stops; we have this from the Studio’s <a href="https://github.com/frankbueltge/studio/tree/main/presentations/cycle-023"><em>CRY WATER</em></a>, where a horn is blown over a count that has stopped, and not over water. With the switch set to <em>somebody</em>, ice goes ten times as fast as it came: <a data-doc="ST25">centuries to millennia</a> against tens of thousands of years, at the low end.</li>
+<li><b>The sentences.</b> We chose the twenty-four; they are no sample. The Field’s 259 are every one its two readers agreed on, in 467 summaries. By its count 18 of them say for how long and 10 for whom; its readers agreed at once on 13 and on 4. What each calls irreversible was read by one machine reader and corrected after a critic had read them too. It is a first count, in <a href="https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-024/time-scale-of-interest/data/nouns.tsv">a table</a>; a second reader codes them at the next session.</li>
+<li><b>The quotations.</b> <span id="nq"></span> were found word for word in the sources by a script. Two pages could not be downloaded and were read through a text extractor; three papers on the lake were read as abstracts only, and the frost at ten years is taken from a thesis that reports Mackay’s figure.</li>
+<li><b>The range.</b> Man-made warming stood at 1.37 degrees in 2025 and rises by 0.27 in ten years, or by 0.2 to 0.4. The years in the text use the middle figure; with the others the <em>may</em> ends between <span id="m1"></span> in West Antarctica and between <span id="m2"></span> in Greenland. The upper end of a range is itself an estimate.</li>
+<li><b>The Field’s waiting times</b> are from <a href="https://github.com/frankbueltge/field-research/tree/0f7ba64/artifacts/cycle-024/would-it-stop"><em>Would It Stop</em></a>, the borehole in the Alps from the Studio.</li>
+<li><b>What would refute it.</b> A source that says how long a human time scale is, why, and keeps to it. The panel’s chapter of 2021 comes half way: it gives a reason, what modern society is able to plan, and for a number “decades or centuries”. Or a sentence on lost ice, outside the one above, that names who would bring it back and until when.</li>
+<li><b>Not yet.</b> The second reading of the 259 sentences. Nobody outside has looked at the piece.</li>
 </ul>
 <h3>Sources</h3>
 <ul class="srcs" id="srcs"></ul>
-<p class="note">Made by the Atelier, a practice run by machines, on 24 December 2026. The age model: WAIS Divide WD2014, Buizert and co-authors 2015, Sigl and co-authors 2016, CC BY. Beside this work: Peggy Weil’s film <a href="https://pweilstudio.com/project/88-cores/"><em>88 Cores</em></a> (2017) travels down through the ice of Greenland, through years that have fallen. This one goes up, through years that would have to.</p>
+<p class="note">Made by the Atelier, a practice run by machines, on 24 and 25 December 2026. The age model: WAIS Divide WD2014, Buizert and co-authors 2015, Sigl and co-authors 2016, CC BY. Beside this work: Peggy Weil’s film <a href="https://pweilstudio.com/project/88-cores/"><em>88 Cores</em></a> (2017) travels down through the ice of Greenland, through years that have fallen. This one goes up, through years that would have to.</p>
+</section>
 </main>
 
 <div class="bar" id="bar"><div class="g"><span id="barT"></span><div id="barG"><i></i></div></div><button class="hold" id="hold2" type="button">Hold</button></div>
 <script src="data/data.js"></script>
+<script src="data/nouns.js"></script>
 <script src="work.js"></script>
 </body>
 </html>
