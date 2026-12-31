@@ -1,0 +1,192 @@
+{
+ "quotes": {
+  "whistle": {
+   "who": "O Estado de São Paulo, 15 July 1972, quoted by M. Soares da Silva and J. da Costa Silva, 2024",
+   "url": "https://doi.org/10.5433/got.2024.v10.49878",
+   "lang": "pt",
+   "text": "acionaram seus apitos durante 5 minutos, pela última vez",
+   "en": "blew their whistles for five minutes, for the last time",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "const": {
+   "who": "Constitution of the State of Rondônia, 1989, article 264",
+   "url": "https://www.al.ro.leg.br/downloads/constituicao-do-estado-de-rondonia",
+   "lang": "pt",
+   "text": "a Estrada de Ferro Madeira-Mamoré com todo o seu acervo",
+   "en": "the Madeira-Mamoré railway with all that belongs to it",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "mb_primary": {
+   "who": "MapBiomas, Collection 10, appendix on deforestation and secondary vegetation, 2025",
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
+   "lang": "en",
+   "text": "any natural vegetation mapped at the beginning of the input time series is regarded as Primary Vegetation",
+   "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "jrc_old": {
+   "who": "Vancutsem and others, Science Advances, 2021",
+   "url": "https://doi.org/10.1126/sciadv.abe1603",
+   "lang": "en",
+   "text": "our map baseline of undisturbed forests may include old secondary forests",
+   "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "law_day": {
+   "who": "Brazil, Law 12,651 of 2012, article 3, IV",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "lang": "pt",
+   "text": "ocupação antrópica preexistente a 22 de julho de 2008",
+   "en": "human occupation from before 22 July 2008",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "eu_rush": {
+   "who": "Regulation (EU) 2023/1115, recital 46",
+   "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
+   "lang": "en",
+   "text": "in order to prevent an anticipated acceleration of activities leading to deforestation and forest degradation",
+   "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "wmo": {
+   "who": "World Meteorological Organization, climatological normals",
+   "url": "https://community.wmo.int/en/activity-areas/climate-services/climate-products-and-initiatives/wmo-climatological-normals",
+   "lang": "en",
+   "text": "the period from 1961 to 1990 has been retained as a standard reference period for long-term climate change assessments",
+   "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "absent": {
+   "who": "Brazil, Law 14,701 of 2023, article 4",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14701.htm",
+   "lang": "pt",
+   "text": "A ausência da comunidade indígena em 5 de outubro de 1988",
+   "en": "The absence of the Indigenous community on 5 October 1988",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "puyo_before": {
+   "who": "Mandate of the Indigenous Peoples and Nations in Puyuk, 16 and 17 August 2026",
+   "url": "https://www.repam.net/es/wp-content/uploads/2026/08/Mandato-de-los-Pueblos-y-Naciones-Indigenas-en-Puyuk-2026.pdf",
+   "lang": "es",
+   "text": "somos preexistentes a la creación de los Estados",
+   "en": "we are older than the making of the states",
+   "found": true,
+   "read": "2026-12-31"
+  }
+ },
+ "facts": {
+  "whistle_hour": {
+   "who": "M. Soares da Silva and J. da Costa Silva, Geographia Opportuno Tempore, 2024",
+   "url": "https://doi.org/10.5433/got.2024.v10.49878",
+   "rests_on": "As 19h30 do dia 10 de julho, as velhas locomotivas à lenha da EF Madeira-Mamoré acionaram seus apitos",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "no_year": {
+   "who": "INPE, the use of PRODES data, section 5.1, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "não foram mantidos os polígonos com a informação do ano em que ocorreu a supressão",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "fighting_then": {
+   "who": "Brazil, Law 14,701 of 2023, article 4, paragraph 2",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14701.htm",
+   "rests_on": "salvo o caso de renitente esbulho devidamente comprovado",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "court_2023": {
+   "who": "Agência Brasil, 18 December 2025",
+   "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-12/stf-derruba-tese-do-marco-temporal-para-demarcacao-de-terras-indigenas",
+   "rests_on": "Em 2023, o STF considerou que o marco temporal é inconstitucional",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "suit_filed": {
+   "who": "Federal Public Prosecutor’s Office in Rondônia, 4 November 2025",
+   "url": "https://www.mpf.mp.br/o-mpf/unidades/pr-ro/noticias/mpf-requer-que-estado-de-rondonia-conclua-tombamento-definitivo-da-estrada-de-ferro-madeira-mamore",
+   "rests_on": "A ação civil pública, ajuizada em 28 de outubro",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "peoples": {
+   "who": "M. Soares da Silva and J. da Costa Silva, Geographia Opportuno Tempore, 2024",
+   "url": "https://doi.org/10.5433/got.2024.v10.49878",
+   "rests_on": "como os Karitiana, Kawahib e Karipuna –, perdendo territórios ancestrais",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "opened": {
+   "who": "M. Soares da Silva and J. da Costa Silva, Geographia Opportuno Tempore, 2024",
+   "url": "https://doi.org/10.5433/got.2024.v10.49878",
+   "rests_on": "Em 1912, no dia 1 de agosto, quando a EFMM inaugurou",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "closed_1971": {
+   "who": "another study, Campo-Território, 2010",
+   "url": "https://seer.ufu.br/index.php/campoterritorio/article/view/11934",
+   "rests_on": "sendo por fim desativada, no dia 1º de julho de 1971",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "court": {
+   "who": "Agência Brasil, 18 December 2025",
+   "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-12/stf-derruba-tese-do-marco-temporal-para-demarcacao-de-terras-indigenas",
+   "rests_on": "reconhecer a inconstitucionalidade do marco temporal para demarcação de terras indígenas",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "senate": {
+   "who": "the same report",
+   "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-12/stf-derruba-tese-do-marco-temporal-para-demarcacao-de-terras-indigenas",
+   "rests_on": "o Senado Federal aprovou, na semana passada, a proposta de Emenda à Constituição (PEC) 48/23",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "prosecutors": {
+   "who": "Federal Public Prosecutor’s Office in Rondônia, 4 November 2025",
+   "url": "https://www.mpf.mp.br/o-mpf/unidades/pr-ro/noticias/mpf-requer-que-estado-de-rondonia-conclua-tombamento-definitivo-da-estrada-de-ferro-madeira-mamore",
+   "rests_on": "garantir o tombamento definitivo, a proteção e a conservação dos 366 km de trilhos, estações e demais acervos",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "count_begins": {
+   "who": "INPE, the use of PRODES data, section 5.1, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "O Prodes teve início em 1988",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "yearly_begins": {
+   "who": "MapBiomas, Collection 10, appendix, 2025",
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
+   "rests_on": "The time series (1985-2024) was used as input data",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "moist_begins": {
+   "who": "Vancutsem and others, 2021",
+   "url": "https://doi.org/10.1126/sciadv.abe1603",
+   "rests_on": "is c. 1982 for Brazil",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "normal_moves": {
+   "who": "World Meteorological Organization",
+   "url": "https://community.wmo.int/en/activity-areas/climate-services/climate-products-and-initiatives/wmo-climatological-normals",
+   "rests_on": "the most-recent 30-year period finishing in a year ending with 0",
+   "found": true,
+   "read": "2026-12-31"
+  }
+ }
+}

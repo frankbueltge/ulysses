@@ -533,6 +533,12 @@
  ],
  "rail": {
   "ha": 8.9,
+  "box": [
+   2658,
+   3270,
+   282,
+   686
+  ],
   "median": 19.2,
   "median_never_entered_beside": 22.2,
   "shares": [
@@ -1353,6 +1359,11 @@
   "middle": 0.029,
   "most": 0.107
  },
+ "pictures_read": 146,
+ "agree_low": "84 %",
+ "agree_high": "96 %",
+ "spread_most": 11,
+ "front_lost": "34 %",
  "wide": {
   "strip": [
    [

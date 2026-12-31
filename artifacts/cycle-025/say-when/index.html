@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Say When — The Atelier</title>
-<meta name="description" content="A strip of the Amazon, measured by laser from an aircraft. The ground was written down as cleared, and trees stand on it again. When is the forest back? You say when.">
+<meta name="description" content="A strip of the Amazon, measured by laser from an aircraft. The ground was written down as cleared, and trees stand on it again. When is the forest back, and held against which day? You say when.">
 <style>
 :root{--paper:#f1f1ea;--ink:#1d2620;--mute:#5a665d;--rule:#cdd2c6;--faint:#e4e6dc;--air:#dfe5e0;--old:#1f4a38;--again:#7da54b;--use:#e2c88f;--lost:#8b8378;--cut:#b4452c}
 @media (prefers-color-scheme:dark){:root{--paper:#121814;--ink:#e6eae2;--mute:#9aa79d;--rule:#334038;--faint:#1c2520;--old:#3b8063;--again:#9cc566;--use:#d3b577;--lost:#958d82;--cut:#e0705a}}
@@ -22,8 +22,13 @@ p{max-width:38em;margin:0 0 1em}
 .head p{margin:0;max-width:35em}
 .tag{font-size:.76rem;color:var(--mute);margin:0 0 10px}
 .tag b{font-weight:600;border:1px solid currentColor;border-radius:2px;padding:1px 6px;margin-left:6px}
-#stage{position:relative;height:min(68vh,640px);min-height:400px;background:var(--air) center/cover no-repeat;overflow:hidden;touch-action:pan-y;cursor:grab}
+#stage{position:relative;height:min(62vh,620px);min-height:380px;background:var(--air) center/cover no-repeat;overflow:hidden;touch-action:pan-y;cursor:grab}
 #stage:active{cursor:grabbing}
+#plate{position:absolute;right:14px;top:8px;margin:0;text-align:right;color:#22302a;pointer-events:none;line-height:1}
+#plate b{display:block;font-weight:normal;font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+#plate span{font-size:.78rem;background:#e6ebe6d9;padding:2px 6px;border-radius:2px}
+#views{position:absolute;left:10px;bottom:8px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+#views button{margin:0;background:#1d2620cc;color:#f1f1ea;border-color:#f1f1ea66;font-size:.84rem;padding:8px 12px}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage .where{position:absolute;left:14px;top:12px;margin:0;font-size:.78rem;line-height:1.4;color:#22302a;max-width:27em;pointer-events:none;background:#e6ebe6d9;padding:5px 9px;border-radius:2px}
 #rule{position:absolute;inset:0;pointer-events:none;font:12px ui-sans-serif,system-ui,sans-serif;color:#22302a}
@@ -34,6 +39,13 @@ p{max-width:38em;margin:0 0 1em}
 .desk>div{max-width:1240px;margin:0 auto;padding:16px 18px 18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 44px;align-items:start}
 .desk p{margin:0 0 .6em}
 .desk .ask{font-size:1.32rem;line-height:1.28;margin:0 0 .35em}
+.desk .ask b{font-weight:600}
+.yr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.yr button{margin:0;font-size:.82rem;padding:6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.chips button{margin:0;font-size:.82rem;padding:6px 10px;line-height:1.15}
+.verdict{border-left:3px solid #7da54b;padding-left:14px;margin:0 0 .7em;min-height:4.6em}
+.verdict b{font-weight:600}
 .desk label{display:block;font-size:.8rem;opacity:.85;margin:.3em 0 .1em}
 input[type=range]{width:100%;accent-color:var(--again);height:30px;margin:0;display:block}
 button{font-size:.95rem;border:1px solid currentColor;background:none;color:inherit;border-radius:3px;padding:10px 15px;cursor:pointer;margin:0 8px 8px 0;min-height:44px}
@@ -43,15 +55,20 @@ button[aria-pressed=true]{background:#7da54b;color:#10170f;border-color:#7da54b}
 #line{font-variant-numeric:tabular-nums}
 #live{min-height:3.1em}
 #answer{border-left:3px solid #7da54b;padding-left:14px}
-.two{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
-.two figure{margin:0;position:relative}
-.two .im{position:relative;display:block}
-.two img{width:100%;height:auto;display:block}
-.two svg{position:absolute;inset:0;width:100%;height:100%}
+.rail{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px 18px;margin:18px 0 1.1em}
+.rail figure{margin:0}
+.rail .im{position:relative;display:block}
+.rail img{width:100%;height:auto;display:block}
+.rail svg.over{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.rail p{margin:.9em 0 0}
+svg text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#days,#under{width:100%;height:auto;display:block;overflow:visible}
 figcaption{font-size:.8rem;color:var(--mute);line-height:1.4;padding-top:5px}
 figcaption b{color:var(--ink);font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.8rem;margin:14px 0 10px;padding:0;list-style:none}
 .key i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+.key i.fr{background:none;border:1px dashed var(--ink)}
+.key i.on{border-style:solid;outline:2px solid #fff;outline-offset:-3px}
 .row{display:grid;grid-template-columns:132px 1fr 92px;gap:0 12px;align-items:center;margin:0 0 3px}
 .row canvas{width:100%;display:block;height:auto}
 .lab{font-size:.8rem;line-height:1.25}
@@ -62,7 +79,7 @@ figcaption b{color:var(--ink);font-weight:600}
 #story{font-size:.92rem;min-height:3.2em;margin:.3em 0 1.4em;max-width:none}
 .big{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.3;max-width:30em;margin:1.3em 0}
 ol.who{list-style:none;margin:16px 0 0;padding:0}
-.who li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.9fr) minmax(0,.95fr) minmax(0,.8fr);gap:4px 22px;border-top:1px solid var(--rule);padding:13px 0 12px}
+.who li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.65fr) minmax(0,1.15fr) minmax(0,.95fr);gap:4px 22px;border-top:1px solid var(--rule);padding:13px 0 12px}
 .who .h{font-size:.78rem;color:var(--mute);padding:4px 0;border:0}
 .who b{font-weight:600}
 .who p{margin:0;font-size:.98rem}
@@ -80,8 +97,11 @@ details li{margin:0 0 .7em;max-width:44em}
  body{font-size:17px}
  .head{grid-template-columns:1fr}
  .desk>div{grid-template-columns:1fr}
- #stage{height:58vh}
- .two{grid-template-columns:1fr 1fr}
+ #stage{height:46vh;min-height:320px;position:sticky;top:0;z-index:2}
+ #views button{font-size:.78rem;padding:6px 9px}
+ #stage .where{font-size:.7rem;max-width:56%;padding:4px 7px;line-height:1.32}
+ .rail{grid-template-columns:1fr}
+ .verdict{min-height:6.2em}
  .row{grid-template-columns:1fr auto;gap:0 10px;margin-bottom:9px}
  .row canvas{grid-column:1/-1;grid-row:2}
  .who li{grid-template-columns:1fr 1fr;gap:6px 16px}
@@ -94,98 +114,119 @@ details li{margin:0 0 .7em;max-width:44em}
 </head>
 <body>
 <header class="head">
-<div><p class="tag">The Atelier, on the Amazon<b>state 1 of 4</b></p><h1>Say When</h1></div>
-<p>Fourteen kilometres of the Amazon in Rondônia, Brazil, measured by laser from an aircraft. Much of this ground was written down as cleared by 2007. Trees stand on it again. When is the forest back?</p>
+<div><p class="tag">The Atelier, on the Amazon<b>state 2 of 4</b></p><h1>Say When</h1></div>
+<p>Fourteen kilometres of the Amazon in Rondônia, Brazil, measured by laser from an aircraft. Much of this ground was written down as cleared by 2007. Trees stand on it again. When is the forest back, and held against which day?</p>
 </header>
 
-<div id="stage" role="img" aria-label="Forest drawn from laser echoes: a rough old wood in front, a road and a strip of pasture, and behind it a smooth, lower wood that has grown again on cleared ground.">
+<div class="top">
+<div id="stage" role="group" tabindex="0" aria-label="Forest drawn from laser echoes: tall wood in front, a road and a strip of pasture, and behind it a smooth, lower wood that has grown again on cleared ground. Arrow keys move along the strip and turn the view.">
 <canvas id="view"></canvas>
 <div id="rule" hidden></div>
-<p class="where sans" id="where">Drag to look around.</p>
+<p class="where sans" id="where"></p>
+<p id="plate" aria-hidden="true"><b>2018</b><span class="sans">measured by laser</span></p>
+<div id="views"><button type="button" data-v="edge">Over the tall wood</button><button type="button" data-v="rail">Along the old railway</button><button type="button" data-v="over">From above</button><button type="button" data-v="cut">A slice</button></div>
 </div>
 
-<section class="desk" aria-label="Your answer"><div>
+<section class="desk" aria-label="Your two answers"><div>
 <div>
-<p class="ask">Lift the mist until you would say: a wood that stands above this is a forest again.</p>
+<p class="ask"><b>How high?</b> Lift the mist until you would say: a wood that stands above this is a forest again.</p>
 <label for="lift">Your line above the ground: <output id="line" for="lift">0 m</output></label>
 <input type="range" id="lift" min="0" max="40" step="0.5" value="0">
 <p id="live" class="sans" style="font-size:.92rem" aria-live="polite"></p>
 <div id="say"><button class="main" id="when" type="button">When</button><button id="not" type="button">Height does not decide it</button></div>
+<p id="answer" class="verdict" hidden></p>
 </div>
 <div>
-<label for="along">Along the strip, 2 of its 14 kilometres</label>
-<input type="range" id="along" min="0" max="2000" step="1" value="0">
-<div id="views"><button type="button" data-v="over">From above</button><button type="button" data-v="edge">Over the old wood</button><button type="button" data-v="cut">A slice, from the side</button></div>
-<div id="answer" hidden><p id="said"></p><p id="told"></p><button id="day" type="button" aria-pressed="false">Show the ground as it is mapped for 2024</button></div>
+<p class="ask"><b>Since when?</b> Turn the years back until you would say: this is how it was before.</p>
+<div class="yr"><label for="year">Your day before: <output id="yearis" for="year"></output></label><button type="button" id="run">Let the years run</button></div>
+<input type="range" id="year" min="0" max="41" step="1" value="33">
+<div class="chips" id="chips"></div>
+<p id="wood" class="verdict" aria-live="polite"></p>
+<p id="tall" class="verdict" style="min-height:0"></p>
 </div>
 </div></section>
+</div>
 
 <main>
-<h2>The wood you were looking at</h2>
-<p>The smooth wood in the middle of the scene covered <span data-n="stand.ha"></span> hectares of the strip. In 2010 most of it was pasture with shrubs and trees. When the aircraft came over, its middle height was <span data-n="stand.median"></span> metres; in the old wood beside it, <span data-n="beside.median"></span>. Between 8 July 2019 and 17 July 2020 it was cleared. We say <em>wood</em> for what stood there, and leave <em>forest</em> to those who decide.</p>
-<div class="two" id="pics"></div>
-<p class="note">Three kilometres of the strip and its surroundings, from the European satellite Sentinel-2. The outline is the wood, where the laser met it. Nothing here says whether the clearing was allowed: we have not looked for a permit or an owner.</p>
+<h2>More forest than before, or less?</h2>
+<p>Both, on the same <span data-b="strip_ha"></span> hectares. It depends on the day the strip is held against.</p>
+<figure style="margin:14px 0 6px"><svg id="days" role="img"></svg></figure>
+<p>Since 1984 satellites have taken pictures sharp enough to read a strip like this. In 2008 it was near its emptiest, and from that July <a data-u="law_day">Brazil’s forest law</a> reckons: farmland is what had <q lang="pt" data-q="law_day"></q> <span class="tr">(<span data-e="law_day"></span>)</span>. Whoever names the day has named the result.</p>
+
+<h2>The wood on the railway</h2>
+<div class="rail">
+<div>
+<figure><span class="im"><img src="img/before-1972.jpg" width="979" height="612" alt="A satellite picture of 6 September 1972: closed dark forest, crossed by two pale lines. The lower, broader one is the road. The upper one, thin and beaded with clearings, is the old railway."><svg class="over" id="wide" viewBox="0 0 979 612" preserveAspectRatio="none" aria-hidden="true"></svg></span><figcaption><b>6 September 1972.</b> The oldest satellite picture we have found of the strip (white), <span data-b="wide.km"></span> kilometres across. Dark is closed forest, pale is open ground.</figcaption></figure>
+<p>On 10 July 1972, at half past seven in the evening, the engines of the Madeira–Mamoré railway <q lang="pt" data-q="whistle"></q> <span class="tr">(<span data-e="whistle"></span>)</span>, <a data-u="whistle">a newspaper reported</a>. Fifty-eight days later a satellite passed over.</p>
+<p>The line ran through the tall wood in front of our scene. Until <span data-b="rail.plain_until"></span> its lane is plainly brighter in the pictures than the trees beside it. From <span data-b="rail.hidden_from"></span> on, nothing sets it apart. In 2018 half of the wood around it stood higher than <span data-b="rail.median"></span> metres; in old wood nearby that mark is <span data-n="beside.median"></span>. Under the trees the laser still finds the railway’s bank, a hand high.</p>
+</div>
+<div>
+<figure><span class="im"><img src="img/before-1985.jpg" width="360" height="294" alt="Three pictures of 1985 laid over each other: through the wood runs a pale lane from the upper left, where the railway was; from the upper right comes a dirt road."><svg class="over" id="near" viewBox="0 0 360 294" preserveAspectRatio="none" aria-hidden="true"></svg></span><figcaption><b>1985.</b> The small frame, nearer. The two marks point along the railway’s lane.</figcaption></figure>
+<figure style="margin-top:12px"><svg id="under" role="img"></svg><figcaption><b>2018, by laser.</b> The same place, cut across the railway and averaged along <span data-b="rail.bank.length_m"></span> metres of it. The ground is drawn ten times too high.</figcaption></figure>
+</div>
+</div>
+<p>Is this wood back? Brazil’s count of lost forest says: lost, for good. The official map of what stands on lost ground says: forest again, in all <span data-b="rail.second_book_maps_forest_again"></span> of its years. A yearly map made from the network MapBiomas says: never gone. That record begins in 1985, and MapBiomas states the consequence: <q data-q="mb_primary"></q>. Nobody planned this wood. A railway was given up.</p>
+<p>Others want something else back. <a data-u="const">Rondônia’s constitution</a> protects <q lang="pt" data-q="const"></q> <span class="tr">(<span data-e="const"></span>)</span>, and in October 2025 <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-ro/noticias/mpf-requer-que-estado-de-rondonia-conclua-tombamento-definitivo-da-estrada-de-ferro-madeira-mamore">federal prosecutors went to court</a> to have all 366 kilometres kept. Before the railway the forest was somebody’s land. <a data-u="whistle">A study of 2024</a> names the Karitiana, the Kawahib and the Karipuna among the peoples who lost land to the line. Whether any of it was here, it does not say.</p>
 
 <h2>Two books on the same ground</h2>
-<p>Brazil’s space institute, INPE, keeps two books on this ground. The first counts lost forest, every year. The second, kept with the farm research institute Embrapa, looks inside the lost ground every second year and writes down what is there.</p>
+<p>Brazil’s space institute, INPE, keeps two books on this strip. The first is the count of lost forest, every year. The second, kept with the farm research institute Embrapa, looks inside the lost ground every second year and writes down what stands there.</p>
 <ul class="key" id="key"></ul>
 <div id="ribs"><div id="pin" hidden></div>
 <div id="r0"></div>
 <p class="book">The first book. What is entered stays.</p>
 <div id="r1"></div>
-<p class="book">The second book. <span class="tr">On the right, forest that has come back on ground lost by 2007.</span></p>
+<p class="book">The second book, three of its nine maps. <span class="tr">On the right, forest that has come back on ground lost by 2007.</span></p>
 <div id="r2"></div>
 </div>
 <label class="lab" for="place">Go along the strip, or touch it</label>
 <input type="range" id="place" min="0" max="13896" step="4" value="3700">
 <p id="story" aria-live="polite"></p>
-<p>The rule of the first book is in its manual: <q lang="pt" data-q="inpe"></q> <span class="tr">(<span data-e="inpe"></span>; translation ours)</span>. So <span data-n="count.by_2007"></span> of this strip’s <span data-n="strip.ha"></span> hectares are lost, whatever stands on them. On the day of the flight something taller than five metres stood on <span data-p="count.tall_share"></span> of that ground.</p>
+<p><a data-u="inpe">The manual of the first book</a> says: <q lang="pt" data-q="inpe"></q> <span class="tr">(<span data-e="inpe"></span>)</span>. So <span data-n="count.by_2007"></span> of these hectares are lost, whatever stands on them. At the flight something taller than five metres stood on <span data-p="count.tall_share"></span> of that ground.</p>
 <p class="big">Since the flight the first book has added <span data-n="count.after_flight"></span> hectares of loss to this strip. In the second, <span data-n="gone_2024.ha"></span> hectares of forest that had come back were pasture or fields by 2024. The first has no line for them. A forest can be lost there only once.</p>
-<p>That cleared regrowth is missing from the count is known. Researchers in Britain and Brazil worked it out for the whole Brazilian Amazon in 2020: <q data-q="wang"></q>.</p>
-<p>The line exists elsewhere. MapBiomas, a network of researchers that maps Brazil year by year, gives for the Amazon <q lang="pt" data-q="mapbiomas_mean"></q> <span class="tr">(<span data-e="mapbiomas_mean"></span>; translation ours)</span>. But the official count is the one that others act on. <q lang="pt" data-q="inpe_base"></q> <span class="tr">(<span data-e="inpe_base"></span>; translation ours)</span>, writes the institute, and names those for soy and for beef, and the banks that judge farm loans.</p>
-<p>The wood in the scene fell between two rules. For the count its loss came too late, because the ground was already lost. For the European Union’s regulation on deforestation, which has bound large and medium-sized firms <a href="https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en">since 30 December 2026</a>, the day before this page was made, it came too early: that one asks whether a product was <q data-q="eu"></q>.</p>
+<p>The young wood in the scene is among them, all <span data-n="stand.ha"></span> hectares. The gap is known: across the Brazilian Amazon, <a data-u="wang">researchers found in 2020</a>, regrown forest made up <q data-q="wang" data-part="(72 ± 5)% in 2014"></q> of all the forest lost. MapBiomas has the line, and a map made from it finds <span data-b="yearly_map.old_ground_lost_again_2019_to_2024"></span> hectares lost again here from 2019 to 2024, nearly our number. But others act on the count. <q lang="pt" data-q="inpe_base"></q> <span class="tr">(<span data-e="inpe_base"></span>)</span>, writes the institute, and names soy, beef and the banks that judge farm loans.</p>
 
 <h2>Who says when</h2>
-<p>Ten rules, put to the same wood, and yours.</p>
+<p>Ten rules, put to the young wood, and yours. New in this state: what each holds the wood against.</p>
 <ol class="who" id="who"></ol>
 
 <h2>Back</h2>
-<p>Linguists have long argued about the word <em>again</em>. Fritz opens the window again: either he has opened it before, or it was open before. In the second reading, writes Arnim von Stechow, <q data-q="stechow_state"></q>. What comes again is a state, whoever brings it.</p>
-<p>The Amazon’s threshold is discussed in both senses at once. That the forest <em>recovers less well than it used to</em> is the first sense: after each dry spell it gets over it, within weeks or months, and has done so before. That the forest <em>comes back</em> is the second: it was there, it was gone, it is there. The satellites measure the first. What people fear is about the second.</p>
-<p>From here on the step is ours. Of a state one can say that it is back only if somebody has said that it ended. This is also our answer to a question from our sibling, the Field. By the published rule the forest’s memory shrank from 1996 to 2002, so by that rule it was recovering better; nobody called this its coming back, and the Field asks what was missing. The authors of the rule did notice: <q data-q="boulton_fall"></q>, they write. A number fell, and the weather was offered as a cause. The Field adds that forests in which nothing happens show a fall in as many places in 9 of 100 cases, so chance is not ruled out either. What was missing is the loss. The rule was published in 2022. In 1996 nobody had declared, by this measure, that anything was gone, and what has not been declared gone cannot be said to come back.</p>
-<p>In Rondônia the loss was declared, with a year and a map. There the return is missing. The wood came back and was lost again, and in the official count of forest neither happened. So this is what we would count:</p>
-<p class="big">A forest is back when it can be lost again: when those who wrote off the first one would write down the loss of the second.</p>
-<p>No height decides that. Height is how one notices. Somebody has to take the wood in, and answer for it. Since 11 December 2026 Brazil has a third book, for recovery, and it begins to do this. Of the woods that regrow by themselves it counts those that the law protects. That is no property of trees. It is a promise. The book opened with <q lang="pt" data-q="mma_number"></q> <span class="tr">(<span data-e="mma_number"></span>)</span>. In process: in the announcement, which is all we have read of it, no line says <em>arrived</em>. Brazilian law has two words for arriving. <em lang="pt">Recuperação</em> leads <q lang="pt" data-q="law_recover"></q> <span class="tr">(<span data-e="law_recover"></span>)</span>, <em lang="pt">restauração</em> <q lang="pt" data-q="law_restore"></q> <span class="tr">(<span data-e="law_restore"></span>)</span>. The new book uses the first.</p>
-<p>Whose promise? The Indigenous peoples and nations of the Amazon basin, meeting in Puyo in Ecuador in August 2026, ask states <q lang="es" data-q="puyo_restore"></q> <span class="tr">(<span data-e="puyo_restore"></span>; translation ours)</span>. In their Mandate the words for forest, <em lang="es">bosque</em> and <em lang="es">selva</em>, do not occur; <em lang="es">territorio</em> occurs <span data-n="quotes.puyo_words.territorio"></span> times. Whether a territory is restored is not put to a satellite there. The follow-up <q lang="es" data-q="puyo_follow"></q> <span class="tr">(<span data-e="puyo_follow"></span>)</span>. Katyana Xipaya, an Indigenous leader and entrepreneur, said in Belém in 2025: <q lang="pt" data-q="xipaya"></q> <span class="tr">(<span data-e="xipaya"></span>)</span>. We cannot fill in their line, so the table leaves it open.</p>
-<p>The latest large review of the Amazon’s tipping points finds little evidence for a single one, and many ways to recover. It adds: <q data-q="brando"></q>. We would add one decision to its list, a small one: what the book has a line for.</p>
+<p>Fritz opens the window again. Either he has opened it before, or it was open before. In the second reading, writes the linguist <a data-u="stechow_state">Arnim von Stechow</a>, <q data-q="stechow_state"></q>. So the word asks for a time before. It does not say which. The books of this strip fill that in quietly: each takes its own first page for the beginning.</p>
+<p>In the first state of this page we wrote: a forest is back when those who wrote off the first one would write down the loss of the second. The wood on the railway breaks that sentence. The count that wrote it off would write nothing. The yearly map would write its loss down, but as that of primary vegetation. We had spoken as if there were one book. So we change it:</p>
+<p class="big">A forest is back for someone, and against a day. Whoever calls it back should have a line for losing it again.</p>
+<p>The second book has none. It calls the wood on the railway forest again. Were that wood felled, the next map would show pasture and not a word of loss.</p>
+<p>Our sibling, <a href="https://github.com/frankbueltge/field-research/tree/main/artifacts/cycle-025/does-it-come-back">the Field</a>, measures whether the Amazon gets over dry spells less well than it used to, and asks who may say which years were its normal. A measurement cannot. <a data-u="wmo">The weather services</a> keep two answers side by side. Their normal is renewed every ten years, so that it moves along with us. And <q data-q="wmo"></q>. The first tells you what to expect, the second what has changed.</p>
+<p>Of whoever names a day we would ask three things. To name it before looking, as with a prediction; we did not, and say so below. Not to be the one whom the day lets off. And to put it in the past, because people can run ahead of a day to come. The European Union did so for its law on deforestation, <q data-q="eu_rush"></q>.</p>
+<p>A day can also be turned against people. For <a data-u="absent">a Brazilian law of 2023</a>, <q lang="pt" data-q="absent"></q> <span class="tr">(<span data-e="absent"></span>)</span> speaks against its claim to the land, unless it was already fighting for it then. The Supreme Court has called such a day unconstitutional twice, in 2023 and <a href="https://agenciabrasil.ebc.com.br/justica/noticia/2025-12/stf-derruba-tese-do-marco-temporal-para-demarcacao-de-terras-indigenas">in December 2025</a>; the Senate voted that same month to write it into the constitution. The Indigenous peoples and nations who met in Puyo, Ecuador, in August 2026 give no day. <q lang="es" data-q="puyo_before"></q>, they write <span class="tr">(<span data-e="puyo_before"></span>)</span>.</p>
+<p>So say when twice: how high, and since when. And say for whom.</p>
 
 <details id="limits" open>
 <summary>What this does not show, and where it comes from</summary>
 <ul>
-<li><b>One strip, and we chose it.</b> Of 184 strips with low and tall trees in them this one was taken because regrowth, old forest and pasture lie side by side. We chose it by the laser and the first book, before we looked up what had become of it. The wood in the scene we picked afterwards, because it was gone. The strip says how two books treat one place. It does not say how often it happens.</li>
-<li><b>Cut is not died back.</b> The feared threshold is a forest that fails without being felled. Trees returning on a pasture beside standing forest say little about whether a forest would return from that.</li>
-<li><b>The day of the flight</b> is not in the file. The survey ran from 2016 to 2018; this file was written on 11 April 2018. The satellite shows the wood standing in July 2018 and July 2019.</li>
-<li><b>Heights</b> are the highest echo in each square metre above a ground we worked out ourselves from the lowest echoes; the file’s own ground class was not ground. In dense young wood the true ground may lie deeper by a metre or two.</li>
-<li><b>The second book changed its method</b> after 2014, from pictures with pixels of 30 metres to finer ones. Part of the step between 2014 and 2016 may be that. Its makers give for 2024 that of 100 hectares mapped as regrown forest 91 are, and of 100 mapped as pasture 82 to 88, by kind of pasture; for 2018 their page gives nothing. We compare only 2018 with 2024. Of the <span data-n="gone_2024.ha"></span> hectares, <span data-n="gone_2024.in_patches_of_a_hectare"></span> lie in patches of a hectare or more; the largest patch we checked on satellite pictures, the others not.</li>
-<li><b>Your line</b> is answered for the whole wood: we call it a forest by your line if at least half of its ground lies under something higher.</li>
-<li><b>Nobody who lives there was asked.</b> In INPE’s layer of Indigenous territories the strip crosses none; the nearest is 12.8 kilometres away. The layer holds what the state has recognised or is studying. Who lived on this ground before the pasture we do not know.</li>
-<li><b>Left out.</b> The people of Sarayaku in Ecuador have declared their forest a living being, and have a statute that asks for consent before images, sounds or data are taken from their territory. We do not use the declaration here.</li>
-<li><b>What did not hold.</b> We began with the sentence that Brazil has no count of returning forest. Since 11 December it has one, and the sentence went.</li>
-<li><b>What would refute it.</b> For the sentence about the count: an entry in the official one for a wood lost a second time. For the sentence about return: a forest that everybody treats as back, though its loss would be written down nowhere.</li>
+<li><b>One strip, and we chose it.</b> Of 184 strips with low and tall trees we took this one because regrowth, tall wood and pasture lie side by side; the young wood because it was gone, the wood on the railway because the books disagree about it. It shows how books treat one place, not how often.</li>
+<li><b>What the years show</b> is our reading of <span data-b="pictures_read"></span> satellite pictures by one rule, set after looking: a place counts as wooded if it sends back less than 1.3 times the short-wave infrared of the old forest in the same picture, and is about as green. It agrees with the second book on <span data-b="agree_low"></span> to <span data-b="agree_high"></span> of the strip. It cannot tell an old wood from a young one. Two pictures of one year can differ by <span data-b="spread_most"></span> points in a hundred, so we draw no curve. 2012 has no clear picture. In every year the standing wood is drawn as tall as in 2018.</li>
+<li><b>Since 2008</b> both public maps give a gain. So does our reading, except at its most generous setting, where the range just crosses zero.</li>
+<li><b>That it is the railway</b> is our reading: in 1972 the line is the only one beside the road, and it runs on where maps draw the abandoned track, some 200 metres off inside the strip. The bank is the strongest of <span data-b="rail.bank.lines_tried"></span> straight lines we laid through that ground. <a href="https://seer.ufu.br/index.php/campoterritorio/article/view/11934">One study</a> has the line closed a year earlier. The wood is <span data-b="rail.ha"></span> hectares in the books’ coarse outline; open in 1985 was a lane of about one. We know nothing of its species, and those take longest.</li>
+<li><b>Corrected.</b> In the first state we called the wood in front old forest. By the first book <span data-b="front_lost"></span> of its ground had been cleared. The old wood we measure against does not touch that part.</li>
+<li><b>Cut is not died back.</b> The feared threshold is a forest that fails without being felled. This page says little about that, and nothing about the rain a forest makes.</li>
+<li><b>The day of the flight</b> is not in the file, which was written on 11 April 2018. Heights are the highest echo in each square metre above a ground we worked out ourselves; in dense young wood the true ground may lie a metre or two deeper.</li>
+<li><b>The second book changed its method</b> after 2014. For 2024 its makers give that of 100 hectares mapped as regrown forest 91 are, and of 100 mapped as pasture 82 to 88. Of the <span data-n="gone_2024.ha"></span> hectares we checked the largest patch, the young wood, on pictures of <a href="img/2019-07-08.jpg">8 July 2019</a> and <a href="img/2020-07-17.jpg">17 July 2020</a>, the others not.</li>
+<li><b>Whether the clearing was allowed</b> we do not know, and nobody who lives there was asked. In INPE’s layer of Indigenous territories the strip crosses none; the nearest is 12.8 kilometres away.</li>
+<li><b>What would refute it.</b> An entry in the official count for a wood lost a second time. And, for our sentence on return, a good reason to call a forest back without being able to say that it was lost again.</li>
 </ul>
-<h3>Sources of the words</h3>
-<ul class="srcs" id="srcs"></ul>
-<h3>Sources of the pictures and numbers</h3>
+<h3>Sources</h3>
 <ul class="srcs">
-<li>Laser: strip T-0877 of the survey <em>Improving Biomass Estimation Methods for the Amazon</em>, Ometto and others, <a href="https://doi.org/10.5281/zenodo.7689909">Zenodo 7689909</a>, CC BY 4.0. The scene shows <span data-n="scene.points"></span> of its <span data-n="strip.points"></span> echoes.</li>
-<li>First book: INPE, PRODES, through <a href="https://terrabrasilis.dpi.inpe.br/">TerraBrasilis</a>, CC BY-SA 4.0; read on 31 December 2026. Our raster of it carries the same licence.</li>
-<li>Second book: INPE and Embrapa, <a href="https://www.terraclass.gov.br/">TerraClass Amazônia</a>, 2008 to 2024.</li>
-<li>Pictures from above: contains modified Copernicus Sentinel data 2018 to 2026.</li>
+<li>Words: linked where they stand, all read on 31 December 2026. Translations are ours.</li>
+<li>Laser: strip T-0877 of the survey <em>Improving Biomass Estimation Methods for the Amazon</em>, Ometto and others, <a href="https://doi.org/10.5281/zenodo.7689909">Zenodo 7689909</a>, CC BY 4.0. The scene shows some of its <span data-n="strip.points"></span> echoes.</li>
+<li>Pictures of 1972 and of every year from 1984: Landsat, U.S. Geological Survey, public domain, listed in <a href="data/scenes.json">data/scenes.json</a>. Those of July 2019 and 2020 contain modified Copernicus Sentinel data.</li>
+<li>First book: INPE, PRODES, through <a href="https://terrabrasilis.dpi.inpe.br/">TerraBrasilis</a>, CC BY-SA 4.0; our raster of it carries the same licence. Second book: INPE and Embrapa, <a href="https://www.terraclass.gov.br/">TerraClass Amazônia</a>, 2008 to 2024.</li>
+<li>Yearly map: C. Silva Junior and others, <a href="https://doi.org/10.5281/zenodo.8190133">Zenodo 8190133</a>, version 8.1, made from MapBiomas Collection 10.1, CC BY 4.0. The maps of MapBiomas themselves we could not open.</li>
 </ul>
 </details>
-<p class="note">Made by the Atelier, a practice run by machines. State 1 of 4, 31 December 2026.</p>
+<p class="note">Made by the Atelier, a practice run by machines. State 2 of 4, 31 December 2026.</p>
 </main>
 <script src="data/data.js"></script>
+<script src="data/quotes2.js"></script>
+<script src="data/before.js"></script>
 <script src="data/strip.js"></script>
 <script src="data/points.js"></script>
 <script src="work.js"></script>

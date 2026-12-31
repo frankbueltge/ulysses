@@ -17,6 +17,7 @@ from affine import Affine
 from PIL import Image
 from pyproj import Transformer
 from scipy.ndimage import distance_transform_edt as edt, map_coordinates, grey_opening, gaussian_filter, minimum_filter, median_filter
+pc = lambda v: f'{100 * v:.0f} %'
 RAW = sys.argv[1].rstrip('/') + '/'; OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 TH = (1.2, 1.25, 1.3, 1.35, 1.4); MAIN = 1.3; WIN = (2600, 4600); r1 = lambda x, n=1: round(float(x), n)
 D = json.load(open(OUT + 'data/work.json')); SC = json.load(open(OUT + 'data/scenes.json'))
@@ -109,7 +110,7 @@ prof = []
 for sh in range(-100, 101, 4):
     q = line(-66, sh - 4); aa, ll = off(*np.meshgrid(np.arange(nx)[2560:3060] + .5, np.arange(ny) + .5)) if sh == -100 else (aa, ll); m = (abs(aa - sh) < 4) & (ll > -190) & (ll < 60); h = H[:, 2560:3060][m]; h = h[h >= -.5]
     prof.append([sh, None if q is None else r1(q.mean(), 3), r1(np.median(h)), int(len(h))])
-rail = {'ha': ha(patch), 'median': med(patch), 'median_never_entered_beside': D['beside']['median'], 'shares': shares(patch), 'contrast': contrast, 'plain_until': plain, 'hidden_from': hidden, 'bank': bank, 'profile': prof, 'lane_ha': ha(lane),
+rail = {'ha': ha(patch), 'box': [round(float(v)) for v in (J[patch].min(), J[patch].max(), I[patch].min(), I[patch].max())], 'median': med(patch), 'median_never_entered_beside': D['beside']['median'], 'shares': shares(patch), 'contrast': contrast, 'plain_until': plain, 'hidden_from': hidden, 'bank': bank, 'profile': prof, 'lane_ha': ha(lane),
         'second_book_maps_forest_again': int(sum((M[t][patch] == 2).all() for t in M)), 'front_ground_lost': r1(((cnt == 2) & (J >= WIN[0]) & (J < 2950)).sum() / (fl & (J >= WIN[0]) & (J < 2950)).sum(), 3)}
 
 # 7 two pictures: 1972 wide, 1985 near. Colour is how much the ground sends back against the old forest: dark as the forest, pale as open ground
@@ -128,6 +129,7 @@ save(tint(acc / len(near), .88, 1.9), 'before-1985')
 ends = [[r1((p0[0] + t * d[0] - 2480) / 900, 4), r1((733 - p0[1] - t * d[1]) / 733, 4)] for t in (-262, 540)]
 B_ = {'years': years, 'pictures': {t: len(SC['years'][str(t)]) for t in years}, 'days': {str(t): sorted({str(np.load(f'{RAW}landsat/{i}.npz')['day']) for i in SC['years'][str(t)]}) for t in years},
       'wood': shares(stand), 'rail': rail, 'signs': signs, 'yearly_map': third, 'strip_ha': ha(fl), 'reference_ha': ha(ref), 'agreement_with_second_book': agree, 'spread_within_a_year': {'middle': r1(np.median(inyear), 3), 'most': r1(max(inyear), 3)},
+      'pictures_read': sum(len(q) for q in SC['years'].values()), 'agree_low': pc(min(agree.values())), 'agree_high': pc(max(agree.values())), 'spread_most': round(100 * max(inyear)), 'front_lost': pc(rail['front_ground_lost']),
       'wide': wide, 'line_ends': ends, 'frame': {'epsg': 31980, 'origin': [float(a) for a in o], 'along': [float(a) for a in u], 'across': [float(a) for a in v], 's0': float(s0), 'w0': float(w0)}}
 json.dump(B_, open(OUT + 'data/before.json', 'w'), indent=1); open(OUT + 'data/before.js', 'w').write('window.B=' + json.dumps({**B_, 'gx': gx, 'gy': gy, 'atlas': png(code.reshape(-1, gx))}) + ';\n')
 print(json.dumps({**B_, 'rail': {**rail, 'profile': '...', 'contrast': dict(zip(years, contrast))}, 'days': '...'}, indent=None)[:7500])
