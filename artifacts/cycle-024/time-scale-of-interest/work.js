@@ -461,7 +461,7 @@ function buildRest() {
   }
   for (const a of document.querySelectorAll("a[data-doc]")) a.href = docs[a.dataset.doc].url;
   const put = (id, t) => { $(id).textContent = t; };
-  put("p2", page.h2); put("p6", page.h6); put("fw", W.field.west.about); put("fg", W.field.greenland.about); put("only1", word[W.readers.only_one[0]]); put("only2", word[W.readers.only_one[1]]); put("alt1", word[W.readers.only_one_by_the_network[0]]); put("alt2", word[W.readers.only_one_by_the_network[1]]);
+  put("p2", page.h2); put("p6", page.h6); put("fw", W.field.west.about); put("fg", W.field.greenland.about); put("only1", word[W.readers.only_one[0]]); put("only2", word[W.readers.only_one[1]]);
   const [west, green] = W.may.sheets; put("rw", west.range.join(" to ")); put("rg", green.range.join(" to ")); put("uw", west.until[0]); put("ug", green.until[0]); put("m1", west.until.slice(1).join(" and ")); put("m2", green.until.slice(1).join(" and ")); put("gm", G.bank_m);
   put("srcOld", `Glossary of 2013, p. ${page.cl13}; in the same sense 2014, 2018 and twice in 2019`); put("srcNew", `Glossary of 2021, p. ${page.rule21}; word for word again 2022 and 2023`); put("yrs", num(W.core.years)); put("lowm", num(W.lowest.metres)); put("lowy", num(W.lowest.years)); put("lown", num(W.lowest.metres / SNOW));
   put("full1", num(FULL)); put("full2", num(W.snow.years_full_cold)); put("bed", num(Math.round(-W.core.bed_m / 100) * 100)); put("nq", num(C.quotes));

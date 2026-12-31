@@ -82,9 +82,7 @@ day = lambda s: date.fromisoformat(s)
 for q in D4["readers"]:
     q["wait"] = round((day(D4["loss"]["from"]) - day(q["date"])).days / 365.25, 3)      # years from the reading to the loss
 ahead = sorted(q["wait"] for q in D4["readers"] if q["wait"] > 0)
-early = [w - 1 for w in ahead]                             # by the network's own tables the second hole last closed a year earlier
-readers = {"ahead": len(ahead), "after": len(D4["readers"]) - len(ahead), "only_one": [math.ceil(ahead[0]), math.floor(ahead[1])],
-           "only_one_by_the_network": [math.ceil(early[0]), math.floor(early[1])]}
+readers = {"ahead": len(ahead), "after": len(D4["readers"]) - len(ahead), "only_one": [math.ceil(ahead[0]), math.floor(ahead[1])]}
 said = D["said"]
 page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"] + FOUND3["quotes"] + FOUND4["quotes"]}
 W = {
