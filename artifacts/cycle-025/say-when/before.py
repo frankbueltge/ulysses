@@ -77,7 +77,7 @@ Z = np.load(RAW + 'mb/ybyra.npz'); lon, lat = Transformer.from_crs(31980, 4326, 
 own = lambda t: [[e[fl].sum() * HA for e in q] for q in every[years.index(t)]]
 def since(a, b=2026): d = [p[h] - q[h] for h in range(len(TH)) for p in own(b) for q in own(a)]; return {'from': r1(min(d)), 'to': r1(max(d)), 'middle': r1(np.median([p[2] - q[2] for p in own(b) for q in own(a)]))}
 tc = lambda t: (fl & ((M[t] == 1) | (M[t] == 2))).sum() * HA
-later = D['count']['later']; alone = -r1(sum(v for t, v in later.items() if int(t) > 2008))                             # forest never counted as cleared: what the first book has taken off since either day
+later = D['count']['later']; alone = -r1(sum(v for t, v in later.items() if int(t) > 2008))                             # forest never counted as cleared: what the first book has taken off since 2008, and since 2018
 yearly = lambda t: ((fl & (cnt == 1)) | (fl & (cnt == 3) & (t < 2020)) | (fl & (cnt == 2) & (yb('extent', t) > 0))).sum() * HA
 signs = {'own': {t: since(t) for t in (1984, 2008, 2018)}, 'second_book_2024': {t: r1(tc(2024) - tc(t)) for t in (2008, 2018)}, 'count_and_yearly_map_2024': {t: r1(yearly(2024) - yearly(t)) for t in (2008, 2018)}, 'never_felled_alone': {2008: alone, 2018: alone}}
 again = {t: r1((yb('extent', t)[stand] > 0).mean(), 3) for t in range(2010, 2025)}
