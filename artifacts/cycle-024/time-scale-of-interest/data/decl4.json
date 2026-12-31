@@ -1,0 +1,192 @@
+{
+ "read_on": "2026-12-31",
+ "what": "The sources opened for the presentation, state 4: seven dated texts about one loss, brought by the Studio and read again here at the source; a paper that asked before us whose interest it is; and the short names under which the rows of the figure stand.",
+ "docs": {
+  "BUHR24": {
+   "file": "buhr.html",
+   "kind": "html",
+   "name": "Buhr and co-authors, the concepts of irreversibility and reversibility, PNAS Nexus",
+   "year": 2024,
+   "url": "https://doi.org/10.1093/pnasnexus/pgae577"
+  },
+  "SCH13": {
+   "file": "sch13.pdf",
+   "kind": "pdf",
+   "name": "Scherler and co-authors, two alpine permafrost sites under climate models, JGR Earth Surface",
+   "year": 2013,
+   "url": "https://doi.org/10.1002/jgrf.20069"
+  },
+  "PB20": {
+   "file": "b2020.pdf",
+   "kind": "pdf",
+   "name": "Swiss Permafrost Bulletin 2019/2020",
+   "year": 2021,
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2020.pdf"
+  },
+  "PD23": {
+   "file": "alt2023.csv",
+   "kind": "text",
+   "name": "Swiss Permafrost Monitoring Network, data release of 2023, table of thaw depths",
+   "year": 2023,
+   "url": "https://www.permos.ch/fileadmin/Files/data/PERMOS-DOI-2023-01.zip"
+  },
+  "SAC24": {
+   "file": "sac.html",
+   "kind": "html",
+   "name": "Swiss Alpine Club, report on snow, ice and frozen ground in 2023 (German)",
+   "year": 2024,
+   "url": "https://www.sac-cas.ch/de/umwelt/kryosphaerenbericht-2023-44031/"
+  },
+  "PB23": {
+   "file": "b2023.pdf",
+   "kind": "pdf",
+   "name": "Swiss Permafrost Bulletin 2023",
+   "year": 2024,
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2023.pdf"
+  },
+  "WSL25": {
+   "file": "wsl.pdf",
+   "kind": "pdf",
+   "name": "Forum für Wissen 2025, WSL Berichte 164, chapter on permafrost (German)",
+   "year": 2025,
+   "url": "https://doi.org/10.55419/wsl:39741"
+  },
+  "SRF25": {
+   "file": "srf.html",
+   "kind": "html",
+   "name": "Swiss radio and television, news of 17 June 2025 (German)",
+   "year": 2025,
+   "url": "https://www.srf.ch/news/schweiz/neue-studie-warnt-vor-risiko-der-schweizer-permafrost-taut-im-rekordtempo"
+  },
+  "STU": {
+   "file": "studio.html",
+   "kind": "html",
+   "name": "The Studio, Crossed Polars, state 3",
+   "year": 2026,
+   "url": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/index.html"
+  }
+ },
+ "loss": {
+  "what": "the first winter without a meeting of the frost and the ice below it: 2022/23 in the second of the two holes the Studio counts, 2023/24 in the first",
+  "from": "2022-10-01",
+  "to": "2024-06-30"
+ },
+ "readers": [
+  {
+   "id": "r1",
+   "doc": "SCH13",
+   "date": "2013-05-22",
+   "to": "a scientific journal",
+   "say": "Calculated with six climate models: “most of the models pointed to a degradation of the permafrost around the year 2020”. Not to “be interpreted as predictions”, its authors write.",
+   "q": "most of the models pointed to a degradation of the permafrost around the year 2020"
+  },
+  {
+   "id": "r2",
+   "doc": "PB20",
+   "date": "2021-03-15",
+   "day": "March 2021",
+   "to": "the network’s report",
+   "say": "“The ground is still refreezing in winter and no talik has developed so far”. A talik is ground that stays thawed inside the frozen.",
+   "q": "the ground is still refreezing in winter and no talik has developed so far"
+  },
+  {
+   "id": "r3",
+   "doc": "PD23",
+   "date": "2023-08-16",
+   "to": "a table to download",
+   "say": "“Talik: no more freeze through”, a remark in a column. It stands at a third hole, full of water, which the Studio does not count, and at the years from 2018 on. In that hole the loss came before the report of 2021.",
+   "q": "talik: no more freeze through"
+  },
+  {
+   "id": "r4",
+   "doc": "SAC24",
+   "date": "2024-03-11",
+   "to": "the Alpine Club’s website",
+   "say": "That at one of the holes the ground no longer freezes through in winter.",
+   "q": "bei einem der Bohrlöcher am Schilthorn (BE) beobachtet werden kann",
+   "german": true
+  },
+  {
+   "id": "r5",
+   "doc": "PB23",
+   "date": "2024-05-15",
+   "day": "May 2024",
+   "to": "the network’s report",
+   "say": "“The active layer no longer refreezes during winter”: again the third hole.",
+   "q": "the active layer no longer refreezes during winter"
+  },
+  {
+   "id": "r6",
+   "doc": "WSL25",
+   "date": "2025-04-03",
+   "to": "the volume of a conference",
+   "say": "That in the winter of 2024 the ground at last no longer froze through.",
+   "q": "bevor der Boden im Winter 2024 schliesslich gar nicht mehr durchgefroren ist",
+   "german": true,
+   "date_from": "https://api.crossref.org/works/10.55419/wsl:39741, published 2025-04-03"
+  },
+  {
+   "id": "r7",
+   "doc": "SRF25",
+   "date": "2025-06-17",
+   "to": "the news",
+   "say": "That on the Schilthorn the ground had not frozen through this winter, for the first time. The text above says so of the winter before.",
+   "q": "Am Schilthorn in den Berner Alpen war sie diesen Winter erstmals gar nicht mehr durchgefroren",
+   "german": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "whose",
+   "doc": "BUHR24",
+   "q": "Defining the “timescale of interest” and whose interest is taken into account signals the importance of issues of ecological, intergenerational and multispecies justice."
+  },
+  {
+   "id": "nodef",
+   "doc": "BUHR24",
+   "q": "do not provide an explicit conceptualization or definition (74.7%)"
+  },
+  {
+   "id": "nopred",
+   "doc": "SCH13",
+   "q": "The results should not be interpreted as predictions of future permafrost evolution."
+  },
+  {
+   "id": "sac2",
+   "doc": "SAC24",
+   "q": "oder sie im Winter gar nicht mehr durchfriert"
+  },
+  {
+   "id": "kind",
+   "doc": "STU",
+   "q": "It is a kind of year, and a thermometer can tell which."
+  },
+  {
+   "id": "eight",
+   "doc": "STU",
+   "q": "Eight of the years would do."
+  }
+ ],
+ "short": {
+  "h1": "Politics: “the relevant horizon”",
+  "h2": "Human: “years to decades”",
+  "h3": "Human: “around one century”",
+  "h4": "Modern society: what it “is able to plan”",
+  "h5": "Policy: “decades to centuries”",
+  "h6": "Human: “decades to centuries and millennia”",
+  "b1": "Sea ice of an Arctic summer",
+  "b2": "Frozen peat, as stable peat",
+  "b3": "Carbon of the frozen ground",
+  "b4": "Ice by the Weddell Sea: it came back",
+  "b5": "Old ice inside frozen ground",
+  "b6": "Greenland’s ice sheet",
+  "b7": "An ice sheet, once destabilised",
+  "b8": "The ice of West Antarctica",
+  "b10": "What melts by 2100, both ice sheets"
+ },
+ "left_out": [
+  "GQ15",
+  "GMD"
+ ],
+ "left_out_why": "sources of sentences that were cut for the presentation; state 3 has them, at commit 00cc092"
+}

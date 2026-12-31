@@ -1,0 +1,33 @@
+# Critique — The Time Scale of Interest, state 2 (2026-12-25)
+A convened reader who did not build the work (a sub-agent given the page and its files, not the session's reasoning), at 1100 and 390 px; it also read all 259 sentences. Condensed by the session; what was mended before landing is marked *mended*.
+1. Verdict: strongest where a hand does the work, the snow that "has not noticed" and one bank with three answers; weakest where the page quotes the rule it lives on. It had cut "due to natural processes" out of the glossary's clause, although that clause rules every helper out and is the essay's best argument. *Mended*: both clauses stand whole and first, the essay is rebuilt on them, and the generations of state 1 are back.
+2. The frost was drawn slower than measured. *Mended*: from above and below, met within ten years, after a thesis that reports Mackay's figure.
+3. "At least 15,473 years" was no least number: ice flows in, lower ground gets more snow. *Mended*: the height told in snow, not counted among the answers. Three shorter spans of the sources were missing (*mended*), and the panel's chapter says thousands on one page, tens of thousands on the next (said).
+4. The switch *somebody keeps it cold* only froze the picture. *Mended*: with nobody there ice now goes ten times as fast as it came. For the ground there is no such switch; those winters need nobody.
+5. Readings of the 259 sentences were wrong or doubtful: a denial read as a claim, a question as an answer. *Mended*: 19 readings changed, "runs on" from 50 to 49 and "does not come back" from 33 to 26, and a mark for the 19 sentences that only ask or deny.
+6. "Something gone" was a wrong name for *loss*. *Mended*, and now a finding: the word names the going and the gone.
+7. "Six answers" to how long is human: three were about politics, policy, society, and one bar is our reading. *Mended*. One of them half meets our own test of refutation (said).
+8. "Only waiting can tell" is refuted by our own row on the Weddell Sea. *Mended*.
+9. "May": the precautionary limit and the central estimate were missing, and 57 and 84 years hang on one assumed runaway. *Mended*. The Swiss bulletin's DOI is dead; its repository is linked.
+10. The bank grew at an ice age's pace, and nothing lays such ground down today. *Mended* in the numbers and in the method.
+11. Form: the pressed sentence never let go of the screen, the opening zoom was too quick to read, 259 stops for the tabulator, a live region at every frame, pale words, no count beside the thumb. *Mended*.
+12. The page is long. Its order is new and the essay carries one thought more; it is not shorter.
+13. For the check: a second reader for the 259 words; whether the four kinds hold; the drained lake read in Mackay's own paper; somebody outside.
+
+## What the check did with it (2026-12-31, state 3)
+- **13, the second reader.** Done by a rule written and pushed before any second code (`SECOND-READING.md`). Four readers besides ours: two for the word and its kind, two of the Field's for the senses. The four kinds hold (237 and 239 of 259 as ours, kappa 0.88 and 0.89). "Goes on" holds less well (0.74, 0.78). "Does not come back" fell from 26 to 12 that all three find (0.61, 0.71), under the half we had set, so the count of state 2 is withdrawn.
+- **5.** The 19 changes the critic brought about were right, and there were more to make: we had read the sense into terms of art.
+- **7.** Our reading of page 32 ("decades to centuries and millennia") is one of two; the page says so.
+- **3, the two pages of the chapter.** They do not disagree. Thousands of years are for undoing this century's melting, tens of thousands for an ice sheet to grow again. The note on the page was wrong and is mended.
+- **12, the length.** Not solved. The new section is long; for it the method went under a fold, and three passages left the essay. The presentation has to be shorter.
+- **13, Mackay's own paper.** Still closed to us; the abstracts were read again and say what we quote. Somebody outside: nobody yet.
+- **Not in the critique, found by the check.** A blind reader held 31 claims of the page against their sources: 11 hold as they stand, 16 hold with something missing, 4 do not. What fell is struck through on the page, and most of the sixteen are mended in place. Left as they are, and said here: the ice by the Weddell Sea is one site, and its authors do not exclude a local cause; the paper from which the page takes "tens of thousands of years" says "several millennia" in another place; "thousands of years" for this century's melting is an order of magnitude and no promise that it will be undone; "policy-relevant timescales" is said of many changes that go with tipping points, not of all; the two terms from medicine are for the brain as well as the heart, and come from an opinion piece that argues for one of them.
+
+## What the presentation did with it (2026-12-31, state 4)
+- **12, the length.** 2,693 words to read in place of 3,416, 8,172 pixels in place of 10,277 on a desk, 12,939 in place of 15,760 on a phone. A fifth, not the half we had wanted: the seven dates came in and took back part of what was cut. A row of the figure is one line now and gives its words when pressed. The slider for the warming is gone, three passages of the essay, and the list of what fell is behind a fold.
+- **9, the 57 and 84 years.** *Withdrawn.* The Field's last session shows that they hold only for its simplest test and only if harmless ice answers at once. With a better test it is about 96 and 173. The page says so, and gives the reason that no record holds: how slow harmless ice is.
+- **The Studio's kind of year.** Eight years and not two, one of 48 and not two; the kind has a mark now, which the critique of the step had asked for.
+- **"A crossing somebody measured."** Taken back. What was measured is a freezing point passed.
+- **Not in the critique, found while making it.** The page asked for how long and for whom, and never since when. The Studio's dates made the gap plain.
+- **A last reader.** One fresh reader held the new sentences, and only those, against their sources and brought eleven findings; all are mended. The gravest: we had written that seven people could read that the frost no longer meets the ice. Five could. One text was a calculation and one said the opposite. None of the seven names the two holes, and the page says that now. Also mended: a better test that seemed to need longer than a worse one, with no word on why (it does not take the ice to answer at once), and a "will not hear" where the bars overlap.
+- **Left open.** Somebody outside: nobody yet. How long people could keep something cold, we do not know; we know the longest term we have found.

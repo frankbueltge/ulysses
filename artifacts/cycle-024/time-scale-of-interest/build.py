@@ -7,19 +7,21 @@ second metre of the lowest 400 above the bottom of the core and at every tenth a
 paper that dates the core it reckons how many years of snow would fill the core's length again. For the frozen ground
 it takes the frost from a drained lake in Canada and reckons, from the best pace at which the bank grew, how long its
 height would take. For "may already be crossed" it reckons how long the
-warming, at today's pace, stays inside a range. It counts the sentences. It writes data/work.json, and data/data.js for
+warming, at today's pace, stays inside a range. For the seven readers of one loss it reckons which length of interest
+reaches it. It counts the sentences. It writes data/work.json, and data/data.js for
 the page.
 """
 import json, math, sys
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / "data/decl.json").read_text())
 FOUND = json.loads((HERE / "data/found.json").read_text())
-D2, FOUND2, D3, FOUND3 = (json.loads((HERE / f"data/{n}{k}.json").read_text()) for k in (2, 3) for n in ("decl", "found"))
+D2, FOUND2, D3, FOUND3, D4, FOUND4 = (json.loads((HERE / f"data/{n}{k}.json").read_text()) for k in (2, 3, 4) for n in ("decl", "found"))
 for d in (D, D2):                                          # what the check took back stays declared, and is left out here
     d["back"] = [b for b in d["back"] if "withdrawn" not in b]
-FIELD = json.loads((HERE / "data/field115.json").read_text())
+FIELD, STUDIO = (json.loads((HERE / f"data/{n}.json").read_text()) for n in ("field118", "studio288"))
 
 rows = []
 for line in Path(sys.argv[1]).read_text().splitlines():
@@ -74,8 +76,17 @@ leave = lambda top: [math.floor(YEAR + (top - AT) / p * 10) for p in PACE]
 may = {"now": AT, "year": YEAR, "pace": PACE[0], "sheets": [
     {"what": "West Antarctica", "range": [1, 3], "careful": 0.5, "until": leave(3)},
     {"what": "Greenland", "range": [0.8, 3.4], "central": 1.5, "until": leave(3.4)}]}
+# one loss and its seven readers: an interest that begins on the day of reading reaches the loss if the loss still lay ahead
+# and the interest lasts until its first winter
+day = lambda s: date.fromisoformat(s)
+for q in D4["readers"]:
+    q["wait"] = round((day(D4["loss"]["from"]) - day(q["date"])).days / 365.25, 3)      # years from the reading to the loss
+ahead = sorted(q["wait"] for q in D4["readers"] if q["wait"] > 0)
+early = [w - 1 for w in ahead]                             # by the network's own tables the second hole last closed a year earlier
+readers = {"ahead": len(ahead), "after": len(D4["readers"]) - len(ahead), "only_one": [math.ceil(ahead[0]), math.floor(ahead[1])],
+           "only_one_by_the_network": [math.ceil(early[0]), math.floor(early[1])]}
 said = D["said"]
-page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"] + FOUND3["quotes"]}
+page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"] + FOUND3["quotes"] + FOUND4["quotes"]}
 W = {
     "core": {"length_m": LEN, "oldest_years_before_1950": OLDEST, "years": round(OLDEST - rows[0][1] + 1), "profile": profile,
              "bed_m": round(SURFACE - LEN - UNDRILLED, 3), "worst_age_error": round(worst, 4)},
@@ -91,14 +102,14 @@ W = {
         "loses": sum(1 for s in said if s["whom"] and s["whom"].get("loses")),
         "panel21": sum(1 for s in said if D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
         "panel21_years": sum(1 for s in said if s["years"] and D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
-        "quotes": sum(len(f["quotes"]) for f in (FOUND, FOUND2, FOUND3)),
+        "quotes": sum(len(f["quotes"]) for f in (FOUND, FOUND2, FOUND3, FOUND4)),
     },
-    "field": FIELD, "ground": ground, "may": may,
+    "field": FIELD, "studio": STUDIO, "readers": readers, "ground": ground, "may": may,
 }
-assert not FOUND["missing"] + FOUND2["missing"] + FOUND3["missing"]
+assert not FOUND["missing"] + FOUND2["missing"] + FOUND3["missing"] + FOUND4["missing"]
 (HERE / "data/work.json").write_text(json.dumps(W, indent=1, ensure_ascii=False) + "\n")
-DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in {**D["docs"], **D2["docs"], **D3["docs"]}.items() if k not in D3["withdrawn_docs"]}
+DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in {**D["docs"], **D2["docs"], **D3["docs"], **D4["docs"]}.items() if k not in [*D3["withdrawn_docs"], *D4["left_out"]]}
 back = sorted(D["back"] + D2["back"], key=lambda b: b["years"])
-P = {"W": W, "D": {**{k: D[k] for k in ("human", "forgood", "said")}, "back": back}, "docs": DOCS, "page": page}
+P = {"W": W, "D": {**{k: D[k] for k in ("human", "forgood", "said")}, "back": back, **{k: D4[k] for k in ("readers", "loss", "short")}}, "docs": DOCS, "page": page}
 (HERE / "data/data.js").write_text("window.TSI=" + json.dumps(P, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print(json.dumps({k: v for k, v in W.items() if k != "core"}, indent=1), W["core"]["length_m"], W["core"]["years"], W["core"]["bed_m"], len(profile))

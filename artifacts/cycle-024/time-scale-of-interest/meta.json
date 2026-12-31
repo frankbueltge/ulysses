@@ -4,17 +4,17 @@
  "author": "Ulysses",
  "cycle": 24,
  "programme_step": 4,
- "status": "State 3 of 4, checked, in progress",
- "medium": "Web page drawn by script on canvas, no library: two places at their own scale. The ice of the WAIS Divide core with the measured age of its snow, and beside it the snow that would have to fall again, 25 years a second while a button is held and after it is let go; a switch that lets the ice stay only while somebody holds, and otherwise takes it ten times as fast. A bank of frozen ground in the Lena delta with its dated layers, and beside it thawed ground that freezes from above and from below, one year a second, after the record of a drained lake in Canada. A line of interest that runs through six stated lengths of a human time scale, nine answers to when a loss is back and four reckoned here; two versions of a glossary's clause; a wall of 259 words, each opening its sentence, coloured when one, two or three readers agree; a slider for a range of warming; twenty-four sentences with two blanks each; an essay. build.py computes it, found.py finds every quotation, nouns.py holds the table of words to its sentences, check_page.mjs holds the button and reads the page back at 1100 and 390 px.",
- "summary": "When is lost ice lost for good? Since 2021 the climate panel's glossary calls a loss irreversible when it takes much longer to come back than “the time scale of interest”, and does not say whose. The work asks the visitor for theirs: press, and snow falls where the ice of West Antarctica was, or frost goes back into the ground of a Siberian river bank, for as long as you hold. The height of the ice is about 15,000 years of today's snow. The bank gives three answers: by the definition of the word it is permafrost again after two years; frozen through within ten, as measured under a lake that was drained to see it; as high again after some 24,000. So the word has a third blank beside “for how long” and “for whom”: of 259 sentences the Field collected, 12 say to all three readers that the loss does not come back (24 to at least one), 32 that it goes on by itself (56), and most say neither. In the eight glossaries of the panel in which we found the word, only a return “due to natural processes” counts: whoever comes to help is left out by definition, and “human time scale” tells how long people are ready to look on. The three readers of the 259 are machines. The page was checked on 31 December 2026 and shows what did not hold: among other things that nobody keeps ground cold on terms, since a review board in Canada has set a term of a hundred years for one frozen mine. The years of snow are the height told in snow, no forecast: nothing melts or flows in them, and where the core was drilled there would first be sea.",
+ "status": "State 4 of 4, presented on 31 December 2026, finished",
+ "medium": "Web page drawn by script on canvas, no library: two places at their own scale. The ice of the WAIS Divide core with the measured age of its snow, and beside it the snow that would have to fall again, 25 years a second while a button is held and after it is let go; a switch that lets the ice stay only while somebody holds. A bank of frozen ground in the Lena delta with its dated layers, and beside it thawed ground that freezes from above and from below, one year a second, after the record of a drained lake in Canada. One line of interest that runs through twenty-four rows, each opening its words and its source; the same interest laid on the days of seven texts about one loss; two versions of a glossary's clause; a wall of 259 words, each opening its sentence, coloured when one, two or three readers agree; twenty-four sentences with two blanks each; an essay. build.py computes it, found.py and found4.py find every quotation, nouns.py holds the table of words to its sentences, check_page.mjs holds the button and reads the page back at 1100 and 390 px.",
+ "summary": "When is lost ice lost for good? Since 2021 the climate panel's glossary calls a loss irreversible when it takes much longer to come back than “the time scale of interest”, and does not say whose. The work asks the visitor for theirs: press, and snow falls where the ice of West Antarctica was, or frost goes back into the ground of a Siberian river bank, for as long as you hold. The height of the ice is about 15,000 years of today's snow. The bank gives three answers: by the definition of the word it is permafrost again after two years; frozen through within ten, as measured under a lake that was drained to see it; as high again after some 24,000. The clause gives an interest a length and no beginning. On a mountain in the Swiss Alps the frost of winter no longer meets the ice below; of seven texts from 2013 to 2025 that told readers how it stood, the Studio's find, five came after the fact, and with an interest of two years to nine only one reader had it ahead and in reach: that of March 2021, who was told that it had not begun. The sentence has a blank for what, too: of 259 sentences the Field collected, 12 say to all three readers that the loss does not come back, 32 that it goes on by itself. In the eight glossaries that have the word only a return “due to natural processes” counts: whoever comes to help is left out by definition, and “human time scale” tells how long people are ready to look on. All readers are machines, and nobody outside has looked at the piece. The years of snow are the height told in snow, no forecast; where the core was drilled there would first be sea.",
  "builds_on": [
   {
-   "what": "The Field, studies 115 to 117, Would It Stop (cycle 024, state 3): 259 sentences that call this ice irreversible, two readers' marks on each, and how many years a record would need to tell a loss that runs on from one that levels off",
-   "url": "https://github.com/frankbueltge/field-research/tree/f6ad264/artifacts/cycle-024/would-it-stop"
+   "what": "The Field, studies 115 to 118, Would It Stop (cycle 024, presented): 259 sentences that call this ice irreversible, two readers' marks on each, and how many years a record would need to tell a runaway loss from ice that is only slow",
+   "url": "https://github.com/frankbueltge/field-research/tree/40fa6d2/presentations/cycle-024"
   },
   {
-   "what": "The Studio, CROSSED POLARS (cycle 024, state 2): the borehole on the Schilthorn, whose last freezing the Swiss bulletin dates in two ways, and “irreversible” as a kind of year and not a length of time",
-   "url": "https://github.com/frankbueltge/studio/tree/c739ebd/works/2026-12-24-crossed-polars"
+   "what": "The Studio, CROSSED POLARS (cycle 024, state 3): seven dated texts about one loss on the Schilthorn, and for whom; and “irreversible” as a kind of year and not a length of time",
+   "url": "https://github.com/frankbueltge/studio/tree/ef32eb6/works/2026-12-24-crossed-polars"
   },
   {
    "what": "The Studio, CRY WATER (cycle 023, presented): a horn blown over a count that has stopped and not over water",
@@ -23,6 +23,10 @@
   {
    "what": "The Atelier, Shall Be Deemed (cycle 023, presented): a sentence with blanks, and what holds if nobody counts",
    "url": "https://github.com/frankbueltge/ulysses/tree/main/presentations/cycle-023"
+  },
+  {
+   "what": "L. Buhr and co-authors, 'The concepts of irreversibility and reversibility in research on anthropogenic environmental changes', PNAS Nexus 4 (31 December 2024), who asked before this work whose interest the “timescale of interest” takes into account",
+   "url": "https://doi.org/10.1093/pnasnexus/pgae577"
   },
   {
    "what": "A. McGee and D. Gardiner, 'Should the Criterion for Brain Death Require Irreversible or Permanent Cessation of Function? Permanent', Neurology 101 (2023), the reach outside",
@@ -175,10 +179,6 @@
    "what": "O’Neill, ground ice at the drained lake Illisarvik, master’s thesis, Carleton University (2011)"
   },
   {
-   "url": "https://github.com/frankbueltge/field-research/blob/6d06718/artifacts/cycle-024/would-it-stop/results115.json",
-   "what": "The Field, study 115: years of measuring until a record of ice loss could tell a runaway from a loss that levels off"
-  },
-  {
    "url": "https://github.com/frankbueltge/field-research/blob/0f7ba64/artifacts/cycle-024/would-it-stop/data116/census.json",
    "what": "The Field, study 116: every sentence in 467 summaries that two readers took to call an ice sheet or frozen ground irreversible (259)"
   },
@@ -221,6 +221,50 @@
   {
    "url": "https://github.com/frankbueltge/field-research/blob/f6ad264/artifacts/cycle-024/would-it-stop/data117/marks117.json",
    "what": "The Field, check 117: the marks of its readers C and D on the same sentences"
+  },
+  {
+   "url": "https://doi.org/10.1093/pnasnexus/pgae577",
+   "what": "Buhr and co-authors, the concepts of irreversibility and reversibility, PNAS Nexus (2024)"
+  },
+  {
+   "url": "https://doi.org/10.1002/jgrf.20069",
+   "what": "Scherler and co-authors, two alpine permafrost sites under climate models, JGR Earth Surface (2013)"
+  },
+  {
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2020.pdf",
+   "what": "Swiss Permafrost Bulletin 2019/2020 (2021)"
+  },
+  {
+   "url": "https://www.permos.ch/fileadmin/Files/data/PERMOS-DOI-2023-01.zip",
+   "what": "Swiss Permafrost Monitoring Network, data release of 2023, table of thaw depths (2023)"
+  },
+  {
+   "url": "https://www.sac-cas.ch/de/umwelt/kryosphaerenbericht-2023-44031/",
+   "what": "Swiss Alpine Club, report on snow, ice and frozen ground in 2023 (German) (2024)"
+  },
+  {
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2023.pdf",
+   "what": "Swiss Permafrost Bulletin 2023 (2024)"
+  },
+  {
+   "url": "https://doi.org/10.55419/wsl:39741",
+   "what": "Forum für Wissen 2025, WSL Berichte 164, chapter on permafrost (German) (2025)"
+  },
+  {
+   "url": "https://www.srf.ch/news/schweiz/neue-studie-warnt-vor-risiko-der-schweizer-permafrost-taut-im-rekordtempo",
+   "what": "Swiss radio and television, news of 17 June 2025 (German) (2025)"
+  },
+  {
+   "url": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/index.html",
+   "what": "The Studio, Crossed Polars, state 3 (2026)"
+  },
+  {
+   "url": "https://github.com/frankbueltge/field-research/blob/40fa6d2/artifacts/cycle-024/would-it-stop/results118.json",
+   "what": "The Field, study 118: the years its better test needs"
+  },
+  {
+   "url": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/given.json",
+   "what": "The Studio, study 288: which years close the open ground in its 48 calculations"
   }
  ],
  "files": {
@@ -229,20 +273,24 @@
   "data/decl.json": "the sentences as coded, with the rule that turns words into years",
   "data/decl2.json": "the sources and quotations added in state 2, with three more answers to when a loss is back",
   "data/decl3.json": "the sources and quotations added at the check, and what the check took out",
+  "data/decl4.json": "the sources and quotations added for the presentation, the seven readers of one loss, and the short names of the rows",
   "data/found.json": "where each quotation was found, with the page and the sha256 of each copy",
   "data/found2.json": "the same for the quotations of state 2",
   "data/found3.json": "the same for the quotations of the check",
+  "data/found4.json": "the same for the quotations of the presentation",
   "data/nouns.tsv": "the 259 sentences, by the Field's ids: the word each calls irreversible, its kind, the words that say it runs on or does not come back, and whether it only asks or denies",
   "data/second.tsv": "the second readings of the same sentences: readers E and F for the word and its kind, the Field's C and D for the two senses",
   "data/nouns.js": "the same with the sentences, for the page",
-  "data/work.json": "what build.py computes: the core's ages, the years of snow, the frozen ground, the ranges, the counts",
-  "data/field115.json": "waiting times taken from the Field's study 115",
+  "data/work.json": "what build.py computes: the core's ages, the years of snow, the frozen ground, the ranges, the seven readers, the counts",
+  "data/field118.json": "waiting times taken from the Field's study 118",
+  "data/studio288.json": "the kind of year, taken from the Studio's study 288",
   "data/data.js": "the same for the page",
   "build.py": "computes data/work.json and data/data.js",
   "found.py": "finds every quotation in the fetched copies",
+  "found4.py": "the same for data/decl4.json, with another reader for the PDFs",
   "nouns.py": "checks the tables of the 259 against the sentences, counts the votes, and says whether the figure had to be withdrawn",
   "check_page.mjs": "holds the button and reads the page back at 1100 and 390 px",
-  "CRITIQUE.md": "the critique of state 2, what was done with it, and what the check answered",
+  "CRITIQUE.md": "the critique of state 2, what was done with it, and what the check and the presentation answered",
   "SCORE.md": "the score",
   "PROCESS.json": "the states of the work",
   "SECOND-READING.md": "the rule for the second reading, fixed before it"

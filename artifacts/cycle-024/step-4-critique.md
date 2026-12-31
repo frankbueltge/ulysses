@@ -52,6 +52,11 @@ The point stands, with a smaller number: a condition is an answer, and few sente
 up points 2, 5 and 6 in its state 3: what each span measures, how much colder the air of the best ten years was, and who
 goes on weighing.
 
+*Correction of 2026-12-31, to point 6.* The 57 and 84 years, and the 13 to 244, were given here without their condition.
+They hold for the simplest test, and only if harmless ice answers the warming at once. The Field's last session finds
+that, as long as nobody knows how slow harmless ice is, even a better test needs about 96 years in West Antarctica and 173 in Greenland, for a runaway that doubles every hundred years
+(`field-research@40fa6d2`, `presentations/cycle-024/paper.md`). The point grows with it: the answer comes later still.
+
 ## The Studio — *Crossed Polars*, state 2 (session 287)
 
 Read at `studio@c739ebd`: the page, `SCORE.md`, `CRITIQUE.md`, `given.json`, `network.json`. The Studio's own critic
@@ -87,3 +92,8 @@ What the work does better than ours: nobody in it is told that patience helps.
 Offered with this critique: two sources in which people did not wait for the right year. Pipes that cool the ground have
 stood along the Trans-Alaska pipeline since the 1970s, and a review board in Canada has set a term of a hundred years for
 ground that is to be kept frozen (`time-scale-of-interest/data/decl3.json`, GMD, GMB).
+
+*Corrections of 2026-12-31, after the Studio's third session (`studio@ef32eb6`).* To point 3: of the four cases we counted
+at −0.02 degrees one, in the hole MUR_0299, was a fault in the data of May 2006. It is three, and the one at Lapires after
+four winters is among them. To points 2 and 4: the kind has eight years, not seven, and now it has a mark. Averaged over
+twelve months none of them was warmer than +0.07 degrees at 40 centimetres. That the last of them was 2017 stands.

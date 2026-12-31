@@ -2038,22 +2038,63 @@
   "loses": 1,
   "panel21": 8,
   "panel21_years": 7,
-  "quotes": 148
+  "quotes": 161
  },
  "field": {
-  "what": "The Field, study 115 (Would It Stop, state 1): if the warming had stopped with 2026 and a runaway loss doubled every hundred years, how many more years of measuring until the record tells it from a loss that levels off",
-  "url": "https://github.com/frankbueltge/field-research/blob/6d06718/artifacts/cycle-024/would-it-stop/results115.json",
-  "west": 57,
-  "greenland": 84,
-  "west_range": [
-   13,
-   157
+  "what": "The Field, study 118 (Would It Stop, presented): if the warming ended with 2026, how many years of measuring until its better test tells a runaway loss from ice that is only slow; doubling every hundred years, and every fifty and two hundred; and the same if one knew how slowly harmless ice answers. Made ice, friendly assumptions, no forecast.",
+  "url": "https://github.com/frankbueltge/field-research/blob/40fa6d2/artifacts/cycle-024/would-it-stop/results118.json",
+  "path": "better_test.years.<sheet>.unknown and .knows, the middle of three values",
+  "paper": "https://github.com/frankbueltge/field-research/blob/40fa6d2/presentations/cycle-024/paper.md",
+  "west": {
+   "about": 96,
+   "every_50": 81,
+   "every_200": 116,
+   "if_slowness_known": [
+    42,
+    77
+   ]
+  },
+  "greenland": {
+   "about": 173,
+   "every_50": 96,
+   "every_200": 229,
+   "if_slowness_known": [
+    71,
+    112
+   ]
+  }
+ },
+ "studio": {
+  "what": "The Studio, study 288 (Crossed Polars, state 3): which of the measured years, given again and again, close the open ground of the Schilthorn in all 48 of its calculations; how often the years since 2018 do; and the mean of such a year at 40 centimetres",
+  "url": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/given.json",
+  "page": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/index.html",
+  "tries": 48,
+  "years": [
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2014,
+   2016,
+   2017
   ],
-  "greenland_range": [
-   20,
-   244
+  "times_at_most": 3,
+  "since_2018_close_it_in": 1,
+  "warmest_of_the_eight": 0.074,
+  "coldest_of_the_eight": -0.472
+ },
+ "readers": {
+  "ahead": 2,
+  "after": 5,
+  "only_one": [
+   2,
+   9
   ],
-  "ranges": "the least and the most years over its cases with a stop in 2026: a runaway that stays level, and doublings every 25 to 400 years"
+  "only_one_by_the_network": [
+   1,
+   8
+  ]
  },
  "ground": {
   "bank_m": 24.2,

@@ -1,0 +1,141 @@
+{
+ "read_on": "2026-12-31",
+ "docs": {
+  "BUHR24": {
+   "kind": "html",
+   "url": "https://doi.org/10.1093/pnasnexus/pgae577",
+   "sha256": "ffc1fe763e7b9723bc8528cca779526dd965dd094c20a05f03f4cf591412dddf",
+   "bytes": 228546,
+   "pages": null
+  },
+  "SCH13": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.1002/jgrf.20069",
+   "sha256": "16d665fc6eab26072fe4aad973abc85852e74c8b66a59a606d4d05ac7846bcd6",
+   "bytes": 1050429,
+   "pages": 15
+  },
+  "PB20": {
+   "kind": "pdf",
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2020.pdf",
+   "sha256": "88949d17d1ff57d45ac99eb7d315324242f92c3e49c0b96773de10c918f85621",
+   "bytes": 5787395,
+   "pages": 22
+  },
+  "PD23": {
+   "kind": "text",
+   "url": "https://www.permos.ch/fileadmin/Files/data/PERMOS-DOI-2023-01.zip",
+   "sha256": "f9bd7ce70d5e870179478e9ef9749fe2fcb88a588deeb2de83b8c528b49e3b7f",
+   "bytes": 34786,
+   "pages": null
+  },
+  "SAC24": {
+   "kind": "html",
+   "url": "https://www.sac-cas.ch/de/umwelt/kryosphaerenbericht-2023-44031/",
+   "sha256": "66803175a6cf9ca6254d25be008d315a01015f34964992ce529e262d816e5b5c",
+   "bytes": 115112,
+   "pages": null
+  },
+  "PB23": {
+   "kind": "pdf",
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2023.pdf",
+   "sha256": "82ff1a6b632a8f38fb91ebdce913b8410c2bc2285b7bd4d80a33e6227e4769e6",
+   "bytes": 6253144,
+   "pages": 34
+  },
+  "WSL25": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.55419/wsl:39741",
+   "sha256": "2631f450b88bc4a2effab025a3bd3b32ddf3b21119ef52018eb2ea62efe5530b",
+   "bytes": 1798276,
+   "pages": 13
+  },
+  "SRF25": {
+   "kind": "html",
+   "url": "https://www.srf.ch/news/schweiz/neue-studie-warnt-vor-risiko-der-schweizer-permafrost-taut-im-rekordtempo",
+   "sha256": "d21d1b0ecdeab9029e0da1d6f914d59b238cf2c6faa8ce0b1a8c3039d39b3857",
+   "bytes": 124730,
+   "pages": null
+  },
+  "STU": {
+   "kind": "html",
+   "url": "https://github.com/frankbueltge/studio/blob/ef32eb6/works/2026-12-24-crossed-polars/index.html",
+   "sha256": "8cf51edada7c2f0bc4d74442630f8e646b81fce2d00840a4924a12a496a2565f",
+   "bytes": 38357,
+   "pages": null
+  }
+ },
+ "quotes": [
+  {
+   "where": "r1",
+   "doc": "SCH13",
+   "q": "most of the models pointed to a degradation of the permafrost around the year 2020",
+   "page": 1
+  },
+  {
+   "where": "r2",
+   "doc": "PB20",
+   "q": "the ground is still refreezing in winter and no talik has developed so far",
+   "page": 10
+  },
+  {
+   "where": "r3",
+   "doc": "PD23",
+   "q": "talik: no more freeze through"
+  },
+  {
+   "where": "r4",
+   "doc": "SAC24",
+   "q": "bei einem der Bohrlöcher am Schilthorn (BE) beobachtet werden kann"
+  },
+  {
+   "where": "r5",
+   "doc": "PB23",
+   "q": "the active layer no longer refreezes during winter",
+   "page": 19
+  },
+  {
+   "where": "r6",
+   "doc": "WSL25",
+   "q": "bevor der Boden im Winter 2024 schliesslich gar nicht mehr durchgefroren ist",
+   "page": 5
+  },
+  {
+   "where": "r7",
+   "doc": "SRF25",
+   "q": "Am Schilthorn in den Berner Alpen war sie diesen Winter erstmals gar nicht mehr durchgefroren"
+  },
+  {
+   "where": "whose",
+   "doc": "BUHR24",
+   "q": "Defining the “timescale of interest” and whose interest is taken into account signals the importance of issues of ecological, intergenerational and multispecies justice."
+  },
+  {
+   "where": "nodef",
+   "doc": "BUHR24",
+   "q": "do not provide an explicit conceptualization or definition (74.7%)"
+  },
+  {
+   "where": "nopred",
+   "doc": "SCH13",
+   "q": "The results should not be interpreted as predictions of future permafrost evolution.",
+   "page": 12
+  },
+  {
+   "where": "sac2",
+   "doc": "SAC24",
+   "q": "oder sie im Winter gar nicht mehr durchfriert"
+  },
+  {
+   "where": "kind",
+   "doc": "STU",
+   "q": "It is a kind of year, and a thermometer can tell which."
+  },
+  {
+   "where": "eight",
+   "doc": "STU",
+   "q": "Eight of the years would do."
+  }
+ ],
+ "missing": []
+}

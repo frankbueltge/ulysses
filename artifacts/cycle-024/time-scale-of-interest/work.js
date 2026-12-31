@@ -1,6 +1,6 @@
-/* The Time Scale of Interest, state 2. No library. The page draws from data/data.js (built by build.py from the core's
-   age model and from data/decl.json and decl2.json) and from data/nouns.js (built by nouns.py). One second is 25 years
-   of snow on the ice, and one year of frost in the ground. */
+/* The Time Scale of Interest, as presented. No library. The page draws from data/data.js (built by build.py from the core's
+   age model, from data/decl.json and decl2.json to decl4.json, and from two files of the siblings' figures) and from
+   data/nouns.js (built by nouns.py). One second is 25 years of snow on the ice, and one year of frost in the ground. */
 "use strict";
 (() => {
 const { W, D, docs, page } = window.TSI;
@@ -353,38 +353,68 @@ function size() {
 const pos = (y) => (S.lin ? (100 * y) / 90000 : (100 * Math.log10(Math.max(1, y))) / 5);
 const lanes = [];
 const verdictOf = (r, T) => (T < r.years[0] ? "irr" : r.open ? "more" : T > r.years[1] ? "not" : "may");
-const TAG = { irr: ["irreversible", ""], not: ["not irreversible", ""], may: ["perhaps", "the words allow both"], more: ["not said", "the source gives only the least"] };
+const TAG = { irr: "irreversible", not: "not irreversible", may: "perhaps", more: "not said" }, KNOWN = { irr: "not told in time", not: "told in time", may: "perhaps" };
 function source(id, where) { const d = docs[id], a = el("a", "", d.name); a.href = d.url; const s = el("span", "src"); s.append(a, `, ${d.year}${page[where] ? `, p. ${page[where]}` : ""}`); return s; }
 function buildFigure() {
-  const fig = $("fig"); fig.replaceChildren(); lanes.length = 0;
-  const axis = () => { const r = el("div", "r a"), t = el("div", "t"), l = el("div", "ax"); r.append(t, l, el("div")); fig.append(r); return l; };
-  S.axes = [];
-  const group = (t, scale = true) => { fig.append(el("p", "gh", t)); if (scale) S.axes.push(axis()); };
-  const row = (title, say, src, bar, cls, tag, count = true) => {
-    const r = el("div", "r"), t = el("div", "t"), lane = el("div", "lane"), g = el("div", "tag");
-    t.append(title ? el("span", "", title) : "", say ? el("q", "", say) : "", src || "");
+  const fig = $("fig"), F = W.field; fig.replaceChildren(); lanes.length = 0; S.axes = [];
+  const axis = () => { const r = el("div", "r a"), l = el("div", "ax"); r.append(el("div", "t"), l, el("div")); fig.append(r); S.axes.push(l); };
+  const group = (t) => fig.append(el("p", "gh", t));
+  /* a row is one line: what, how long, and the verdict for this interest. Pressed, it gives its words and its source */
+  const row = (title, say, src, bar, cls, tag, count = true, names = TAG) => {
+    const r = el("details", "r"), m = el("summary"), lane = el("span", "lane"), g = el("span", "tag"), more = el("div", "say");
+    if (say) more.append(el("q", "", say)); if (src) more.append(src);
     if (bar) { const i = el("i", cls); lane.append(i); lanes.push({ i, bar }); }
     const u = el("u"); lane.append(u); lanes.push({ u });
-    r.append(t, lane, g); fig.append(r);
-    if (tag) lanes.push({ g, tag, count });
-    return { r, lane, g };
+    m.append(el("span", "t", title), lane, g); r.append(m, more); fig.append(r);
+    if (tag) lanes.push({ g, tag, count, names });
+    return { lane, g };
   };
-  group("How long is human? And what stands in for it");
-  for (const h of D.human) { const s = source(h.doc, h.id); if (h.read) s.append(`; the bar is our reading, ${h.read}`); row(h.of[0].toUpperCase() + h.of.slice(1), h.say, s, h.years, "h"); }
+  const reck = (...t) => { const s = el("span", "src"); s.append(...t); return s; }, name = (id) => D.short[id];
+  group("How long is human? And what stands in for it"); axis();
+  for (const h of D.human) { const s = source(h.doc, h.id); if (h.read) s.append(`; the bar is our reading, ${h.read}`); row(name(h.id), h.say, s, h.years, "h"); }
   group("How long until it is back?");
-  for (const b of D.back) { const s = source(b.doc, b.id); if (b.note) s.append(`; ${b.note}`); row(b.what, b.say, s, b.years, "b" + (b.open ? " open" : ""), b); }
-  const reck = (t) => el("span", "src", t);
+  for (const b of D.back) { const s = source(b.doc, b.id); if (b.note) s.append(`; ${b.note}`); row(name(b.id), b.say, s, b.years, "b" + (b.open ? " open" : ""), b); }
   row("The height of this ice, told in snow", null, reck(`reckoned here, not counted above: ${about(FULL).slice(6)} years of today’s snow, ${about(W.snow.years_full_cold).slice(6)} of the last ice age’s`), [FULL, W.snow.years_full_cold], "b", { years: [FULL, W.snow.years_full_cold], open: false }, false);
   group("And what is “it”? One bank of frozen ground, three answers");
   row("‘Permafrost’, as the word is defined", "remains at or below 0°C for at least two consecutive years", source("AR6G", "pf21"), [2, 2], "b", { years: [2, 2], open: false }, false);
-  row(`Frost right through the thawed ground, ${G.lake_m} metres`, "within a decade following drainage", source("ONE11", "one3"), [G.met, G.shut], "b", { years: [G.met, G.shut], open: false }, false);
+  row("Frost right through the thawed ground", "within a decade following drainage", (() => { const s = source("ONE11", "one3"); s.append(`; ${G.lake_m} metres, under a drained lake in Canada`); return s; })(), [G.met, G.shut], "b", { years: [G.met, G.shut], open: false }, false);
   row("The height of the bank", null, reck(`reckoned here: ${about(G.years_full).slice(6)} years at its faster pace, ${num(G.years_was)} as it was`), [G.years_full, G.years_was], "b", { years: [G.years_full, G.years_was], open: false }, false);
-  group("What no interest brings back", false);
-  for (const g of D.forgood) {
-    const own = g.id === "f3";
-    const x = row(g.what, own ? null : g.say, own ? el("span", "src", `${num(W.core.years)} of them in this core, the last from 2006`) : source(g.doc, g.id), null, "");
-    x.lane.append(el("s", "", "no number of years")); x.g.innerHTML = "<b>irreversible</b>"; x.g.classList.add("irr");
+  group("How long until anybody could tell whether it runs on, once the warming has ended?");
+  for (const [k, title] of [["west", "West Antarctica"], ["greenland", "Greenland"]]) {
+    const f = F[k], a = el("a", "", "The Field, Would It Stop, its paper"), bar = [f.every_50, f.every_200]; a.href = F.paper;
+    row(title, null, reck(`about ${f.about} years if a runaway loss doubles every hundred years, ${f.every_50} if every fifty, ${f.every_200} if every two hundred. Whoever knew how slowly harmless ice answers would need ${f.if_slowness_known.join(" to ")}, at a hundred. With made ice, and no forecast. `, a, ", 2026"), bar, "k", { years: bar, open: false }, false, KNOWN);
   }
+  group("What no interest brings back");
+  for (const g of D.forgood) {
+    const own = g.id === "f3", x = row(g.what, own ? null : g.say, own ? reck(`${num(W.core.years)} of them in this core, the last from 2006`) : source(g.doc, g.id), null, "");
+    x.lane.append(el("s", "", "no number of years")); x.g.append(el("b", "", "irreversible")); x.g.classList.add("irr");
+  }
+  axis();
+}
+/* ---------- one loss and its seven readers: an interest that begins on the day of reading ---------- */
+const FROM = 2012, TO = 2032, yearOf = (s) => { const [y, m, d] = s.split("-").map(Number); return y + (m - 1) / 12 + (d - 1) / 365.25; }, at_ = (y) => clamp((100 * (y - FROM)) / (TO - FROM), 0, 100);
+const seven = [], LOSS = [yearOf(D.loss.from), yearOf(D.loss.to)];
+function buildReaders() {
+  const host = $("seven"), top = el("div", "top"), ax = el("div", "ax");
+  for (const y of [2012, 2017, 2022, 2027, 2032]) { const s = el("span", "", y); s.style.left = at_(y) + "%"; ax.append(s); }
+  const e = el("em", "", "the loss"); e.style.left = (at_(LOSS[0]) + at_(LOSS[1])) / 2 + "%"; ax.append(e);
+  top.append(el("div", "d"), el("div", "w"), ax, el("div", "tag")); host.append(top);
+  for (const q of D.readers) {
+    const p = el("div", "p"), a = el("a", "", q.to[0].toUpperCase() + q.to.slice(1)), w = el("div", "w"), lane = el("div", "lane"), loss = el("em"), i = el("i"), b = el("b"), g = el("div", "tag"), d = yearOf(q.date);
+    a.href = docs[q.doc].url; w.append(a, ". ", q.say);
+    loss.style.left = at_(LOSS[0]) + "%"; loss.style.width = at_(LOSS[1]) - at_(LOSS[0]) + "%"; b.style.left = i.style.left = at_(d) + "%"; lane.append(loss, i, b);
+    p.append(el("div", "d", q.day || new Date(q.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })), w, lane, g); host.append(p); seven.push({ q, d, i, g });
+  }
+  for (const c of [1, 4, 10, 25, 100]) { const b = el("button", "", years(c)); b.type = "button"; b.dataset.t = c; b.setAttribute("aria-label", `An interest of ${years(c)}`); b.onclick = () => choose(c); $("chips2").append(b); }
+}
+const reaches = (q, T) => (q.wait <= 0 ? "after" : T >= q.wait ? "in" : "before");
+function readers(T) {
+  for (const { q, d, i, g } of seven) {
+    const r = reaches(q, T); i.style.width = Math.max(0.4, at_(d + T) - at_(d)) + "%"; i.className = (r === "in" ? "" : "past") + (d + T > TO ? " on" : "");
+    g.className = "tag " + r; g.replaceChildren(el("b", "", { in: "reaches the loss", before: "over before it", after: "told after it" }[r]));
+  }
+  const hit = seven.filter(({ q }) => reaches(q, T) === "in").map(({ q }) => q.id), t = $("readT"); t.replaceChildren(`With an interest of ${years(T)} the loss lay ahead and within reach for `);
+  t.append(el("b", "", ["none", "one", "two"][hit.length] + " of the seven"), hit.length === 0 ? ". It came later than their interest lasted, or they were told afterwards." : hit.length === 1 ? ": the reader of March 2021. That reader was told that “no talik has developed so far”." : ": the reader of 2013, who was given a calculation, and the reader of March 2021, who was told that “no talik has developed so far”.");
 }
 function place() {
   $("fig").classList.toggle("lin", S.lin);
@@ -396,22 +426,24 @@ function interest() {
   const T = Math.max(1, S.T), x = clamp(pos(T), 0, 100), n = { irr: 0, not: 0, may: 0, more: 0 };
   $("Tout").textContent = years(T) + (S.fromHold ? ", as long as you waited" : "");
   if (document.activeElement !== $("T") || S.fromHold) $("T").value = Math.log10(T);
-  for (const b of $("chips").children) b.setAttribute("aria-pressed", String(!S.fromHold && +b.dataset.t === Math.round(T)));
+  for (const b of [...$("chips").children, ...$("chips2").children]) b.setAttribute("aria-pressed", String(!S.fromHold && +b.dataset.t === Math.round(T)));
   for (const l of lanes) {
     if (l.u) l.u.style.left = x + "%";
-    if (l.tag) { const v = verdictOf(l.tag, T); if (l.count) n[v]++; l.g.className = "tag " + v; l.g.replaceChildren(el("b", "", TAG[v][0]), TAG[v][1] ? el("span", "src", TAG[v][1]) : ""); l.g.lastChild.className === "src" && (l.g.lastChild.style.display = "block"); }
+    if (l.tag) { const v = verdictOf(l.tag, T); if (l.count) n[v]++; l.g.className = "tag " + v; l.g.replaceChildren(el("b", "", l.names[v])); }
   }
   const all = n.irr + n.not + n.may + n.more, t = $("tally"); t.replaceChildren();
   t.append(`With an interest of ${years(T)}, `, el("b", "", `the loss is irreversible by ${n.irr} of these ${all} answers`), n.not ? ` and not by ${n.not}.` : ".", n.may + n.more ? ` The other ${n.may + n.more === 1 ? "one leaves" : `${n.may + n.more} leave`} it open.` : "", " Three more losses stay whatever you choose.");
+  readers(T);
   /* the two clauses */
   $("pairNew").querySelector(".h").style.width = clamp((100 * T) / 90000, 0, 100) + "%";
   $("pairNew").querySelector("span").textContent = `your interest: ${years(T)}`;
   const sheet = D.back.find((b) => b.id === "b7"), v = verdictOf(sheet, T);
   $("newV").textContent = { irr: `Irreversible, for an interest of ${years(T)}.`, may: `Perhaps, for an interest of ${years(T)}: the words allow both.`, not: `Not irreversible, for an interest of ${years(T)}.` }[v];
 }
+const choose = (c) => { S.fromHold = false; S.T = c; $("T").value = Math.log10(c); interest(); };
 function buildRest() {
   const chips = [1, 4, 25, 100, 1000, 10000, 100000];
-  for (const c of chips) { const b = el("button", "", num(c)); b.type = "button"; b.dataset.t = c; b.setAttribute("aria-label", `An interest of ${years(c)}`); b.onclick = () => { S.fromHold = false; S.T = c; $("T").value = Math.log10(c); interest(); }; $("chips").append(b); }
+  for (const c of chips) { const b = el("button", "", num(c)); b.type = "button"; b.dataset.t = c; b.setAttribute("aria-label", `An interest of ${years(c)}`); b.onclick = () => choose(c); $("chips").append(b); }
   $("T").addEventListener("input", () => { S.fromHold = false; const v = Math.pow(10, +$("T").value); S.T = v < 100 ? Math.round(v) : +v.toPrecision(2); interest(); });
   for (const b of $("scale").children) b.onclick = () => { S.lin = b.dataset.s === "lin"; for (const c of $("scale").children) c.setAttribute("aria-pressed", String(c === b)); place(); };
   const pair = (host, rows) => { for (const [t, a, b, cls] of rows) { const s = el("span", "", t), l = el("div", "l"), i = el("i", cls); i.style.left = (100 * a) / 90000 + "%"; i.style.width = (100 * (b - a)) / 90000 + "%"; l.append(i); host.append(s, l); } };
@@ -429,7 +461,8 @@ function buildRest() {
   }
   for (const a of document.querySelectorAll("a[data-doc]")) a.href = docs[a.dataset.doc].url;
   const put = (id, t) => { $(id).textContent = t; };
-  put("p2", page.h2); put("p6", page.h6); put("p9", page.b10); put("p7", page.b7); put("fw", W.field.west); put("fg", W.field.greenland); put("fwr", W.field.west_range.join(" to ")); put("fgr", W.field.greenland_range.join(" to "));
+  put("p2", page.h2); put("p6", page.h6); put("fw", W.field.west.about); put("fg", W.field.greenland.about); put("only1", word[W.readers.only_one[0]]); put("only2", word[W.readers.only_one[1]]); put("alt1", word[W.readers.only_one_by_the_network[0]]); put("alt2", word[W.readers.only_one_by_the_network[1]]);
+  const [west, green] = W.may.sheets; put("rw", west.range.join(" to ")); put("rg", green.range.join(" to ")); put("uw", west.until[0]); put("ug", green.until[0]); put("m1", west.until.slice(1).join(" and ")); put("m2", green.until.slice(1).join(" and ")); put("gm", G.bank_m);
   put("srcOld", `Glossary of 2013, p. ${page.cl13}; in the same sense 2014, 2018 and twice in 2019`); put("srcNew", `Glossary of 2021, p. ${page.rule21}; word for word again 2022 and 2023`); put("yrs", num(W.core.years)); put("lowm", num(W.lowest.metres)); put("lowy", num(W.lowest.years)); put("lown", num(W.lowest.metres / SNOW));
   put("full1", num(FULL)); put("full2", num(W.snow.years_full_cold)); put("bed", num(Math.round(-W.core.bed_m / 100) * 100)); put("nq", num(C.quotes));
   for (const [k, d] of Object.entries(docs).sort((a, b) => a[1].year - b[1].year)) { const li = el("li"), a = el("a", "", d.name); a.href = d.url; li.append(a, `, ${d.year}`); $("srcs").append(li); }
@@ -445,8 +478,8 @@ const phrase = (q, bits) => {                              // the sentence, with
   out.push(q.slice(at)); return out;
 };
 function buildWall() {
-  const C = N.count, put = (id, t) => { $(id).textContent = t; }, three = (k) => [3, 2, 1].map((n) => C.at_least[n][k]); let need = 3;
-  put("n259", num(C.sentences)); put("n221", num(C.texts)); put("stayAll", three("back")[0]); put("stayTwo", three("back")[1]); put("stayOne", three("back")[2]); put("goAll", three("runs")[0]); put("goTwo", three("runs")[1]); put("goOne", three("runs")[2]); put("askAll", three("asks")[0]); put("askTwo", three("asks")[1]); put("askOne", three("asks")[2]);
+  const C = N.count, put = (id, t) => { $(id).textContent = t; }; let need = 3;
+  put("n259", num(C.sentences)); put("n221", num(C.texts));
   put("ourBack", C.first.back); put("keptBack", C.kept.back); put("ourRuns", C.first.runs); put("keptRuns", C.kept.runs); put("moved", C.kind_moved);
   const show = (r, b) => {
     for (const x of $("wall").querySelectorAll("button")) { x.setAttribute("aria-pressed", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
@@ -477,28 +510,6 @@ function buildWall() {
   $("pig").onclick = () => { show(...of.get(pig.id)); $("one").scrollIntoView({ block: "start" }); }; show(...of.get(first.id));
 }
 
-/* ---------- section three: may already be crossed ---------- */
-function buildMay() {
-  const M = W.may, host = $("mayFig"), X = (c) => (100 * c) / 4, rows = [];
-  const axis = el("div", "r a"), ax = el("div", "ax"); axis.append(el("div", "t"), ax, el("div")); host.append(axis);
-  for (const c of [0, 1, 2, 3, 4]) { const s = el("span", "", c === 4 ? "4 °C" : String(c)); s.style.left = X(c) + "%"; ax.append(s); }
-  for (const m of M.sheets) {
-    const r = el("div", "r"), t = el("div", "t"), lane = el("div", "lane"), g = el("div", "tag"), i = el("i", "b"), u = el("u");
-    t.append(el("span", "", m.what), el("span", "src", `range of the threshold: ${m.range.join(" to ")} °C, ${m.careful ? `with a precautionary limit of ${m.careful} °C` : `central estimate ${m.central} °C`}`)); if (m.careful) { const p = el("i", "p"); p.style.left = X(m.careful) + "%"; p.style.width = X(m.range[0] - m.careful) + "%"; lane.append(p); } i.style.left = X(m.range[0]) + "%"; i.style.width = X(m.range[1] - m.range[0]) + "%"; lane.append(i); if (m.central) { const q = el("i", "c"); q.style.left = X(m.central) + "%"; lane.append(q); } lane.append(u); r.append(t, lane, g); host.append(r); rows.push({ m, g, u });
-  }
-  const set = () => {
-    const c = +$("C").value, now = Math.abs(c - M.now) < 0.05, when = Math.floor(M.year + ((c - M.now) / M.pace) * 10), st = ({ range: [a, b] }) => (c < a ? 0 : c > b ? 2 : 1);
-    $("Cout").textContent = `${c.toFixed(1)} °C` + (now ? ", about today’s" : c > M.now ? `, at today’s pace in ${when}` : "");
-    for (const { m, g, u } of rows) { u.style.left = X(c) + "%"; const s = st(m); g.className = "tag " + (s === 2 ? "irr" : ""); g.replaceChildren(el("b", "", ["not yet crossed", "may already be crossed", "crossed"][s]), s === 0 && m.careful && c > m.careful ? el("span", "src", "past the precautionary limit") : ""); if (g.querySelector(".src")) g.querySelector(".src").style.display = "block"; }
-    const may = M.sheets.filter((m) => st(m) === 1), t = $("mayT"), name = (m) => (m.what === "Greenland" ? "in Greenland" : "in West Antarctica"); t.replaceChildren();
-    if (!may.length) t.append(c < 1 ? "Below both ranges the sentence does not hold yet." : "Above both ranges the may is over: by this briefing both thresholds are crossed.");
-    else t.append("The sentence holds ", may.map(name).join(" and "), ". If the warming goes on at today’s pace, it holds until about ", el("b", "", may.map((m) => m.until[0]).join(" and ")), ". ", `If the warming stops at ${c.toFixed(1)} °C, it holds `, el("b", "", "for good"), ", unless somebody goes on counting.");
-  };
-  $("C").addEventListener("input", set); set();
-  const put = (id, t) => { $(id).textContent = t; };
-  put("pt", page.pe1); put("pf", page.pe2); put("m1", M.sheets[0].until.slice(1).join(" and ")); put("m2", M.sheets[1].until.slice(1).join(" and ")); put("gm", G.bank_m);
-}
-
 /* ---------- hands ---------- */
 for (const b of [$("hold"), $("hold2")]) {
   b.addEventListener("pointerdown", (e) => { if (e.button > 0) return; e.preventDefault(); b.focus({ preventScroll: true }); try { b.setPointerCapture(e.pointerId); } catch {} press(); });
@@ -513,7 +524,7 @@ for (const r of document.querySelectorAll("input[name=mode]")) r.addEventListene
 $("again").onclick = () => restart();
 for (const r of document.querySelectorAll("input[name=place]")) r.addEventListener("change", () => restart(document.querySelector("input[name=place]:checked").value));
 
-buildFigure(); buildRest(); buildWall(); buildMay(); place(); size(); restart("ice");
+buildFigure(); buildReaders(); buildRest(); buildWall(); place(); size(); restart("ice");
 new ResizeObserver(size).observe(cv.parentElement);
 let seen = true; new IntersectionObserver(([e]) => { seen = e.isIntersecting; $("bar").classList.toggle("on", !seen && S.on); }, { threshold: 0.02 }).observe(document.querySelector(".stage"));
 let last = performance.now(), run = true;
