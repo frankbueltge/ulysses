@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The Time Scale of Interest: find every quotation of data/decl.json in the copies fetched for the first state, and
-with the word 2 those of data/decl2.json in the copies fetched for the second.
+with the word 2 or 3 those of data/decl2.json or data/decl3.json in the copies fetched for the second and the check.
 
-Usage: python3 -I found.py <dir with the fetched copies> [2]
-The copies are third-party documents and are not committed. data/found.json (found2.json) records, for each quotation, the page of
+Usage: python3 -I found.py <dir with the fetched copies> [2|3]
+The copies are third-party documents and are not committed. data/found.json (found2.json, found3.json) records, for each quotation, the page of
 the PDF it stands on, and for each copy its size and sha256. A quotation must stand in its copy word for word, after
 white space, ligatures, quote marks, dashes and a PDF's line-end hyphens are normalised. Two documents refuse a direct
 download and were read through a text extractor; for these the copy holds the passages read (kind "excerpt").

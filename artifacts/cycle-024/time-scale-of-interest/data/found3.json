@@ -1,0 +1,218 @@
+{
+ "read_on": "2026-12-31",
+ "docs": {
+  "SYR14": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/site/assets/uploads/2019/01/SYRAR5-Glossary_en.pdf",
+   "sha256": "5dae96bc44f4ca8cf52d4871c6e3f7c0a19bc7ecdb804d23d2c7c0ec8526a685",
+   "bytes": 162046,
+   "pages": 18
+  },
+  "SR15G": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SR15_AnnexI.pdf",
+   "sha256": "5c4bdae72fcb61cbe9dca8b852e77260522d9f016c642382cfe3fff5b54fbfb3",
+   "bytes": 426885,
+   "pages": 24
+  },
+  "SRLG": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/4/2022/11/SRCCL_Annex-I-Glossary.pdf",
+   "sha256": "efd4fe13082b174f1da78afb5fd7045b0a2e33fbc5b1919845abd13350bcf071",
+   "bytes": 451022,
+   "pages": 30
+  },
+  "WG3G": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf",
+   "sha256": "9184041f6eca9d4421a44993d902c2582afcece93d846a0b207d86eed9a19641",
+   "bytes": 272992,
+   "pages": 30
+  },
+  "SYR23": {
+   "kind": "pdf",
+   "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_AnnexesIndex.pdf",
+   "sha256": "f3db36bcb77aa94925682712dd3a8deaacc1c7b58ba26acd67e5acd6c4f76af9",
+   "bytes": 353815,
+   "pages": 53
+  },
+  "GMD": {
+   "kind": "pdf",
+   "url": "https://data.gmob.ca/dataset/af847e41-6c09-4032-b6ba-89b2ee7b7c7a/resource/8fc2ff15-7298-4905-b5c9-216c5c3b049d/download/2010-10-giant-mine-remediation-project-developers-assessment-report-diand-gnwt.pdf",
+   "sha256": "b63f5d5f2ccce4d7842a89ab10fe05740ff1e4d3720a9a04c2c7663b4cf0e211",
+   "bytes": 9567215,
+   "pages": 769
+  },
+  "GMB": {
+   "kind": "pdf",
+   "url": "https://data.gmob.ca/dataset/566d93dd-3d1c-4dd0-bf87-4943750728a5/resource/cb616b6d-6890-429d-9fb8-fb8eb18fa734/download/2013-06-20-report-of-environmental-assessment-and-reasons-for-decisions-giant-mine-remediation-p.pdf",
+   "sha256": "ef244becbaeb3362933a7f32635fb26705e71515f7aec0025820d3d5321e9d0f",
+   "bytes": 4326803,
+   "pages": 245
+  },
+  "SIE25": {
+   "kind": "pdf",
+   "url": "https://doi.org/10.3389/fsci.2025.1527393",
+   "sha256": "fe7c9bee18e715d90dc35af80b18a4b3b58173bcc60546efd30dcd3ae91bf531",
+   "bytes": 4100805,
+   "pages": 32
+  },
+  "WED26": {
+   "kind": "pdf",
+   "url": "https://tc.copernicus.org/articles/20/2035/2026/tc-20-2035-2026.pdf",
+   "sha256": "a16190da80c6ecb75ba7f83d14eb88298c230c47845f7271589fe93c91b4476a",
+   "bytes": 12278272,
+   "pages": 18
+  },
+  "MG23": {
+   "kind": "excerpt",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10435059/",
+   "sha256": "f5b9290904b73c8749497a9bb2b27edc904441a1f113247c80beac57a5eca67b",
+   "bytes": 14099,
+   "pages": null
+  },
+  "GTP25": {
+   "kind": "pdf",
+   "url": "https://global-tipping-points.org/download/1418/",
+   "sha256": "947297c20a95f3c4c372d802ff887256777a4cfa400ed31d0f3c8fbdc77ca89b",
+   "bytes": 26750040,
+   "pages": 379
+  },
+  "BUR82": {
+   "kind": "pdf",
+   "url": "https://pubs.aina.ucalgary.ca/cpc/CPC4-3.pdf",
+   "sha256": "1c2b7a4e8e0d084877a63c7a81f834b6deab96c723455ea2e7305ecc76599d6c",
+   "bytes": 563241,
+   "pages": 9
+  },
+  "GMM": {
+   "kind": "pdf",
+   "url": "https://reviewboard.ca/sites/default/files/project_document/EA0809-001_Final_decision_letter_from_AANDC_Minister_to_MVRB_Chairperson.PDF",
+   "sha256": "b2ff584af793fa424f2479793b8bdf09727871ecf137bcc24fc0f33deeaca989",
+   "bytes": 340853,
+   "pages": 10
+  }
+ },
+ "quotes": [
+  {
+   "where": "mgr",
+   "doc": "MG23",
+   "q": "it is human beings who devise the rules"
+  },
+  {
+   "where": "ski",
+   "doc": "GTP25",
+   "q": "ski resort operators and other stakeholders have locally deployed geotextiles on glaciers to increase surface albedo and reduce surface melt",
+   "page": 283
+  },
+  {
+   "where": "flip",
+   "doc": "BUR82",
+   "q": "on the verge of self-drainage by natural shore-line erosion",
+   "page": 1
+  },
+  {
+   "where": "g14",
+   "doc": "SYR14",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state",
+   "page": 13
+  },
+  {
+   "where": "g14i",
+   "doc": "SYR14",
+   "q": "the time scale of interest is centennial to millennial",
+   "page": 13
+  },
+  {
+   "where": "g18",
+   "doc": "SR15G",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state",
+   "page": 14
+  },
+  {
+   "where": "g19l",
+   "doc": "SRLG",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state",
+   "page": 16
+  },
+  {
+   "where": "g22",
+   "doc": "WG3G",
+   "q": "due to natural processes takes substantially longer than the time scale of interest",
+   "page": 16
+  },
+  {
+   "where": "g23",
+   "doc": "SYR23",
+   "q": "due to natural processes takes substantially longer than the time scale of interest",
+   "page": 9
+  },
+  {
+   "where": "gm1",
+   "doc": "GMD",
+   "q": "permafrost in the arsenic storage areas was receding",
+   "page": 131
+  },
+  {
+   "where": "gm2",
+   "doc": "GMD",
+   "q": "to blow cold air through the chamber or stope during the winter prior to first use to re-establish the permafrost",
+   "page": 132
+  },
+  {
+   "where": "gm3",
+   "doc": "GMD",
+   "q": "used widely in Alaska, northern Canada and Russia to stabilize permafrost below buildings and roadways",
+   "page": 251
+  },
+  {
+   "where": "gm4",
+   "doc": "GMD",
+   "q": "along the trans-Alaska pipeline where there are approximately 124,300 thermosyphons",
+   "page": 251
+  },
+  {
+   "where": "gm5",
+   "doc": "GMB",
+   "q": "237 000 tonnes of a hazardous substance",
+   "page": 36
+  },
+  {
+   "where": "gm6",
+   "doc": "GMB",
+   "q": "The Project is proposed to continue in perpetuity",
+   "page": 22
+  },
+  {
+   "where": "gm7",
+   "doc": "GMB",
+   "q": "the Project will proceed only as an interim solution, for a maximum of 100 years",
+   "page": 82
+  },
+  {
+   "where": "gm8",
+   "doc": "GMB",
+   "q": "But for the federal government, “forever” means ten years",
+   "page": 47
+  },
+  {
+   "where": "si1",
+   "doc": "SIE25",
+   "q": "the planned lifetime of the curtains being 25 years",
+   "page": 9
+  },
+  {
+   "where": "si2",
+   "doc": "SIE25",
+   "q": "sea ice cover at its current extent for the next ∼60 years",
+   "page": 12
+  },
+  {
+   "where": "we9",
+   "doc": "WED26",
+   "q": "Low stand durations of ca. 300-9000 years, and residual ice thicknesses of up to 15 m can explain our data",
+   "page": 14
+  }
+ ],
+ "missing": []
+}

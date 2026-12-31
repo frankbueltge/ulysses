@@ -372,13 +372,13 @@ function buildFigure() {
   group("How long is human? And what stands in for it");
   for (const h of D.human) { const s = source(h.doc, h.id); if (h.read) s.append(`; the bar is our reading, ${h.read}`); row(h.of[0].toUpperCase() + h.of.slice(1), h.say, s, h.years, "h"); }
   group("How long until it is back?");
-  for (const b of D.back) row(b.what, b.say, source(b.doc, b.id), b.years, "b" + (b.open ? " open" : ""), b);
+  for (const b of D.back) { const s = source(b.doc, b.id); if (b.note) s.append(`; ${b.note}`); row(b.what, b.say, s, b.years, "b" + (b.open ? " open" : ""), b); }
   const reck = (t) => el("span", "src", t);
   row("The height of this ice, told in snow", null, reck(`reckoned here, not counted above: ${about(FULL).slice(6)} years of today’s snow, ${about(W.snow.years_full_cold).slice(6)} of the last ice age’s`), [FULL, W.snow.years_full_cold], "b", { years: [FULL, W.snow.years_full_cold], open: false }, false);
   group("And what is “it”? One bank of frozen ground, three answers");
   row("‘Permafrost’, as the word is defined", "remains at or below 0°C for at least two consecutive years", source("AR6G", "pf21"), [2, 2], "b", { years: [2, 2], open: false }, false);
   row(`Frost right through the thawed ground, ${G.lake_m} metres`, "within a decade following drainage", source("ONE11", "one3"), [G.met, G.shut], "b", { years: [G.met, G.shut], open: false }, false);
-  row("The height of the bank", null, reck(`reckoned here: ${about(G.years_full).slice(6)} years at its best pace, ${num(G.years_was)} as it was`), [G.years_full, G.years_was], "b", { years: [G.years_full, G.years_was], open: false }, false);
+  row("The height of the bank", null, reck(`reckoned here: ${about(G.years_full).slice(6)} years at its faster pace, ${num(G.years_was)} as it was`), [G.years_full, G.years_was], "b", { years: [G.years_full, G.years_was], open: false }, false);
   group("What no interest brings back", false);
   for (const g of D.forgood) {
     const own = g.id === "f3";
@@ -430,7 +430,7 @@ function buildRest() {
   for (const a of document.querySelectorAll("a[data-doc]")) a.href = docs[a.dataset.doc].url;
   const put = (id, t) => { $(id).textContent = t; };
   put("p2", page.h2); put("p6", page.h6); put("p9", page.b10); put("p7", page.b7); put("fw", W.field.west); put("fg", W.field.greenland); put("fwr", W.field.west_range.join(" to ")); put("fgr", W.field.greenland_range.join(" to "));
-  put("srcOld", `Glossary of 2013, p. ${page.cl13}, and in the same sense 2019, p. ${page.cl19}`); put("srcNew", `Glossary of 2021, p. ${page.rule21}`); put("yrs", num(W.core.years)); put("lowm", num(W.lowest.metres)); put("lowy", num(W.lowest.years)); put("lown", num(W.lowest.metres / SNOW));
+  put("srcOld", `Glossary of 2013, p. ${page.cl13}; in the same sense 2014, 2018 and twice in 2019`); put("srcNew", `Glossary of 2021, p. ${page.rule21}; word for word again 2022 and 2023`); put("yrs", num(W.core.years)); put("lowm", num(W.lowest.metres)); put("lowy", num(W.lowest.years)); put("lown", num(W.lowest.metres / SNOW));
   put("full1", num(FULL)); put("full2", num(W.snow.years_full_cold)); put("bed", num(Math.round(-W.core.bed_m / 100) * 100)); put("nq", num(C.quotes));
   for (const [k, d] of Object.entries(docs).sort((a, b) => a[1].year - b[1].year)) { const li = el("li"), a = el("a", "", d.name); a.href = d.url; li.append(a, `, ${d.year}`); $("srcs").append(li); }
 }
@@ -445,20 +445,29 @@ const phrase = (q, bits) => {                              // the sentence, with
   out.push(q.slice(at)); return out;
 };
 function buildWall() {
-  const C = N.count, put = (id, t) => { $(id).textContent = t; };
-  put("n259", num(C.sentences)); put("n221", num(C.texts)); put("nRuns", num(C.runs)); put("nBack", num(C.back)); put("nBoth", num(C.both)); put("nAsks", num(C.asks)); put("nRest", num(C.neither - C.asks)); put("nLoss", num(C.kinds.loss)); put("nLossRuns", num(C.loss_runs)); put("nLossBack", num(C.loss_back));
+  const C = N.count, put = (id, t) => { $(id).textContent = t; }, three = (k) => [3, 2, 1].map((n) => C.at_least[n][k]); let need = 3;
+  put("n259", num(C.sentences)); put("n221", num(C.texts)); put("stayAll", three("back")[0]); put("stayTwo", three("back")[1]); put("stayOne", three("back")[2]); put("goAll", three("runs")[0]); put("goTwo", three("runs")[1]); put("goOne", three("runs")[2]); put("askAll", three("asks")[0]); put("askTwo", three("asks")[1]); put("askOne", three("asks")[2]);
+  put("ourBack", C.first.back); put("keptBack", C.kept.back); put("ourRuns", C.first.runs); put("keptRuns", C.kept.runs); put("moved", C.kind_moved);
   const show = (r, b) => {
     for (const x of $("wall").querySelectorAll("button")) { x.setAttribute("aria-pressed", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
     let q = r.q; const k = q.toLowerCase().indexOf("irrevers");  // a long passage is cut around the word, at a space
     if (q.length > 420) { let a = Math.max(0, k - 210), z = Math.min(q.length, k + 210); while (a > 0 && q[a - 1] !== " ") a--; while (z < q.length && q[z] !== " ") z++; q = (a ? "… " : "") + q.slice(a, z) + (z < r.q.length ? " …" : ""); }
     const p = el("p"), s = el("p", "src"), a = el("a", "", r.title.length > 130 ? r.title.slice(0, 126).replace(/\s\S*$/, "") + " …" : r.title); a.href = r.doi || `https://openalex.org/${r.id.split(".")[0]}`;
-    p.append("“", ...phrase(q, [[r.called, ""], [r.runs, "go"], [r.back, "no"], [r.asks, "ask"]]), "”"); s.append(a, r.year ? `, ${r.year}` : ""); $("one").replaceChildren(p, s);
+    const [go, no, ask] = r.votes, say = [[no, "it does not come back"], [go, "it goes on by itself"], [ask, "it is only asked, or denied"]].filter(([n]) => n).map(([n, t]) => `${t}: ${n} of 3 readers`);
+    p.append("“", ...phrase(q, [[r.called, ""], [r.runs, "go"], [r.back, "no"], [r.asks, "ask"]]), "”"); s.append(a, `${r.year ? `, ${r.year}` : ""}`, el("span", "votes", say.length ? say.join("; ") : "Neither sense, by all three readers")); $("one").replaceChildren(p, s);
   };
   const rows = N.rows.map((r, i) => ({ r, i })).sort((a, b) => (a.r.year || 9999) - (b.r.year || 9999) || a.i - b.i), of = new Map();
   for (const [kind, name] of KINDS) {
     $("wall").append(el("h3", "", `${name}: ${C.kinds[kind]}`)); const p = el("p"); $("wall").append(p);
-    for (const { r } of rows) if (r.kind === kind) { const b = el("button", [r.runs && "go", r.back && "no", r.asks && "ask"].filter(Boolean).join(" "), r.called); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `${r.called}, ${r.year || "no year"}${r.runs ? ", runs on" : ""}${r.back ? ", does not come back" : ""}${r.asks ? ", only asked or denied" : ""}`); b.onclick = () => show(r, b); of.set(r.id, [r, b]); p.append(b, " "); }
+    for (const { r } of rows) if (r.kind === kind) { const b = el("button", "", r.called); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.onclick = () => show(r, b); of.set(r.id, [r, b]); p.append(b, " "); }
   }
+  const paint = () => {                                      // a word has its full colour when enough readers say so, and a dotted line when fewer do
+    for (const [r, b] of of.values()) { const [go, no, ask] = r.votes, c = (n, k) => (n >= need ? k : n ? `few ${k}few` : ""); b.className = [c(no, "no"), c(go, "go"), ask >= need && "ask"].filter(Boolean).join(" "); b.setAttribute("aria-label", `${r.called}, ${r.year || "no year"}${no >= need ? ", does not come back" : ""}${go >= need ? ", goes on by itself" : ""}${ask >= need ? ", only asked or denied" : ""}`); }
+    for (const b of $("need").children) b.setAttribute("aria-pressed", String(+b.dataset.n === need));
+    const n = C.at_least[need]; $("needT").replaceChildren(el("b", "no", `${n.back} say that it does not come back`), ", ", el("b", "go", `${n.runs} that it goes on by itself`), `, ${n.both} of them both. ${n.asks} only ask or deny. ${n.rest} say neither.`);
+  };
+  for (const [n, t] of [[1, "one"], [2, "two"], [3, "all three"]]) { const b = el("button", "", t); b.type = "button"; b.dataset.n = n; b.setAttribute("aria-label", `Colour a word when ${t} of three readers ${n === 1 ? "says" : "say"} so`); b.onclick = () => { need = n; paint(); }; $("need").append(b); }
+  paint();
   const pig = N.rows.find((r) => r.q.startsWith("The irreversible phase ended")), first = N.rows.find((r) => r.back.startsWith("does not re-advance"));
   $("wall").addEventListener("keydown", (e) => {              // one stop for the tabulator, the arrows go from word to word
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], all = [...$("wall").querySelectorAll("button")], i = all.indexOf(e.target); if (!step || i < 0) return;

@@ -22,7 +22,7 @@
  },
  "back": [
   {"id": "b8", "doc": "AR64", "what": "The ice of West Antarctica", "years": [20, 9000], "open": true, "say": "irreversible for decades to millennia", "q": "Irreversible for decades to millennia"},
-  {"id": "b9", "doc": "ICCI26", "what": "An Antarctic ice sheet whose shelves are gone", "years": [200, 9000], "open": false, "say": "will take centuries to millennia to reverse", "q": "ocean heat uptake in the absence of sea ice will take centuries to millennia to reverse", "printed": "ocean heat uptake in the absence of sea ice 251 will take centuries to millennia to reverse"},
+  {"id": "b9", "withdrawn": "2026-12-31: these words are about the heat in the sea, and about the unsettling of an ice sheet, not about an ice sheet being back", "doc": "ICCI26", "what": "An Antarctic ice sheet whose shelves are gone", "years": [200, 9000], "open": false, "say": "will take centuries to millennia to reverse", "q": "ocean heat uptake in the absence of sea ice will take centuries to millennia to reverse", "printed": "ocean heat uptake in the absence of sea ice 251 will take centuries to millennia to reverse"},
   {"id": "b10", "doc": "AR69", "what": "The melting of both ice sheets, if it goes on to 2100", "years": [2000, 9000], "open": false, "say": "it will take thousands of years to reverse that melting", "q": "it will take thousands of years to reverse that melting"}
  ],
  "extra": [

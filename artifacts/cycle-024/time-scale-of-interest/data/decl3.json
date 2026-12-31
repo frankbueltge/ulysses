@@ -1,0 +1,208 @@
+{
+ "read_on": "2026-12-31",
+ "what": "The sources opened for the check, state 3: the other five glossaries that define the word, a mine that keeps its ground frozen, an assessment of plans to hold polar ice, and one page more of a source of state 1.",
+ "docs": {
+  "SYR14": {
+   "file": "g_AR5SYR.pdf",
+   "kind": "pdf",
+   "name": "Climate panel, Fifth Report, synthesis, glossary",
+   "year": 2014,
+   "url": "https://www.ipcc.ch/site/assets/uploads/2019/01/SYRAR5-Glossary_en.pdf"
+  },
+  "SR15G": {
+   "file": "g_SR15.pdf",
+   "kind": "pdf",
+   "name": "Climate panel, report on 1.5 degrees, glossary",
+   "year": 2018,
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SR15_AnnexI.pdf"
+  },
+  "SRLG": {
+   "file": "g_SRCCL.pdf",
+   "kind": "pdf",
+   "name": "Climate panel, report on land, glossary",
+   "year": 2019,
+   "url": "https://www.ipcc.ch/site/assets/uploads/sites/4/2022/11/SRCCL_Annex-I-Glossary.pdf"
+  },
+  "WG3G": {
+   "file": "g_WG3.pdf",
+   "kind": "pdf",
+   "name": "Climate panel, Sixth Report, third part, glossary",
+   "year": 2022,
+   "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+  },
+  "SYR23": {
+   "file": "g_SYR.pdf",
+   "kind": "pdf",
+   "name": "Climate panel, Sixth Report, synthesis, glossary",
+   "year": 2023,
+   "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_AnnexesIndex.pdf"
+  },
+  "GMD": {
+   "file": "gm_dar.pdf",
+   "kind": "pdf",
+   "name": "Giant Mine, the developer’s assessment report",
+   "year": 2010,
+   "url": "https://data.gmob.ca/dataset/af847e41-6c09-4032-b6ba-89b2ee7b7c7a/resource/8fc2ff15-7298-4905-b5c9-216c5c3b049d/download/2010-10-giant-mine-remediation-project-developers-assessment-report-diand-gnwt.pdf"
+  },
+  "GMB": {
+   "file": "gm_ea.pdf",
+   "kind": "pdf",
+   "name": "Giant Mine, the review board’s report",
+   "year": 2013,
+   "url": "https://data.gmob.ca/dataset/566d93dd-3d1c-4dd0-bf87-4943750728a5/resource/cb616b6d-6890-429d-9fb8-fb8eb18fa734/download/2013-06-20-report-of-environmental-assessment-and-reasons-for-decisions-giant-mine-remediation-p.pdf"
+  },
+  "SIE25": {
+   "file": "sieg25.pdf",
+   "kind": "pdf",
+   "name": "Siegert and co-authors, plans to hold polar ice, Frontiers in Science",
+   "year": 2025,
+   "url": "https://doi.org/10.3389/fsci.2025.1527393"
+  },
+  "WED26": {
+   "file": "weddell.pdf",
+   "kind": "pdf",
+   "name": "Weddell Sea, cosmogenic nuclides in rock under the ice, The Cryosphere",
+   "year": 2026,
+   "url": "https://tc.copernicus.org/articles/20/2035/2026/tc-20-2035-2026.pdf"
+  },
+  "MG23": {
+   "file": "mcgee.excerpt.txt",
+   "kind": "excerpt",
+   "name": "McGee and Gardiner, Neurology",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10435059/"
+  },
+  "GTP25": {
+   "file": "gtp2025.pdf",
+   "kind": "pdf",
+   "name": "Global Tipping Points Report",
+   "year": 2025,
+   "url": "https://global-tipping-points.org/download/1418/"
+  },
+  "BUR82": {
+   "file": "cpc4.pdf",
+   "kind": "pdf",
+   "name": "Burgess and co-authors, the drained lake Illisarvik after two years",
+   "year": 1982,
+   "url": "https://pubs.aina.ucalgary.ca/cpc/CPC4-3.pdf"
+  },
+  "GMM": {
+   "file": "gm_final.pdf",
+   "kind": "pdf",
+   "name": "Giant Mine, the minister’s decision, a scan",
+   "year": 2014,
+   "url": "https://reviewboard.ca/sites/default/files/project_document/EA0809-001_Final_decision_letter_from_AANDC_Minister_to_MVRB_Chairperson.PDF"
+  }
+ },
+ "withdrawn_docs": {
+  "ICCIW": "the sentence it stood for is struck: the passage kept says nothing of thawed ground, and the page no longer answers",
+  "RAY51": "the paragraph it stood for made room for the correction",
+  "IGA14": "the paragraph it stood for made room for the correction"
+ },
+ "extra": [
+  {
+   "id": "mgr",
+   "doc": "MG23",
+   "q": "it is human beings who devise the rules"
+  },
+  {
+   "id": "ski",
+   "doc": "GTP25",
+   "q": "ski resort operators and other stakeholders have locally deployed geotextiles on glaciers to increase surface albedo and reduce surface melt"
+  },
+  {
+   "id": "flip",
+   "doc": "BUR82",
+   "q": "on the verge of self-drainage by natural shore-line erosion"
+  },
+  {
+   "id": "g14",
+   "doc": "SYR14",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state"
+  },
+  {
+   "id": "g14i",
+   "doc": "SYR14",
+   "q": "the time scale of interest is centennial to millennial"
+  },
+  {
+   "id": "g18",
+   "doc": "SR15G",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state"
+  },
+  {
+   "id": "g19l",
+   "doc": "SRLG",
+   "q": "due to natural processes is substantially longer than the time it takes for the system to reach this perturbed state"
+  },
+  {
+   "id": "g22",
+   "doc": "WG3G",
+   "q": "due to natural processes takes substantially longer than the time scale of interest"
+  },
+  {
+   "id": "g23",
+   "doc": "SYR23",
+   "q": "due to natural processes takes substantially longer than the time scale of interest"
+  },
+  {
+   "id": "gm1",
+   "doc": "GMD",
+   "q": "permafrost in the arsenic storage areas was receding"
+  },
+  {
+   "id": "gm2",
+   "doc": "GMD",
+   "q": "to blow cold air through the chamber or stope during the winter prior to first use to re-establish the permafrost"
+  },
+  {
+   "id": "gm3",
+   "doc": "GMD",
+   "q": "used widely in Alaska, northern Canada and Russia to stabilize permafrost below buildings and roadways"
+  },
+  {
+   "id": "gm4",
+   "doc": "GMD",
+   "q": "along the trans-Alaska pipeline where there are approximately 124,300 thermosyphons"
+  },
+  {
+   "id": "gm5",
+   "doc": "GMB",
+   "q": "237 000 tonnes of a hazardous substance"
+  },
+  {
+   "id": "gm6",
+   "doc": "GMB",
+   "q": "The Project is proposed to continue in perpetuity"
+  },
+  {
+   "id": "gm7",
+   "doc": "GMB",
+   "q": "the Project will proceed only as an interim solution, for a maximum of 100 years"
+  },
+  {
+   "id": "gm8",
+   "doc": "GMB",
+   "q": "But for the federal government, “forever” means ten years"
+  },
+  {
+   "id": "si1",
+   "doc": "SIE25",
+   "q": "the planned lifetime of the curtains being 25 years"
+  },
+  {
+   "id": "si2",
+   "doc": "SIE25",
+   "q": "sea ice cover at its current extent for the next ∼60 years"
+  },
+  {
+   "id": "we9",
+   "doc": "WED26",
+   "q": "Low stand durations of ca. 300-9000 years, and residual ice thicknesses of up to 15 m can explain our data"
+  }
+ ],
+ "notes": {
+  "gm7": "The minister’s letter of 11 August 2014 (GMM) adopts the board’s recommendation, changes the wording of eight measures, of which the first is not one, and accepts all others “with original wording”. It is a scan and was read by eye; no script can find a quotation in it.",
+  "glossaries": "Seventeen glossaries of the panel were opened, 2001 to 2023. Eight have an entry for the word: the first part and the synthesis of the Fifth Report (2013, 2014), the reports on 1.5 degrees (2018), on land and on ocean and ice (2019), the first and third part and the synthesis of the Sixth (2021, 2022, 2023). Nine have none: the first part of the Third Report (2001), all three parts and the synthesis of the Fourth (2007), the report on extremes (2012), the second and third part of the Fifth (2014), the second part of the Sixth (2022)."
+ }
+}

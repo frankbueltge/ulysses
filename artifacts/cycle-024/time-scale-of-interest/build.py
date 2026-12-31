@@ -16,7 +16,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / "data/decl.json").read_text())
 FOUND = json.loads((HERE / "data/found.json").read_text())
-D2, FOUND2 = (json.loads((HERE / f"data/{n}2.json").read_text()) for n in ("decl", "found"))
+D2, FOUND2, D3, FOUND3 = (json.loads((HERE / f"data/{n}{k}.json").read_text()) for k in (2, 3) for n in ("decl", "found"))
+for d in (D, D2):                                          # what the check took back stays declared, and is left out here
+    d["back"] = [b for b in d["back"] if "withdrawn" not in b]
 FIELD = json.loads((HERE / "data/field115.json").read_text())
 
 rows = []
@@ -73,7 +75,7 @@ may = {"now": AT, "year": YEAR, "pace": PACE[0], "sheets": [
     {"what": "West Antarctica", "range": [1, 3], "careful": 0.5, "until": leave(3)},
     {"what": "Greenland", "range": [0.8, 3.4], "central": 1.5, "until": leave(3.4)}]}
 said = D["said"]
-page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"]}
+page = {q["where"]: q.get("page") for q in FOUND["quotes"] + FOUND2["quotes"] + FOUND3["quotes"]}
 W = {
     "core": {"length_m": LEN, "oldest_years_before_1950": OLDEST, "years": round(OLDEST - rows[0][1] + 1), "profile": profile,
              "bed_m": round(SURFACE - LEN - UNDRILLED, 3), "worst_age_error": round(worst, 4)},
@@ -89,13 +91,13 @@ W = {
         "loses": sum(1 for s in said if s["whom"] and s["whom"].get("loses")),
         "panel21": sum(1 for s in said if D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
         "panel21_years": sum(1 for s in said if s["years"] and D["docs"][s["doc"]]["name"].startswith("Climate panel, Sixth")),
-        "quotes": len(FOUND["quotes"]) + len(FOUND2["quotes"]),
+        "quotes": sum(len(f["quotes"]) for f in (FOUND, FOUND2, FOUND3)),
     },
     "field": FIELD, "ground": ground, "may": may,
 }
-assert not FOUND["missing"] + FOUND2["missing"], FOUND["missing"] + FOUND2["missing"]
+assert not FOUND["missing"] + FOUND2["missing"] + FOUND3["missing"]
 (HERE / "data/work.json").write_text(json.dumps(W, indent=1, ensure_ascii=False) + "\n")
-DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in {**D["docs"], **D2["docs"]}.items()}
+DOCS = {k: {"name": d["name"], "year": d["year"], "url": d["url"]} for k, d in {**D["docs"], **D2["docs"], **D3["docs"]}.items() if k not in D3["withdrawn_docs"]}
 back = sorted(D["back"] + D2["back"], key=lambda b: b["years"])
 P = {"W": W, "D": {**{k: D[k] for k in ("human", "forgood", "said")}, "back": back}, "docs": DOCS, "page": page}
 (HERE / "data/data.js").write_text("window.TSI=" + json.dumps(P, ensure_ascii=False, separators=(",", ":")) + ";\n")
