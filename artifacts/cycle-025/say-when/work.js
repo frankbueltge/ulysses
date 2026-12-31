@@ -26,7 +26,7 @@ function say(kind) {
   $('#said').textContent = kind === 'not' ? 'You say: height does not decide it.'
     : state.line === 0 ? 'You say: whatever stands there. Then the wood was back.'
       : `You say: at ${fmt(state.line, state.line % 1 ? 1 : 0)} metres. By your line the young wood ${back ? 'was back' : 'was not back yet'}.`;
-  $('#told').textContent = 'By July 2020 it had been cleared, and the map of that year calls it pasture. The count of lost forest has no entry for that.';
+  $('#told').textContent = 'By July 2020 it had been cleared, and the map of that year calls it pasture. The official count of lost forest has no entry for that.';
   you();
 }
 $('#when').addEventListener('click', () => say('when'));
@@ -165,6 +165,7 @@ const Qt = D.quotes, st = D.stand, link = k => `<a href="${Qt[k].url}">${Qt[k].w
 const WHO = [
   ['The count of lost forest', 'whether it was ever cleared', `INPE’s PRODES keeps an ${say2('inpe_primary')}. A place that has been in it stays in it.`, 'lost', 'lost'],
   ['The map of what stands on lost ground', 'the pictures of one year', `TerraClass calls it secondary forest where places ${say2('terraclass')}.`, 'secondary forest', 'pasture'],
+  ['The yearly map of a network', 'what the years before were', `MapBiomas keeps the line that the official count lacks. Among its classes are ${say2('mapbiomas_loss')}. The rule, not its map at this place, which we could not open.`, 'secondary vegetation', 'lost a second time'],
   ['Brazil’s new count of recovery', 'whether the law protects it', `${say2('mma')}. The count began on 11 December 2026.`, 'only if protected; we do not know', 'no'],
   ['The United Nations’ definition of forest', 'height, cover, use', `${say2('fao')}, and no farming. All ${st.blocks} half-hectares that we could lay out inside the wood pass by height and cover. What the land is used for, a laser cannot see.`, 'forest, if not farmed', 'not forest'],
   ['The European Union', 'one day, 31 December 2020', `It asks whether a product was ${say2('eu')}. What grew back before is not a question.`, 'not asked', 'cleared before the day: not asked'],
@@ -173,7 +174,7 @@ const WHO = [
   ['The study behind “recovers less well”', 'how fast a cell of the satellite gets over a dry spell', `It leaves out ${say2('boulton_out')}. This strip has pasture in it.`, 'not asked', 'not asked'],
   ['The Mandate of Puyo', 'whose territory it is, and who follows up', `It asks for the repair and restoration of territories, and names no height and no year.`, 'left open: not ours to fill in', 'left open'],
 ];
-const SRC = ['inpe_primary', 'terraclass', 'mma', 'fao', 'eu', 'jrc', 'poorter', 'boulton_out', 'puyo_restore'];
+const SRC = ['inpe_primary', 'terraclass', 'mapbiomas_loss', 'mma', 'fao', 'eu', 'jrc', 'poorter', 'boulton_out', 'puyo_restore'];
 $('#who').innerHTML = `<li class="h sans"><span>Who</span><span>In their words</span><span>The wood on the day of the flight</span><span>The same ground, 2024</span></li><li class="you" id="you"></li>` +
   WHO.map((r, i) => `<li><p><b>${r[0]}</b><span class="s sans">looks at ${r[1]}</span><span class="s sans">${link(SRC[i])}</span></p><p>${r[2]}</p><p class="v" data-h="On the day of the flight">${r[3]}</p><p class="v" data-h="The same ground, 2024">${r[4]}</p></li>`).join('');
 function you() {
@@ -183,6 +184,6 @@ function you() {
 const seen = new Set(); $('#srcs').innerHTML = Object.values(Qt).filter(q => q.url && !seen.has(q.url) && seen.add(q.url)).map(q => `<li><a href="${q.url}">${q.who.replace(/^the same.*$/, 'the same')}</a>, read on 31 December 2026</li>`).join('');
 
 readLine(); you(); caption();
-const still = () => { stage.style.backgroundImage = 'url(img/scene.jpg)'; canvas.hidden = true; $('#where').textContent = 'A still picture: this browser cannot draw the points.'; stage.dataset.drawn = 'still'; $('#views').hidden = true; sc = null; };
+const still = () => { stage.style.backgroundImage = 'url(img/scene.jpg)'; canvas.hidden = true; $('#where').textContent = 'A still picture: this browser cannot draw the points.'; stage.dataset.drawn = 'still'; document.querySelectorAll('#views,#along,label[for=along],#day').forEach(e => { e.style.display = 'none'; }); sc = null; };
 start().catch(still); canvas.addEventListener('webglcontextlost', still);
 Promise.all([['laser', window.STRIP.laser], ['count', window.STRIP.count], ...years.map(y => [y, window.STRIP.maps[y]])].map(async ([k, s]) => { ras[k] = await load(s); })).then(() => { paint(); tell(+$('#place').value); $('#ribs').dataset.drawn = '1'; let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { paint(); tell(+$('#place').value); }, 150); }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', paint); });

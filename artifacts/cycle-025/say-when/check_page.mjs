@@ -26,10 +26,10 @@ for (const width of [1100, 390]) {
   for (const [k, t] of await page.$$eval("[data-p]", e => e.map(x => [x.dataset.p, x.textContent]))) eq(t, Math.round(get(k) * 100) + " %", at + k);
   for (const [k, t, l] of await page.$$eval("[data-q]", e => e.map(x => [x.dataset.q, x.textContent, x.lang || "en"]))) { eq(t, Q[k].text, at + k); eq(l, Q[k].lang, at + k + " language"); ok(Q[k].found, k + " was found in its source"); if (Q[k].lang !== "en") ok(await page.$(`[data-e="${k}"]`), at + k + " has its translation"); }
   for (const [k, t] of await page.$$eval("[data-e]", e => e.map(x => [x.dataset.e, x.textContent]))) eq(t, Q[k].en, at + k + " translation");
-  const who = await T("#who"), all = Object.entries(Q).filter(([, q]) => q.text); for (const k of ["inpe_primary", "terraclass", "mma", "fao", "eu", "jrc", "poorter", "boulton_out"]) ok(who.includes(Q[k].text), at + "table quotes " + k);
+  const who = await T("#who"), all = Object.entries(Q).filter(([, q]) => q.text); for (const k of ["inpe_primary", "terraclass", "mapbiomas_loss", "mma", "fao", "eu", "jrc", "poorter", "boulton_out"]) ok(who.includes(Q[k].text), at + "table quotes " + k);
   ok(all.every(([, q]) => q.found && q.url.startsWith("https://")), "every passage found, with an address");
   const body = await T("body"); for (const [k, q] of all) ok(body.includes(flat(q.text)), at + k + " is on the page"); ok(!/undefined|NaN|\/Users\//.test(body), at + "no holes in the text");
-  eq((await page.$$("#who li")).length, 11, at + "nine rules, the visitor, the head");
+  eq((await page.$$("#who li")).length, 12, at + "ten rules, the visitor, the head");
   // a second reckoning from what is served
   const S = await page.evaluate(() => { const c = ras.count, st = step, H = st * st / 1e4, m = y => ras[y], sum = f => { let k = 0; for (let i = 0; i < c.a.length; i++) if (f(i)) k++; return k * H; }; const o = { flown: sum(i => c.a[i]), old: sum(i => c.a[i] === 2), late: sum(i => c.a[i] === 3), gone: sum(i => c.a[i] === 2 && m(2018).a[i] === 2 && m(2024).a[i] === 3), tall: sum(i => c.a[i] === 2 && ras.laser.a[i] > 26) }; for (const y of years) o[y] = sum(i => c.a[i] === 2 && m(y).a[i] === 2); return o; });
   near(S.flown, D.strip.ha, 22, at + "hectares measured"); near(S.old, D.count.by_2007 + D.count.later["2008"], 12, at + "hectares in the first book"); near(S.late, D.count.after_flight, 1.2, at + "hectares added since"); near(S.gone, D.gone_2024.ha, 3, at + "hectares lost again"); ok(S.gone > 4 * S.late, at + "lost again is more than four times what was added");

@@ -673,7 +673,7 @@
    "read": "2026-12-31"
   },
   "inpe_primary": {
-   "who": "the same document, answer 1",
+   "who": "INPE, the use of PRODES data, answer 1, March 2026",
    "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
    "lang": "pt",
    "text": "inventário de perda de floresta primária",
@@ -813,6 +813,33 @@
    "lang": "en",
    "text": "the proportion of total forest loss accounted for by secondary forests rose from (37 ± 3)% in 2000 to (72 ± 5)% in 2014",
    "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "inpe_base": {
+   "who": "INPE, the use of PRODES data, answer 7, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "lang": "pt",
+   "text": "Esses dados servem de base para acordos setoriais",
+   "en": "These data serve as the basis for agreements of whole trades",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "mapbiomas_loss": {
+   "who": "MapBiomas, Collection 10, appendix on deforestation and secondary vegetation, 2025",
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
+   "lang": "en",
+   "text": "Secondary Vegetation, Loss of Primary Vegetation, Loss of Secondary Vegetation and Regrowth",
+   "en": "",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "mapbiomas_mean": {
+   "who": "MapBiomas, fact sheet on the Amazon, September 2025",
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/09/Factsheet-Amazonia_C10_15.09.pdf",
+   "lang": "pt",
+   "text": "Perda média de veg. secundária: 237 mil ha/ano",
+   "en": "mean loss of secondary vegetation: 237 thousand hectares a year",
    "found": true,
    "read": "2026-12-31"
   },

@@ -5,8 +5,8 @@
  "cycle": 25,
  "programme_step": 5,
  "status": "State 1 of 4",
- "medium": "Web page drawn by script in WebGL and on canvas, no library: two kilometres of forest in Rondônia as 742,981 echoes of an airborne laser, seen from above, from over the old trees and as a slice to scale; a line of mist that the visitor lifts until they would say that a wood above it is a forest again; the same ground with what the map of 2024 shows as pasture taken away. Below, four satellite pictures, fourteen kilometres as two public books have them in nine years, nine rules beside the visitor's, and an essay. build.py computes it, found.py finds every quotation, check_page.mjs moves the controls and reads the page back at 1100 and 390 px.",
- "summary": "When is a forest back? A laser flew over fourteen kilometres of Rondônia between 2016 and 2018. 440.2 of the strip's 726.7 hectares stood in Brazil's count of lost forest, cleared by 2007, and on two thirds of that ground something taller than five metres stood again. The visitor lifts a line of mist and says when it is a forest. One of the woods, 56.0 hectares, was cleared between July 2019 and July 2020. Another public map, by the same institute with a second one, saw 306.1 hectares of forest again in 2018 and 91.9 of them as pasture or fields by 2024. The count of lost forest has no line for that: what has been entered stays, so a forest can be lost there only once. Nine rules are put to the same wood, from the United Nations' to the Mandate of the Indigenous peoples at Puyo, whose line is left open. The essay takes from linguistics the two senses of again and proposes that a forest is back when it can be lost again: when those who wrote off the first one would write down the loss of the second. One strip, chosen by us: it shows how two books treat a place, not how often it happens. Trees returning on a pasture say little about a forest that dies back. Nobody who lives there was asked.",
+ "medium": "Web page drawn by script in WebGL and on canvas, no library: two kilometres of forest in Rondônia as 742,981 echoes of an airborne laser, seen from above, from over the old trees and as a slice to scale; a line of mist that the visitor lifts until they would say that a wood above it is a forest again; the same ground with what the map of 2024 shows as pasture taken away. Below, four satellite pictures, fourteen kilometres as two public books have them in nine years, ten rules beside the visitor's, and an essay. build.py computes it, found.py finds every quotation, check_page.mjs moves the controls and reads the page back at 1100 and 390 px.",
+ "summary": "When is a forest back? A laser flew over fourteen kilometres of Rondônia between 2016 and 2018. 440.2 of the strip's 726.7 hectares stood in Brazil's count of lost forest, cleared by 2007, and on two thirds of that ground something taller than five metres stood again. The visitor lifts a line of mist and says when it is a forest. One of the woods, 56.0 hectares, was cleared between July 2019 and July 2020. Another public map, by the same institute with a second one, saw 306.1 hectares of forest again in 2018 and 91.9 of them as pasture or fields by 2024. The official count has no line for that: what has been entered stays, so a forest can be lost there only once. A network's yearly map, MapBiomas, does keep such a line; agreements and banks go by the official one. Ten rules are put to the same wood, from the United Nations' to the Mandate of the Indigenous peoples at Puyo, whose line is left open. The essay takes from linguistics the two senses of again and proposes that a forest is back when it can be lost again: when those who wrote off the first one would write down the loss of the second. One strip, chosen by us: it shows how two books treat a place, not how often it happens. Trees returning on a pasture say little about a forest that dies back. Nobody who lives there was asked.",
  "builds_on": [
   {
    "what": "The Field, study 119, Does It Come Back (cycle 025, state 1), and its question: by the published rule the Amazon came back once, from 1996 to 2002, and nobody called it that; what was missing?",
@@ -63,6 +63,18 @@
    "what": "Regulation (EU) 2023/1115 on products free of deforestation"
   },
   {
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
+   "what": "MapBiomas, Collection 10, appendix on deforestation and secondary vegetation (2025)"
+  },
+  {
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/09/Factsheet-Amazonia_C10_15.09.pdf",
+   "what": "MapBiomas, fact sheet on the Amazon (Portuguese, September 2025)"
+  },
+  {
+   "url": "https://www.terraclass.gov.br/acuracia-amz",
+   "what": "TerraClass, accuracy of the maps of 2020, 2022 and 2024"
+  },
+  {
    "url": "https://doi.org/10.1126/sciadv.abe1603",
    "what": "Vancutsem and co-authors, the long-term map of the moist tropical forests, Science Advances (2021)"
   },
@@ -108,7 +120,7 @@
   "work.js": "the scene, the visitor’s line, the ribbons and the table",
   "data/work.json": "what build.py computes: hectares, heights, the two books, the young wood",
   "data/data.js": "the same for the page, with the passages",
-  "data/quotes.json": "the nineteen passages, their languages, our translations, where each was found and the sha256 of the copy read",
+  "data/quotes.json": "the twenty-two passages, their languages, our translations, where each was found and the sha256 of the copy read",
   "data/points.js": "the echoes of the scene and the ground under them",
   "data/strip.js": "the strip as pictures of 4 m: laser, count (CC BY-SA 4.0, after PRODES) and nine maps",
   "img/": "four satellite pictures and a still of the scene for browsers that cannot draw it",
