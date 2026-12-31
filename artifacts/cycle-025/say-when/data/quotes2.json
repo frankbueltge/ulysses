@@ -147,6 +147,34 @@
    "found": true,
    "read": "2026-12-31"
   },
+  "traced": {
+   "who": "INPE, the use of PRODES data, section 5.1, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "na primeira década os mapas foram gerados empregando imagens em papel fotográfico. Os polígonos de supressão eram delimitados visualmente em papel vegetal sobre as imagens",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "printed_scale": {
+   "who": "INPE, the use of PRODES data, section 5.1, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "O mapeamento teve início com imagens impressas, em escala de 1:250.000",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "not_revised": {
+   "who": "INPE, the use of PRODES data, quick guide, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "Dados que não serão revisados pelo Canal de atendimento",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "not_revised_2007": {
+   "who": "INPE, the use of PRODES data, quick guide, under the same heading, March 2026",
+   "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
+   "rests_on": "O mesmo se aplica aos polígonos das bases: Máscara de desmatamento acumulado até 2007 (para a Amazônia)",
+   "found": true,
+   "read": "2026-12-31"
+  },
   "yearly_begins": {
    "who": "MapBiomas, Collection 10, appendix, 2025",
    "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
