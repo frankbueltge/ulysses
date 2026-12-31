@@ -9,29 +9,11 @@
    "found": true,
    "read": "2026-12-31"
   },
-  "const": {
-   "who": "Constitution of the State of Rondônia, 1989, article 264",
-   "url": "https://www.al.ro.leg.br/downloads/constituicao-do-estado-de-rondonia",
-   "lang": "pt",
-   "text": "a Estrada de Ferro Madeira-Mamoré com todo o seu acervo",
-   "en": "the Madeira-Mamoré railway with all that belongs to it",
-   "found": true,
-   "read": "2026-12-31"
-  },
   "mb_primary": {
    "who": "MapBiomas, Collection 10, appendix on deforestation and secondary vegetation, 2025",
    "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
    "lang": "en",
    "text": "any natural vegetation mapped at the beginning of the input time series is regarded as Primary Vegetation",
-   "en": "",
-   "found": true,
-   "read": "2026-12-31"
-  },
-  "jrc_old": {
-   "who": "Vancutsem and others, Science Advances, 2021",
-   "url": "https://doi.org/10.1126/sciadv.abe1603",
-   "lang": "en",
-   "text": "our map baseline of undisturbed forests may include old secondary forests",
    "en": "",
    "found": true,
    "read": "2026-12-31"
@@ -45,21 +27,12 @@
    "found": true,
    "read": "2026-12-31"
   },
-  "eu_rush": {
-   "who": "Regulation (EU) 2023/1115, recital 46",
-   "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
-   "lang": "en",
-   "text": "in order to prevent an anticipated acceleration of activities leading to deforestation and forest degradation",
-   "en": "",
-   "found": true,
-   "read": "2026-12-31"
-  },
-  "wmo": {
-   "who": "World Meteorological Organization, climatological normals",
-   "url": "https://community.wmo.int/en/activity-areas/climate-services/climate-products-and-initiatives/wmo-climatological-normals",
-   "lang": "en",
-   "text": "the period from 1961 to 1990 has been retained as a standard reference period for long-term climate change assessments",
-   "en": "",
+  "later": {
+   "who": "National Commission for the Recovery of Native Vegetation, minutes of 29 October 2025",
+   "url": "https://www.gov.br/mma/pt-br/composicao/sbio/dflo/comissao-nacional-para-recuperacao-da-vegetacao-nativa-conaveg/ata-ii-reuniao-extraordinaria-conaveg-29-10-2025.pdf",
+   "lang": "pt",
+   "text": "os indicadores de recuperação efetiva e permanência serão discutidos pela Conaveg em 2026 para uma segunda versão do sistema",
+   "en": "the indicators of effective recovery and of permanence will be discussed by the commission in 2026 for a second version of the system",
    "found": true,
    "read": "2026-12-31"
   },
@@ -111,24 +84,10 @@
    "found": true,
    "read": "2026-12-31"
   },
-  "suit_filed": {
-   "who": "Federal Public Prosecutor’s Office in Rondônia, 4 November 2025",
-   "url": "https://www.mpf.mp.br/o-mpf/unidades/pr-ro/noticias/mpf-requer-que-estado-de-rondonia-conclua-tombamento-definitivo-da-estrada-de-ferro-madeira-mamore",
-   "rests_on": "A ação civil pública, ajuizada em 28 de outubro",
-   "found": true,
-   "read": "2026-12-31"
-  },
   "peoples": {
    "who": "M. Soares da Silva and J. da Costa Silva, Geographia Opportuno Tempore, 2024",
    "url": "https://doi.org/10.5433/got.2024.v10.49878",
    "rests_on": "como os Karitiana, Kawahib e Karipuna –, perdendo territórios ancestrais",
-   "found": true,
-   "read": "2026-12-31"
-  },
-  "opened": {
-   "who": "M. Soares da Silva and J. da Costa Silva, Geographia Opportuno Tempore, 2024",
-   "url": "https://doi.org/10.5433/got.2024.v10.49878",
-   "rests_on": "Em 1912, no dia 1 de agosto, quando a EFMM inaugurou",
    "found": true,
    "read": "2026-12-31"
   },
@@ -153,10 +112,31 @@
    "found": true,
    "read": "2026-12-31"
   },
-  "prosecutors": {
-   "who": "Federal Public Prosecutor’s Office in Rondônia, 4 November 2025",
-   "url": "https://www.mpf.mp.br/o-mpf/unidades/pr-ro/noticias/mpf-requer-que-estado-de-rondonia-conclua-tombamento-definitivo-da-estrada-de-ferro-madeira-mamore",
-   "rests_on": "garantir o tombamento definitivo, a proteção e a conservação dos 366 km de trilhos, estações e demais acervos",
+  "first_version": {
+   "who": "Ministry of the Environment and Climate Change of Brazil, 11 December 2026",
+   "url": "https://www.gov.br/mma/pt-br/noticias/brasil-tem-8-3-milhoes-de-hectares-em-processo-de-recuperacao-da-vegetacao-nativa",
+   "rests_on": "lançado em sua primeira versão na cerimônia desta sexta-feira",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "draws_on_the_second_book": {
+   "who": "Ministry of the Environment and Climate Change of Brazil, 11 December 2026",
+   "url": "https://www.gov.br/mma/pt-br/noticias/brasil-tem-8-3-milhoes-de-hectares-em-processo-de-recuperacao-da-vegetacao-nativa",
+   "rests_on": "Os dados do TerraClass também subsidiam o monitoramento da recuperação da vegetação nativa pelo",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "aim": {
+   "who": "Ministry of the Environment and Climate Change of Brazil, 11 December 2026",
+   "url": "https://www.gov.br/mma/pt-br/noticias/brasil-tem-8-3-milhoes-de-hectares-em-processo-de-recuperacao-da-vegetacao-nativa",
+   "rests_on": "meta de recuperar 12 milhões de hectares até 2030",
+   "found": true,
+   "read": "2026-12-31"
+  },
+  "worked_from_the_second_book": {
+   "who": "Wang and others, Nature Sustainability, 2020, accepted manuscript",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/156696/",
+   "rests_on": "TERRACLASS, we computed the areas of secondary and primary forest cleared annually",
    "found": true,
    "read": "2026-12-31"
   },
@@ -171,20 +151,6 @@
    "who": "MapBiomas, Collection 10, appendix, 2025",
    "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf",
    "rests_on": "The time series (1985-2024) was used as input data",
-   "found": true,
-   "read": "2026-12-31"
-  },
-  "moist_begins": {
-   "who": "Vancutsem and others, 2021",
-   "url": "https://doi.org/10.1126/sciadv.abe1603",
-   "rests_on": "is c. 1982 for Brazil",
-   "found": true,
-   "read": "2026-12-31"
-  },
-  "normal_moves": {
-   "who": "World Meteorological Organization",
-   "url": "https://community.wmo.int/en/activity-areas/climate-services/climate-products-and-initiatives/wmo-climatological-normals",
-   "rests_on": "the most-recent 30-year period finishing in a year ending with 0",
    "found": true,
    "read": "2026-12-31"
   }

@@ -1,8 +1,8 @@
 """Every passage the page quotes, looked up word for word in the text it comes from.
 
 Usage: python -I found.py <folder with the downloaded texts>    (writes data/quotes.json; the texts are not in the repository)
-Eight passages of the first state are no longer quoted and have left this list; those of the second state are in found2.py.
-A passage that is not found stops the script. Line breaks, end-of-line hyphens and repeated spaces are ignored; nothing else is.
+Ten passages of the first state are no longer quoted and have left this list; those of the second state are in found2.py.
+A passage that is not found stops the script. A text that is not in the folder leaves the finding of an earlier run as it was, and is named. Line breaks, end-of-line hyphens and repeated spaces are ignored; nothing else is.
 """
 import sys, re, html, json, os
 RAW = sys.argv[1].rstrip('/') + '/'; OUT = os.path.dirname(os.path.abspath(__file__)) + '/data/quotes.json'; READ = '2026-12-31'
@@ -28,12 +28,8 @@ Q = {
    'Land spanning more than 0.5 hectares with trees higher than 5 meters and a canopy cover of more than 10 percent, or trees able to reach these thresholds in situ', ''),
  'eu': ('eudr.xhtml', 'en', 'Regulation (EU) 2023/1115, article 2 (13)', 'https://eur-lex.europa.eu/eli/reg/2023/1115/oj',
    'produced on land that has not been subject to deforestation after 31 December, 2020', ''),
- 'jrc': ('tmf.xml', 'en', 'Vancutsem and others, Science Advances, 2021', 'https://doi.org/10.1126/sciadv.abe1603',
-   'tree cover regrowth (visible for at least 3 years) after a full removal of tree cover that has remained without regrowing trees for at least 2.5 years', ''),
  'poorter': ('poorter.txt', 'en', 'Poorter and others, Science, 2021', 'https://doi.org/10.1126/science.abh3629',
    'Recovery to 90% of old-growth values is fastest for soil (<1 decade) and plant functioning (<2.5 decades), intermediate for structure and species diversity (2.5 to 6 decades), and slowest for biomass and species composition (>12 decades)', ''),
- 'boulton_out': ('boulton.html', 'en', 'Boulton, Lenton and Boers, Nature Climate Change, 2022', 'https://doi.org/10.1038/s41558-022-01287-8',
-   'grid cells that have any human land use in them', ''),
  'puyo_restore': ('puyo.txt', 'es', 'Mandate of the Indigenous Peoples and Nations in Puyuk, 16 and 17 August 2026', 'https://www.repam.net/es/wp-content/uploads/2026/08/Mandato-de-los-Pueblos-y-Naciones-Indigenas-en-Puyuk-2026.pdf',
    'garantizar la reparación y restauración integral de nuestros territorios cuando han sido dañados o afectados', 'to guarantee the repair and full restoration of our territories when they have been damaged or affected'),
  'stechow_state': ('again_zas51.txt', 'en', 'Arnim von Stechow, ZAS Papers in Linguistics 17, 2000', 'https://doi.org/10.21248/zaspil.17.2000.51',
@@ -45,10 +41,11 @@ Q = {
  'mapbiomas_loss': ('mb_atbd.txt', 'en', 'MapBiomas, Collection 10, appendix on deforestation and secondary vegetation, 2025', 'https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/08/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection10-v1.pdf',
    'Secondary Vegetation, Loss of Primary Vegetation, Loss of Secondary Vegetation and Regrowth', ''),
 }
-out, bad = {}, []
+out, bad, kept = {}, [], []; before = json.load(open(OUT)) if os.path.exists(OUT) else {}
 for k, (f, lang, who, url, orig, en) in Q.items():
+    if not os.path.exists(RAW + f) and before.get(k, {}).get('text') == orig: out[k] = before[k]; kept.append(k); continue
     ok = flat(orig) in text(f)
     if not ok: bad.append(k)
     out[k] = {'who': who, 'url': url, 'lang': lang, 'text': orig, 'en': en, 'found': ok, 'read': READ}
-json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1); print(len(Q), 'passages,', len(bad), 'not found', bad)
+json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1); print(len(Q), 'passages,', len(bad), 'not found', bad, '; kept from an earlier reading', kept)
 sys.exit(1 if bad else 0)

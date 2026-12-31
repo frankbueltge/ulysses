@@ -1,8 +1,8 @@
-"""Say When, second state: what stood on the strip in each year from 1984 to 2026, read from satellite pictures by one rule,
-and the wood that has grown on an abandoned railway.
+"""Say When, second state: what stood on the strip in each year from 1984 to 2026, read from satellite pictures by one rule;
+what the second book calls forest again although no picture shows it gone; and the wood that has grown on an abandoned railway.
 
 Usage: python -I before.py <raw folder>     (after build.py and before_fetch.py; writes data/before.js, data/before.json, img/before-*.jpg)
-Needs numpy, scipy, laspy[lazrs], pyproj, Pillow, affine.
+Needs numpy, scipy, laspy[lazrs], pyproj, Pillow, affine, rasterio.
 
 The rule. A place looks like the old forest in a picture if it sends back less than 1.3 times the short-wave infrared of the old
 forest in the same picture, is no less green than that forest by more than 0.12 of the vegetation index, and is no darker in the
@@ -16,7 +16,8 @@ import numpy as np, laspy
 from affine import Affine
 from PIL import Image
 from pyproj import Transformer
-from scipy.ndimage import distance_transform_edt as edt, map_coordinates, grey_opening, gaussian_filter, minimum_filter, median_filter
+from rasterio.features import shapes
+from scipy.ndimage import distance_transform_edt as edt, label, map_coordinates, grey_opening, gaussian_filter, minimum_filter, median_filter
 pc = lambda v: f'{100 * v:.0f} %'
 RAW = sys.argv[1].rstrip('/') + '/'; OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 TH = (1.2, 1.25, 1.3, 1.35, 1.4); MAIN = 1.3; WIN = (2600, 4600); r1 = lambda x, n=1: round(float(x), n)
@@ -74,13 +75,36 @@ Z = np.load(RAW + 'mb/ybyra.npz'); lon, lat = Transformer.from_crs(31980, 4326, 
 own = lambda t: [[e[fl].sum() * HA for e in q] for q in every[years.index(t)]]
 def since(a, b=2026): d = [p[h] - q[h] for h in range(len(TH)) for p in own(b) for q in own(a)]; return {'from': r1(min(d)), 'to': r1(max(d)), 'middle': r1(np.median([p[2] - q[2] for p in own(b) for q in own(a)]))}
 tc = lambda t: (fl & ((M[t] == 1) | (M[t] == 2))).sum() * HA
+later = D['count']['later']; alone = -r1(sum(v for t, v in later.items() if int(t) > 2008))                             # forest never counted as cleared: what the first book has taken off since either day
 yearly = lambda t: ((fl & (cnt == 1)) | (fl & (cnt == 3) & (t < 2020)) | (fl & (cnt == 2) & (yb('extent', t) > 0))).sum() * HA
-signs = {'own': {t: since(t) for t in (1984, 2008, 2018)}, 'second_book_2024': {t: r1(tc(2024) - tc(t)) for t in (2008, 2018)}, 'count_and_yearly_map_2024': {t: r1(yearly(2024) - yearly(t)) for t in (2008, 2018)}}
+signs = {'own': {t: since(t) for t in (1984, 2008, 2018)}, 'second_book_2024': {t: r1(tc(2024) - tc(t)) for t in (2008, 2018)}, 'count_and_yearly_map_2024': {t: r1(yearly(2024) - yearly(t)) for t in (2008, 2018)}, 'never_felled_alone': {2008: alone, 2018: alone}}
 again = {t: r1((yb('extent', t)[stand] > 0).mean(), 3) for t in range(2010, 2025)}
 ever = np.any([yb('extent', t) > 0 for t in range(1986, 2025)], 0)
 third = {'wood_share_forest_again': again, 'wood_first_year_over_half': min(t for t in again if again[t] > .5), 'wood_age_2018': int(np.median(yb('age', 2018)[stand])),
          'wood_lost_again': {t: ha(stand & (yb('loss', t) > 0)) for t in (2018, 2019, 2020)}, 'old_ground_lost_again_2019_to_2024': r1(sum((((cnt == 2) & (yb('loss', t) > 0)).sum() * HA) for t in range(2019, 2025))),
          'patch_never_forest_again': r1((~ever)[patch].mean(), 3)}
+
+# 5b called back without having been gone. The place is picked by the books alone: the largest piece that the first calls lost and the
+# second forest again in all nine maps, while the yearly map finds no regrowth on it. Then the pictures are asked.
+early = [n for n, y_ in enumerate(years) if y_ < 2008]
+def kept(h):      # no open ground in any year before 2008, at threshold number h
+    V = np.array([np.mean([e[h] for e in q], 0) >= .5 for q in every]); K = V.copy()
+    for n in range(1, len(V) - 1): K[n] = np.where((V[n] != V[n - 1]) & (V[n] != V[n + 1]), V[n - 1], V[n])
+    return K[early].all(0)
+lab, _ = label((cnt == 2) & np.all([M[t] == 2 for t in M], 0) & ~ever); wood = lab == np.bincount(lab.ravel())[1:].argmax() + 1; mid = TH.index(MAIN)
+each = [(float(e[mid][wood].mean()), years[n], i) for n in early for i, e in enumerate(every[n])]; least = min(each); K = [kept(h) for h in range(len(TH))]; called = (cnt == 2) & (M[2008] == 2)
+old = np.load(f"{RAW}landsat/{SC['oldest']}.npz"); inv72 = ~Affine(*old['T']); to72 = Transformer.from_crs(31980, int(old['crs']), always_xy=True).transform
+def red72(m): c, r = inv72 * to72(*place(J[m], I[m])); return old['red'][np.floor(r).astype(int), np.floor(c).astype(int)].astype(float)
+never = {'km': r1(J[wood].mean() / 1000), 'ha': ha(wood), 'box': [round(float(v)) for v in (J[wood].min(), J[wood].max(), I[wood].min(), I[wood].max())], 'pictures': len(each), 'least': pc(least[0]), 'least_year': least[1], 'no_year_open': pc(K[mid][wood].mean()), 'median': med(wood),
+         'red_1972_against_old_forest': r1(red72(wood).mean() / red72(ref).mean(), 3), 'called_2008': ha(called), 'kept_2008': ha(called & K[mid]), 'kept_low': ha(called & K[0]), 'kept_high': ha(called & K[-1]), 'kept_median': med(called & K[mid]), 'other_median': med(called & ~K[mid]),
+         'kept_within_60_m_of_uncounted_forest': ha(called & K[mid] & (edt(cnt != 1) * k <= 60))}
+def moved(t):     # where a map of the second book fits our reading best
+    best = max((((np.roll(M[t], (b, a), (0, 1)) < 3) == F[years.index(t)])[fl & np.roll(fl & (M[t] > 0) & (M[t] < 4), (b, a), (0, 1))].mean(), a * k, b * k) for a in range(-25, 26, 2) for b in range(-25, 26, 2)); return {'agree': r1(best[0], 3), 'along': best[1], 'across': best[2]}
+fit = {'moved': {t: moved(t) for t in (2008, 2010)}, 'disagree_2008_ha': ha(((M[2008] < 3) != F[years.index(2008)]) & fl & (M[2008] > 0) & (M[2008] < 4))}
+def thin(P, tol):
+    n = P[-1] - P[0]; l = np.hypot(*n); d_ = P - P[0]; d_ = abs(n[0] * d_[:, 1] - n[1] * d_[:, 0]) / l if l else np.hypot(*d_.T); i = d_.argmax()
+    return np.vstack([thin(P[:i + 1], tol)[:-1], thin(P[i:], tol)]) if len(P) > 2 and d_[i] > tol else P[[0, -1]]
+def rings(m, tol=5., least_ha=1.): return [[[round(float(a)), round(float(b))] for a, b in thin(np.array(g['coordinates'][0]) * k, tol)] for g, _ in shapes(m.astype('u1'), mask=m, connectivity=8) if (lambda R: abs(np.sum(R[:-1, 0] * R[1:, 1] - R[1:, 0] * R[:-1, 1])) / 2 * HA)(np.array(g['coordinates'][0])) >= least_ha]
 
 # 6 the railway: its line in the wood, read off the picture of 1985 and found again in the ground
 t = np.radians(-66.); d = np.array([np.cos(t), np.sin(t)]); n_ = np.array([-d[1], d[0]]); p0 = np.array([2914., 480.]) - 4 * n_
@@ -105,12 +129,16 @@ def line(ang, sh, ps=2914., pw=480.):
     return map_coordinates(np.nan_to_num(R), [b[j], a[j]], order=1) if j.sum() >= 200 else None
 tried = [(ang, sh, q.mean(), len(q)) for ang in range(-85, -20) for sh in np.arange(-120, 121, 2.) if (q := line(ang, sh)) is not None]; T_ = np.array(tried); score = T_[:, 2] * np.sqrt(T_[:, 3]); best = score.argmax()
 rest = (abs(T_[:, 0] - T_[best, 0]) > 6) | (abs(T_[:, 1] - T_[best, 1]) > 12)
-bank = {'lines_tried': len(T_), 'best_angle': r1(T_[best, 0]), 'best_shift': r1(T_[best, 1]), 'height_m': r1(T_[best, 2], 2), 'length_m': int(T_[best, 3]), 'next_other_line_m': r1(T_[rest][score[rest].argmax(), 2], 2), 'share_of_the_best_score': r1(score[rest].max() / score[best], 2)}
+def plain_height(a, b):      # the bank over the ground on both sides of it, without the smoothing that takes out the slope
+    t = np.radians(-66); e = np.array([np.cos(t), np.sin(t)]); m = np.array([-e[1], e[0]]); Q = np.arange(-190, 60, 1.)
+    def at(sh): c, r = 2914 + Q * e[0] + (sh - 4) * m[0] - 2560, 480 + Q * e[1] + (sh - 4) * m[1]; return map_coordinates(E, [r, c], order=1).mean()
+    return np.mean([at(x_) for x_ in (-2, 0, 2)]) - np.mean([at(s_ * x_) for s_ in (-1, 1) for x_ in np.arange(a, b, 2.)])
+bank = {'height_without_smoothing_m': [r1(f_([plain_height(a, b) for a, b in ((10, 20), (14, 30), (20, 40))]), 2) for f_ in (min, max)], 'lines_tried': len(T_), 'best_angle': r1(T_[best, 0]), 'best_shift': r1(T_[best, 1]), 'height_m': r1(T_[best, 2], 2), 'length_m': int(T_[best, 3]), 'next_other_line_m': r1(T_[rest][score[rest].argmax(), 2], 2), 'share_of_the_best_score': r1(score[rest].max() / score[best], 2)}
 prof = []
 for sh in range(-100, 101, 4):
     q = line(-66, sh - 4); aa, ll = off(*np.meshgrid(np.arange(nx)[2560:3060] + .5, np.arange(ny) + .5)) if sh == -100 else (aa, ll); m = (abs(aa - sh) < 4) & (ll > -190) & (ll < 60); h = H[:, 2560:3060][m]; h = h[h >= -.5]
     prof.append([sh, None if q is None else r1(q.mean(), 3), r1(np.median(h)), int(len(h))])
-rail = {'ha': ha(patch), 'box': [round(float(v)) for v in (J[patch].min(), J[patch].max(), I[patch].min(), I[patch].max())], 'median': med(patch), 'median_never_entered_beside': D['beside']['median'], 'shares': shares(patch), 'contrast': contrast, 'plain_until': plain, 'hidden_from': hidden, 'bank': bank, 'profile': prof, 'lane_ha': ha(lane),
+rail = {'ha': ha(patch), 'box': [round(float(v)) for v in (J[patch].min(), J[patch].max(), I[patch].min(), I[patch].max())], 'median': med(patch), 'median_never_entered_beside': D['beside']['median'], 'shares': shares(patch), 'contrast': contrast, 'plain_until': plain, 'hidden_from': hidden, 'bank': bank, 'profile': prof, 'lane_ha': ha(lane), 'open_1985_ha': ha(patch & ~F[years.index(1985)]),
         'second_book_maps_forest_again': int(sum((M[t][patch] == 2).all() for t in M)), 'front_ground_lost': r1(((cnt == 2) & (J >= WIN[0]) & (J < 2950)).sum() / (fl & (J >= WIN[0]) & (J < 2950)).sum(), 3)}
 
 # 7 two pictures: 1972 wide, 1985 near. Colour is how much the ground sends back against the old forest: dark as the forest, pale as open ground
@@ -126,9 +154,18 @@ near = [i for i in SC['years']['1985']]; a, b = np.meshgrid(np.arange(2480, 3380
 for i in near:
     p = np.load(f'{RAW}landsat/{i}.npz'); to = Transformer.from_crs(31980, int(p['crs']), always_xy=True).transform; inv = ~Affine(*p['T']); sw = p['swir16'].astype(float) * 2.75e-5 - .2; c, r = inv * to(X, Y); cc, rr = inv * to(*place(J[ref], I[ref])); acc = acc + map_coordinates(sw, [r - .5, c - .5], order=1) / sw[np.floor(rr).astype(int), np.floor(cc).astype(int)].mean()
 save(tint(acc / len(near), .88, 1.9), 'before-1985')
+# the wood at kilometre 6.9: the oldest picture, then of the first year, of the worst and of the last before 2008 the one that speaks most against a forest, then the laser
+fs, fw = never['km'] * 1000 - 800, 366 - 600; a, b = np.meshgrid(np.arange(fs, fs + 1600, 4.), np.arange(fw + 1200, fw, -4.)); X, Y = place(a, b); frames = []
+c, r = inv72 * to72(X, Y); save(tint(map_coordinates(median_filter(old['red'].astype(float), 3), [r - .5, c - .5], order=1) / red72(ref).mean(), 1.0, 1.75), 'wood-1972'); frames.append([1972, str(old['day'])])
+for t in (years[0], least[1], 2007):
+    i = SC['years'][str(t)][min(q for q in each if q[1] == t)[2]]; p = np.load(f'{RAW}landsat/{i}.npz'); to_ = Transformer.from_crs(31980, int(p['crs']), always_xy=True).transform; inv_ = ~Affine(*p['T']); sw = p['swir16'].astype(float) * 2.75e-5 - .2; c, r = inv_ * to_(X, Y); cc, rr = inv_ * to_(*place(J[ref], I[ref]))
+    save(tint(map_coordinates(sw, [r - .5, c - .5], order=1) / sw[np.floor(rr).astype(int), np.floor(cc).astype(int)].mean(), .88, 1.9), f'wood-{t}'); frames.append([t, str(p['day']), pc(min(q for q in each if q[1] == t)[0])])
+ii, jj = np.floor(b).astype(int), np.floor(a).astype(int); g = (ii >= 0) & (ii < ny) & (jj >= 0) & (jj < nx); h = np.full(a.shape, -1.); Hm = -minimum_filter(-H, 3); h[g] = Hm[ii[g], jj[g]]; q = np.clip(h / 40, 0, 1)[..., None]; C3 = np.array([[226, 200, 143], [96, 140, 62], [16, 46, 34]], float)
+save(np.where(h[..., None] < 0, 228, np.where(q < .3, C3[0] + (C3[1] - C3[0]) * q / .3, C3[1] + (C3[2] - C3[1]) * (q - .3) / .7)), 'wood-2018'); frames.append([2018, 'laser'])
+never.update(frames=frames, outline=[[[r1((x_ - fs) / 1600, 4), r1((fw + 1200 - y_) / 1200, 4)] for x_, y_ in R_] for R_ in rings(wood, 6.)], frame_m=[1600, 1200])
 ends = [[r1((p0[0] + t * d[0] - 2480) / 900, 4), r1((733 - p0[1] - t * d[1]) / 733, 4)] for t in (-262, 540)]
 B_ = {'years': years, 'pictures': {t: len(SC['years'][str(t)]) for t in years}, 'days': {str(t): sorted({str(np.load(f'{RAW}landsat/{i}.npz')['day']) for i in SC['years'][str(t)]}) for t in years},
-      'wood': shares(stand), 'rail': rail, 'signs': signs, 'yearly_map': third, 'strip_ha': ha(fl), 'reference_ha': ha(ref), 'agreement_with_second_book': agree, 'spread_within_a_year': {'middle': r1(np.median(inyear), 3), 'most': r1(max(inyear), 3)},
+      'wood': shares(stand), 'ring': rings(stand), 'never': never, 'fit': fit, 'rail': rail, 'signs': signs, 'yearly_map': third, 'strip_ha': ha(fl), 'reference_ha': ha(ref), 'agreement_with_second_book': agree, 'spread_within_a_year': {'middle': r1(np.median(inyear), 3), 'most': r1(max(inyear), 3)},
       'pictures_read': sum(len(q) for q in SC['years'].values()), 'agree_low': pc(min(agree.values())), 'agree_high': pc(max(agree.values())), 'spread_most': round(100 * max(inyear)), 'front_lost': pc(rail['front_ground_lost']),
       'wide': wide, 'line_ends': ends, 'frame': {'epsg': 31980, 'origin': [float(a) for a in o], 'along': [float(a) for a in u], 'across': [float(a) for a in v], 's0': float(s0), 'w0': float(w0)}}
 json.dump(B_, open(OUT + 'data/before.json', 'w'), indent=1); open(OUT + 'data/before.js', 'w').write('window.B=' + json.dumps({**B_, 'gx': gx, 'gy': gy, 'atlas': png(code.reshape(-1, gx))}) + ';\n')
