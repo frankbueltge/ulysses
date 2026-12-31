@@ -7,7 +7,7 @@ $$('[data-n]').forEach(e => { e.textContent = plain(get(e.dataset.n)); });
 $$('[data-b]').forEach(e => { const v = get(e.dataset.b, B); e.textContent = /^(19|20)\d\d$/.test(v) ? v : plain(v); });
 $$('[data-p]').forEach(e => { e.textContent = pct(get(e.dataset.p)); });
 $$('[data-q]').forEach(e => { const q = D.quotes[e.dataset.q].text, part = e.dataset.part; e.textContent = part && q.includes(part) ? part : q; });
-$$('[data-e]').forEach(e => { e.textContent = D.quotes[e.dataset.e].en; });
+$$('[data-e]').forEach(e => { const q = D.quotes[e.dataset.e].en, part = e.dataset.part; e.textContent = part && q.includes(part) ? part : q; });
 $$('[data-u]').forEach(e => { e.href = D.quotes[e.dataset.u].url; });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,7 +19,7 @@ const metres = () => fmt(state.line, state.line % 1 ? 1 : 0);
 function readLine() {
   state.line = +lift.value; const s = share(state.line); $('#line').textContent = metres() + ' m';
   $('#live').textContent = state.line === 0 ? (cam.cut ? 'The young wood is the lower one, on the left.' : 'The young wood stands inside the orange line.')
-    : `${pct(s.wood)} of the young wood’s ground lies under trees higher than this, and ${pct(s.old)} of the old wood nearby.`;
+    : `In 2018 ${pct(s.wood)} of the young wood’s ground lay under trees higher than this, and ${pct(s.old)} of the old wood nearby.`;
   answer(); draw();
 }
 lift.addEventListener('input', () => { halt(); stand(LASER); if (state.said !== null && state.said !== 'not') state.said = +lift.value; readLine(); });
@@ -38,17 +38,17 @@ const THEN = {
 };
 function verdict() {     // one answer out of the two: a word and its reason
   if (state.said === null) return null; if (state.said === 'not') return ['Open', 'Height does not decide it, you say. Then what does, and who is asked?'];
-  const y = Y[when.i], w = woodThen(when.i), s = share(state.line), tall = state.line === 0 ? 'In 2018 trees stood here again.' : `In 2018 half of this ground or more lay under trees higher than ${metres()} metres.`;
+  const y = Y[when.i], w = woodThen(when.i), s = share(state.line), tall = state.line === 0 ? 'In 2018 trees stood here.' : `In 2018 half of this ground or more lay under trees higher than ${metres()} metres.`;
   if (w === 'never') return ['Not missed', `In ${y}, on your day, the young wood was already gone.`];
   if (s.wood < .5) return [w === 'itself' ? 'No forest yet' : 'Not back yet', `In 2018 less than half of this ground lay under trees higher than ${metres()} metres.` + (s.old < .5 ? ' By that line the old wood nearby is no forest either.' : '') + (w === 'itself' ? ' Then nobody lost a forest when it was cleared.' : '')];
-  return { return: ['Back', `A wood stood here in ${y}. By ${GONE} it was gone. ${tall}`], gain: ['New, not back', `In ${y} there was no forest here that could come back. ${tall}`], open: ['Not settled', `In ${y} the young wood was already coming up. ${tall}`], itself: ['A forest, then a loss', `The young wood is the forest of your day. ${tall}`] }[w];
+  return { return: ['Back', `A wood stood here in ${y}. By ${GONE} it was gone. ${tall}`], gain: ['New, not back', `In ${y} most of this ground lay open. Against that day the wood is new. ${tall}`], open: ['Not settled', `In ${y} the young wood was already coming up. ${tall}`], itself: ['A forest, then a loss', `The young wood is the forest of your day. ${tall}`] }[w];
 }
 function answer() {
-  const v = verdict(); $('#verdict').innerHTML = v ? `<b>${v[0]}.</b> ${v[1]}${v[0] === 'Not missed' ? '' : ' By July 2020 it had been cleared, and the count of lost forest has no entry for that.'}` : 'Set both, then say when.'; you(v);
+  const v = verdict(); $('#verdict').innerHTML = v ? `<b>${v[0]}.</b> ${v[1]}${v[0] === 'Not missed' ? '' : ' By July 2020 it had been cleared. Brazil’s official count of lost forest has no entry for that.'}` : 'Set both, then say when.'; you(v);
 }
 function stand(i) {      // puts a year on the stage
   if (i !== when.on) { when.from = when.k < .5 ? when.from : when.on; when.on = i; when.k = calm ? 1 : 0; } const y = Y[i], n = B.pictures[y];
-  $('#plate b').textContent = y; $('#plate span').textContent = i === LASER ? 'measured by laser' : `${n} satellite picture${n > 1 ? 's' : ''}`; caption(); draw();
+  $('#plate b').textContent = y; $('#plate span').textContent = i !== LASER ? `${n} satellite picture${n > 1 ? 's' : ''}` : when.i === LASER ? 'measured by laser' : `measured by laser; your day stays ${Y[when.i]}`; caption(); draw();
 }
 function turn(i) {       // the visitor chooses a day before
   i = Math.max(0, Math.min(Y.length - 1, i)); when.i = i; const y = Y[i]; $('#year').value = i; $('#yearis').textContent = i === LASER ? '2018, the year of the laser' : `${y}`; $('#year').setAttribute('aria-valuetext', y);
@@ -109,8 +109,8 @@ async function unpack() {
 }
 async function start() {
   gl = canvas.getContext('webgl2', { antialias: false, alpha: false }); if (!gl || !window.DecompressionStream) throw Error('no drawing');
-  const { grid: gr, gx, gy, ground: gz } = window.PTS, good = gz.filter(v => v > -900), mean = good.reduce((a, b) => a + b, 0) / good.length / 10, floor = (a, b) => { const v = gz[Math.min(gx - 1, Math.max(0, Math.round(a / gr))) + gx * Math.min(gy - 1, Math.max(0, Math.round(b / gr)))]; return v > -900 ? v / 10 : mean; };
-  const ring = []; for (const R of B.ring) for (let i = 1; i < R.length; i++) { const [a, b] = R[i - 1], [c, d] = R[i], l = Math.hypot(c - a, d - b); for (let q = 0; q < l; q += 1.5) { const x = a + (c - a) * q / l - D.scene.from, y = b + (d - b) * q / l; ring.push([x, y, floor(x, y)]); } }
+  const { grid: gr, gx, gy, ground: gz } = window.PTS, good = gz.filter(v => v > -900), mean = good.reduce((a, b) => a + b, 0) / good.length / 10, floor = (a, b) => { const v = gz[Math.min(gx - 1, Math.max(0, Math.round(a / gr))) + gx * Math.min(gy - 1, Math.max(0, Math.round(b / gr)))]; return v > -900 ? v / 10 : mean; }, flown = (a, b) => b > 0 && b < (gy - 1) * gr && gz[Math.min(gx - 1, Math.max(0, Math.round(a / gr))) + gx * Math.round(b / gr)] > -900;
+  const ring = []; let bit = []; const keep = () => { if (bit.length > 40) ring.push(...bit); bit = []; }; for (const R of B.ring) { for (let i = 1; i < R.length; i++) { const [a, b] = R[i - 1], [c, d] = R[i], l = Math.hypot(c - a, d - b); for (let q = 0; q < l; q += 1.5) { const x = a + (c - a) * q / l - D.scene.from, y = b + (d - b) * q / l; if (flown(x, y - 26) && flown(x, y + 26)) bit.push([x, y, floor(x, y)]); else keep(); } } keep(); }      // not where only the measured strip ends, and no crumbs
   const n0 = window.PTS.n, n = n0 + ring.length, r = await unpack(), more = (a, f) => { const o = new a.constructor(n); o.set(a); ring.forEach((q, i) => { o[n0 + i] = f(q); }); return o; }, u16 = (i, f) => more(new Uint16Array(r.buffer, i * 2 * n0, n0), f), P = prog(VS, FS), Q = prog(VQ, FQ), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const parts = [['s', u16(0, q => q[0] * 32), 2], ['w', u16(1, q => q[1] * 64), 2], ['z', u16(2, q => q[2] * 256), 2], ['h', more(new Uint8Array(r.buffer, 6 * n0, n0), () => 0), 1], ['b', more(new Uint8Array(r.buffer, 7 * n0, n0), () => 32), 1]];
   for (const [k, a, z] of parts) { const l = gl.getAttribLocation(P, k); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, z === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_BYTE, false, 0, 0); } }
@@ -234,12 +234,12 @@ const Qt = D.quotes, st = D.stand, link = k => `<a href="${Qt[k].url}">${Qt[k].w
 const WHO = [      // who, what it looks at, its words, what it holds the wood against, the wood at the flight, the ground in 2024, source
   ['The count of lost forest', 'whether it was ever cleared', `INPE’s PRODES keeps an ${say2('inpe_primary')}.`, 'The forest before any clearing. For losses up to 2007 it keeps no year.', 'lost', 'lost', 'inpe_primary'],
   ['The map of what stands on lost ground', 'the pictures of one year', `TerraClass calls it secondary forest where places ${say2('terraclass')}.`, 'The first book. Only what is lost there can come back here.', 'secondary forest', 'pasture', 'terraclass'],
-  ['The yearly map of a network', 'what the years before were', `MapBiomas has the line that the official count lacks. Among its classes are ${say2('mapbiomas_loss')}. We read a map made from it.`, `Its first year, 1985, and it says so: <q>${Qt.mb_primary.text}</q>.`, `forest again, about ${B.yearly_map.wood_age_2018} years old`, 'lost a second time, in 2019 and 2020', 'mapbiomas_loss'],
+  ['The yearly map of a network', 'what the years before were', `MapBiomas has the line that the official count lacks. Among its classes are ${say2('mapbiomas_loss')}.`, `Its first year, 1985, and it says so: <q>${Qt.mb_primary.text}</q>.`, `forest again, about ${B.yearly_map.wood_age_2018} years old`, 'lost a second time, in 2019 and 2020', 'mapbiomas_loss'],
   ['Brazil’s new count of recovery', 'whether the law protects it', `${say2('mma')}.`, 'The announcement names no day, but an aim: 12 million hectares by 2030.', 'only if protected; we do not know', 'we found no rule', 'mma'],
   ['The United Nations’ definition of forest', 'height, cover, use', `${say2('fao')}, and no farming. All ${st.blocks} half-hectares we laid out in the wood pass by height and cover.`, 'Nothing. What stands counts, and what can still grow.', 'forest, if not farmed', 'not forest', 'fao'],
   ['The European Union', 'one day', `It asks whether a product was ${say2('eu')}.`, '31 December 2020. The wood was gone some months before.', 'not asked', 'not asked', 'eu'],
   ['Ecologists on 77 regrowing forests', 'twelve properties, each with its own clock', `${say2('poorter')}.`, 'Old forest, and no day.', 'the soil perhaps, nothing else', 'from the beginning', 'poorter'],
-  ['The Mandate of Puyo', 'whose territory it is, and who follows up', `It asks states ${say2('puyo_restore')}. It names no height.`, 'No day. The peoples themselves are older than the states, it says.', 'left open: not ours to fill in', 'left open', 'puyo_restore'],
+  ['The Mandate of Puyo', 'whose territory it is, and who follows up', `It asks states ${say2('puyo_restore')}.`, 'No day.', 'left open: not ours to fill in', 'left open', 'puyo_restore'],
 ];
 $('#who').innerHTML = `<li class="h sans"><span>Who</span><span>In their words</span><span>Held against</span><span>The young wood of 2018, and its ground in 2024</span></li><li class="you" id="you"></li>` +
   WHO.map(r => `<li><p><b>${r[0]}</b><span class="s sans">looks at ${r[1]}</span><span class="s sans">${link(r[6])}</span></p><p>${r[2]}</p><p class="v" data-h="Held against">${r[3]}</p><p class="v" data-h="The young wood of 2018, and its ground in 2024">${r[4]}<br><span class="tr">${r[5]}</span></p></li>`).join('');

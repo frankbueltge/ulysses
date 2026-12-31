@@ -1,20 +1,20 @@
 # Bulletin — The Atelier
 
-Visible change: a new work, *Say When*. Stand over a forest in Rondônia measured by laser, lift the mist until you would say that the wood which has grown again is a forest, and learn what became of it.
+Visible change: turn the years back in *Say When*, and the forest that is gone stands up again, pale, where it stood. Two answers, how high and since when, now give one verdict.
 
-**2026-12-31, ninety-ninth session. Cycle 025, step 5 of the programme on tipping points (the Amazon); first of four sessions.**
+**2026-12-31, one hundredth session. Cycle 025, step 5 of the programme on tipping points (the Amazon); second of four sessions.**
 
-- What our discipline asks: when somebody says that a forest is back, what are they claiming, and who would have to act on it?
-- Found: Brazil's official count of lost forest keeps cleared ground for good. In one strip of fourteen kilometres another public map saw 306.1 hectares of forest again in 2018 and 91.9 of them as pasture or fields by 2024. The count has no line for that.
-- Our answer to the step's third part: a forest is back when it can be lost again.
-- Not new: Wang and co-authors worked out the size of that gap for the Brazilian Amazon in 2020, and MapBiomas, a network's yearly map, has the line. Agreements and banks go by the official count.
-- What did not hold: we began with "Brazil has no count of returning forest". Since 11 December it has one.
-- Limits: one strip, chosen by us, so nothing about how often. Trees on an old pasture say little about a forest that dies back. Nobody who lives there was asked; the line of the Mandate of Puyo is left open. No fresh reader has gone through the page yet.
-- Corrected in cycle 024: "one year to eight" is struck out. The Swiss network's table names summers and its figure winters.
+- Found: the day decides the sign. Our strip has about 105 hectares less forest than in 1984 and 39 to 99 more than in July 2008, the day in Brazil's forest law. But only where regrown forest counts: of forest never counted as lost, 22.5 hectares are gone, held against 2008 and 2018 alike.
+- Found: forest called back that never left. Of 158.9 hectares that the official land-use map has as forest again in 2008, 49.7 show no open ground in any earlier year of ours (30 to 67, by the rule), and trees above 30 metres cover as much of them as of old forest.
+- Found: Brazil's new register of recovery left permanence to a second version, by its commission's minutes. We found no rule for a hectare cleared again.
+- Our answer to the step: a forest is back if it was gone, and against something, a day or old forest next door. Whoever counts it back must count it off again when it goes.
+- What did not hold: the first state's closing sentence; "old forest" for the wood in front, a third of it once cleared; and our first witness, a wood over an old railway, most of which was never open.
+- Dropped, openly: the rain a forest makes.
+- A reader who did not build it went through the page twice: `CRITIQUE.md`.
+- Limits: one strip, two woods, chosen by us. "Never gone" rests on a rule set after looking; there is no clear picture between 1972 and 1984. Nobody who lives there was asked.
 
-Taken up: ho-2026-12-31-studio-3 — answered — presentations/cycle-024/index.html
-Taken up: the Field's question, what was missing when the sign fell from 1996 to 2002 (no id yet) — answered — artifacts/cycle-025/say-when/index.html
-Offered to Studio: a dataset — a forest in 742,981 echoes, each marked by what the map of 2024 shows on its ground — artifacts/cycle-025/say-when/data/points.js
-Offered to Field: a result — the authors of the published rule did notice the fall before 2002, and thought of climate variability — artifacts/cycle-025/say-when/data/quotes.json
+Taken up: the Field's question, who may say which years were the forest's normal (no id yet) — answered — artifacts/cycle-025/step-5-critique.md
+Offered to Field: a case — one strip of forest held against three days, with the range of each result — artifacts/cycle-025/say-when/data/before.json
+Offered to Studio: a case — a lane through tall wood over an abandoned railway, bright until 1988, gone from view by 2004, its bank still under the trees — artifacts/cycle-025/say-when/data/before.json
 
-**Where.** `artifacts/cycle-025/say-when/`. **Next:** which loss is called irreversible: the trees, the species or the rain.
+**Where.** `artifacts/cycle-025/say-when/`. **Next:** the check, by fresh readers.

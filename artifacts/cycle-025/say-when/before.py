@@ -1,7 +1,7 @@
 """Say When, second state: what stood on the strip in each year from 1984 to 2026, read from satellite pictures by one rule;
 what the second book calls forest again although no picture shows it gone; and the wood that has grown on an abandoned railway.
 
-Usage: python -I before.py <raw folder>     (after build.py and before_fetch.py; writes data/before.js, data/before.json, img/before-*.jpg)
+Usage: python -I before.py <raw folder>     (after build.py and before_fetch.py; writes data/before.js, data/before.json, img/before-*.jpg, img/wood-*.jpg)
 Needs numpy, scipy, laspy[lazrs], pyproj, Pillow, affine, rasterio.
 
 The rule. A place looks like the old forest in a picture if it sends back less than 1.3 times the short-wave infrared of the old
@@ -18,7 +18,7 @@ from PIL import Image
 from pyproj import Transformer
 from rasterio.features import shapes
 from scipy.ndimage import distance_transform_edt as edt, label, map_coordinates, grey_opening, gaussian_filter, minimum_filter, median_filter
-pc = lambda v: f'{100 * v:.0f} %'
+pc = lambda v: f'{100 * v:.0f} %' if v > .02 else f'{100 * v:.1f} %'
 RAW = sys.argv[1].rstrip('/') + '/'; OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 TH = (1.2, 1.25, 1.3, 1.35, 1.4); MAIN = 1.3; WIN = (2600, 4600); r1 = lambda x, n=1: round(float(x), n)
 D = json.load(open(OUT + 'data/work.json')); SC = json.load(open(OUT + 'data/scenes.json'))
@@ -43,6 +43,8 @@ patch = (cnt == 2) & np.all([M[t] == 2 for t in M], 0) & (J > 2640) & (J < 3280)
 def med(m, p=50):
     a = np.repeat(np.repeat(m, 4, 0), 4, 1); h = H[:a.shape[0], :a.shape[1]]; a = a[:h.shape[0], :h.shape[1]]; return r1(np.percentile(h[a & (h >= -.5)], p))
 beside = (cnt == 1) & (M[2018] == 1) & (J > 1650) & (J < 3000)
+def giants(m, over=30.):                                                                                        # part of the ground under trees higher than that
+    a = np.repeat(np.repeat(m, 4, 0), 4, 1); h = H[:a.shape[0], :a.shape[1]]; h = h[a[:h.shape[0], :h.shape[1]] & (h >= -.5)]; return float((h > over).mean())
 assert abs(med(stand) - D['stand']['median']) < .3 and abs(med(beside) - D['beside']['median']) < .3, (med(stand), med(beside))
 
 # 3 one rule for every picture
@@ -90,14 +92,18 @@ early = [n for n, y_ in enumerate(years) if y_ < 2008]
 def kept(h):      # no open ground in any year before 2008, at threshold number h
     V = np.array([np.mean([e[h] for e in q], 0) >= .5 for q in every]); K = V.copy()
     for n in range(1, len(V) - 1): K[n] = np.where((V[n] != V[n - 1]) & (V[n] != V[n + 1]), V[n - 1], V[n])
-    return K[early].all(0)
+    return K[early].all(0), V[early].all(0)      # a single open year taken for noise, and every year as read
 lab, _ = label((cnt == 2) & np.all([M[t] == 2 for t in M], 0) & ~ever); wood = lab == np.bincount(lab.ravel())[1:].argmax() + 1; mid = TH.index(MAIN)
-each = [(float(e[mid][wood].mean()), years[n], i) for n in early for i, e in enumerate(every[n])]; least = min(each); K = [kept(h) for h in range(len(TH))]; called = (cnt == 2) & (M[2008] == 2)
+each = [(float(e[mid][wood].mean()), years[n], i) for n in early for i, e in enumerate(every[n])]; least = min(each); K, asread = zip(*[kept(h) for h in range(len(TH))]); called = (cnt == 2) & (M[2008] == 2)
 old = np.load(f"{RAW}landsat/{SC['oldest']}.npz"); inv72 = ~Affine(*old['T']); to72 = Transformer.from_crs(31980, int(old['crs']), always_xy=True).transform
 def red72(m): c, r = inv72 * to72(*place(J[m], I[m])); return old['red'][np.floor(r).astype(int), np.floor(c).astype(int)].astype(float)
 never = {'km': r1(J[wood].mean() / 1000), 'ha': ha(wood), 'box': [round(float(v)) for v in (J[wood].min(), J[wood].max(), I[wood].min(), I[wood].max())], 'pictures': len(each), 'least': pc(least[0]), 'least_year': least[1], 'no_year_open': pc(K[mid][wood].mean()), 'median': med(wood),
-         'red_1972_against_old_forest': r1(red72(wood).mean() / red72(ref).mean(), 3), 'called_2008': ha(called), 'kept_2008': ha(called & K[mid]), 'kept_low': ha(called & K[0]), 'kept_high': ha(called & K[-1]), 'kept_median': med(called & K[mid]), 'other_median': med(called & ~K[mid]),
+         'red_1972_against_old_forest': r1(red72(wood).mean() / red72(ref).mean(), 3), 'called_2008': ha(called), 'kept_2008': ha(called & K[mid]), 'kept_low': ha(called & K[0]), 'kept_high': ha(called & K[-1]), 'as_read_2008': ha(called & asread[mid]), 'as_read_low': ha(called & asread[0]), 'as_read_high': ha(called & asread[-1]), 'kept_median': med(called & K[mid]), 'other_median': med(called & ~K[mid]),
          'kept_within_60_m_of_uncounted_forest': ha(called & K[mid] & (edt(cnt != 1) * k <= 60))}
+# No clear picture lies between September 1972 and June 1984. A wood cleared in those years would have grown since then for 35 to 45 years.
+# So the tall trees are asked: how much of the ground they cover here, in old wood, and where the pictures show open ground and a wood ever since.
+run = np.max([np.where(F[n:c18 + 1].all(0), 2019 - years[n], 0) for n in range(c18 + 1)], 0); regrown = fl & (cnt == 2) & (run >= 20) & (run <= 34)      # wood in each of the last 20 to 34 years up to 2018, seen open before; 35 would be never seen open
+never.update(regrown_ha=ha(regrown), **{f'above_{h}': {'here': pc(giants(wood, h)), 'beside': pc(giants(beside, h)), 'regrown': pc(giants(regrown, h)), 'kept': pc(giants(called & K[mid], h)), 'kept_elsewhere': pc(giants(called & K[mid] & ~wood, h)), 'other': pc(giants(called & ~K[mid], h))} for h in (25, 30, 35)})
 def moved(t):     # where a map of the second book fits our reading best
     best = max((((np.roll(M[t], (b, a), (0, 1)) < 3) == F[years.index(t)])[fl & np.roll(fl & (M[t] > 0) & (M[t] < 4), (b, a), (0, 1))].mean(), a * k, b * k) for a in range(-25, 26, 2) for b in range(-25, 26, 2)); return {'agree': r1(best[0], 3), 'along': best[1], 'across': best[2]}
 fit = {'moved': {t: moved(t) for t in (2008, 2010)}, 'disagree_2008_ha': ha(((M[2008] < 3) != F[years.index(2008)]) & fl & (M[2008] > 0) & (M[2008] < 4))}

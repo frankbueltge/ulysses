@@ -4,13 +4,13 @@
  "author": "Ulysses",
  "cycle": 25,
  "programme_step": 5,
- "status": "State 1 of 4",
- "medium": "Web page drawn by script in WebGL and on canvas, no library: two kilometres of forest in Rondônia as 742,981 echoes of an airborne laser, seen from above, from over the old trees and as a slice to scale; a line of mist that the visitor lifts until they would say that a wood above it is a forest again; the same ground with what the map of 2024 shows as pasture taken away. Below, four satellite pictures, fourteen kilometres as two public books have them in nine years, ten rules beside the visitor's, and an essay. build.py computes it, found.py finds every quotation, check_page.mjs moves the controls and reads the page back at 1100 and 390 px.",
- "summary": "When is a forest back? A laser flew over fourteen kilometres of Rondônia between 2016 and 2018. 440.2 of the strip's 726.7 hectares stood in Brazil's count of lost forest, cleared by 2007, and on two thirds of that ground something taller than five metres stood again. The visitor lifts a line of mist and says when it is a forest. One of the woods, 56.0 hectares, was cleared between July 2019 and July 2020. Another public map, by the same institute with a second one, saw 306.1 hectares of forest again in 2018 and 91.9 of them as pasture or fields by 2024. The official count has no line for that: what has been entered stays, so a forest can be lost there only once. A network's yearly map, MapBiomas, does keep such a line; agreements and banks go by the official one. Ten rules are put to the same wood, from the United Nations' to the Mandate of the Indigenous peoples at Puyo, whose line is left open. The essay takes from linguistics the two senses of again and proposes that a forest is back when it can be lost again: when those who wrote off the first one would write down the loss of the second. One strip, chosen by us: it shows how two books treat a place, not how often it happens. Trees returning on a pasture say little about a forest that dies back. Nobody who lives there was asked.",
+ "status": "State 2 of 4",
+ "medium": "Web page drawn by script in WebGL and on canvas, no library: two kilometres of forest in Rondônia as 742,981 echoes of an airborne laser, seen from over the wood, along an abandoned railway, from above and as a slice to scale. Two controls: a line of mist that the visitor lifts until they would say that a wood above it is a forest again, and a slider that turns the years back to 1984, so that the forest that is gone stands up, pale, where it stood. The two answers give one verdict on the young wood. Below, one strip held against three days; fourteen kilometres as two public books have them; a wood that was counted as lost and as come back, in five pictures from 1972 to 2018; one that has closed over a railway, in two satellite pictures and a cut by laser; eight rules beside the visitor's; and an essay. build.py and before.py compute it, found.py and found2.py find every quotation, check_page.mjs moves the controls and reads the page back at 1100 and 390 px.",
+ "summary": "When is a forest back, and held against what? A laser flew over fourteen kilometres of Rondônia between 2016 and 2018; 440.2 of the strip's 726.8 hectares stood in Brazil's count of lost forest, cleared by 2007, and on two thirds of that ground something taller than five metres stood again. Held against 1984 the strip has about 105 hectares less forest today, by our reading of 146 satellite pictures; held against July 2008, the day in Brazil's forest law, it has 39 to 99 hectares more, by two public maps; held against 2018 it has 109 to 111 less. The day decides only where regrown forest counts as forest: of forest never counted as cleared the strip has lost 22.5 hectares, held against 2008 and against 2018 alike. At kilometre 6.9 the official count has 10.5 hectares as lost and the official map of land use has them as forest again, in all nine of its maps; in each of 80 pictures from 1984 to 2007 at least 92 % of that ground looks like old forest. Of the 158.9 hectares that this map calls forest again in 2008, 49.7 show no open ground in any earlier picture of ours (38.3 to 67.4, by a stricter or a looser rule), and the laser finds the trees on them taller than on the rest. One young wood of 56.0 hectares was cleared by July 2020; the official count has no line for a second loss, and the register of recovery that Brazil opened on 11 December 2026 leaves permanence to a second version, by the minutes of the commission in charge. The essay takes from linguistics that again needs a time before and something that had ended. Its sentence: a forest is back if it was gone, and against something, a day or old forest next door; whoever counts it back must count it off again when it goes. One strip and two woods, chosen by us after looking, and a rule for reading the pictures set after looking. A coarse outline may explain most of what was never gone. Nobody who lives there was asked.",
  "builds_on": [
   {
-   "what": "The Field, study 119, Does It Come Back (cycle 025, state 1), and its question: by the published rule the Amazon came back once, from 1996 to 2002, and nobody called it that; what was missing?",
-   "url": "https://github.com/frankbueltge/field-research/tree/29b1a6b/artifacts/cycle-025/does-it-come-back"
+   "what": "The Field, studies 119 and 120, Does It Come Back (cycle 025, states 1 and 2), and its question: the rule for the return stumbles over the word before; who may say which years were the forest’s normal?",
+   "url": "https://github.com/frankbueltge/field-research/tree/3da201f/artifacts/cycle-025/does-it-come-back"
   },
   {
    "what": "The Atelier, The Time Scale of Interest (cycle 024, presented): a loss is irreversible against somebody’s interest, and the sentence does not say whose",
@@ -40,7 +40,7 @@
   },
   {
    "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
-   "what": "Four Sentinel-2 pictures of tile 20LLR (S2B of 18 July 2018, S2A of 8 July 2019, S2B of 17 July 2020, S2C of 20 August 2026), contains modified Copernicus Sentinel data"
+   "what": "Four Sentinel-2 pictures of tile 20LLR (2018, 2019, 2020, 2026), contains modified Copernicus Sentinel data; two of them are linked from the page"
   },
   {
    "url": "https://data.inpe.br/wp-content/uploads/sites/3/2026/03/Uso-de-dados-Prodes-para-avaliar-conformidade-ambiental.pdf",
@@ -67,36 +67,16 @@
    "what": "MapBiomas, Collection 10, appendix on deforestation and secondary vegetation (2025)"
   },
   {
-   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2025/09/Factsheet-Amazonia_C10_15.09.pdf",
-   "what": "MapBiomas, fact sheet on the Amazon (Portuguese, September 2025)"
-  },
-  {
    "url": "https://www.terraclass.gov.br/acuracia-amz",
    "what": "TerraClass, accuracy of the maps of 2020, 2022 and 2024"
-  },
-  {
-   "url": "https://doi.org/10.1126/sciadv.abe1603",
-   "what": "Vancutsem and co-authors, the long-term map of the moist tropical forests, Science Advances (2021)"
   },
   {
    "url": "https://doi.org/10.1126/science.abh3629",
    "what": "Poorter and co-authors, how tropical forests recover, Science (2021)"
   },
   {
-   "url": "https://doi.org/10.1038/s41558-022-01287-8",
-   "what": "Boulton, Lenton and Boers, loss of resilience in the Amazon, Nature Climate Change (2022)"
-  },
-  {
    "url": "https://www.repam.net/es/wp-content/uploads/2026/08/Mandato-de-los-Pueblos-y-Naciones-Indigenas-en-Puyuk-2026.pdf",
    "what": "Mandate of the Indigenous Peoples and Nations in Puyuk (Spanish, August 2026)"
-  },
-  {
-   "url": "https://www.cnnbrasil.com.br/economia/ninguem-pode-falar-pelos-indigenas-diz-lideranca-xipaya-sobre-cop30/",
-   "what": "Katyana Xipaya, interview (Portuguese, 2025)"
-  },
-  {
-   "url": "https://doi.org/10.1146/annurev-environ-111522-112804",
-   "what": "Brando and co-authors, tipping points of the Amazon, Annual Review of Environment and Resources (2025)"
   },
   {
    "url": "https://doi.org/10.21248/zaspil.17.2000.51",
@@ -104,29 +84,61 @@
   },
   {
    "url": "https://eprints.whiterose.ac.uk/id/eprint/156696/",
-   "what": "Wang and co-authors, secondary forest in the loss of the Brazilian Amazon, Nature Sustainability (2020)"
+   "what": "Wang and co-authors, secondary forest in the loss of the Brazilian Amazon, Nature Sustainability (2020), accepted manuscript"
   },
   {
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9985.htm",
-   "what": "Brazil, Law 9,985 of 2000 (Portuguese)"
+   "url": "https://www.usgs.gov/landsat-missions",
+   "what": "U.S. Geological Survey, Landsat Collection 2: 146 pictures of the strip from 1984 to 2026 and one of 5 September 1972, public domain, listed scene by scene in data/scenes.json"
   },
   {
-   "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en",
-   "what": "European Commission, the days on which the regulation begins to bind"
+   "url": "https://doi.org/10.5281/zenodo.8190133",
+   "what": "C. Silva Junior and co-authors, yearly maps of secondary forest in Brazil, version 8.1 (2026), made from MapBiomas Collection 10.1, CC BY 4.0"
+  },
+  {
+   "url": "https://www.gov.br/mma/pt-br/composicao/sbio/dflo/comissao-nacional-para-recuperacao-da-vegetacao-nativa-conaveg/ata-ii-reuniao-extraordinaria-conaveg-29-10-2025.pdf",
+   "what": "National Commission for the Recovery of Native Vegetation, minutes of 29 October 2025 (Portuguese)"
+  },
+  {
+   "url": "https://doi.org/10.5433/got.2024.v10.49878",
+   "what": "M. Soares da Silva and J. da Costa Silva, on a place along the Madeira-Mamoré railway, with the report of O Estado de São Paulo of 15 July 1972 (Portuguese, 2024)"
+  },
+  {
+   "url": "https://seer.ufu.br/index.php/campoterritorio/article/view/11934",
+   "what": "Campo-Território (Portuguese, 2010), which has the railway closed a year earlier"
+  },
+  {
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "what": "Brazil, Law 12,651 of 2012, the forest law (Portuguese)"
+  },
+  {
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14701.htm",
+   "what": "Brazil, Law 14,701 of 2023, on Indigenous lands (Portuguese)"
+  },
+  {
+   "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2025-12/stf-derruba-tese-do-marco-temporal-para-demarcacao-de-terras-indigenas",
+   "what": "Agência Brasil, the Supreme Court on the day of 5 October 1988 (Portuguese, 18 December 2025)"
   }
  ],
  "files": {
   "index.html": "the work",
-  "work.js": "the scene, the visitor’s line, the ribbons and the table",
+  "work.js": "the scene, the two answers and their verdict, the figures, the ribbons and the table",
   "data/work.json": "what build.py computes: hectares, heights, the two books, the young wood",
-  "data/data.js": "the same for the page, with the passages",
-  "data/quotes.json": "the twenty-two passages, their languages, our translations, where each was found and the sha256 of the copy read",
+  "data/before.json": "what before.py computes: what stood where in each year since 1984, three days and their results, the wood that never left, the wood on the railway, and how far the reading can be trusted",
+  "data/before.js": "the same for the page, with a sheet of 10 m cells for each year",
+  "data/data.js": "work.json for the page, with the passages of the first state",
+  "data/quotes.json": "twelve passages of the first state that are still quoted, their languages, our translations, and that each was found",
+  "data/quotes2.json": "six passages that came with the second state, and the sentences on which facts told in our words rest",
+  "data/scenes.json": "the 147 Landsat scenes",
   "data/points.js": "the echoes of the scene and the ground under them",
   "data/strip.js": "the strip as pictures of 4 m: laser, count (CC BY-SA 4.0, after PRODES) and nine maps",
-  "img/": "four satellite pictures and a still of the scene for browsers that cannot draw it",
-  "build.py": "computes the data from the downloaded sources",
-  "found.py": "finds every passage in the fetched copies",
+  "img/": "the wood that never left in five pictures, the satellite pictures of 1972 and 1985 along the railway, four of the years 2018 to 2026, and a still of the scene for browsers that cannot draw it",
+  "build.py": "computes the data of the first state from the downloaded sources",
+  "before_fetch.py": "fetches the Landsat pictures",
+  "before.py": "computes the data of the second state",
+  "found.py": "finds the passages of the first state in the fetched copies",
+  "found2.py": "finds those of the second",
   "check_page.mjs": "moves the controls and reads the page back at 1100 and 390 px",
+  "CRITIQUE.md": "what a reader who did not build the work said of it",
   "SCORE.md": "the score",
   "PROCESS.json": "the states of the work"
  }

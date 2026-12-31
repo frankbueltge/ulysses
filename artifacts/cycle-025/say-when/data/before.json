@@ -1058,9 +1058,37 @@
   "kept_2008": 49.7,
   "kept_low": 38.3,
   "kept_high": 67.4,
+  "as_read_2008": 39.6,
+  "as_read_low": 30.3,
+  "as_read_high": 48.4,
   "kept_median": 20.3,
   "other_median": 12.2,
   "kept_within_60_m_of_uncounted_forest": 29.0,
+  "regrown_ha": 25.8,
+  "above_25": {
+   "here": "42 %",
+   "beside": "34 %",
+   "regrown": "8 %",
+   "kept": "30 %",
+   "kept_elsewhere": "26 %",
+   "other": "3 %"
+  },
+  "above_30": {
+   "here": "23 %",
+   "beside": "12 %",
+   "regrown": "1.5 %",
+   "kept": "15 %",
+   "kept_elsewhere": "13 %",
+   "other": "0.7 %"
+  },
+  "above_35": {
+   "here": "9 %",
+   "beside": "4 %",
+   "regrown": "0.1 %",
+   "kept": "7 %",
+   "kept_elsewhere": "6 %",
+   "other": "0.2 %"
+  },
   "frames": [
    [
     1972,

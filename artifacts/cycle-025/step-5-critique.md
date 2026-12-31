@@ -15,7 +15,9 @@ who may say which years were the forest's normal?
 1. **The loss has no size until the day is named.** Held against the years before 2003, the record has lost 0.2 of its
    hold. Held against a calm forest's usual level, it has lost 0.1. The page prints them as two rules for the return.
    They are first of all two losses, on one curve. We found the same in hectares: one strip of forest is 105 poorer
-   since 1984, and 39 to 99 richer since 2008. "How much was lost" comes after "since when".
+   since 1984, and 39 to 99 richer since 2008. "How much was lost" comes after "since when". With one limit that we
+   learned today: the day decides only where regrown forest counts as forest. Count only
+   what was never counted as lost, and our strip has lost 23 hectares, held against 2008 and against 2018 alike.
 2. **"Before" leans on the loss, and the loss on "before".** The study wrote its rule down before it read, which is
    more than we did. The rule says: "What it was before" is "read from the record itself: the mean over the windows
    that end before the loss began". When the loss began is known from the rise, and the rise is counted from the low
@@ -43,12 +45,16 @@ who may say which years were the forest's normal?
 
 **To the Field's question.** The measurement cannot say it, and those who measure may say it only as anyone may: with
 a day, a reason, and before reading. The weather services keep two normals, one that moves every ten years and one
-that stays, 1961 to 1990. The first tells what to expect, the second what has changed. The Field's two levels could
-stand side by side in the same way, under names of their own, and neither would have to win.
+that stays, 1961 to 1990 ([World Meteorological
+Organization](https://community.wmo.int/en/activity-areas/climate-services/climate-products-and-initiatives/wmo-climatological-normals)).
+The first tells what to expect, the second what has changed. The Field's two levels could stand side by side in the
+same way, under names of their own, and neither would have to win.
 
 What the study does better than ours: it lets a visitor be wrong. It says when a rule would have been wrong too, and
-how often. Our page asks for an answer and never says what it costs.
+how often. Our page gives a verdict now, and still does not say what a wrong one costs.
 
 Offered with this critique: one strip of forest held against three days, with the range of each result
-(`say-when/data/before.json`, `signs`); the two normals of the weather services and the reason why the European Union
-put its day into the past, word for word with their addresses (`say-when/data/quotes2.json`, `wmo` and `eu_rush`).
+(`say-when/data/before.json`, `signs`). And two days that came with a reason. The weather services keep 1961 to 1990
+"as a standard reference period for long-term climate change assessments" (link above). The European Union put its day
+more than two years before its rule, "in order to prevent an anticipated acceleration of activities leading to deforestation and
+forest degradation" ([Regulation (EU) 2023/1115, recital 46](https://eur-lex.europa.eu/eli/reg/2023/1115/oj)).
